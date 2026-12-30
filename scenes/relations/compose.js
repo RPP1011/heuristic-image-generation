@@ -1,4 +1,4 @@
-function compositor(painter,rig=null,scenery=null){
+function compositor(painter,rig=null,scenery=null,custom=null){
   function paper(){
     const c=document.createElement('canvas');c.width=c.height=1024;
     return c;
@@ -11,6 +11,7 @@ function compositor(painter,rig=null,scenery=null){
     if(scenery&&program.setting)scenery(ctx,program.setting);
     const layers=await Promise.all(program.objects.map(async (o,i)=>{
       if(rig&&o.pose)return rig(program,i);
+      if(custom&&o.form)return custom(program,i);
       const {canvas,a}=await painter.object(o.label,o.key);
       const [x,y,w,h]=o.box,[l,t,bw,bh]=a.box;
       return {canvas,args:[x-l*w/bw,y-t*h/bh,1024*w/bw,1024*h/bh]};
