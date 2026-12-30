@@ -1,0 +1,179 @@
+{
+  "primary": {
+    "color_attr": {
+      "n": 400,
+      "passed": 187,
+      "rate": 0.4675
+    },
+    "colors": {
+      "n": 376,
+      "passed": 291,
+      "rate": 0.773936170212766
+    },
+    "counting": {
+      "n": 320,
+      "passed": 230,
+      "rate": 0.71875
+    },
+    "position": {
+      "n": 400,
+      "passed": 300,
+      "rate": 0.75
+    },
+    "single_object": {
+      "n": 320,
+      "passed": 292,
+      "rate": 0.9125
+    },
+    "two_object": {
+      "n": 396,
+      "passed": 297,
+      "rate": 0.75
+    }
+  },
+  "overall": 0.7287810283687944,
+  "primary_vs_control": {
+    "tasks": {
+      "color_attr": {
+        "A": {
+          "n": 100,
+          "passed": 46,
+          "rate": 0.46
+        },
+        "B": {
+          "n": 100,
+          "passed": 48,
+          "rate": 0.48
+        },
+        "gain": 8,
+        "loss": 10
+      },
+      "colors": {
+        "A": {
+          "n": 94,
+          "passed": 77,
+          "rate": 0.8191489361702128
+        },
+        "B": {
+          "n": 94,
+          "passed": 79,
+          "rate": 0.8404255319148937
+        },
+        "gain": 1,
+        "loss": 3
+      },
+      "counting": {
+        "A": {
+          "n": 80,
+          "passed": 58,
+          "rate": 0.725
+        },
+        "B": {
+          "n": 80,
+          "passed": 55,
+          "rate": 0.6875
+        },
+        "gain": 5,
+        "loss": 2
+      },
+      "position": {
+        "A": {
+          "n": 100,
+          "passed": 78,
+          "rate": 0.78
+        },
+        "B": {
+          "n": 100,
+          "passed": 84,
+          "rate": 0.84
+        },
+        "gain": 2,
+        "loss": 8
+      },
+      "single_object": {
+        "A": {
+          "n": 80,
+          "passed": 72,
+          "rate": 0.9
+        },
+        "B": {
+          "n": 80,
+          "passed": 75,
+          "rate": 0.9375
+        },
+        "gain": 0,
+        "loss": 3
+      },
+      "two_object": {
+        "A": {
+          "n": 99,
+          "passed": 73,
+          "rate": 0.7373737373737373
+        },
+        "B": {
+          "n": 99,
+          "passed": 83,
+          "rate": 0.8383838383838383
+        },
+        "gain": 2,
+        "loss": 12
+      }
+    },
+    "A": 0.7369204455906583,
+    "B": 0.7706348950497887,
+    "paired_interval": [
+      -0.058471505838527116,
+      -0.008702631366860095
+    ]
+  },
+  "fused_vs_aggregate": {
+    "tasks": {
+      "single_object": {
+        "A": {
+          "n": 80,
+          "passed": 45,
+          "rate": 0.5625
+        },
+        "B": {
+          "n": 80,
+          "passed": 45,
+          "rate": 0.5625
+        },
+        "gain": 7,
+        "loss": 7
+      }
+    },
+    "A": 0.5625,
+    "B": 0.5625,
+    "paired_interval": [
+      -0.0875,
+      0.0875
+    ]
+  },
+  "primary_vs_fused": {
+    "tasks": {
+      "single_object": {
+        "A": {
+          "n": 80,
+          "passed": 72,
+          "rate": 0.9
+        },
+        "B": {
+          "n": 80,
+          "passed": 45,
+          "rate": 0.5625
+        },
+        "gain": 31,
+        "loss": 4
+      }
+    },
+    "A": 0.9,
+    "B": 0.5625,
+    "paired_interval": [
+      0.2125,
+      0.4625
+    ]
+  },
+  "distinct_primary_donor_tuples_per_prompt": 3.8661844484629295,
+  "unique_primary_photos": 1557
+}

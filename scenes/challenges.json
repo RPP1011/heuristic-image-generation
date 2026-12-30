@@ -1,0 +1,96 @@
+{
+  "A watercolor of a lighthouse on a rocky island in a storm": null,
+  "A dog chasing a red frisbee through a field of tall wildflowers at dusk": {
+    "scene": {
+      "objects": [
+        {
+          "name": "dog",
+          "color": null
+        },
+        {
+          "name": "frisbee",
+          "color": "red"
+        }
+      ],
+      "direction": null,
+      "background": null
+    },
+    "evidence": [
+      {
+        "term": "dog",
+        "label": "dog",
+        "weight": 1.0
+      },
+      {
+        "term": "frisbee",
+        "label": "frisbee",
+        "weight": 1.0
+      }
+    ],
+    "trace": [
+      {
+        "name": "dog",
+        "color": null,
+        "box": [
+          50,
+          261,
+          425,
+          497
+        ],
+        "sources": [
+          1458,
+          1448
+        ]
+      },
+      {
+        "name": "frisbee",
+        "color": "red",
+        "box": [
+          549,
+          402,
+          425,
+          356
+        ],
+        "sources": [
+          451,
+          441
+        ]
+      }
+    ]
+  },
+  "A brass clock inside a glass dome, reflected in a polished walnut desk": {
+    "scene": {
+      "objects": [
+        {
+          "name": "clock",
+          "color": null
+        }
+      ],
+      "direction": null,
+      "background": null
+    },
+    "evidence": [
+      {
+        "term": "clock",
+        "label": "clock",
+        "weight": 1.0
+      }
+    ],
+    "trace": [
+      {
+        "name": "clock",
+        "color": null,
+        "box": [
+          123,
+          135,
+          778,
+          774
+        ],
+        "sources": [
+          2095,
+          2097
+        ]
+      }
+    ]
+  }
+}

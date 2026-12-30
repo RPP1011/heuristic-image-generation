@@ -1,0 +1,16137 @@
+{
+ "examples": 118287,
+ "names": [
+  "airplane",
+  "apple",
+  "backpack",
+  "banana",
+  "baseball bat",
+  "baseball glove",
+  "bear",
+  "bed",
+  "bench",
+  "bicycle",
+  "bird",
+  "boat",
+  "book",
+  "bottle",
+  "bowl",
+  "broccoli",
+  "bus",
+  "cake",
+  "car",
+  "carrot",
+  "cat",
+  "cell phone",
+  "chair",
+  "clock",
+  "couch",
+  "cow",
+  "cup",
+  "dining table",
+  "dog",
+  "donut",
+  "elephant",
+  "fire hydrant",
+  "fork",
+  "frisbee",
+  "giraffe",
+  "hair drier",
+  "handbag",
+  "horse",
+  "hot dog",
+  "keyboard",
+  "kite",
+  "knife",
+  "laptop",
+  "microwave",
+  "motorcycle",
+  "mouse",
+  "orange",
+  "oven",
+  "parking meter",
+  "person",
+  "pizza",
+  "potted plant",
+  "refrigerator",
+  "remote",
+  "sandwich",
+  "scissors",
+  "sheep",
+  "sink",
+  "skateboard",
+  "skis",
+  "snowboard",
+  "spoon",
+  "sports ball",
+  "stop sign",
+  "suitcase",
+  "surfboard",
+  "teddy bear",
+  "tennis racket",
+  "tie",
+  "toaster",
+  "toilet",
+  "toothbrush",
+  "traffic light",
+  "train",
+  "truck",
+  "tv",
+  "umbrella",
+  "vase",
+  "wine glass",
+  "zebra"
+ ],
+ "phrases": {
+  "a baby in": [
+   "person",
+   0.8732,
+   165
+  ],
+  "a base": [
+   "person",
+   0.848,
+   310
+  ],
+  "a baseball in": [
+   "baseball glove",
+   0.8207,
+   90
+  ],
+  "a bathroom has": [
+   "sink",
+   0.7177,
+   242
+  ],
+  "a bathroom is": [
+   "toilet",
+   0.7484,
+   142
+  ],
+  "a batting": [
+   "person",
+   0.8182,
+   67
+  ],
+  "a bear": [
+   "bear",
+   0.7168,
+   694
+  ],
+  "a bear is": [
+   "bear",
+   0.8242,
+   120
+  ],
+  "a bear that": [
+   "bear",
+   0.7735,
+   102
+  ],
+  "a bed": [
+   "bed",
+   0.8772,
+   2956
+  ],
+  "a bicyclist": [
+   "person",
+   0.8718,
+   78
+  ],
+  "a bike": [
+   "bicycle",
+   0.8178,
+   1257
+  ],
+  "a bike and": [
+   "bicycle",
+   0.8582,
+   85
+  ],
+  "a bike parked": [
+   "bicycle",
+   0.8675,
+   122
+  ],
+  "a boogie": [
+   "surfboard",
+   0.8103,
+   69
+  ],
+  "a booth": [
+   "person",
+   0.7743,
+   83
+  ],
+  "a bowl": [
+   "bowl",
+   0.7956,
+   1720
+  ],
+  "a bowl and": [
+   "bowl",
+   0.8734,
+   79
+  ],
+  "a branch": [
+   "bird",
+   0.6767,
+   333
+  ],
+  "a break": [
+   "person",
+   0.6413,
+   107
+  ],
+  "a bull": [
+   "cow",
+   0.7992,
+   146
+  ],
+  "a bun": [
+   "hot dog",
+   0.755,
+   313
+  ],
+  "a calf": [
+   "cow",
+   0.7237,
+   73
+  ],
+  "a camera": [
+   "person",
+   0.5277,
+   502
+  ],
+  "a candle": [
+   "dining table",
+   0.591,
+   144
+  ],
+  "a car": [
+   "car",
+   0.7729,
+   1950
+  ],
+  "a car is": [
+   "car",
+   0.8584,
+   173
+  ],
+  "a carriage": [
+   "horse",
+   0.8641,
+   217
+  ],
+  "a cart": [
+   "person",
+   0.5552,
+   371
+  ],
+  "a cheese": [
+   "pizza",
+   0.7033,
+   148
+  ],
+  "a chef": [
+   "person",
+   0.85,
+   154
+  ],
+  "a chocolate": [
+   "cake",
+   0.6483,
+   320
+  ],
+  "a cigarette": [
+   "person",
+   0.7012,
+   70
+  ],
+  "a clay": [
+   "tennis racket",
+   0.7605,
+   132
+  ],
+  "a coach": [
+   "couch",
+   0.5805,
+   113
+  ],
+  "a commercial kitchen": [
+   "person",
+   0.6046,
+   75
+  ],
+  "a commuter": [
+   "train",
+   0.7484,
+   175
+  ],
+  "a computer": [
+   "keyboard",
+   0.5996,
+   2044
+  ],
+  "a computer on": [
+   "tv",
+   0.6809,
+   178
+  ],
+  "a conference": [
+   "person",
+   0.7796,
+   85
+  ],
+  "a cook": [
+   "person",
+   0.5882,
+   72
+  ],
+  "a cooked": [
+   "pizza",
+   0.7103,
+   109
+  ],
+  "a course": [
+   "person",
+   0.8684,
+   76
+  ],
+  "a courtyard": [
+   "person",
+   0.5598,
+   112
+  ],
+  "a crowded": [
+   "person",
+   0.7506,
+   548
+  ],
+  "a cup": [
+   "cup",
+   0.8553,
+   961
+  ],
+  "a cut in": [
+   "sandwich",
+   0.7942,
+   118
+  ],
+  "a day": [
+   "person",
+   0.5425,
+   103
+  ],
+  "a den": [
+   "couch",
+   0.7552,
+   113
+  ],
+  "a desk in": [
+   "laptop",
+   0.553,
+   223
+  ],
+  "a dinner": [
+   "dining table",
+   0.7598,
+   421
+  ],
+  "a dog": [
+   "dog",
+   0.9559,
+   3498
+  ],
+  "a double": [
+   "bus",
+   0.6813,
+   882
+  ],
+  "a drink": [
+   "cup",
+   0.6197,
+   682
+  ],
+  "a duck": [
+   "bird",
+   0.7869,
+   100
+  ],
+  "a female tennis": [
+   "tennis racket",
+   0.972,
+   357
+  ],
+  "a flat": [
+   "tv",
+   0.6186,
+   498
+  ],
+  "a fluffy": [
+   "cat",
+   0.5554,
+   146
+  ],
+  "a flying": [
+   "frisbee",
+   0.5996,
+   198
+  ],
+  "a gathering": [
+   "person",
+   0.8477,
+   80
+  ],
+  "a grey and": [
+   "cat",
+   0.5446,
+   163
+  ],
+  "a grilled": [
+   "sandwich",
+   0.6336,
+   83
+  ],
+  "a hamburger": [
+   "sandwich",
+   0.7881,
+   105
+  ],
+  "a hand is": [
+   "person",
+   0.902,
+   102
+  ],
+  "a hat and": [
+   "person",
+   0.772,
+   245
+  ],
+  "a high chair": [
+   "person",
+   0.7856,
+   67
+  ],
+  "a highway": [
+   "car",
+   0.6116,
+   267
+  ],
+  "a hospital": [
+   "bed",
+   0.7395,
+   78
+  ],
+  "a hot": [
+   "hot dog",
+   0.7869,
+   801
+  ],
+  "a keyboard": [
+   "keyboard",
+   0.9182,
+   757
+  ],
+  "a kitchen": [
+   "oven",
+   0.5481,
+   3608
+  ],
+  "a lap": [
+   "laptop",
+   0.9278,
+   267
+  ],
+  "a large group": [
+   "person",
+   0.5645,
+   745
+  ],
+  "a little": [
+   "person",
+   0.617,
+   3584
+  ],
+  "a living room": [
+   "couch",
+   0.7676,
+   2502
+  ],
+  "a loading": [
+   "train",
+   0.6661,
+   101
+  ],
+  "a made": [
+   "bed",
+   0.8394,
+   88
+  ],
+  "a meal in": [
+   "person",
+   0.6691,
+   83
+  ],
+  "a meeting": [
+   "chair",
+   0.6439,
+   69
+  ],
+  "a middle": [
+   "person",
+   0.7856,
+   67
+  ],
+  "a modern kitchen": [
+   "sink",
+   0.6953,
+   67
+  ],
+  "a neatly": [
+   "bed",
+   0.7842,
+   142
+  ],
+  "a neck": [
+   "tie",
+   0.8412,
+   102
+  ],
+  "a newly": [
+   "person",
+   0.5237,
+   76
+  ],
+  "a older": [
+   "person",
+   0.6502,
+   91
+  ],
+  "a paddle": [
+   "person",
+   0.8055,
+   130
+  ],
+  "a parking": [
+   "car",
+   0.5303,
+   1622
+  ],
+  "a party": [
+   "person",
+   0.7735,
+   237
+  ],
+  "a personal": [
+   "pizza",
+   0.58,
+   107
+  ],
+  "a photo with": [
+   "person",
+   0.7539,
+   85
+  ],
+  "a pick": [
+   "truck",
+   0.7186,
+   88
+  ],
+  "a pick up": [
+   "truck",
+   0.8268,
+   76
+  ],
+  "a picture in": [
+   "person",
+   0.9009,
+   211
+  ],
+  "a picture with": [
+   "person",
+   0.7663,
+   239
+  ],
+  "a plate": [
+   "dining table",
+   0.543,
+   5160
+  ],
+  "a purse": [
+   "handbag",
+   0.8638,
+   128
+  ],
+  "a racket at": [
+   "person",
+   0.8901,
+   91
+  ],
+  "a racket on": [
+   "person",
+   0.898,
+   98
+  ],
+  "a ramp": [
+   "person",
+   0.9476,
+   899
+  ],
+  "a red light": [
+   "traffic light",
+   0.8855,
+   196
+  ],
+  "a remote in": [
+   "person",
+   0.8376,
+   75
+  ],
+  "a sail": [
+   "person",
+   0.6312,
+   110
+  ],
+  "a serve": [
+   "tennis racket",
+   0.9422,
+   173
+  ],
+  "a shirt and": [
+   "tie",
+   0.8324,
+   146
+  ],
+  "a show": [
+   "person",
+   0.5992,
+   123
+  ],
+  "a skateboard over": [
+   "person",
+   0.901,
+   101
+  ],
+  "a snow": [
+   "person",
+   0.7824,
+   2424
+  ],
+  "a snow board": [
+   "snowboard",
+   0.9388,
+   412
+  ],
+  "a sports": [
+   "person",
+   0.6613,
+   94
+  ],
+  "a stage": [
+   "person",
+   0.7623,
+   88
+  ],
+  "a station": [
+   "train",
+   0.8822,
+   698
+  ],
+  "a steel": [
+   "train",
+   0.6361,
+   240
+  ],
+  "a stop": [
+   "stop sign",
+   0.6825,
+   1556
+  ],
+  "a street intersection": [
+   "traffic light",
+   0.5898,
+   85
+  ],
+  "a street on": [
+   "person",
+   0.5698,
+   74
+  ],
+  "a street past": [
+   "person",
+   0.534,
+   73
+  ],
+  "a stunt": [
+   "person",
+   0.9267,
+   196
+  ],
+  "a suburban": [
+   "car",
+   0.5421,
+   73
+  ],
+  "a suit and": [
+   "tie",
+   0.952,
+   445
+  ],
+  "a suit with": [
+   "tie",
+   0.8172,
+   66
+  ],
+  "a surfboard while": [
+   "person",
+   0.9065,
+   107
+  ],
+  "a surfboard with": [
+   "person",
+   0.8592,
+   71
+  ],
+  "a surfer on": [
+   "surfboard",
+   0.8649,
+   74
+  ],
+  "a table": [
+   "dining table",
+   0.547,
+   11153
+  ],
+  "a table and": [
+   "dining table",
+   0.6242,
+   547
+  ],
+  "a tennis": [
+   "tennis racket",
+   0.9725,
+   3319
+  ],
+  "a tow": [
+   "truck",
+   0.7121,
+   97
+  ],
+  "a traffic": [
+   "traffic light",
+   0.8336,
+   1256
+  ],
+  "a trolley": [
+   "train",
+   0.5256,
+   95
+  ],
+  "a tunnel": [
+   "train",
+   0.5426,
+   85
+  ],
+  "a turn": [
+   "person",
+   0.606,
+   175
+  ],
+  "a van": [
+   "car",
+   0.5581,
+   217
+  ],
+  "a very tall": [
+   "clock",
+   0.5465,
+   410
+  ],
+  "a video": [
+   "person",
+   0.9116,
+   1151
+  ],
+  "a wagon": [
+   "horse",
+   0.6464,
+   124
+  ],
+  "a wake": [
+   "surfboard",
+   0.8231,
+   74
+  ],
+  "a walk in": [
+   "sink",
+   0.6824,
+   120
+  ],
+  "a wet": [
+   "surfboard",
+   0.5221,
+   644
+  ],
+  "a white board": [
+   "person",
+   0.7038,
+   78
+  ],
+  "a white car": [
+   "car",
+   0.8584,
+   110
+  ],
+  "a wii video": [
+   "person",
+   0.8718,
+   78
+  ],
+  "a woman tennis": [
+   "tennis racket",
+   0.8795,
+   83
+  ],
+  "about": [
+   "person",
+   0.566,
+   2151
+  ],
+  "about to": [
+   "person",
+   0.7594,
+   1539
+  ],
+  "above his": [
+   "person",
+   0.8331,
+   73
+  ],
+  "across a street": [
+   "person",
+   0.7072,
+   146
+  ],
+  "across the street": [
+   "car",
+   0.5836,
+   241
+  ],
+  "action": [
+   "person",
+   0.824,
+   491
+  ],
+  "action on": [
+   "person",
+   0.9215,
+   183
+  ],
+  "adjusting": [
+   "person",
+   0.9074,
+   108
+  ],
+  "adults": [
+   "person",
+   0.877,
+   596
+  ],
+  "after": [
+   "person",
+   0.5855,
+   809
+  ],
+  "after a": [
+   "person",
+   0.7197,
+   285
+  ],
+  "against each": [
+   "person",
+   0.6403,
+   131
+  ],
+  "aged": [
+   "person",
+   0.8621,
+   120
+  ],
+  "air above": [
+   "person",
+   0.657,
+   131
+  ],
+  "air after": [
+   "person",
+   0.7118,
+   65
+  ],
+  "air and": [
+   "person",
+   0.6189,
+   95
+  ],
+  "air as": [
+   "person",
+   0.7969,
+   103
+  ],
+  "air at": [
+   "person",
+   0.7014,
+   92
+  ],
+  "air on": [
+   "person",
+   0.8496,
+   589
+  ],
+  "air over": [
+   "person",
+   0.68,
+   195
+  ],
+  "air port": [
+   "airplane",
+   0.7385,
+   101
+  ],
+  "air to": [
+   "frisbee",
+   0.6554,
+   165
+  ],
+  "air to catch": [
+   "frisbee",
+   0.871,
+   117
+  ],
+  "air while": [
+   "person",
+   0.9675,
+   510
+  ],
+  "air with a": [
+   "person",
+   0.5736,
+   259
+  ],
+  "airborne": [
+   "person",
+   0.857,
+   131
+  ],
+  "aircraft": [
+   "airplane",
+   0.9367,
+   304
+  ],
+  "airfield": [
+   "airplane",
+   0.8701,
+   77
+  ],
+  "airline": [
+   "airplane",
+   0.6745,
+   78
+  ],
+  "airliner": [
+   "airplane",
+   0.9682,
+   314
+  ],
+  "airlines": [
+   "airplane",
+   0.9174,
+   121
+  ],
+  "airplane": [
+   "airplane",
+   0.9408,
+   2423
+  ],
+  "airplanes": [
+   "airplane",
+   0.973,
+   446
+  ],
+  "airport": [
+   "airplane",
+   0.7611,
+   1459
+  ],
+  "alcohol": [
+   "bottle",
+   0.6571,
+   92
+  ],
+  "all black": [
+   "person",
+   0.6806,
+   86
+  ],
+  "along a beach": [
+   "person",
+   0.6446,
+   108
+  ],
+  "along the beach": [
+   "person",
+   0.75,
+   171
+  ],
+  "an air": [
+   "airplane",
+   0.7312,
+   373
+  ],
+  "an apron": [
+   "person",
+   0.814,
+   89
+  ],
+  "an individual": [
+   "person",
+   0.7887,
+   130
+  ],
+  "an indoor": [
+   "person",
+   0.5743,
+   203
+  ],
+  "an interactive": [
+   "person",
+   0.8485,
+   66
+  ],
+  "an office desk": [
+   "keyboard",
+   0.6434,
+   88
+  ],
+  "an office with": [
+   "chair",
+   0.6368,
+   80
+  ],
+  "an old picture": [
+   "person",
+   0.7821,
+   106
+  ],
+  "an older": [
+   "person",
+   0.6253,
+   924
+  ],
+  "an open air": [
+   "person",
+   0.5882,
+   72
+  ],
+  "an oven": [
+   "oven",
+   0.8705,
+   560
+  ],
+  "anchored": [
+   "boat",
+   0.7902,
+   77
+  ],
+  "and a ball": [
+   "sports ball",
+   0.8197,
+   90
+  ],
+  "and a bath": [
+   "toilet",
+   0.6803,
+   86
+  ],
+  "and a bowl": [
+   "bowl",
+   0.8791,
+   250
+  ],
+  "and a car": [
+   "car",
+   0.8793,
+   166
+  ],
+  "and a chair": [
+   "chair",
+   0.8859,
+   176
+  ],
+  "and a desk": [
+   "chair",
+   0.6492,
+   118
+  ],
+  "and a drink": [
+   "cup",
+   0.757,
+   233
+  ],
+  "and a fireplace": [
+   "couch",
+   0.6615,
+   94
+  ],
+  "and a flat": [
+   "tv",
+   0.8492,
+   87
+  ],
+  "and a glass": [
+   "dining table",
+   0.5729,
+   294
+  ],
+  "and a mirror": [
+   "sink",
+   0.698,
+   302
+  ],
+  "and a plate": [
+   "dining table",
+   0.6195,
+   184
+  ],
+  "and a salad": [
+   "dining table",
+   0.5709,
+   101
+  ],
+  "and a stop": [
+   "stop sign",
+   0.7512,
+   81
+  ],
+  "and a table": [
+   "chair",
+   0.6393,
+   295
+  ],
+  "and an orange": [
+   "orange",
+   0.5393,
+   123
+  ],
+  "and ball": [
+   "sports ball",
+   0.8702,
+   109
+  ],
+  "and bath": [
+   "toilet",
+   0.6954,
+   70
+  ],
+  "and bathtub": [
+   "sink",
+   0.7603,
+   159
+  ],
+  "and beer": [
+   "cup",
+   0.5521,
+   78
+  ],
+  "and bowl": [
+   "bowl",
+   0.7434,
+   68
+  ],
+  "and cabinets": [
+   "oven",
+   0.5565,
+   182
+  ],
+  "and car": [
+   "car",
+   0.792,
+   91
+  ],
+  "and carrying": [
+   "person",
+   0.8349,
+   87
+  ],
+  "and cars": [
+   "car",
+   0.9107,
+   362
+  ],
+  "and catcher": [
+   "baseball bat",
+   0.8683,
+   107
+  ],
+  "and chair": [
+   "chair",
+   0.9168,
+   228
+  ],
+  "and cheese on": [
+   "pizza",
+   0.6473,
+   107
+  ],
+  "and chicken": [
+   "broccoli",
+   0.5448,
+   118
+  ],
+  "and chips": [
+   "dining table",
+   0.5202,
+   88
+  ],
+  "and computer": [
+   "tv",
+   0.7107,
+   164
+  ],
+  "and counter": [
+   "sink",
+   0.5622,
+   137
+  ],
+  "and dining": [
+   "chair",
+   0.879,
+   129
+  ],
+  "and dog": [
+   "dog",
+   0.9079,
+   165
+  ],
+  "and drink": [
+   "cup",
+   0.6501,
+   168
+  ],
+  "and drinking": [
+   "person",
+   0.7638,
+   218
+  ],
+  "and drinks": [
+   "cup",
+   0.7094,
+   262
+  ],
+  "and flying": [
+   "kite",
+   0.7982,
+   95
+  ],
+  "and french": [
+   "dining table",
+   0.6439,
+   181
+  ],
+  "and french fries": [
+   "sandwich",
+   0.6528,
+   164
+  ],
+  "and fries": [
+   "sandwich",
+   0.6631,
+   169
+  ],
+  "and his": [
+   "person",
+   0.8424,
+   396
+  ],
+  "and holding": [
+   "person",
+   0.9386,
+   874
+  ],
+  "and holds": [
+   "person",
+   0.8122,
+   123
+  ],
+  "and keyboard": [
+   "keyboard",
+   0.9292,
+   242
+  ],
+  "and kitchen": [
+   "chair",
+   0.5819,
+   99
+  ],
+  "and lettuce": [
+   "sandwich",
+   0.6787,
+   101
+  ],
+  "and living": [
+   "chair",
+   0.7169,
+   67
+  ],
+  "and looking at": [
+   "person",
+   0.5472,
+   268
+  ],
+  "and mirror": [
+   "sink",
+   0.8024,
+   351
+  ],
+  "and mouse": [
+   "mouse",
+   0.9545,
+   242
+  ],
+  "and oven": [
+   "oven",
+   0.8811,
+   110
+  ],
+  "and pans": [
+   "bowl",
+   0.6861,
+   120
+  ],
+  "and parked": [
+   "car",
+   0.5544,
+   70
+  ],
+  "and pedestrians": [
+   "person",
+   0.8477,
+   80
+  ],
+  "and pillows": [
+   "bed",
+   0.8098,
+   134
+  ],
+  "and poles": [
+   "skis",
+   0.7083,
+   73
+  ],
+  "and salad": [
+   "dining table",
+   0.6026,
+   151
+  ],
+  "and shower": [
+   "sink",
+   0.7573,
+   290
+  ],
+  "and ski": [
+   "skis",
+   0.7739,
+   76
+  ],
+  "and skis": [
+   "skis",
+   0.8029,
+   82
+  ],
+  "and someone": [
+   "person",
+   0.7095,
+   72
+  ],
+  "and stainless": [
+   "oven",
+   0.6903,
+   72
+  ],
+  "and stop": [
+   "stop sign",
+   0.6832,
+   70
+  ],
+  "and table": [
+   "chair",
+   0.572,
+   191
+  ],
+  "and tables": [
+   "chair",
+   0.7207,
+   92
+  ],
+  "and taking": [
+   "person",
+   0.7333,
+   103
+  ],
+  "and tennis": [
+   "tennis racket",
+   0.8039,
+   72
+  ],
+  "and tie standing": [
+   "person",
+   0.8718,
+   78
+  ],
+  "and tile": [
+   "sink",
+   0.5648,
+   78
+  ],
+  "and traffic": [
+   "traffic light",
+   0.7401,
+   194
+  ],
+  "and tub": [
+   "sink",
+   0.7868,
+   169
+  ],
+  "animals sitting": [
+   "teddy bear",
+   0.7095,
+   80
+  ],
+  "antelope": [
+   "zebra",
+   0.5788,
+   72
+  ],
+  "apple": [
+   "apple",
+   0.619,
+   577
+  ],
+  "apple and": [
+   "apple",
+   0.8825,
+   111
+  ],
+  "apples": [
+   "apple",
+   0.941,
+   530
+  ],
+  "appliances": [
+   "oven",
+   0.7304,
+   691
+  ],
+  "appliances and": [
+   "oven",
+   0.7897,
+   262
+  ],
+  "apron": [
+   "person",
+   0.7624,
+   134
+  ],
+  "architecture": [
+   "clock",
+   0.6434,
+   66
+  ],
+  "are at": [
+   "person",
+   0.6055,
+   291
+  ],
+  "are at a": [
+   "person",
+   0.7473,
+   126
+  ],
+  "are carrying": [
+   "person",
+   0.8718,
+   78
+  ],
+  "are cutting": [
+   "person",
+   0.8377,
+   102
+  ],
+  "are driving": [
+   "car",
+   0.6879,
+   150
+  ],
+  "are flying": [
+   "kite",
+   0.6797,
+   585
+  ],
+  "are having": [
+   "person",
+   0.798,
+   136
+  ],
+  "are holding": [
+   "person",
+   0.8586,
+   395
+  ],
+  "are making": [
+   "person",
+   0.7535,
+   76
+  ],
+  "are playing": [
+   "person",
+   0.8679,
+   1547
+  ],
+  "are pulling": [
+   "horse",
+   0.6404,
+   82
+  ],
+  "are riding": [
+   "person",
+   0.952,
+   708
+  ],
+  "are sitting at": [
+   "person",
+   0.8495,
+   313
+  ],
+  "are standing around": [
+   "person",
+   0.5865,
+   209
+  ],
+  "are taking": [
+   "person",
+   0.7093,
+   102
+  ],
+  "are watching": [
+   "person",
+   0.8986,
+   271
+  ],
+  "arena": [
+   "person",
+   0.795,
+   134
+  ],
+  "arm": [
+   "person",
+   0.5816,
+   645
+  ],
+  "arms": [
+   "person",
+   0.8375,
+   478
+  ],
+  "around a": [
+   "person",
+   0.5414,
+   2593
+  ],
+  "around a table": [
+   "person",
+   0.908,
+   607
+  ],
+  "around at": [
+   "person",
+   0.6446,
+   65
+  ],
+  "around each": [
+   "person",
+   0.7203,
+   106
+  ],
+  "around each other": [
+   "person",
+   0.7757,
+   103
+  ],
+  "around with": [
+   "person",
+   0.6636,
+   192
+  ],
+  "arrangement": [
+   "vase",
+   0.6148,
+   283
+  ],
+  "arriving": [
+   "train",
+   0.5345,
+   68
+  ],
+  "as another": [
+   "person",
+   0.5694,
+   221
+  ],
+  "as he": [
+   "person",
+   0.9108,
+   1018
+  ],
+  "as others": [
+   "person",
+   0.9111,
+   137
+  ],
+  "as they": [
+   "person",
+   0.6612,
+   558
+  ],
+  "as two": [
+   "person",
+   0.6485,
+   103
+  ],
+  "at a": [
+   "person",
+   0.5729,
+   14297
+  ],
+  "at a ball": [
+   "person",
+   0.9813,
+   650
+  ],
+  "at a bar": [
+   "person",
+   0.8276,
+   96
+  ],
+  "at a beach": [
+   "person",
+   0.6896,
+   194
+  ],
+  "at a counter": [
+   "person",
+   0.8643,
+   122
+  ],
+  "at a desk": [
+   "person",
+   0.6632,
+   289
+  ],
+  "at a dinner": [
+   "dining table",
+   0.8688,
+   144
+  ],
+  "at a dock": [
+   "boat",
+   0.8337,
+   91
+  ],
+  "at a kitchen": [
+   "person",
+   0.7404,
+   89
+  ],
+  "at a long": [
+   "person",
+   0.8158,
+   78
+  ],
+  "at a park": [
+   "person",
+   0.7265,
+   332
+  ],
+  "at a party": [
+   "person",
+   0.8834,
+   142
+  ],
+  "at a picnic": [
+   "person",
+   0.831,
+   85
+  ],
+  "at a red": [
+   "traffic light",
+   0.6755,
+   133
+  ],
+  "at a restaurant": [
+   "dining table",
+   0.7841,
+   561
+  ],
+  "at a skate": [
+   "person",
+   0.9761,
+   419
+  ],
+  "at a skateboard": [
+   "person",
+   0.8969,
+   97
+  ],
+  "at a stop": [
+   "car",
+   0.5236,
+   213
+  ],
+  "at a table": [
+   "person",
+   0.9311,
+   2523
+  ],
+  "at a traffic": [
+   "traffic light",
+   0.8908,
+   139
+  ],
+  "at a train": [
+   "train",
+   0.9126,
+   480
+  ],
+  "at a wooden": [
+   "person",
+   0.6467,
+   121
+  ],
+  "at a zoo": [
+   "giraffe",
+   0.5262,
+   349
+  ],
+  "at an outdoor": [
+   "person",
+   0.8065,
+   300
+  ],
+  "at her": [
+   "person",
+   0.923,
+   300
+  ],
+  "at his": [
+   "person",
+   0.8506,
+   403
+  ],
+  "at home": [
+   "person",
+   0.8827,
+   476
+  ],
+  "at outdoor": [
+   "person",
+   0.765,
+   89
+  ],
+  "at some": [
+   "person",
+   0.5864,
+   172
+  ],
+  "at table": [
+   "dining table",
+   0.7801,
+   192
+  ],
+  "at table with": [
+   "person",
+   0.7535,
+   76
+  ],
+  "at tables": [
+   "person",
+   0.8903,
+   131
+  ],
+  "at the beach": [
+   "person",
+   0.7687,
+   959
+  ],
+  "at the plate": [
+   "person",
+   0.9017,
+   124
+  ],
+  "at the same": [
+   "person",
+   0.5227,
+   85
+  ],
+  "at the table": [
+   "dining table",
+   0.8834,
+   343
+  ],
+  "at their": [
+   "person",
+   0.8213,
+   227
+  ],
+  "athlete": [
+   "person",
+   0.8701,
+   77
+  ],
+  "attempting": [
+   "person",
+   0.8247,
+   356
+  ],
+  "attempts": [
+   "person",
+   0.7847,
+   158
+  ],
+  "attire": [
+   "person",
+   0.9219,
+   240
+  ],
+  "attractive": [
+   "person",
+   0.524,
+   99
+  ],
+  "audience": [
+   "person",
+   0.9274,
+   198
+  ],
+  "automobile": [
+   "car",
+   0.595,
+   66
+  ],
+  "baby and": [
+   "person",
+   0.6523,
+   79
+  ],
+  "baby in": [
+   "person",
+   0.6415,
+   235
+  ],
+  "baby is": [
+   "person",
+   0.9416,
+   246
+  ],
+  "baby laying": [
+   "person",
+   0.7454,
+   65
+  ],
+  "baby on": [
+   "person",
+   0.6878,
+   67
+  ],
+  "baby sitting": [
+   "person",
+   0.9301,
+   143
+  ],
+  "baby with": [
+   "person",
+   0.881,
+   84
+  ],
+  "back of an": [
+   "person",
+   0.6594,
+   164
+  ],
+  "back pack": [
+   "backpack",
+   0.8403,
+   102
+  ],
+  "back to": [
+   "person",
+   0.6017,
+   206
+  ],
+  "backpack": [
+   "backpack",
+   0.8932,
+   467
+  ],
+  "backpacks": [
+   "backpack",
+   0.8548,
+   105
+  ],
+  "backs": [
+   "person",
+   0.5342,
+   209
+  ],
+  "backs of": [
+   "person",
+   0.7412,
+   123
+  ],
+  "baggage": [
+   "suitcase",
+   0.7851,
+   170
+  ],
+  "bags": [
+   "suitcase",
+   0.561,
+   618
+  ],
+  "bakery": [
+   "donut",
+   0.5657,
+   149
+  ],
+  "balance": [
+   "person",
+   0.901,
+   101
+  ],
+  "balances": [
+   "person",
+   0.8116,
+   111
+  ],
+  "balancing": [
+   "person",
+   0.817,
+   174
+  ],
+  "bald": [
+   "person",
+   0.7042,
+   115
+  ],
+  "ball": [
+   "person",
+   0.9248,
+   5125
+  ],
+  "ball during": [
+   "person",
+   0.9744,
+   390
+  ],
+  "ball in the": [
+   "sports ball",
+   0.7477,
+   163
+  ],
+  "balloons": [
+   "person",
+   0.5425,
+   103
+  ],
+  "balls": [
+   "sports ball",
+   0.6985,
+   188
+  ],
+  "banana": [
+   "banana",
+   0.9537,
+   943
+  ],
+  "bananas": [
+   "banana",
+   0.9777,
+   1269
+  ],
+  "barefoot": [
+   "person",
+   0.8718,
+   78
+  ],
+  "base": [
+   "person",
+   0.7024,
+   826
+  ],
+  "baseball": [
+   "person",
+   0.9598,
+   3564
+  ],
+  "baseball and": [
+   "baseball glove",
+   0.7055,
+   93
+  ],
+  "baseball bat": [
+   "baseball bat",
+   0.9647,
+   1035
+  ],
+  "basil": [
+   "pizza",
+   0.7551,
+   66
+  ],
+  "basin": [
+   "sink",
+   0.6832,
+   140
+  ],
+  "basketball": [
+   "person",
+   0.6974,
+   98
+  ],
+  "bat": [
+   "person",
+   0.962,
+   2161
+  ],
+  "bat and": [
+   "baseball bat",
+   0.955,
+   245
+  ],
+  "bat in his": [
+   "baseball bat",
+   0.828,
+   70
+  ],
+  "bat on a": [
+   "baseball bat",
+   0.938,
+   293
+  ],
+  "bat with": [
+   "baseball bat",
+   0.8988,
+   119
+  ],
+  "bath": [
+   "sink",
+   0.5948,
+   906
+  ],
+  "bath room": [
+   "toilet",
+   0.67,
+   364
+  ],
+  "bath room with": [
+   "toilet",
+   0.7264,
+   266
+  ],
+  "bath tub and": [
+   "toilet",
+   0.6291,
+   88
+  ],
+  "bathroom": [
+   "toilet",
+   0.6747,
+   4261
+  ],
+  "bathroom counter": [
+   "sink",
+   0.7574,
+   97
+  ],
+  "bathroom features": [
+   "sink",
+   0.6679,
+   74
+  ],
+  "bathroom has": [
+   "toilet",
+   0.7533,
+   708
+  ],
+  "bathroom in": [
+   "toilet",
+   0.7232,
+   170
+  ],
+  "bathroom is": [
+   "sink",
+   0.752,
+   477
+  ],
+  "bathroom mirror": [
+   "sink",
+   0.705,
+   228
+  ],
+  "bathroom next": [
+   "toilet",
+   0.8092,
+   198
+  ],
+  "bathroom scene": [
+   "sink",
+   0.6797,
+   132
+  ],
+  "bathroom showing": [
+   "toilet",
+   0.7249,
+   85
+  ],
+  "bathroom stall": [
+   "toilet",
+   0.9139,
+   140
+  ],
+  "bathroom that": [
+   "toilet",
+   0.7579,
+   475
+  ],
+  "bathroom with": [
+   "toilet",
+   0.7443,
+   2877
+  ],
+  "bathroom with two": [
+   "sink",
+   0.7101,
+   153
+  ],
+  "bathtub": [
+   "sink",
+   0.6883,
+   650
+  ],
+  "bats": [
+   "baseball bat",
+   0.8025,
+   92
+  ],
+  "batter": [
+   "person",
+   0.968,
+   1269
+  ],
+  "batter and": [
+   "baseball bat",
+   0.8632,
+   103
+  ],
+  "batter in": [
+   "baseball bat",
+   0.8096,
+   74
+  ],
+  "batting": [
+   "baseball bat",
+   0.9086,
+   210
+  ],
+  "beach": [
+   "person",
+   0.5677,
+   3872
+  ],
+  "beach and": [
+   "person",
+   0.6535,
+   199
+  ],
+  "beach carrying": [
+   "surfboard",
+   0.8039,
+   72
+  ],
+  "beach flying": [
+   "kite",
+   0.9614,
+   259
+  ],
+  "beach flying kites": [
+   "person",
+   0.8734,
+   79
+  ],
+  "beach holding": [
+   "person",
+   0.937,
+   228
+  ],
+  "beach on": [
+   "person",
+   0.6139,
+   139
+  ],
+  "beach while": [
+   "person",
+   0.7959,
+   156
+  ],
+  "beach with": [
+   "person",
+   0.6981,
+   1060
+  ],
+  "beak": [
+   "bird",
+   0.8924,
+   112
+  ],
+  "bear": [
+   "teddy bear",
+   0.58,
+   2267
+  ],
+  "bear and": [
+   "teddy bear",
+   0.6677,
+   214
+  ],
+  "bear holding": [
+   "teddy bear",
+   0.7262,
+   70
+  ],
+  "bear in the": [
+   "bear",
+   0.6582,
+   103
+  ],
+  "bear is": [
+   "bear",
+   0.5405,
+   726
+  ],
+  "bear is sitting": [
+   "teddy bear",
+   0.6782,
+   145
+  ],
+  "bear is standing": [
+   "bear",
+   0.7631,
+   72
+  ],
+  "bear is walking": [
+   "bear",
+   0.8864,
+   88
+  ],
+  "bear next": [
+   "teddy bear",
+   0.7208,
+   65
+  ],
+  "bear on": [
+   "teddy bear",
+   0.6766,
+   308
+  ],
+  "bear sits": [
+   "teddy bear",
+   0.7012,
+   180
+  ],
+  "bear sitting": [
+   "teddy bear",
+   0.7668,
+   519
+  ],
+  "bear standing": [
+   "bear",
+   0.7979,
+   239
+  ],
+  "bear standing on": [
+   "bear",
+   0.8449,
+   97
+  ],
+  "bear stands": [
+   "bear",
+   0.7392,
+   77
+  ],
+  "bear that": [
+   "bear",
+   0.5204,
+   250
+  ],
+  "bear that is": [
+   "bear",
+   0.571,
+   216
+  ],
+  "bear walking": [
+   "bear",
+   0.9515,
+   248
+  ],
+  "bear walks": [
+   "bear",
+   0.8589,
+   78
+  ],
+  "bear wearing": [
+   "teddy bear",
+   0.878,
+   107
+  ],
+  "bear with": [
+   "teddy bear",
+   0.715,
+   321
+  ],
+  "bear with a": [
+   "teddy bear",
+   0.8209,
+   198
+  ],
+  "beard": [
+   "person",
+   0.9141,
+   218
+  ],
+  "bearded": [
+   "person",
+   0.9457,
+   184
+  ],
+  "bears": [
+   "teddy bear",
+   0.6426,
+   766
+  ],
+  "bears and": [
+   "teddy bear",
+   0.8328,
+   72
+  ],
+  "bears on": [
+   "teddy bear",
+   0.6909,
+   118
+  ],
+  "bears sitting": [
+   "teddy bear",
+   0.7951,
+   183
+  ],
+  "beautiful young": [
+   "person",
+   0.9515,
+   206
+  ],
+  "bed": [
+   "bed",
+   0.8018,
+   3737
+  ],
+  "bed a": [
+   "bed",
+   0.8863,
+   97
+  ],
+  "bed and": [
+   "bed",
+   0.9526,
+   690
+  ],
+  "bed covered": [
+   "bed",
+   0.8621,
+   95
+  ],
+  "bed has": [
+   "bed",
+   0.8951,
+   115
+  ],
+  "bed in": [
+   "bed",
+   0.9306,
+   739
+  ],
+  "bed is": [
+   "bed",
+   0.9293,
+   229
+  ],
+  "bed room": [
+   "bed",
+   0.9284,
+   183
+  ],
+  "bed sitting": [
+   "bed",
+   0.9421,
+   244
+  ],
+  "bed that": [
+   "bed",
+   0.9194,
+   188
+  ],
+  "bed with": [
+   "bed",
+   0.9416,
+   1480
+  ],
+  "bedding": [
+   "bed",
+   0.7899,
+   82
+  ],
+  "bedroom": [
+   "bed",
+   0.9286,
+   1325
+  ],
+  "beds": [
+   "bed",
+   0.9269,
+   278
+  ],
+  "bedspread": [
+   "bed",
+   0.9138,
+   140
+  ],
+  "beer": [
+   "bottle",
+   0.552,
+   561
+  ],
+  "behind her": [
+   "person",
+   0.9226,
+   242
+  ],
+  "being cut": [
+   "knife",
+   0.715,
+   97
+  ],
+  "being held": [
+   "person",
+   0.6505,
+   241
+  ],
+  "being loaded": [
+   "truck",
+   0.5656,
+   74
+  ],
+  "being pulled": [
+   "person",
+   0.8324,
+   216
+  ],
+  "ben": [
+   "clock",
+   0.9152,
+   167
+  ],
+  "bench": [
+   "bench",
+   0.8677,
+   2583
+  ],
+  "bench and": [
+   "bench",
+   0.9103,
+   287
+  ],
+  "bench by": [
+   "bench",
+   0.9183,
+   148
+  ],
+  "bench in": [
+   "bench",
+   0.9352,
+   673
+  ],
+  "bench is": [
+   "bench",
+   0.9493,
+   218
+  ],
+  "bench near": [
+   "bench",
+   0.9153,
+   279
+  ],
+  "bench next": [
+   "bench",
+   0.909,
+   329
+  ],
+  "bench on": [
+   "bench",
+   0.9474,
+   350
+  ],
+  "bench sits": [
+   "bench",
+   0.932,
+   147
+  ],
+  "bench sitting": [
+   "bench",
+   0.9671,
+   336
+  ],
+  "bench that": [
+   "bench",
+   0.9175,
+   134
+  ],
+  "benches": [
+   "bench",
+   0.9328,
+   461
+  ],
+  "bending over": [
+   "person",
+   0.6756,
+   152
+  ],
+  "beverage": [
+   "cup",
+   0.6847,
+   324
+  ],
+  "beverages": [
+   "cup",
+   0.6417,
+   155
+  ],
+  "bicycle": [
+   "bicycle",
+   0.9345,
+   1204
+  ],
+  "bicycles": [
+   "bicycle",
+   0.9448,
+   479
+  ],
+  "bicyclist": [
+   "bicycle",
+   0.8717,
+   110
+  ],
+  "bicyclists": [
+   "bicycle",
+   0.7819,
+   93
+  ],
+  "big bed": [
+   "bed",
+   0.899,
+   99
+  ],
+  "bike": [
+   "bicycle",
+   0.6037,
+   2044
+  ],
+  "bike and": [
+   "bicycle",
+   0.7325,
+   145
+  ],
+  "bike down": [
+   "person",
+   0.9142,
+   142
+  ],
+  "bike in": [
+   "person",
+   0.7097,
+   215
+  ],
+  "bike next": [
+   "bicycle",
+   0.7737,
+   76
+  ],
+  "bike on": [
+   "person",
+   0.6,
+   287
+  ],
+  "bike on a": [
+   "person",
+   0.6802,
+   161
+  ],
+  "bike parked": [
+   "bicycle",
+   0.6639,
+   198
+  ],
+  "bike with": [
+   "bicycle",
+   0.7618,
+   206
+  ],
+  "biker": [
+   "person",
+   0.8519,
+   97
+  ],
+  "bikers": [
+   "person",
+   0.8818,
+   177
+  ],
+  "bikes": [
+   "bicycle",
+   0.6047,
+   816
+  ],
+  "bikes and": [
+   "bicycle",
+   0.6689,
+   83
+  ],
+  "bikes down": [
+   "person",
+   0.8701,
+   77
+  ],
+  "bikes in": [
+   "person",
+   0.7398,
+   72
+  ],
+  "bikes on": [
+   "bicycle",
+   0.6474,
+   145
+  ],
+  "bikes on a": [
+   "person",
+   0.6914,
+   89
+  ],
+  "bikes parked": [
+   "bicycle",
+   0.6538,
+   118
+  ],
+  "bikini": [
+   "person",
+   0.916,
+   119
+  ],
+  "biplane": [
+   "airplane",
+   0.8379,
+   68
+  ],
+  "bird": [
+   "bird",
+   0.9131,
+   1606
+  ],
+  "bird is": [
+   "bird",
+   0.9732,
+   565
+  ],
+  "bird perched": [
+   "bird",
+   0.9589,
+   318
+  ],
+  "bird sitting": [
+   "bird",
+   0.9704,
+   442
+  ],
+  "bird standing": [
+   "bird",
+   0.9634,
+   301
+  ],
+  "birds": [
+   "bird",
+   0.9203,
+   977
+  ],
+  "birthday": [
+   "cake",
+   0.9082,
+   645
+  ],
+  "bite": [
+   "person",
+   0.6366,
+   394
+  ],
+  "bite of": [
+   "person",
+   0.8626,
+   184
+  ],
+  "biting": [
+   "person",
+   0.546,
+   200
+  ],
+  "biting into": [
+   "person",
+   0.8573,
+   116
+  ],
+  "black bear": [
+   "bear",
+   0.9499,
+   300
+  ],
+  "black bears": [
+   "bear",
+   0.8485,
+   66
+  ],
+  "black car": [
+   "car",
+   0.8125,
+   95
+  ],
+  "black counter": [
+   "sink",
+   0.5205,
+   86
+  ],
+  "black dog": [
+   "dog",
+   0.9699,
+   505
+  ],
+  "black jacket": [
+   "person",
+   0.9485,
+   279
+  ],
+  "black train": [
+   "train",
+   0.9524,
+   210
+  ],
+  "black wet": [
+   "person",
+   0.8551,
+   69
+  ],
+  "blanket": [
+   "bed",
+   0.5535,
+   880
+  ],
+  "blanket and": [
+   "bed",
+   0.6055,
+   96
+  ],
+  "blankets": [
+   "bed",
+   0.7172,
+   258
+  ],
+  "blond": [
+   "person",
+   0.7688,
+   166
+  ],
+  "blonde": [
+   "person",
+   0.7378,
+   263
+  ],
+  "blow": [
+   "person",
+   0.6989,
+   142
+  ],
+  "blowing": [
+   "person",
+   0.5356,
+   172
+  ],
+  "blowing out": [
+   "person",
+   0.7918,
+   69
+  ],
+  "blue bus": [
+   "bus",
+   0.9254,
+   231
+  ],
+  "blue car": [
+   "car",
+   0.8236,
+   82
+  ],
+  "blue fire": [
+   "fire hydrant",
+   0.8864,
+   88
+  ],
+  "blue train": [
+   "train",
+   0.952,
+   273
+  ],
+  "board": [
+   "person",
+   0.6601,
+   5458
+  ],
+  "board a": [
+   "person",
+   0.7611,
+   115
+  ],
+  "board at": [
+   "person",
+   0.9348,
+   187
+  ],
+  "board down": [
+   "person",
+   0.8925,
+   93
+  ],
+  "board in": [
+   "person",
+   0.9219,
+   799
+  ],
+  "board on": [
+   "person",
+   0.8035,
+   862
+  ],
+  "board while": [
+   "person",
+   0.8976,
+   119
+  ],
+  "boarder": [
+   "person",
+   0.9688,
+   531
+  ],
+  "boarders": [
+   "person",
+   0.9242,
+   132
+  ],
+  "boarding": [
+   "person",
+   0.8512,
+   625
+  ],
+  "boards": [
+   "person",
+   0.7412,
+   781
+  ],
+  "boards in": [
+   "person",
+   0.7841,
+   107
+  ],
+  "boardwalk": [
+   "person",
+   0.5506,
+   100
+  ],
+  "boat": [
+   "boat",
+   0.8765,
+   1842
+  ],
+  "boat floating": [
+   "boat",
+   0.9296,
+   142
+  ],
+  "boat in": [
+   "boat",
+   0.9345,
+   529
+  ],
+  "boat is": [
+   "boat",
+   0.9469,
+   362
+  ],
+  "boat that": [
+   "boat",
+   0.9366,
+   174
+  ],
+  "boats": [
+   "boat",
+   0.9647,
+   980
+  ],
+  "boogie": [
+   "person",
+   0.8645,
+   106
+  ],
+  "book": [
+   "book",
+   0.8539,
+   943
+  ],
+  "book shelf": [
+   "book",
+   0.8989,
+   161
+  ],
+  "bookcase": [
+   "book",
+   0.8461,
+   99
+  ],
+  "books": [
+   "book",
+   0.9498,
+   617
+  ],
+  "bookshelf": [
+   "book",
+   0.8956,
+   196
+  ],
+  "booth": [
+   "person",
+   0.5953,
+   165
+  ],
+  "boots": [
+   "person",
+   0.5411,
+   136
+  ],
+  "bottle": [
+   "bottle",
+   0.9014,
+   888
+  ],
+  "bottle of": [
+   "bottle",
+   0.9536,
+   471
+  ],
+  "bottles": [
+   "bottle",
+   0.9206,
+   506
+  ],
+  "bouquet": [
+   "vase",
+   0.8034,
+   182
+  ],
+  "bowl": [
+   "bowl",
+   0.6637,
+   2415
+  ],
+  "bowl and": [
+   "bowl",
+   0.7383,
+   148
+  ],
+  "bowl filled": [
+   "bowl",
+   0.8608,
+   324
+  ],
+  "bowl full": [
+   "bowl",
+   0.7741,
+   162
+  ],
+  "bowl is": [
+   "bowl",
+   0.7051,
+   70
+  ],
+  "bowl of": [
+   "bowl",
+   0.8664,
+   1198
+  ],
+  "bowl on": [
+   "bowl",
+   0.7638,
+   227
+  ],
+  "bowl that": [
+   "bowl",
+   0.7181,
+   77
+  ],
+  "bowl with": [
+   "bowl",
+   0.7233,
+   413
+  ],
+  "bowls": [
+   "bowl",
+   0.8856,
+   608
+  ],
+  "bowls of": [
+   "bowl",
+   0.9319,
+   272
+  ],
+  "boy": [
+   "person",
+   0.9824,
+   5158
+  ],
+  "boys": [
+   "person",
+   0.9807,
+   1083
+  ],
+  "branch": [
+   "bird",
+   0.5744,
+   526
+  ],
+  "branch in": [
+   "bird",
+   0.6147,
+   106
+  ],
+  "branch of": [
+   "bird",
+   0.7205,
+   102
+  ],
+  "bread and": [
+   "dining table",
+   0.592,
+   256
+  ],
+  "breakfast": [
+   "dining table",
+   0.7019,
+   492
+  ],
+  "breaking": [
+   "person",
+   0.7726,
+   92
+  ],
+  "brick building with": [
+   "clock",
+   0.581,
+   163
+  ],
+  "bride": [
+   "person",
+   0.8316,
+   189
+  ],
+  "bridge over": [
+   "train",
+   0.6069,
+   133
+  ],
+  "broccoli": [
+   "broccoli",
+   0.9635,
+   1305
+  ],
+  "brocolli": [
+   "broccoli",
+   0.8667,
+   75
+  ],
+  "brown bear": [
+   "bear",
+   0.7756,
+   368
+  ],
+  "brown bears": [
+   "bear",
+   0.8126,
+   91
+  ],
+  "brown cabinets": [
+   "oven",
+   0.6311,
+   91
+  ],
+  "brown dog": [
+   "dog",
+   0.9664,
+   607
+  ],
+  "brown table": [
+   "dining table",
+   0.5515,
+   109
+  ],
+  "brush in": [
+   "toothbrush",
+   0.6019,
+   91
+  ],
+  "brushes": [
+   "toothbrush",
+   0.8231,
+   182
+  ],
+  "brushing": [
+   "person",
+   0.9516,
+   387
+  ],
+  "brushing their": [
+   "toothbrush",
+   0.8516,
+   81
+  ],
+  "buffet": [
+   "bowl",
+   0.5205,
+   154
+  ],
+  "buggy": [
+   "horse",
+   0.8172,
+   122
+  ],
+  "building has": [
+   "clock",
+   0.6957,
+   221
+  ],
+  "building has a": [
+   "clock",
+   0.767,
+   168
+  ],
+  "building that has": [
+   "clock",
+   0.585,
+   147
+  ],
+  "building with a": [
+   "clock",
+   0.6856,
+   1012
+  ],
+  "bull": [
+   "cow",
+   0.7305,
+   256
+  ],
+  "bullet": [
+   "train",
+   0.7235,
+   66
+  ],
+  "bulls": [
+   "cow",
+   0.8284,
+   82
+  ],
+  "bun": [
+   "hot dog",
+   0.6964,
+   429
+  ],
+  "bunch of green": [
+   "banana",
+   0.6582,
+   74
+  ],
+  "bunches": [
+   "banana",
+   0.8691,
+   271
+  ],
+  "bunk": [
+   "bed",
+   0.8422,
+   83
+  ],
+  "buns": [
+   "hot dog",
+   0.6432,
+   113
+  ],
+  "burger": [
+   "sandwich",
+   0.802,
+   169
+  ],
+  "bus": [
+   "bus",
+   0.8516,
+   3226
+  ],
+  "bus and": [
+   "bus",
+   0.9186,
+   339
+  ],
+  "bus drives": [
+   "bus",
+   0.9393,
+   216
+  ],
+  "bus driving": [
+   "bus",
+   0.9809,
+   794
+  ],
+  "bus in": [
+   "bus",
+   0.9419,
+   350
+  ],
+  "bus is": [
+   "bus",
+   0.9605,
+   1196
+  ],
+  "bus on": [
+   "bus",
+   0.966,
+   781
+  ],
+  "bus parked": [
+   "bus",
+   0.9621,
+   674
+  ],
+  "bus riding": [
+   "bus",
+   0.8958,
+   96
+  ],
+  "bus sits": [
+   "bus",
+   0.9006,
+   111
+  ],
+  "bus sitting": [
+   "bus",
+   0.8925,
+   170
+  ],
+  "bus stopped": [
+   "bus",
+   0.9369,
+   175
+  ],
+  "bus that": [
+   "bus",
+   0.9251,
+   451
+  ],
+  "bus traveling": [
+   "bus",
+   0.9405,
+   290
+  ],
+  "buses": [
+   "bus",
+   0.9576,
+   651
+  ],
+  "business suit": [
+   "person",
+   0.8649,
+   74
+  ],
+  "busses": [
+   "bus",
+   0.9314,
+   191
+  ],
+  "busy": [
+   "car",
+   0.6363,
+   1742
+  ],
+  "busy city": [
+   "car",
+   0.755,
+   487
+  ],
+  "busy intersection": [
+   "car",
+   0.7692,
+   111
+  ],
+  "busy road": [
+   "car",
+   0.7773,
+   105
+  ],
+  "busy street": [
+   "car",
+   0.7658,
+   719
+  ],
+  "busy street with": [
+   "person",
+   0.7067,
+   116
+  ],
+  "by a horse": [
+   "person",
+   0.863,
+   73
+  ],
+  "by a table": [
+   "person",
+   0.6379,
+   106
+  ],
+  "cabinetry": [
+   "sink",
+   0.6099,
+   71
+  ],
+  "cabinets": [
+   "sink",
+   0.6352,
+   1089
+  ],
+  "cabinets and": [
+   "oven",
+   0.6688,
+   516
+  ],
+  "cafe": [
+   "dining table",
+   0.6347,
+   216
+  ],
+  "cake": [
+   "cake",
+   0.9286,
+   2221
+  ],
+  "cakes": [
+   "cake",
+   0.8754,
+   286
+  ],
+  "calf": [
+   "cow",
+   0.6667,
+   149
+  ],
+  "calico": [
+   "cat",
+   0.8781,
+   99
+  ],
+  "call": [
+   "person",
+   0.7796,
+   85
+  ],
+  "canal": [
+   "boat",
+   0.6695,
+   111
+  ],
+  "candle": [
+   "dining table",
+   0.5413,
+   218
+  ],
+  "candles": [
+   "cake",
+   0.6491,
+   385
+  ],
+  "candles on": [
+   "cake",
+   0.8047,
+   172
+  ],
+  "canoe": [
+   "boat",
+   0.8507,
+   122
+  ],
+  "cap": [
+   "person",
+   0.6424,
+   376
+  ],
+  "car": [
+   "car",
+   0.6325,
+   3257
+  ],
+  "car and": [
+   "car",
+   0.8049,
+   280
+  ],
+  "car driving": [
+   "car",
+   0.8409,
+   154
+  ],
+  "car in": [
+   "car",
+   0.7416,
+   233
+  ],
+  "car is": [
+   "car",
+   0.7519,
+   400
+  ],
+  "car is parked": [
+   "car",
+   0.8215,
+   131
+  ],
+  "car on": [
+   "car",
+   0.6783,
+   312
+  ],
+  "car parked": [
+   "car",
+   0.8717,
+   278
+  ],
+  "car that": [
+   "car",
+   0.7105,
+   154
+  ],
+  "car window": [
+   "car",
+   0.6816,
+   126
+  ],
+  "carriage": [
+   "horse",
+   0.8228,
+   392
+  ],
+  "carriages": [
+   "horse",
+   0.6977,
+   67
+  ],
+  "carries": [
+   "person",
+   0.5989,
+   259
+  ],
+  "carrot": [
+   "carrot",
+   0.8478,
+   219
+  ],
+  "carrots": [
+   "carrot",
+   0.9557,
+   798
+  ],
+  "carry": [
+   "person",
+   0.6552,
+   124
+  ],
+  "carrying": [
+   "person",
+   0.6714,
+   1924
+  ],
+  "carrying an": [
+   "person",
+   0.7839,
+   117
+  ],
+  "carrying his": [
+   "person",
+   0.8864,
+   88
+  ],
+  "carrying their": [
+   "person",
+   0.878,
+   82
+  ],
+  "cars": [
+   "car",
+   0.7792,
+   2748
+  ],
+  "cars and": [
+   "car",
+   0.9281,
+   589
+  ],
+  "cars are": [
+   "car",
+   0.8693,
+   324
+  ],
+  "cars driving": [
+   "car",
+   0.9242,
+   176
+  ],
+  "cars in": [
+   "car",
+   0.8298,
+   216
+  ],
+  "cars parked": [
+   "car",
+   0.9159,
+   278
+  ],
+  "carts": [
+   "train",
+   0.607,
+   217
+  ],
+  "cases": [
+   "suitcase",
+   0.5828,
+   183
+  ],
+  "cat": [
+   "cat",
+   0.9546,
+   3939
+  ],
+  "catch": [
+   "person",
+   0.7658,
+   854
+  ],
+  "catch a": [
+   "frisbee",
+   0.746,
+   597
+  ],
+  "catch the": [
+   "person",
+   0.8836,
+   161
+  ],
+  "catcher": [
+   "person",
+   0.973,
+   774
+  ],
+  "catchers": [
+   "baseball glove",
+   0.9117,
+   148
+  ],
+  "catches": [
+   "person",
+   0.7771,
+   231
+  ],
+  "catching": [
+   "person",
+   0.7126,
+   635
+  ],
+  "cathedral": [
+   "clock",
+   0.6162,
+   102
+  ],
+  "cats": [
+   "cat",
+   0.9434,
+   451
+  ],
+  "cattle": [
+   "cow",
+   0.9231,
+   619
+  ],
+  "cauliflower": [
+   "broccoli",
+   0.7708,
+   88
+  ],
+  "celebrating": [
+   "person",
+   0.8612,
+   135
+  ],
+  "celebration": [
+   "person",
+   0.5811,
+   76
+  ],
+  "celery": [
+   "carrot",
+   0.6638,
+   75
+  ],
+  "cell": [
+   "cell phone",
+   0.9612,
+   2435
+  ],
+  "cellphone": [
+   "cell phone",
+   0.9758,
+   930
+  ],
+  "cellphones": [
+   "cell phone",
+   0.9291,
+   141
+  ],
+  "cellular": [
+   "cell phone",
+   0.9275,
+   138
+  ],
+  "cereal": [
+   "bowl",
+   0.7223,
+   82
+  ],
+  "chair": [
+   "chair",
+   0.7842,
+   2691
+  ],
+  "chair a": [
+   "chair",
+   0.8455,
+   72
+  ],
+  "chair and": [
+   "chair",
+   0.9177,
+   530
+  ],
+  "chair at": [
+   "chair",
+   0.8611,
+   72
+  ],
+  "chair in": [
+   "chair",
+   0.8656,
+   383
+  ],
+  "chair sitting": [
+   "chair",
+   0.865,
+   99
+  ],
+  "chairs": [
+   "chair",
+   0.9494,
+   1572
+  ],
+  "check": [
+   "person",
+   0.5588,
+   87
+  ],
+  "checking": [
+   "person",
+   0.8323,
+   255
+  ],
+  "checks": [
+   "person",
+   0.7376,
+   113
+  ],
+  "cheese": [
+   "pizza",
+   0.5416,
+   1499
+  ],
+  "cheesy": [
+   "pizza",
+   0.7242,
+   148
+  ],
+  "chef": [
+   "person",
+   0.7964,
+   210
+  ],
+  "chefs": [
+   "person",
+   0.8535,
+   113
+  ],
+  "child": [
+   "person",
+   0.8941,
+   3723
+  ],
+  "child holding": [
+   "person",
+   0.9603,
+   252
+  ],
+  "child in": [
+   "person",
+   0.97,
+   406
+  ],
+  "child is": [
+   "person",
+   0.9839,
+   622
+  ],
+  "child on": [
+   "person",
+   0.9569,
+   283
+  ],
+  "child sitting": [
+   "person",
+   0.9427,
+   289
+  ],
+  "children": [
+   "person",
+   0.8923,
+   1816
+  ],
+  "children are": [
+   "person",
+   0.9654,
+   415
+  ],
+  "children playing": [
+   "person",
+   0.9518,
+   253
+  ],
+  "children sitting": [
+   "person",
+   0.9444,
+   180
+  ],
+  "chili": [
+   "hot dog",
+   0.6797,
+   129
+  ],
+  "chocolate": [
+   "cake",
+   0.5822,
+   716
+  ],
+  "chopping": [
+   "knife",
+   0.7314,
+   72
+  ],
+  "choppy": [
+   "person",
+   0.7492,
+   66
+  ],
+  "chopsticks": [
+   "bowl",
+   0.5829,
+   75
+  ],
+  "church": [
+   "clock",
+   0.6198,
+   448
+  ],
+  "church with": [
+   "clock",
+   0.7243,
+   142
+  ],
+  "cigarette": [
+   "person",
+   0.5748,
+   80
+  ],
+  "circus": [
+   "person",
+   0.6924,
+   68
+  ],
+  "city bus": [
+   "bus",
+   0.96,
+   638
+  ],
+  "city intersection": [
+   "traffic light",
+   0.6952,
+   128
+  ],
+  "city of": [
+   "clock",
+   0.6685,
+   71
+  ],
+  "city park": [
+   "person",
+   0.6433,
+   77
+  ],
+  "city road": [
+   "car",
+   0.5997,
+   103
+  ],
+  "city sidewalk": [
+   "car",
+   0.5475,
+   170
+  ],
+  "city street": [
+   "car",
+   0.5966,
+   3498
+  ],
+  "city street in": [
+   "car",
+   0.643,
+   103
+  ],
+  "city street with": [
+   "car",
+   0.7317,
+   557
+  ],
+  "claim": [
+   "suitcase",
+   0.8403,
+   69
+  ],
+  "classroom": [
+   "chair",
+   0.707,
+   103
+  ],
+  "clay": [
+   "tennis racket",
+   0.6384,
+   207
+  ],
+  "clean bathroom": [
+   "sink",
+   0.8143,
+   194
+  ],
+  "clean kitchen": [
+   "oven",
+   0.7833,
+   136
+  ],
+  "clock": [
+   "clock",
+   0.98,
+   2737
+  ],
+  "clocks": [
+   "clock",
+   0.9605,
+   332
+  ],
+  "cluttered desk": [
+   "mouse",
+   0.5893,
+   106
+  ],
+  "coat": [
+   "person",
+   0.7484,
+   517
+  ],
+  "coat and": [
+   "person",
+   0.8025,
+   128
+  ],
+  "coffee": [
+   "cup",
+   0.6411,
+   1363
+  ],
+  "coffee and": [
+   "cup",
+   0.9237,
+   202
+  ],
+  "coffee cup": [
+   "cup",
+   0.9392,
+   218
+  ],
+  "coffee on": [
+   "cup",
+   0.898,
+   98
+  ],
+  "coffee table": [
+   "couch",
+   0.8491,
+   438
+  ],
+  "colorful flowers": [
+   "vase",
+   0.7862,
+   95
+  ],
+  "comforter": [
+   "bed",
+   0.913,
+   198
+  ],
+  "coming down the": [
+   "train",
+   0.5452,
+   285
+  ],
+  "commercial": [
+   "airplane",
+   0.5734,
+   680
+  ],
+  "commercial kitchen": [
+   "bowl",
+   0.5861,
+   91
+  ],
+  "commode": [
+   "toilet",
+   0.902,
+   123
+  ],
+  "commuter": [
+   "train",
+   0.624,
+   460
+  ],
+  "commuter train": [
+   "train",
+   0.9111,
+   275
+  ],
+  "competing": [
+   "person",
+   0.916,
+   119
+  ],
+  "competition": [
+   "person",
+   0.9309,
+   271
+  ],
+  "competitive": [
+   "person",
+   0.8529,
+   68
+  ],
+  "computer": [
+   "laptop",
+   0.6442,
+   3449
+  ],
+  "computer and": [
+   "tv",
+   0.6834,
+   508
+  ],
+  "computer and a": [
+   "mouse",
+   0.7034,
+   181
+  ],
+  "computer desk": [
+   "keyboard",
+   0.7337,
+   569
+  ],
+  "computer desk with": [
+   "tv",
+   0.773,
+   209
+  ],
+  "computer equipment": [
+   "keyboard",
+   0.6971,
+   70
+  ],
+  "computer in": [
+   "laptop",
+   0.7516,
+   144
+  ],
+  "computer keyboard": [
+   "keyboard",
+   0.8882,
+   399
+  ],
+  "computer mouse": [
+   "mouse",
+   0.9271,
+   193
+  ],
+  "computer on": [
+   "laptop",
+   0.7359,
+   475
+  ],
+  "computer on it": [
+   "keyboard",
+   0.6101,
+   104
+  ],
+  "computer screens": [
+   "tv",
+   0.8137,
+   76
+  ],
+  "computer sitting": [
+   "laptop",
+   0.7949,
+   471
+  ],
+  "computer that is": [
+   "laptop",
+   0.7505,
+   69
+  ],
+  "computer with": [
+   "keyboard",
+   0.5887,
+   210
+  ],
+  "computers": [
+   "laptop",
+   0.861,
+   695
+  ],
+  "conference": [
+   "person",
+   0.7302,
+   118
+  ],
+  "console": [
+   "remote",
+   0.7703,
+   124
+  ],
+  "containers of": [
+   "bowl",
+   0.6761,
+   90
+  ],
+  "control": [
+   "remote",
+   0.765,
+   545
+  ],
+  "control in": [
+   "remote",
+   0.8474,
+   79
+  ],
+  "controller": [
+   "remote",
+   0.9587,
+   789
+  ],
+  "controller in": [
+   "person",
+   0.9324,
+   148
+  ],
+  "controllers": [
+   "remote",
+   0.9623,
+   483
+  ],
+  "controls": [
+   "remote",
+   0.8285,
+   190
+  ],
+  "convention": [
+   "person",
+   0.6782,
+   65
+  ],
+  "conversation": [
+   "person",
+   0.9281,
+   139
+  ],
+  "cooking food": [
+   "person",
+   0.7221,
+   91
+  ],
+  "cooking in": [
+   "oven",
+   0.5412,
+   205
+  ],
+  "cooks": [
+   "person",
+   0.7735,
+   102
+  ],
+  "cop": [
+   "person",
+   0.7624,
+   134
+  ],
+  "cops": [
+   "person",
+   0.8354,
+   74
+  ],
+  "corral": [
+   "horse",
+   0.53,
+   78
+  ],
+  "costume": [
+   "person",
+   0.8245,
+   256
+  ],
+  "costumes": [
+   "person",
+   0.6968,
+   105
+  ],
+  "couch": [
+   "couch",
+   0.9003,
+   2425
+  ],
+  "couch and": [
+   "couch",
+   0.9654,
+   590
+  ],
+  "couches": [
+   "couch",
+   0.9659,
+   445
+  ],
+  "counter and": [
+   "sink",
+   0.5264,
+   208
+  ],
+  "counter space": [
+   "sink",
+   0.6119,
+   66
+  ],
+  "counter tops": [
+   "sink",
+   0.7531,
+   167
+  ],
+  "counters": [
+   "oven",
+   0.6506,
+   275
+  ],
+  "counters and": [
+   "sink",
+   0.6423,
+   92
+  ],
+  "countertops": [
+   "sink",
+   0.6434,
+   66
+  ],
+  "countryside": [
+   "train",
+   0.6081,
+   215
+  ],
+  "couple are": [
+   "person",
+   0.8507,
+   67
+  ],
+  "couple is": [
+   "person",
+   0.9438,
+   178
+  ],
+  "couple sitting": [
+   "person",
+   0.8496,
+   81
+  ],
+  "course": [
+   "person",
+   0.805,
+   320
+  ],
+  "court": [
+   "person",
+   0.9746,
+   2889
+  ],
+  "court in": [
+   "tennis racket",
+   0.8442,
+   84
+  ],
+  "covered hill": [
+   "person",
+   0.6512,
+   254
+  ],
+  "covered mountain": [
+   "person",
+   0.6568,
+   220
+  ],
+  "cow": [
+   "cow",
+   0.935,
+   1015
+  ],
+  "cowboy": [
+   "person",
+   0.8169,
+   150
+  ],
+  "cows": [
+   "cow",
+   0.9533,
+   1194
+  ],
+  "crashing": [
+   "surfboard",
+   0.5739,
+   67
+  ],
+  "crest": [
+   "person",
+   0.7687,
+   81
+  ],
+  "crest of": [
+   "person",
+   0.8259,
+   70
+  ],
+  "crew": [
+   "person",
+   0.6878,
+   67
+  ],
+  "cross": [
+   "person",
+   0.5669,
+   1097
+  ],
+  "cross country": [
+   "person",
+   0.9744,
+   476
+  ],
+  "cross the street": [
+   "person",
+   0.731,
+   94
+  ],
+  "cross walk": [
+   "traffic light",
+   0.5564,
+   144
+  ],
+  "crossed": [
+   "person",
+   0.5995,
+   134
+  ],
+  "crossing a street": [
+   "car",
+   0.5947,
+   110
+  ],
+  "crossing the": [
+   "car",
+   0.5539,
+   290
+  ],
+  "crossing the street": [
+   "person",
+   0.8332,
+   204
+  ],
+  "crosswalk": [
+   "traffic light",
+   0.606,
+   291
+  ],
+  "crouched": [
+   "person",
+   0.6812,
+   93
+  ],
+  "crouches": [
+   "person",
+   0.663,
+   88
+  ],
+  "crouching": [
+   "person",
+   0.6935,
+   111
+  ],
+  "crowd": [
+   "person",
+   0.9738,
+   2211
+  ],
+  "crowded": [
+   "person",
+   0.6896,
+   785
+  ],
+  "crowded city": [
+   "person",
+   0.7542,
+   94
+  ],
+  "crowded street": [
+   "person",
+   0.8577,
+   147
+  ],
+  "cruise": [
+   "boat",
+   0.6568,
+   71
+  ],
+  "crust": [
+   "pizza",
+   0.8372,
+   194
+  ],
+  "cub": [
+   "bear",
+   0.7605,
+   67
+  ],
+  "cubicle": [
+   "tv",
+   0.55,
+   80
+  ],
+  "cup": [
+   "cup",
+   0.8055,
+   1328
+  ],
+  "cup and": [
+   "cup",
+   0.9046,
+   173
+  ],
+  "cup of": [
+   "cup",
+   0.8893,
+   629
+  ],
+  "cupboards": [
+   "oven",
+   0.6561,
+   196
+  ],
+  "cupcake": [
+   "cake",
+   0.7576,
+   92
+  ],
+  "cupcakes": [
+   "cake",
+   0.8384,
+   138
+  ],
+  "cups": [
+   "cup",
+   0.8449,
+   407
+  ],
+  "curled": [
+   "cat",
+   0.6138,
+   270
+  ],
+  "curtain": [
+   "toilet",
+   0.5678,
+   366
+  ],
+  "cut a": [
+   "person",
+   0.8693,
+   160
+  ],
+  "cut in": [
+   "sandwich",
+   0.6473,
+   335
+  ],
+  "cut in half": [
+   "sandwich",
+   0.7269,
+   287
+  ],
+  "cute dog": [
+   "dog",
+   0.8275,
+   70
+  ],
+  "cuts": [
+   "person",
+   0.8109,
+   203
+  ],
+  "cutting": [
+   "knife",
+   0.595,
+   1347
+  ],
+  "cutting a": [
+   "person",
+   0.9426,
+   517
+  ],
+  "cutting board with": [
+   "knife",
+   0.6648,
+   132
+  ],
+  "cutting into": [
+   "person",
+   0.858,
+   178
+  ],
+  "cutting the": [
+   "person",
+   0.8354,
+   74
+  ],
+  "cutting up": [
+   "person",
+   0.8311,
+   98
+  ],
+  "cycle": [
+   "motorcycle",
+   0.9124,
+   220
+  ],
+  "cycles": [
+   "motorcycle",
+   0.7903,
+   87
+  ],
+  "cyclist": [
+   "person",
+   0.8269,
+   83
+  ],
+  "cyclists": [
+   "bicycle",
+   0.6666,
+   67
+  ],
+  "dad": [
+   "person",
+   0.7566,
+   68
+  ],
+  "dancing": [
+   "person",
+   0.6835,
+   73
+  ],
+  "daughter": [
+   "person",
+   0.9123,
+   114
+  ],
+  "day at": [
+   "person",
+   0.7112,
+   80
+  ],
+  "decked": [
+   "bus",
+   0.7395,
+   94
+  ],
+  "decker": [
+   "bus",
+   0.9584,
+   812
+  ],
+  "deep dish": [
+   "pizza",
+   0.8329,
+   66
+  ],
+  "delivery": [
+   "truck",
+   0.7173,
+   151
+  ],
+  "den": [
+   "couch",
+   0.6309,
+   165
+  ],
+  "den with": [
+   "couch",
+   0.7721,
+   94
+  ],
+  "depot": [
+   "train",
+   0.6868,
+   134
+  ],
+  "deserts": [
+   "cake",
+   0.72,
+   65
+  ],
+  "desk and": [
+   "chair",
+   0.711,
+   310
+  ],
+  "desk chair": [
+   "chair",
+   0.8485,
+   66
+  ],
+  "desk has": [
+   "mouse",
+   0.7358,
+   134
+  ],
+  "desk is": [
+   "mouse",
+   0.6596,
+   104
+  ],
+  "desk next": [
+   "keyboard",
+   0.5342,
+   251
+  ],
+  "desk that": [
+   "mouse",
+   0.6658,
+   112
+  ],
+  "desk top": [
+   "tv",
+   0.7414,
+   99
+  ],
+  "desk topped": [
+   "mouse",
+   0.7053,
+   96
+  ],
+  "desk with": [
+   "mouse",
+   0.6171,
+   1308
+  ],
+  "desk with two": [
+   "mouse",
+   0.7253,
+   140
+  ],
+  "desks": [
+   "chair",
+   0.7766,
+   115
+  ],
+  "desktop": [
+   "tv",
+   0.8607,
+   490
+  ],
+  "desktop computer sitting": [
+   "keyboard",
+   0.808,
+   68
+  ],
+  "dessert": [
+   "cake",
+   0.6364,
+   552
+  ],
+  "dessert with": [
+   "cake",
+   0.6859,
+   71
+  ],
+  "desserts": [
+   "cake",
+   0.7475,
+   202
+  ],
+  "diamond": [
+   "person",
+   0.7414,
+   140
+  ],
+  "different food": [
+   "bowl",
+   0.5621,
+   69
+  ],
+  "different foods": [
+   "bowl",
+   0.5594,
+   170
+  ],
+  "different fruits": [
+   "apple",
+   0.6638,
+   84
+  ],
+  "diner": [
+   "dining table",
+   0.5979,
+   105
+  ],
+  "dining": [
+   "dining table",
+   0.874,
+   1102
+  ],
+  "dining area": [
+   "chair",
+   0.8418,
+   127
+  ],
+  "dining room with": [
+   "chair",
+   0.8346,
+   74
+  ],
+  "dinner": [
+   "dining table",
+   0.7168,
+   922
+  ],
+  "dinner table": [
+   "dining table",
+   0.8974,
+   314
+  ],
+  "dinning": [
+   "dining table",
+   0.8301,
+   85
+  ],
+  "dip": [
+   "bowl",
+   0.6747,
+   70
+  ],
+  "dipping": [
+   "bowl",
+   0.6622,
+   80
+  ],
+  "dirt bike": [
+   "motorcycle",
+   0.9151,
+   130
+  ],
+  "dirt with a": [
+   "person",
+   0.6968,
+   69
+  ],
+  "dirty bathroom": [
+   "toilet",
+   0.8818,
+   102
+  ],
+  "disc": [
+   "frisbee",
+   0.9185,
+   360
+  ],
+  "dishes": [
+   "bowl",
+   0.762,
+   592
+  ],
+  "dishwasher": [
+   "sink",
+   0.7452,
+   170
+  ],
+  "disk": [
+   "frisbee",
+   0.7857,
+   118
+  ],
+  "diving": [
+   "person",
+   0.6488,
+   72
+  ],
+  "do a": [
+   "person",
+   0.79,
+   110
+  ],
+  "dock": [
+   "boat",
+   0.7534,
+   565
+  ],
+  "docked": [
+   "boat",
+   0.8783,
+   487
+  ],
+  "does": [
+   "person",
+   0.7395,
+   533
+  ],
+  "does a": [
+   "person",
+   0.9584,
+   345
+  ],
+  "dog": [
+   "dog",
+   0.7766,
+   4708
+  ],
+  "dog are": [
+   "dog",
+   0.8744,
+   154
+  ],
+  "dog catching": [
+   "frisbee",
+   0.8485,
+   66
+  ],
+  "dog holding": [
+   "dog",
+   0.8829,
+   112
+  ],
+  "dog in the": [
+   "dog",
+   0.9121,
+   220
+  ],
+  "dog is": [
+   "dog",
+   0.9343,
+   1465
+  ],
+  "dog jumping": [
+   "dog",
+   0.9,
+   100
+  ],
+  "dog laying": [
+   "dog",
+   0.9663,
+   667
+  ],
+  "dog lays": [
+   "dog",
+   0.9167,
+   145
+  ],
+  "dog lies": [
+   "dog",
+   0.8571,
+   70
+  ],
+  "dog looking": [
+   "dog",
+   0.9339,
+   214
+  ],
+  "dog looks": [
+   "dog",
+   0.9248,
+   133
+  ],
+  "dog lying": [
+   "dog",
+   0.9333,
+   150
+  ],
+  "dog on the": [
+   "dog",
+   0.854,
+   161
+  ],
+  "dog playing": [
+   "dog",
+   0.9099,
+   111
+  ],
+  "dog riding": [
+   "dog",
+   0.8509,
+   81
+  ],
+  "dog running": [
+   "dog",
+   0.92,
+   125
+  ],
+  "dog sits": [
+   "dog",
+   0.8674,
+   279
+  ],
+  "dog sitting": [
+   "dog",
+   0.8996,
+   772
+  ],
+  "dog sleeping": [
+   "dog",
+   0.884,
+   131
+  ],
+  "dog standing": [
+   "dog",
+   0.9639,
+   421
+  ],
+  "dog stands": [
+   "dog",
+   0.916,
+   119
+  ],
+  "dog that": [
+   "dog",
+   0.8952,
+   492
+  ],
+  "dog walking": [
+   "dog",
+   0.9021,
+   134
+  ],
+  "dog wearing": [
+   "dog",
+   0.9291,
+   185
+  ],
+  "dog while": [
+   "person",
+   0.8567,
+   85
+  ],
+  "dog with a": [
+   "dog",
+   0.8317,
+   337
+  ],
+  "dogs": [
+   "dog",
+   0.5658,
+   994
+  ],
+  "dogs and": [
+   "hot dog",
+   0.6045,
+   199
+  ],
+  "dogs are": [
+   "dog",
+   0.7775,
+   255
+  ],
+  "dogs with": [
+   "hot dog",
+   0.715,
+   106
+  ],
+  "doing": [
+   "person",
+   0.9539,
+   2347
+  ],
+  "donut": [
+   "donut",
+   0.942,
+   627
+  ],
+  "donuts": [
+   "donut",
+   0.9678,
+   750
+  ],
+  "double": [
+   "bus",
+   0.6157,
+   1302
+  ],
+  "double deck": [
+   "bus",
+   0.9042,
+   126
+  ],
+  "double decked": [
+   "bus",
+   0.8585,
+   78
+  ],
+  "doubles": [
+   "tennis racket",
+   0.8799,
+   109
+  ],
+  "doughnut": [
+   "donut",
+   0.9256,
+   570
+  ],
+  "doughnuts": [
+   "donut",
+   0.9714,
+   597
+  ],
+  "down a": [
+   "person",
+   0.6686,
+   6573
+  ],
+  "down a city": [
+   "person",
+   0.7319,
+   469
+  ],
+  "down a hill": [
+   "person",
+   0.9418,
+   585
+  ],
+  "down a mountain": [
+   "person",
+   0.9128,
+   240
+  ],
+  "down a river": [
+   "boat",
+   0.7435,
+   103
+  ],
+  "down a sidewalk": [
+   "person",
+   0.8985,
+   292
+  ],
+  "down a snow": [
+   "person",
+   0.9681,
+   725
+  ],
+  "down a snowy": [
+   "person",
+   0.9613,
+   540
+  ],
+  "down a steep": [
+   "person",
+   0.8421,
+   91
+  ],
+  "down a street": [
+   "person",
+   0.7158,
+   1764
+  ],
+  "down a track": [
+   "train",
+   0.8541,
+   224
+  ],
+  "down hill": [
+   "person",
+   0.8226,
+   81
+  ],
+  "down some": [
+   "train",
+   0.5784,
+   124
+  ],
+  "down the beach": [
+   "person",
+   0.6916,
+   82
+  ],
+  "down the hill": [
+   "person",
+   0.8826,
+   141
+  ],
+  "down the mountain": [
+   "person",
+   0.8782,
+   100
+  ],
+  "down the side": [
+   "person",
+   0.8458,
+   348
+  ],
+  "down the sidewalk": [
+   "person",
+   0.8987,
+   185
+  ],
+  "down the street": [
+   "person",
+   0.7232,
+   1598
+  ],
+  "down the track": [
+   "train",
+   0.8852,
+   186
+  ],
+  "down train": [
+   "train",
+   0.9375,
+   226
+  ],
+  "downhill": [
+   "person",
+   0.9563,
+   279
+  ],
+  "drawn": [
+   "horse",
+   0.6879,
+   400
+  ],
+  "drawn carriage": [
+   "horse",
+   0.9415,
+   206
+  ],
+  "dress": [
+   "person",
+   0.8933,
+   953
+  ],
+  "dress shirt": [
+   "tie",
+   0.8961,
+   146
+  ],
+  "dressed": [
+   "person",
+   0.8231,
+   1735
+  ],
+  "dressed in black": [
+   "person",
+   0.9025,
+   125
+  ],
+  "dresser and": [
+   "bed",
+   0.6238,
+   65
+  ],
+  "dresses": [
+   "person",
+   0.6603,
+   68
+  ],
+  "drink": [
+   "cup",
+   0.5427,
+   1148
+  ],
+  "drink and": [
+   "cup",
+   0.6341,
+   134
+  ],
+  "drink on": [
+   "cup",
+   0.7107,
+   117
+  ],
+  "drinking a": [
+   "person",
+   0.9084,
+   133
+  ],
+  "drinking wine": [
+   "person",
+   0.9145,
+   117
+  ],
+  "drinks": [
+   "cup",
+   0.6137,
+   722
+  ],
+  "drinks on": [
+   "dining table",
+   0.6805,
+   80
+  ],
+  "drive down": [
+   "car",
+   0.6917,
+   65
+  ],
+  "drives down the": [
+   "car",
+   0.5356,
+   96
+  ],
+  "driving a": [
+   "person",
+   0.803,
+   217
+  ],
+  "driving down": [
+   "car",
+   0.5623,
+   1450
+  ],
+  "driving in": [
+   "car",
+   0.5439,
+   132
+  ],
+  "driving on": [
+   "car",
+   0.5403,
+   444
+  ],
+  "driving through": [
+   "car",
+   0.5562,
+   201
+  ],
+  "dryer": [
+   "hair drier",
+   0.6149,
+   117
+  ],
+  "duck": [
+   "bird",
+   0.7357,
+   139
+  ],
+  "ducks": [
+   "bird",
+   0.8904,
+   185
+  ],
+  "dump": [
+   "truck",
+   0.8348,
+   118
+  ],
+  "during": [
+   "person",
+   0.5662,
+   3134
+  ],
+  "during a": [
+   "person",
+   0.8952,
+   1741
+  ],
+  "ear": [
+   "cell phone",
+   0.5472,
+   372
+  ],
+  "eat a": [
+   "person",
+   0.816,
+   173
+  ],
+  "eating a": [
+   "person",
+   0.7522,
+   1371
+  ],
+  "eating a donut": [
+   "person",
+   0.9115,
+   113
+  ],
+  "eating a doughnut": [
+   "person",
+   0.9048,
+   105
+  ],
+  "eating a hot": [
+   "person",
+   0.9387,
+   163
+  ],
+  "eating a meal": [
+   "person",
+   0.8922,
+   113
+  ],
+  "eating a sandwich": [
+   "person",
+   0.9111,
+   137
+  ],
+  "eating a slice": [
+   "person",
+   0.886,
+   126
+  ],
+  "eating and": [
+   "person",
+   0.5733,
+   136
+  ],
+  "eating at": [
+   "person",
+   0.7755,
+   171
+  ],
+  "eating at a": [
+   "person",
+   0.8313,
+   124
+  ],
+  "eating food": [
+   "person",
+   0.5983,
+   525
+  ],
+  "eating leaves": [
+   "giraffe",
+   0.8288,
+   142
+  ],
+  "eating some food": [
+   "person",
+   0.6111,
+   138
+  ],
+  "eats a": [
+   "person",
+   0.8534,
+   247
+  ],
+  "eggs": [
+   "dining table",
+   0.5842,
+   318
+  ],
+  "elderly": [
+   "person",
+   0.9305,
+   301
+  ],
+  "electronic devices": [
+   "cell phone",
+   0.5787,
+   93
+  ],
+  "elephant": [
+   "elephant",
+   0.9531,
+   1647
+  ],
+  "elephants": [
+   "elephant",
+   0.9754,
+   1110
+  ],
+  "empty kitchen": [
+   "oven",
+   0.6866,
+   130
+  ],
+  "engaged": [
+   "person",
+   0.8233,
+   106
+  ],
+  "engaged in": [
+   "person",
+   0.8731,
+   96
+  ],
+  "engine": [
+   "train",
+   0.6566,
+   828
+  ],
+  "engine is": [
+   "train",
+   0.7429,
+   79
+  ],
+  "enjoy": [
+   "person",
+   0.5214,
+   176
+  ],
+  "enjoy a": [
+   "person",
+   0.7285,
+   69
+  ],
+  "enjoying": [
+   "person",
+   0.7482,
+   959
+  ],
+  "enjoying a": [
+   "person",
+   0.8534,
+   366
+  ],
+  "entertainment": [
+   "tv",
+   0.7853,
+   158
+  ],
+  "entertainment center": [
+   "tv",
+   0.8555,
+   98
+  ],
+  "entree": [
+   "dining table",
+   0.5901,
+   103
+  ],
+  "event": [
+   "person",
+   0.9356,
+   562
+  ],
+  "excited": [
+   "person",
+   0.8349,
+   87
+  ],
+  "fair": [
+   "person",
+   0.7409,
+   106
+  ],
+  "falling off": [
+   "person",
+   0.6954,
+   83
+  ],
+  "falls": [
+   "person",
+   0.569,
+   84
+  ],
+  "family is": [
+   "person",
+   0.7775,
+   94
+  ],
+  "fans": [
+   "person",
+   0.7853,
+   189
+  ],
+  "farmer": [
+   "person",
+   0.7025,
+   85
+  ],
+  "farmers market": [
+   "person",
+   0.543,
+   84
+  ],
+  "father": [
+   "person",
+   0.8613,
+   198
+  ],
+  "faucet": [
+   "sink",
+   0.7518,
+   120
+  ],
+  "feathers": [
+   "bird",
+   0.6465,
+   69
+  ],
+  "feeding a": [
+   "person",
+   0.8773,
+   206
+  ],
+  "feeds": [
+   "person",
+   0.5469,
+   104
+  ],
+  "feet": [
+   "person",
+   0.694,
+   575
+  ],
+  "feet on": [
+   "person",
+   0.7404,
+   89
+  ],
+  "female": [
+   "person",
+   0.9294,
+   1224
+  ],
+  "female tennis player": [
+   "tennis racket",
+   0.9764,
+   423
+  ],
+  "females": [
+   "person",
+   0.8925,
+   93
+  ],
+  "ferry": [
+   "boat",
+   0.798,
+   80
+  ],
+  "festival": [
+   "person",
+   0.8654,
+   123
+  ],
+  "field flying": [
+   "person",
+   0.9471,
+   189
+  ],
+  "field holding": [
+   "person",
+   0.8885,
+   168
+  ],
+  "field playing": [
+   "person",
+   0.9611,
+   425
+  ],
+  "fighter": [
+   "airplane",
+   0.9093,
+   280
+  ],
+  "filled with flowers": [
+   "vase",
+   0.8398,
+   159
+  ],
+  "filled with food": [
+   "bowl",
+   0.6014,
+   252
+  ],
+  "filled with traffic": [
+   "car",
+   0.8713,
+   95
+  ],
+  "finger": [
+   "person",
+   0.6374,
+   142
+  ],
+  "fingers": [
+   "person",
+   0.8718,
+   95
+  ],
+  "fire": [
+   "fire hydrant",
+   0.6759,
+   1809
+  ],
+  "fire engine": [
+   "truck",
+   0.8005,
+   66
+  ],
+  "fire place": [
+   "couch",
+   0.638,
+   240
+  ],
+  "fireplace": [
+   "chair",
+   0.5973,
+   448
+  ],
+  "fireplace and": [
+   "couch",
+   0.6646,
+   163
+  ],
+  "firetruck": [
+   "truck",
+   0.8312,
+   78
+  ],
+  "first": [
+   "person",
+   0.6576,
+   246
+  ],
+  "first base": [
+   "person",
+   0.8734,
+   79
+  ],
+  "fishing": [
+   "boat",
+   0.7542,
+   191
+  ],
+  "fixing": [
+   "person",
+   0.8791,
+   155
+  ],
+  "fixtures": [
+   "sink",
+   0.7033,
+   153
+  ],
+  "flat screen": [
+   "tv",
+   0.9667,
+   394
+  ],
+  "flatbed": [
+   "truck",
+   0.8221,
+   74
+  ],
+  "flies a": [
+   "person",
+   0.9388,
+   199
+  ],
+  "flies through": [
+   "airplane",
+   0.6038,
+   134
+  ],
+  "flip": [
+   "person",
+   0.6487,
+   246
+  ],
+  "flipping": [
+   "person",
+   0.901,
+   101
+  ],
+  "floating": [
+   "boat",
+   0.6444,
+   663
+  ],
+  "floating on": [
+   "boat",
+   0.7505,
+   254
+  ],
+  "flock": [
+   "bird",
+   0.5573,
+   436
+  ],
+  "flower": [
+   "vase",
+   0.5288,
+   888
+  ],
+  "flower arrangement": [
+   "vase",
+   0.7764,
+   77
+  ],
+  "flower in": [
+   "vase",
+   0.7089,
+   130
+  ],
+  "flower in a": [
+   "vase",
+   0.7504,
+   69
+  ],
+  "flower pot": [
+   "potted plant",
+   0.6907,
+   76
+  ],
+  "flowers": [
+   "vase",
+   0.6102,
+   1814
+  ],
+  "flowers and a": [
+   "vase",
+   0.6819,
+   106
+  ],
+  "flowers are": [
+   "vase",
+   0.8476,
+   201
+  ],
+  "flowers in": [
+   "vase",
+   0.8694,
+   645
+  ],
+  "flowers in it": [
+   "vase",
+   0.9113,
+   264
+  ],
+  "flowers inside": [
+   "vase",
+   0.8221,
+   91
+  ],
+  "flowers is": [
+   "vase",
+   0.8175,
+   100
+  ],
+  "flowers on": [
+   "vase",
+   0.7655,
+   412
+  ],
+  "flowers on a": [
+   "vase",
+   0.8945,
+   212
+  ],
+  "flowers sits": [
+   "vase",
+   0.8172,
+   66
+  ],
+  "flowers sitting": [
+   "vase",
+   0.8964,
+   226
+  ],
+  "flown": [
+   "kite",
+   0.9365,
+   270
+  ],
+  "fly": [
+   "kite",
+   0.6479,
+   761
+  ],
+  "fly a": [
+   "person",
+   0.951,
+   204
+  ],
+  "fly kites": [
+   "person",
+   0.898,
+   98
+  ],
+  "flying a": [
+   "person",
+   0.957,
+   994
+  ],
+  "flying around": [
+   "bird",
+   0.5614,
+   65
+  ],
+  "flying high": [
+   "airplane",
+   0.5254,
+   274
+  ],
+  "flying in": [
+   "airplane",
+   0.5473,
+   1171
+  ],
+  "flying in a": [
+   "airplane",
+   0.5889,
+   219
+  ],
+  "flying in formation": [
+   "airplane",
+   0.8048,
+   67
+  ],
+  "flying low": [
+   "airplane",
+   0.6984,
+   125
+  ],
+  "flying their": [
+   "person",
+   0.863,
+   73
+  ],
+  "flying through a": [
+   "airplane",
+   0.8718,
+   310
+  ],
+  "folding": [
+   "chair",
+   0.5378,
+   75
+  ],
+  "food and": [
+   "dining table",
+   0.6357,
+   918
+  ],
+  "food and drinks": [
+   "dining table",
+   0.7173,
+   114
+  ],
+  "food are": [
+   "bowl",
+   0.6304,
+   76
+  ],
+  "food at": [
+   "person",
+   0.7122,
+   232
+  ],
+  "food at a": [
+   "person",
+   0.7571,
+   167
+  ],
+  "food in front": [
+   "person",
+   0.7112,
+   80
+  ],
+  "food next": [
+   "dining table",
+   0.5212,
+   123
+  ],
+  "food on": [
+   "dining table",
+   0.5445,
+   1532
+  ],
+  "food on it": [
+   "dining table",
+   0.6427,
+   395
+  ],
+  "food sits": [
+   "dining table",
+   0.6439,
+   78
+  ],
+  "food sitting": [
+   "dining table",
+   0.5639,
+   265
+  ],
+  "food with a": [
+   "dining table",
+   0.5439,
+   229
+  ],
+  "foods": [
+   "dining table",
+   0.5289,
+   644
+  ],
+  "foods on": [
+   "dining table",
+   0.6543,
+   135
+  ],
+  "foot on": [
+   "person",
+   0.7149,
+   104
+  ],
+  "football": [
+   "person",
+   0.7203,
+   106
+  ],
+  "for a": [
+   "person",
+   0.595,
+   3529
+  ],
+  "for a photo": [
+   "person",
+   0.8542,
+   443
+  ],
+  "for a photograph": [
+   "person",
+   0.8084,
+   75
+  ],
+  "for a picture": [
+   "person",
+   0.9297,
+   1074
+  ],
+  "for the": [
+   "person",
+   0.5941,
+   1789
+  ],
+  "for the camera": [
+   "person",
+   0.8964,
+   476
+  ],
+  "force": [
+   "airplane",
+   0.7552,
+   66
+  ],
+  "fork": [
+   "fork",
+   0.9222,
+   818
+  ],
+  "forks": [
+   "fork",
+   0.8481,
+   93
+  ],
+  "formal": [
+   "tie",
+   0.5937,
+   195
+  ],
+  "freeway": [
+   "car",
+   0.6225,
+   124
+  ],
+  "freezer": [
+   "refrigerator",
+   0.9335,
+   273
+  ],
+  "freight": [
+   "train",
+   0.8564,
+   163
+  ],
+  "freight train": [
+   "train",
+   0.9153,
+   118
+  ],
+  "french": [
+   "dining table",
+   0.5393,
+   410
+  ],
+  "french fries and": [
+   "sandwich",
+   0.5918,
+   92
+  ],
+  "fresh fruit": [
+   "orange",
+   0.5611,
+   143
+  ],
+  "fresh fruits": [
+   "apple",
+   0.6168,
+   79
+  ],
+  "fresh vegetables": [
+   "broccoli",
+   0.5966,
+   113
+  ],
+  "fridge": [
+   "refrigerator",
+   0.9632,
+   633
+  ],
+  "friend": [
+   "person",
+   0.6984,
+   149
+  ],
+  "friends": [
+   "person",
+   0.9142,
+   524
+  ],
+  "fries": [
+   "dining table",
+   0.6178,
+   407
+  ],
+  "fries on": [
+   "sandwich",
+   0.6636,
+   145
+  ],
+  "frisbe": [
+   "frisbee",
+   0.8482,
+   86
+  ],
+  "frisbee": [
+   "frisbee",
+   0.9807,
+   2099
+  ],
+  "frisbees": [
+   "frisbee",
+   0.9202,
+   138
+  ],
+  "from an airport": [
+   "airplane",
+   0.8824,
+   85
+  ],
+  "front of her": [
+   "person",
+   0.9587,
+   242
+  ],
+  "front of them": [
+   "person",
+   0.6989,
+   200
+  ],
+  "frosting": [
+   "cake",
+   0.6816,
+   347
+  ],
+  "fruit is": [
+   "orange",
+   0.6428,
+   99
+  ],
+  "fruit stand": [
+   "orange",
+   0.5963,
+   163
+  ],
+  "fruits": [
+   "orange",
+   0.5324,
+   861
+  ],
+  "fruits on": [
+   "orange",
+   0.5819,
+   87
+  ],
+  "fry": [
+   "broccoli",
+   0.6463,
+   103
+  ],
+  "fun": [
+   "person",
+   0.7414,
+   368
+  ],
+  "furnished": [
+   "chair",
+   0.5793,
+   173
+  ],
+  "furnishings": [
+   "chair",
+   0.5716,
+   94
+  ],
+  "furniture": [
+   "chair",
+   0.6711,
+   1254
+  ],
+  "furniture and": [
+   "couch",
+   0.7157,
+   598
+  ],
+  "furniture and a": [
+   "couch",
+   0.8106,
+   327
+  ],
+  "game": [
+   "person",
+   0.9422,
+   5426
+  ],
+  "game of": [
+   "person",
+   0.9825,
+   1319
+  ],
+  "game system": [
+   "remote",
+   0.8592,
+   71
+  ],
+  "games": [
+   "person",
+   0.9095,
+   569
+  ],
+  "gaming": [
+   "remote",
+   0.7932,
+   98
+  ],
+  "gas station": [
+   "car",
+   0.5301,
+   83
+  ],
+  "gather": [
+   "person",
+   0.5325,
+   311
+  ],
+  "gather around": [
+   "person",
+   0.6665,
+   102
+  ],
+  "gathered": [
+   "person",
+   0.5734,
+   909
+  ],
+  "gathered around": [
+   "person",
+   0.673,
+   311
+  ],
+  "gathering": [
+   "person",
+   0.7158,
+   281
+  ],
+  "gathering of": [
+   "person",
+   0.7601,
+   69
+  ],
+  "gear": [
+   "person",
+   0.6863,
+   874
+  ],
+  "gear on": [
+   "person",
+   0.8181,
+   127
+  ],
+  "geese": [
+   "bird",
+   0.8442,
+   84
+  ],
+  "gentleman": [
+   "person",
+   0.9545,
+   220
+  ],
+  "get on": [
+   "person",
+   0.7881,
+   109
+  ],
+  "gets": [
+   "person",
+   0.7846,
+   462
+  ],
+  "gets ready": [
+   "person",
+   0.8551,
+   295
+  ],
+  "getting": [
+   "person",
+   0.7914,
+   2434
+  ],
+  "getting on": [
+   "person",
+   0.8397,
+   76
+  ],
+  "getting ready": [
+   "person",
+   0.8577,
+   1605
+  ],
+  "giraffe": [
+   "giraffe",
+   0.9715,
+   2321
+  ],
+  "giraffes": [
+   "giraffe",
+   0.9704,
+   1408
+  ],
+  "girl": [
+   "person",
+   0.9717,
+   4673
+  ],
+  "girls": [
+   "person",
+   0.9727,
+   925
+  ],
+  "giving": [
+   "person",
+   0.5536,
+   399
+  ],
+  "giving a": [
+   "person",
+   0.8245,
+   169
+  ],
+  "glass in": [
+   "wine glass",
+   0.5578,
+   85
+  ],
+  "glass of": [
+   "dining table",
+   0.5765,
+   719
+  ],
+  "glass of beer": [
+   "cup",
+   0.7519,
+   84
+  ],
+  "glass of water": [
+   "cup",
+   0.6756,
+   91
+  ],
+  "glass of wine": [
+   "wine glass",
+   0.9495,
+   340
+  ],
+  "glass shower": [
+   "sink",
+   0.6845,
+   101
+  ],
+  "glasses": [
+   "person",
+   0.6461,
+   1984
+  ],
+  "glasses and a": [
+   "person",
+   0.6989,
+   229
+  ],
+  "glasses holding": [
+   "person",
+   0.8605,
+   103
+  ],
+  "glasses is": [
+   "person",
+   0.9019,
+   191
+  ],
+  "glasses of": [
+   "wine glass",
+   0.7655,
+   230
+  ],
+  "glasses of wine": [
+   "wine glass",
+   0.9164,
+   144
+  ],
+  "glazed": [
+   "donut",
+   0.8975,
+   226
+  ],
+  "glides": [
+   "person",
+   0.5703,
+   69
+  ],
+  "gliding": [
+   "person",
+   0.5353,
+   92
+  ],
+  "glove": [
+   "baseball glove",
+   0.8962,
+   382
+  ],
+  "gloves": [
+   "person",
+   0.6793,
+   181
+  ],
+  "go down": [
+   "person",
+   0.8477,
+   80
+  ],
+  "goal": [
+   "person",
+   0.8226,
+   81
+  ],
+  "goat": [
+   "sheep",
+   0.7113,
+   168
+  ],
+  "goats": [
+   "sheep",
+   0.8875,
+   224
+  ],
+  "goggles": [
+   "person",
+   0.7836,
+   137
+  ],
+  "going by": [
+   "train",
+   0.5282,
+   113
+  ],
+  "going on": [
+   "person",
+   0.5567,
+   126
+  ],
+  "going up": [
+   "person",
+   0.6269,
+   138
+  ],
+  "golf": [
+   "person",
+   0.8042,
+   118
+  ],
+  "grab": [
+   "person",
+   0.6286,
+   121
+  ],
+  "grabbing": [
+   "person",
+   0.715,
+   150
+  ],
+  "granite": [
+   "sink",
+   0.5743,
+   136
+  ],
+  "gray and white": [
+   "cat",
+   0.6288,
+   200
+  ],
+  "green bus": [
+   "bus",
+   0.9158,
+   131
+  ],
+  "green fire": [
+   "fire hydrant",
+   0.8515,
+   81
+  ],
+  "green light": [
+   "traffic light",
+   0.813,
+   120
+  ],
+  "green traffic": [
+   "traffic light",
+   0.8275,
+   88
+  ],
+  "green train": [
+   "train",
+   0.931,
+   145
+  ],
+  "green vegetables": [
+   "broccoli",
+   0.5598,
+   92
+  ],
+  "grey and white": [
+   "cat",
+   0.6525,
+   154
+  ],
+  "grinding": [
+   "person",
+   0.8985,
+   120
+  ],
+  "grizzly": [
+   "bear",
+   0.8439,
+   77
+  ],
+  "groom": [
+   "person",
+   0.8138,
+   171
+  ],
+  "group of children": [
+   "person",
+   0.9591,
+   298
+  ],
+  "groups of": [
+   "person",
+   0.6129,
+   133
+  ],
+  "guy": [
+   "person",
+   0.9922,
+   2400
+  ],
+  "guys": [
+   "person",
+   0.984,
+   900
+  ],
+  "hair": [
+   "person",
+   0.645,
+   877
+  ],
+  "hair and": [
+   "person",
+   0.7444,
+   116
+  ],
+  "hair in": [
+   "person",
+   0.7957,
+   81
+  ],
+  "hair is": [
+   "person",
+   0.8005,
+   72
+  ],
+  "half on": [
+   "sandwich",
+   0.5545,
+   82
+  ],
+  "half pipe": [
+   "person",
+   0.9405,
+   168
+  ],
+  "halves": [
+   "sandwich",
+   0.5651,
+   84
+  ],
+  "hamburger": [
+   "sandwich",
+   0.7445,
+   143
+  ],
+  "hand": [
+   "person",
+   0.8523,
+   3704
+  ],
+  "hand and": [
+   "person",
+   0.9244,
+   219
+  ],
+  "hand holding": [
+   "person",
+   0.9482,
+   362
+  ],
+  "handbag": [
+   "handbag",
+   0.7874,
+   82
+  ],
+  "hands": [
+   "person",
+   0.9102,
+   1668
+  ],
+  "hangar": [
+   "airplane",
+   0.8319,
+   90
+  ],
+  "hanger": [
+   "airplane",
+   0.6713,
+   71
+  ],
+  "happily": [
+   "person",
+   0.6911,
+   96
+  ],
+  "happy": [
+   "person",
+   0.5451,
+   382
+  ],
+  "harbor": [
+   "boat",
+   0.9325,
+   346
+  ],
+  "has food": [
+   "dining table",
+   0.5774,
+   71
+  ],
+  "has just": [
+   "person",
+   0.6809,
+   264
+  ],
+  "hat": [
+   "person",
+   0.731,
+   1839
+  ],
+  "hat is": [
+   "person",
+   0.7757,
+   249
+  ],
+  "hat standing": [
+   "person",
+   0.7733,
+   73
+  ],
+  "hats": [
+   "person",
+   0.6668,
+   279
+  ],
+  "hauling": [
+   "truck",
+   0.6379,
+   115
+  ],
+  "having": [
+   "person",
+   0.7202,
+   1097
+  ],
+  "having fun": [
+   "person",
+   0.7993,
+   213
+  ],
+  "he": [
+   "person",
+   0.8192,
+   1939
+  ],
+  "he holds": [
+   "person",
+   0.8889,
+   90
+  ],
+  "he rides": [
+   "person",
+   0.8851,
+   87
+  ],
+  "headboard": [
+   "bed",
+   0.8897,
+   100
+  ],
+  "held": [
+   "person",
+   0.572,
+   457
+  ],
+  "held by": [
+   "person",
+   0.7001,
+   128
+  ],
+  "helmet": [
+   "person",
+   0.8676,
+   834
+  ],
+  "helmets": [
+   "person",
+   0.8565,
+   161
+  ],
+  "help": [
+   "person",
+   0.5403,
+   112
+  ],
+  "helping": [
+   "person",
+   0.8771,
+   188
+  ],
+  "helps": [
+   "person",
+   0.7878,
+   78
+  ],
+  "her": [
+   "person",
+   0.8784,
+   5862
+  ],
+  "her bed": [
+   "bed",
+   0.8622,
+   110
+  ],
+  "her cell": [
+   "person",
+   0.9754,
+   407
+  ],
+  "her dog": [
+   "person",
+   0.93,
+   174
+  ],
+  "her face": [
+   "person",
+   0.94,
+   203
+  ],
+  "her hand": [
+   "person",
+   0.9796,
+   490
+  ],
+  "her hands": [
+   "person",
+   0.9612,
+   258
+  ],
+  "her laptop": [
+   "person",
+   0.9225,
+   129
+  ],
+  "her mouth": [
+   "person",
+   0.9288,
+   171
+  ],
+  "her phone": [
+   "person",
+   0.9678,
+   311
+  ],
+  "her tennis": [
+   "tennis racket",
+   0.9281,
+   139
+  ],
+  "herbs": [
+   "pizza",
+   0.5397,
+   82
+  ],
+  "herding": [
+   "sheep",
+   0.5315,
+   110
+  ],
+  "herself": [
+   "person",
+   0.8964,
+   202
+  ],
+  "high speed": [
+   "train",
+   0.5447,
+   65
+  ],
+  "highway": [
+   "car",
+   0.5598,
+   451
+  ],
+  "highway with": [
+   "car",
+   0.6644,
+   73
+  ],
+  "hiking": [
+   "person",
+   0.6742,
+   91
+  ],
+  "hill on": [
+   "person",
+   0.8927,
+   195
+  ],
+  "him": [
+   "person",
+   0.8528,
+   1848
+  ],
+  "himself": [
+   "person",
+   0.5334,
+   466
+  ],
+  "hipster": [
+   "person",
+   0.8969,
+   97
+  ],
+  "his": [
+   "person",
+   0.7845,
+   12592
+  ],
+  "his arm": [
+   "person",
+   0.9182,
+   229
+  ],
+  "his arms": [
+   "person",
+   0.9138,
+   192
+  ],
+  "his bicycle": [
+   "person",
+   0.875,
+   80
+  ],
+  "his bike": [
+   "person",
+   0.9468,
+   188
+  ],
+  "his board": [
+   "person",
+   0.9691,
+   465
+  ],
+  "his cell": [
+   "person",
+   0.9751,
+   401
+  ],
+  "his cellphone": [
+   "person",
+   0.9174,
+   121
+  ],
+  "his dog": [
+   "dog",
+   0.9338,
+   245
+  ],
+  "his feet": [
+   "person",
+   0.8652,
+   139
+  ],
+  "his glove": [
+   "person",
+   0.8667,
+   75
+  ],
+  "his hand": [
+   "person",
+   0.9825,
+   944
+  ],
+  "his hands": [
+   "person",
+   0.959,
+   510
+  ],
+  "his head out": [
+   "dog",
+   0.5438,
+   72
+  ],
+  "his kite": [
+   "person",
+   0.8824,
+   85
+  ],
+  "his lap": [
+   "person",
+   0.8708,
+   145
+  ],
+  "his left": [
+   "person",
+   0.8269,
+   83
+  ],
+  "his motorcycle": [
+   "person",
+   0.9485,
+   194
+  ],
+  "his phone": [
+   "person",
+   0.9624,
+   266
+  ],
+  "his racquet": [
+   "person",
+   0.8649,
+   74
+  ],
+  "his right": [
+   "person",
+   0.8501,
+   125
+  ],
+  "his shoulder": [
+   "person",
+   0.8548,
+   114
+  ],
+  "his skateboard": [
+   "person",
+   0.9888,
+   1092
+  ],
+  "his surf": [
+   "person",
+   0.9468,
+   188
+  ],
+  "his surfboard": [
+   "person",
+   0.9772,
+   439
+  ],
+  "his teeth": [
+   "person",
+   0.8879,
+   206
+  ],
+  "his trunk": [
+   "elephant",
+   0.8656,
+   82
+  ],
+  "hit": [
+   "person",
+   0.978,
+   2039
+  ],
+  "hits": [
+   "person",
+   0.9113,
+   285
+  ],
+  "hitter": [
+   "person",
+   0.9048,
+   105
+  ],
+  "hitting": [
+   "person",
+   0.9645,
+   1082
+  ],
+  "hold": [
+   "person",
+   0.6407,
+   514
+  ],
+  "hold a": [
+   "person",
+   0.6972,
+   134
+  ],
+  "holding": [
+   "person",
+   0.8178,
+   15587
+  ],
+  "holding a": [
+   "person",
+   0.8647,
+   10793
+  ],
+  "holding a game": [
+   "remote",
+   0.9,
+   100
+  ],
+  "holding a hot": [
+   "hot dog",
+   0.9101,
+   145
+  ],
+  "holding a kite": [
+   "person",
+   0.9522,
+   209
+  ],
+  "holding a phone": [
+   "person",
+   0.9136,
+   141
+  ],
+  "holding a racket": [
+   "person",
+   0.959,
+   244
+  ],
+  "holding a racquet": [
+   "person",
+   0.9735,
+   378
+  ],
+  "holding a remote": [
+   "person",
+   0.9248,
+   220
+  ],
+  "holding a slice": [
+   "pizza",
+   0.6881,
+   65
+  ],
+  "holding a smart": [
+   "person",
+   0.9099,
+   111
+  ],
+  "holding a surfboard": [
+   "person",
+   0.9644,
+   342
+  ],
+  "holding an": [
+   "person",
+   0.892,
+   1104
+  ],
+  "holding her": [
+   "person",
+   0.9605,
+   253
+  ],
+  "holding his": [
+   "person",
+   0.9713,
+   501
+  ],
+  "holding nintendo": [
+   "person",
+   0.863,
+   73
+  ],
+  "holding out": [
+   "person",
+   0.8684,
+   76
+  ],
+  "holding surfboards": [
+   "person",
+   0.9057,
+   106
+  ],
+  "holding tennis": [
+   "tennis racket",
+   0.9507,
+   203
+  ],
+  "holding their": [
+   "person",
+   0.9208,
+   209
+  ],
+  "holding up": [
+   "person",
+   0.958,
+   1122
+  ],
+  "holding wii": [
+   "person",
+   0.9242,
+   132
+  ],
+  "holds": [
+   "person",
+   0.6708,
+   3062
+  ],
+  "holds a": [
+   "person",
+   0.735,
+   1702
+  ],
+  "holds his": [
+   "person",
+   0.8797,
+   192
+  ],
+  "holds the": [
+   "person",
+   0.8249,
+   107
+  ],
+  "holds up": [
+   "person",
+   0.9394,
+   273
+  ],
+  "home base": [
+   "person",
+   0.9009,
+   123
+  ],
+  "home bathroom": [
+   "sink",
+   0.6798,
+   67
+  ],
+  "home kitchen": [
+   "oven",
+   0.6426,
+   114
+  ],
+  "home office": [
+   "mouse",
+   0.6256,
+   119
+  ],
+  "home plate": [
+   "person",
+   0.9849,
+   661
+  ],
+  "homemade": [
+   "pizza",
+   0.6286,
+   287
+  ],
+  "hoodie": [
+   "person",
+   0.8076,
+   86
+  ],
+  "horns": [
+   "cow",
+   0.641,
+   161
+  ],
+  "horse": [
+   "horse",
+   0.9548,
+   2262
+  ],
+  "horse down": [
+   "person",
+   0.8592,
+   71
+  ],
+  "horseback": [
+   "horse",
+   0.9506,
+   244
+  ],
+  "horses": [
+   "horse",
+   0.95,
+   1370
+  ],
+  "horses down": [
+   "person",
+   0.8876,
+   89
+  ],
+  "hospital": [
+   "bed",
+   0.6916,
+   96
+  ],
+  "hot": [
+   "hot dog",
+   0.7189,
+   1319
+  ],
+  "hot dog": [
+   "hot dog",
+   0.917,
+   766
+  ],
+  "hot dogs": [
+   "hot dog",
+   0.9211,
+   370
+  ],
+  "hotdog": [
+   "hot dog",
+   0.9265,
+   466
+  ],
+  "hotdogs": [
+   "hot dog",
+   0.9382,
+   211
+  ],
+  "hotel": [
+   "bed",
+   0.5485,
+   708
+  ],
+  "hotel bathroom": [
+   "sink",
+   0.7943,
+   79
+  ],
+  "hotel room": [
+   "bed",
+   0.7949,
+   396
+  ],
+  "hotel room with": [
+   "bed",
+   0.8466,
+   193
+  ],
+  "how": [
+   "person",
+   0.6027,
+   289
+  ],
+  "how to": [
+   "person",
+   0.7192,
+   230
+  ],
+  "hugging": [
+   "person",
+   0.5556,
+   165
+  ],
+  "hugging a": [
+   "person",
+   0.6021,
+   80
+  ],
+  "hydrant": [
+   "fire hydrant",
+   0.9756,
+   1243
+  ],
+  "icing": [
+   "cake",
+   0.6675,
+   249
+  ],
+  "in a black": [
+   "person",
+   0.6473,
+   926
+  ],
+  "in a bun": [
+   "hot dog",
+   0.8374,
+   105
+  ],
+  "in a business": [
+   "tie",
+   0.7136,
+   71
+  ],
+  "in a busy": [
+   "person",
+   0.7111,
+   148
+  ],
+  "in a commercial": [
+   "person",
+   0.6439,
+   71
+  ],
+  "in a courtyard": [
+   "person",
+   0.6609,
+   81
+  ],
+  "in a crowded": [
+   "person",
+   0.8063,
+   108
+  ],
+  "in a gray": [
+   "person",
+   0.7325,
+   119
+  ],
+  "in a hat": [
+   "person",
+   0.8877,
+   264
+  ],
+  "in a high": [
+   "chair",
+   0.6541,
+   84
+  ],
+  "in a hotel": [
+   "bed",
+   0.635,
+   214
+  ],
+  "in a park": [
+   "person",
+   0.5342,
+   1245
+  ],
+  "in a pink": [
+   "person",
+   0.6962,
+   227
+  ],
+  "in a pond": [
+   "bird",
+   0.5295,
+   89
+  ],
+  "in a purple": [
+   "person",
+   0.5872,
+   93
+  ],
+  "in a red": [
+   "person",
+   0.7472,
+   791
+  ],
+  "in a restaurant": [
+   "person",
+   0.7409,
+   561
+  ],
+  "in a short": [
+   "person",
+   0.8059,
+   74
+  ],
+  "in a skate": [
+   "person",
+   0.9558,
+   226
+  ],
+  "in a street": [
+   "person",
+   0.6771,
+   200
+  ],
+  "in a striped": [
+   "person",
+   0.6433,
+   77
+  ],
+  "in a suit": [
+   "person",
+   0.9165,
+   669
+  ],
+  "in a wet": [
+   "surfboard",
+   0.9288,
+   285
+  ],
+  "in a yellow": [
+   "person",
+   0.6354,
+   255
+  ],
+  "in action": [
+   "person",
+   0.9307,
+   302
+  ],
+  "in air": [
+   "person",
+   0.6963,
+   112
+  ],
+  "in all": [
+   "person",
+   0.5551,
+   101
+  ],
+  "in an orange": [
+   "person",
+   0.6126,
+   178
+  ],
+  "in bed": [
+   "bed",
+   0.9067,
+   428
+  ],
+  "in black": [
+   "person",
+   0.7175,
+   1048
+  ],
+  "in blue": [
+   "person",
+   0.7446,
+   629
+  ],
+  "in both": [
+   "person",
+   0.607,
+   81
+  ],
+  "in business": [
+   "person",
+   0.901,
+   101
+  ],
+  "in cheese": [
+   "pizza",
+   0.6497,
+   96
+  ],
+  "in flight": [
+   "airplane",
+   0.5369,
+   170
+  ],
+  "in formal": [
+   "person",
+   0.8329,
+   86
+  ],
+  "in formation": [
+   "airplane",
+   0.6826,
+   122
+  ],
+  "in full": [
+   "person",
+   0.6564,
+   99
+  ],
+  "in glasses": [
+   "person",
+   0.9411,
+   281
+  ],
+  "in grey": [
+   "person",
+   0.847,
+   151
+  ],
+  "in half": [
+   "sandwich",
+   0.6401,
+   334
+  ],
+  "in hand": [
+   "person",
+   0.9557,
+   423
+  ],
+  "in her": [
+   "person",
+   0.9713,
+   1032
+  ],
+  "in its mouth": [
+   "dog",
+   0.6843,
+   331
+  ],
+  "in line": [
+   "person",
+   0.7248,
+   195
+  ],
+  "in orange": [
+   "person",
+   0.7234,
+   123
+  ],
+  "in park": [
+   "person",
+   0.5452,
+   70
+  ],
+  "in pink": [
+   "person",
+   0.7075,
+   176
+  ],
+  "in purple": [
+   "person",
+   0.7822,
+   76
+  ],
+  "in red": [
+   "person",
+   0.7825,
+   558
+  ],
+  "in shower": [
+   "sink",
+   0.7182,
+   150
+  ],
+  "in street": [
+   "person",
+   0.6341,
+   87
+  ],
+  "in striped": [
+   "person",
+   0.8376,
+   75
+  ],
+  "in suit": [
+   "person",
+   0.9123,
+   114
+  ],
+  "in sunglasses": [
+   "person",
+   0.8495,
+   110
+  ],
+  "in the ocean": [
+   "person",
+   0.8549,
+   1574
+  ],
+  "in the other": [
+   "person",
+   0.6009,
+   129
+  ],
+  "in the street": [
+   "person",
+   0.5781,
+   1038
+  ],
+  "in traffic": [
+   "car",
+   0.8364,
+   177
+  ],
+  "in wet": [
+   "person",
+   0.8567,
+   85
+  ],
+  "in white": [
+   "person",
+   0.5998,
+   898
+  ],
+  "in winter": [
+   "person",
+   0.6317,
+   122
+  ],
+  "in yellow": [
+   "person",
+   0.7325,
+   217
+  ],
+  "incoming": [
+   "person",
+   0.7878,
+   78
+  ],
+  "indian": [
+   "person",
+   0.5872,
+   93
+  ],
+  "individual": [
+   "person",
+   0.5574,
+   215
+  ],
+  "individuals": [
+   "person",
+   0.8882,
+   148
+  ],
+  "infant": [
+   "person",
+   0.8181,
+   103
+  ],
+  "inflatable": [
+   "person",
+   0.6019,
+   69
+  ],
+  "interactive": [
+   "remote",
+   0.8671,
+   83
+  ],
+  "intersection": [
+   "car",
+   0.5954,
+   1566
+  ],
+  "intersection in": [
+   "car",
+   0.6395,
+   167
+  ],
+  "intersection with": [
+   "traffic light",
+   0.6767,
+   406
+  ],
+  "into a station": [
+   "train",
+   0.9327,
+   164
+  ],
+  "into a train": [
+   "train",
+   0.911,
+   124
+  ],
+  "into the air": [
+   "person",
+   0.7318,
+   485
+  ],
+  "into the ocean": [
+   "person",
+   0.8597,
+   118
+  ],
+  "ipod": [
+   "cell phone",
+   0.5254,
+   65
+  ],
+  "is a stop": [
+   "stop sign",
+   0.8306,
+   83
+  ],
+  "is a train": [
+   "train",
+   0.9113,
+   136
+  ],
+  "is about": [
+   "person",
+   0.6401,
+   495
+  ],
+  "is cutting": [
+   "person",
+   0.9033,
+   284
+  ],
+  "is driving down": [
+   "bus",
+   0.6024,
+   314
+  ],
+  "is feeding": [
+   "person",
+   0.6148,
+   128
+  ],
+  "is flying in": [
+   "airplane",
+   0.7535,
+   282
+  ],
+  "is flying through": [
+   "airplane",
+   0.6482,
+   148
+  ],
+  "is giving": [
+   "person",
+   0.7905,
+   79
+  ],
+  "is holding": [
+   "person",
+   0.8611,
+   3357
+  ],
+  "is in mid": [
+   "person",
+   0.8353,
+   127
+  ],
+  "is passing": [
+   "train",
+   0.6062,
+   138
+  ],
+  "is pulling a": [
+   "person",
+   0.6496,
+   122
+  ],
+  "is reaching": [
+   "person",
+   0.6671,
+   135
+  ],
+  "is reading": [
+   "person",
+   0.7457,
+   108
+  ],
+  "is served": [
+   "dining table",
+   0.64,
+   142
+  ],
+  "is serving": [
+   "person",
+   0.8354,
+   74
+  ],
+  "is taking off": [
+   "airplane",
+   0.8863,
+   106
+  ],
+  "is trying": [
+   "person",
+   0.8024,
+   360
+  ],
+  "is up to": [
+   "baseball bat",
+   0.8063,
+   78
+  ],
+  "it s mouth": [
+   "dog",
+   0.6316,
+   216
+  ],
+  "its head out": [
+   "dog",
+   0.5777,
+   95
+  ],
+  "its mouth": [
+   "dog",
+   0.5794,
+   441
+  ],
+  "its trunk": [
+   "elephant",
+   0.9162,
+   168
+  ],
+  "jacket": [
+   "person",
+   0.8918,
+   1505
+  ],
+  "jackets": [
+   "person",
+   0.8137,
+   124
+  ],
+  "jeans": [
+   "person",
+   0.8866,
+   300
+  ],
+  "jersey": [
+   "person",
+   0.8633,
+   169
+  ],
+  "jet": [
+   "airplane",
+   0.9439,
+   1348
+  ],
+  "jetliner": [
+   "airplane",
+   0.9671,
+   304
+  ],
+  "jets": [
+   "airplane",
+   0.9273,
+   194
+  ],
+  "jockey": [
+   "person",
+   0.8902,
+   111
+  ],
+  "juice": [
+   "cup",
+   0.6376,
+   246
+  ],
+  "jumbo": [
+   "airplane",
+   0.9276,
+   209
+  ],
+  "jump": [
+   "person",
+   0.9417,
+   808
+  ],
+  "jumping": [
+   "person",
+   0.8852,
+   1913
+  ],
+  "jumping a": [
+   "person",
+   0.9746,
+   393
+  ],
+  "jumping over": [
+   "person",
+   0.9418,
+   247
+  ],
+  "jumping to catch": [
+   "frisbee",
+   0.8123,
+   75
+  ],
+  "jumps": [
+   "person",
+   0.8289,
+   569
+  ],
+  "ketchup": [
+   "hot dog",
+   0.6794,
+   214
+  ],
+  "kettle": [
+   "oven",
+   0.6343,
+   75
+  ],
+  "keyboard": [
+   "keyboard",
+   0.8368,
+   1247
+  ],
+  "keyboard and": [
+   "keyboard",
+   0.9445,
+   455
+  ],
+  "keyboard mouse": [
+   "keyboard",
+   0.9083,
+   109
+  ],
+  "keyboard of": [
+   "laptop",
+   0.7537,
+   95
+  ],
+  "keyboard on": [
+   "keyboard",
+   0.8938,
+   190
+  ],
+  "keyboards": [
+   "keyboard",
+   0.8305,
+   65
+  ],
+  "kick": [
+   "person",
+   0.8641,
+   170
+  ],
+  "kicking": [
+   "person",
+   0.8798,
+   283
+  ],
+  "kicking a": [
+   "person",
+   0.9367,
+   158
+  ],
+  "kicking a soccer": [
+   "sports ball",
+   0.9194,
+   124
+  ],
+  "kid": [
+   "person",
+   0.9447,
+   1445
+  ],
+  "kids": [
+   "person",
+   0.9413,
+   1397
+  ],
+  "king": [
+   "bed",
+   0.6404,
+   68
+  ],
+  "kit": [
+   "kite",
+   0.5638,
+   65
+  ],
+  "kitchen and": [
+   "oven",
+   0.5912,
+   210
+  ],
+  "kitchen area": [
+   "oven",
+   0.6201,
+   377
+  ],
+  "kitchen cooking": [
+   "person",
+   0.7636,
+   70
+  ],
+  "kitchen filled": [
+   "oven",
+   0.6487,
+   186
+  ],
+  "kitchen has": [
+   "oven",
+   0.766,
+   415
+  ],
+  "kitchen in": [
+   "sink",
+   0.5708,
+   181
+  ],
+  "kitchen is": [
+   "oven",
+   0.6873,
+   327
+  ],
+  "kitchen next": [
+   "oven",
+   0.5265,
+   151
+  ],
+  "kitchen preparing": [
+   "person",
+   0.9497,
+   199
+  ],
+  "kitchen scene": [
+   "oven",
+   0.5866,
+   106
+  ],
+  "kitchen table": [
+   "dining table",
+   0.8354,
+   216
+  ],
+  "kitchen that": [
+   "oven",
+   0.7266,
+   299
+  ],
+  "kitchen with": [
+   "oven",
+   0.6959,
+   2008
+  ],
+  "kitchen with lots": [
+   "sink",
+   0.6539,
+   68
+  ],
+  "kitchen with stainless": [
+   "oven",
+   0.7627,
+   81
+  ],
+  "kitchen with white": [
+   "oven",
+   0.738,
+   179
+  ],
+  "kitchen with wood": [
+   "oven",
+   0.7545,
+   95
+  ],
+  "kite": [
+   "kite",
+   0.9451,
+   1724
+  ],
+  "kite at": [
+   "person",
+   0.9301,
+   143
+  ],
+  "kite while": [
+   "person",
+   0.902,
+   102
+  ],
+  "kites": [
+   "kite",
+   0.9847,
+   984
+  ],
+  "kites at": [
+   "person",
+   0.8551,
+   69
+  ],
+  "kites on a": [
+   "person",
+   0.9237,
+   131
+  ],
+  "kites on the": [
+   "person",
+   0.8667,
+   75
+  ],
+  "kitten": [
+   "cat",
+   0.9459,
+   338
+  ],
+  "kitty": [
+   "cat",
+   0.7432,
+   164
+  ],
+  "knee": [
+   "person",
+   0.7692,
+   119
+  ],
+  "kneeling": [
+   "person",
+   0.8856,
+   431
+  ],
+  "kneels": [
+   "person",
+   0.8458,
+   79
+  ],
+  "knees": [
+   "person",
+   0.7637,
+   107
+  ],
+  "knife": [
+   "knife",
+   0.9445,
+   891
+  ],
+  "knives": [
+   "knife",
+   0.8746,
+   88
+  ],
+  "ladies": [
+   "person",
+   0.949,
+   367
+  ],
+  "lady": [
+   "person",
+   0.9863,
+   2487
+  ],
+  "lamb": [
+   "sheep",
+   0.8693,
+   154
+  ],
+  "lambs": [
+   "sheep",
+   0.9291,
+   141
+  ],
+  "landed": [
+   "airplane",
+   0.6569,
+   74
+  ],
+  "landing": [
+   "airplane",
+   0.8114,
+   450
+  ],
+  "landing gear": [
+   "airplane",
+   0.8919,
+   102
+  ],
+  "landing strip": [
+   "airplane",
+   0.8649,
+   74
+  ],
+  "lap": [
+   "laptop",
+   0.656,
+   799
+  ],
+  "lap top": [
+   "laptop",
+   0.9575,
+   381
+  ],
+  "laptop": [
+   "laptop",
+   0.9588,
+   2767
+  ],
+  "laptops": [
+   "laptop",
+   0.9685,
+   481
+  ],
+  "large air": [
+   "airplane",
+   0.914,
+   152
+  ],
+  "large bathroom": [
+   "sink",
+   0.8068,
+   138
+  ],
+  "large bear": [
+   "bear",
+   0.7209,
+   90
+  ],
+  "large bed": [
+   "bed",
+   0.9492,
+   217
+  ],
+  "large body": [
+   "boat",
+   0.5416,
+   389
+  ],
+  "large bowl": [
+   "bowl",
+   0.7237,
+   67
+  ],
+  "large brick": [
+   "clock",
+   0.523,
+   117
+  ],
+  "large building with": [
+   "clock",
+   0.7331,
+   174
+  ],
+  "large bunch": [
+   "banana",
+   0.7207,
+   65
+  ],
+  "large bus": [
+   "bus",
+   0.9306,
+   159
+  ],
+  "large commercial": [
+   "airplane",
+   0.8307,
+   156
+  ],
+  "large dog": [
+   "dog",
+   0.9214,
+   180
+  ],
+  "large kitchen": [
+   "oven",
+   0.7304,
+   212
+  ],
+  "large kitchen with": [
+   "oven",
+   0.7737,
+   94
+  ],
+  "large living": [
+   "couch",
+   0.8201,
+   96
+  ],
+  "large long": [
+   "train",
+   0.6923,
+   190
+  ],
+  "large mirror": [
+   "sink",
+   0.7526,
+   213
+  ],
+  "large passenger": [
+   "airplane",
+   0.8436,
+   241
+  ],
+  "large plate": [
+   "dining table",
+   0.5614,
+   76
+  ],
+  "large room": [
+   "chair",
+   0.5464,
+   200
+  ],
+  "large screen": [
+   "tv",
+   0.8339,
+   79
+  ],
+  "large stone": [
+   "clock",
+   0.5261,
+   87
+  ],
+  "large table": [
+   "dining table",
+   0.6042,
+   73
+  ],
+  "large tall": [
+   "clock",
+   0.682,
+   74
+  ],
+  "large truck": [
+   "truck",
+   0.943,
+   231
+  ],
+  "laughing": [
+   "person",
+   0.9299,
+   205
+  ],
+  "layer": [
+   "cake",
+   0.6813,
+   144
+  ],
+  "layered": [
+   "cake",
+   0.728,
+   82
+  ],
+  "laying inside": [
+   "cat",
+   0.6309,
+   72
+  ],
+  "lead": [
+   "person",
+   0.5484,
+   85
+  ],
+  "leading a": [
+   "person",
+   0.867,
+   108
+  ],
+  "league": [
+   "person",
+   0.9296,
+   204
+  ],
+  "leaping": [
+   "person",
+   0.7554,
+   148
+  ],
+  "leaps": [
+   "person",
+   0.725,
+   84
+  ],
+  "learning": [
+   "person",
+   0.8536,
+   128
+  ],
+  "leash": [
+   "dog",
+   0.7833,
+   281
+  ],
+  "leaves from": [
+   "giraffe",
+   0.8074,
+   105
+  ],
+  "leaves off": [
+   "giraffe",
+   0.7897,
+   67
+  ],
+  "led": [
+   "person",
+   0.7127,
+   88
+  ],
+  "leg": [
+   "person",
+   0.5817,
+   264
+  ],
+  "lemons": [
+   "orange",
+   0.7256,
+   103
+  ],
+  "lettuce": [
+   "sandwich",
+   0.5478,
+   320
+  ],
+  "lettuce and": [
+   "sandwich",
+   0.6365,
+   137
+  ],
+  "library": [
+   "book",
+   0.7045,
+   126
+  ],
+  "lid": [
+   "toilet",
+   0.7631,
+   329
+  ],
+  "lift": [
+   "person",
+   0.6989,
+   229
+  ],
+  "lifts": [
+   "person",
+   0.5824,
+   71
+  ],
+  "light and": [
+   "traffic light",
+   0.7145,
+   300
+  ],
+  "light at": [
+   "traffic light",
+   0.8694,
+   140
+  ],
+  "light hanging": [
+   "traffic light",
+   0.7636,
+   73
+  ],
+  "light in": [
+   "traffic light",
+   0.6611,
+   213
+  ],
+  "light is": [
+   "traffic light",
+   0.7307,
+   218
+  ],
+  "light next": [
+   "traffic light",
+   0.7424,
+   71
+  ],
+  "light on": [
+   "traffic light",
+   0.5864,
+   390
+  ],
+  "light on a": [
+   "traffic light",
+   0.8082,
+   171
+  ],
+  "light on the": [
+   "traffic light",
+   0.6408,
+   74
+  ],
+  "light sitting": [
+   "traffic light",
+   0.8801,
+   118
+  ],
+  "light that": [
+   "traffic light",
+   0.7079,
+   130
+  ],
+  "light with": [
+   "traffic light",
+   0.8395,
+   256
+  ],
+  "lights and": [
+   "traffic light",
+   0.5808,
+   276
+  ],
+  "lights are": [
+   "traffic light",
+   0.7199,
+   106
+  ],
+  "lights at": [
+   "traffic light",
+   0.6268,
+   74
+  ],
+  "lights on a": [
+   "traffic light",
+   0.7172,
+   83
+  ],
+  "limb": [
+   "bird",
+   0.5835,
+   103
+  ],
+  "liquor": [
+   "bottle",
+   0.7016,
+   66
+  ],
+  "listening": [
+   "person",
+   0.78,
+   105
+  ],
+  "lit candles": [
+   "cake",
+   0.7018,
+   92
+  ],
+  "little baby": [
+   "person",
+   0.6716,
+   77
+  ],
+  "little dog": [
+   "dog",
+   0.9249,
+   147
+  ],
+  "living": [
+   "couch",
+   0.7079,
+   3135
+  ],
+  "living room and": [
+   "chair",
+   0.7961,
+   115
+  ],
+  "living room area": [
+   "couch",
+   0.8248,
+   146
+  ],
+  "living room filled": [
+   "couch",
+   0.8678,
+   382
+  ],
+  "living room has": [
+   "couch",
+   0.871,
+   295
+  ],
+  "living room is": [
+   "couch",
+   0.8197,
+   188
+  ],
+  "living room with": [
+   "couch",
+   0.832,
+   1469
+  ],
+  "loading platform": [
+   "train",
+   0.8172,
+   66
+  ],
+  "locomotive": [
+   "train",
+   0.9496,
+   280
+  ],
+  "lodge": [
+   "person",
+   0.7314,
+   86
+  ],
+  "london": [
+   "clock",
+   0.536,
+   219
+  ],
+  "long table": [
+   "dining table",
+   0.6764,
+   182
+  ],
+  "long train": [
+   "train",
+   0.9619,
+   317
+  ],
+  "look on": [
+   "person",
+   0.8089,
+   418
+  ],
+  "looking at an": [
+   "person",
+   0.5578,
+   151
+  ],
+  "looking at some": [
+   "person",
+   0.6336,
+   69
+  ],
+  "looking at their": [
+   "person",
+   0.8985,
+   120
+  ],
+  "looking kitchen": [
+   "oven",
+   0.6661,
+   76
+  ],
+  "looking on": [
+   "person",
+   0.5205,
+   203
+  ],
+  "looks at a": [
+   "person",
+   0.6762,
+   159
+  ],
+  "looks down": [
+   "person",
+   0.5932,
+   89
+  ],
+  "looks on": [
+   "person",
+   0.7228,
+   359
+  ],
+  "lot with": [
+   "car",
+   0.6077,
+   216
+  ],
+  "lots of furniture": [
+   "chair",
+   0.7336,
+   67
+  ],
+  "lots of traffic": [
+   "car",
+   0.8279,
+   97
+  ],
+  "lounge": [
+   "chair",
+   0.648,
+   159
+  ],
+  "low over": [
+   "airplane",
+   0.5693,
+   78
+  ],
+  "luggage": [
+   "suitcase",
+   0.8965,
+   1586
+  ],
+  "made bed": [
+   "bed",
+   0.9449,
+   219
+  ],
+  "made up": [
+   "bed",
+   0.71,
+   127
+  ],
+  "magazine": [
+   "book",
+   0.5834,
+   117
+  ],
+  "magnets": [
+   "refrigerator",
+   0.8796,
+   100
+  ],
+  "makes a": [
+   "person",
+   0.6829,
+   183
+  ],
+  "making": [
+   "person",
+   0.6774,
+   1290
+  ],
+  "making a": [
+   "person",
+   0.7584,
+   638
+  ],
+  "male": [
+   "person",
+   0.9457,
+   1994
+  ],
+  "male skateboarder": [
+   "skateboard",
+   0.9401,
+   167
+  ],
+  "male surfer": [
+   "surfboard",
+   0.9275,
+   138
+  ],
+  "males": [
+   "person",
+   0.9382,
+   197
+  ],
+  "mall": [
+   "person",
+   0.5786,
+   117
+  ],
+  "man": [
+   "person",
+   0.9785,
+   26675
+  ],
+  "mans": [
+   "person",
+   0.8246,
+   194
+  ],
+  "many cars": [
+   "car",
+   0.8275,
+   155
+  ],
+  "marble": [
+   "sink",
+   0.5657,
+   246
+  ],
+  "marble counter": [
+   "sink",
+   0.608,
+   68
+  ],
+  "marina": [
+   "boat",
+   0.9061,
+   172
+  ],
+  "market with": [
+   "person",
+   0.5609,
+   167
+  ],
+  "married": [
+   "person",
+   0.8751,
+   115
+  ],
+  "mask": [
+   "person",
+   0.6598,
+   100
+  ],
+  "match": [
+   "person",
+   0.9424,
+   742
+  ],
+  "mattress": [
+   "bed",
+   0.8032,
+   119
+  ],
+  "meal": [
+   "dining table",
+   0.584,
+   1469
+  ],
+  "meal at": [
+   "dining table",
+   0.7727,
+   88
+  ],
+  "meal in": [
+   "bowl",
+   0.5972,
+   112
+  ],
+  "meals": [
+   "bowl",
+   0.6024,
+   76
+  ],
+  "meeting": [
+   "person",
+   0.7092,
+   147
+  ],
+  "members": [
+   "person",
+   0.7796,
+   85
+  ],
+  "men": [
+   "person",
+   0.9683,
+   5483
+  ],
+  "messy bed": [
+   "bed",
+   0.8507,
+   67
+  ],
+  "metal pan": [
+   "pizza",
+   0.5372,
+   86
+  ],
+  "meter": [
+   "parking meter",
+   0.914,
+   432
+  ],
+  "meters": [
+   "parking meter",
+   0.9037,
+   156
+  ],
+  "microphone": [
+   "person",
+   0.8009,
+   116
+  ],
+  "microwave": [
+   "microwave",
+   0.9383,
+   704
+  ],
+  "mid": [
+   "person",
+   0.7643,
+   728
+  ],
+  "mid air": [
+   "person",
+   0.8332,
+   492
+  ],
+  "midair": [
+   "person",
+   0.8149,
+   113
+  ],
+  "middle aged": [
+   "person",
+   0.9038,
+   104
+  ],
+  "mirror above": [
+   "sink",
+   0.7133,
+   93
+  ],
+  "mirror and": [
+   "sink",
+   0.7342,
+   492
+  ],
+  "mirror in": [
+   "sink",
+   0.6713,
+   249
+  ],
+  "mirrors": [
+   "sink",
+   0.6055,
+   189
+  ],
+  "mitt": [
+   "baseball glove",
+   0.9001,
+   264
+  ],
+  "mobile": [
+   "cell phone",
+   0.7206,
+   241
+  ],
+  "modern bathroom": [
+   "sink",
+   0.7815,
+   122
+  ],
+  "modern kitchen": [
+   "oven",
+   0.7248,
+   122
+  ],
+  "monitor": [
+   "tv",
+   0.9017,
+   938
+  ],
+  "monitors": [
+   "tv",
+   0.9144,
+   287
+  ],
+  "moored": [
+   "boat",
+   0.8886,
+   99
+  ],
+  "moped": [
+   "motorcycle",
+   0.9207,
+   152
+  ],
+  "mopeds": [
+   "motorcycle",
+   0.863,
+   73
+  ],
+  "mote": [
+   "remote",
+   0.8611,
+   72
+  ],
+  "motion": [
+   "person",
+   0.6654,
+   317
+  ],
+  "motor": [
+   "motorcycle",
+   0.844,
+   1002
+  ],
+  "motor bike": [
+   "motorcycle",
+   0.9567,
+   350
+  ],
+  "motor bikes": [
+   "motorcycle",
+   0.9387,
+   163
+  ],
+  "motorbike": [
+   "motorcycle",
+   0.9311,
+   205
+  ],
+  "motorbikes": [
+   "motorcycle",
+   0.875,
+   80
+  ],
+  "motorcycle": [
+   "motorcycle",
+   0.9839,
+   2219
+  ],
+  "motorcycle down the": [
+   "person",
+   0.8851,
+   87
+  ],
+  "motorcycles": [
+   "motorcycle",
+   0.9821,
+   964
+  ],
+  "motorcycles down": [
+   "person",
+   0.8485,
+   66
+  ],
+  "motorcyclist": [
+   "motorcycle",
+   0.9462,
+   186
+  ],
+  "motorcyclists": [
+   "motorcycle",
+   0.9306,
+   144
+  ],
+  "mound": [
+   "baseball glove",
+   0.7542,
+   307
+  ],
+  "mountain on": [
+   "person",
+   0.7516,
+   93
+  ],
+  "mountain with": [
+   "person",
+   0.715,
+   150
+  ],
+  "mouse": [
+   "mouse",
+   0.875,
+   763
+  ],
+  "mouse and": [
+   "mouse",
+   0.9485,
+   293
+  ],
+  "moving down the": [
+   "train",
+   0.5376,
+   93
+  ],
+  "mug": [
+   "cup",
+   0.9129,
+   289
+  ],
+  "mushroom": [
+   "pizza",
+   0.6344,
+   92
+  ],
+  "mustard": [
+   "hot dog",
+   0.7896,
+   206
+  ],
+  "mustard and": [
+   "hot dog",
+   0.8386,
+   87
+  ],
+  "naked": [
+   "person",
+   0.5638,
+   83
+  ],
+  "near a fire": [
+   "fire hydrant",
+   0.7796,
+   96
+  ],
+  "near a platform": [
+   "train",
+   0.8468,
+   72
+  ],
+  "near a table": [
+   "person",
+   0.6247,
+   143
+  ],
+  "neatly made": [
+   "bed",
+   0.9012,
+   143
+  ],
+  "necks": [
+   "giraffe",
+   0.6109,
+   94
+  ],
+  "necktie": [
+   "tie",
+   0.8889,
+   90
+  ],
+  "neighborhood": [
+   "car",
+   0.5327,
+   210
+  ],
+  "net": [
+   "person",
+   0.6933,
+   353
+  ],
+  "night stand": [
+   "bed",
+   0.7331,
+   80
+  ],
+  "nightstand": [
+   "bed",
+   0.8277,
+   94
+  ],
+  "nintendo": [
+   "remote",
+   0.9776,
+   814
+  ],
+  "noodles": [
+   "broccoli",
+   0.5802,
+   220
+  ],
+  "notebook": [
+   "book",
+   0.6393,
+   109
+  ],
+  "numerals": [
+   "clock",
+   0.8667,
+   75
+  ],
+  "observing": [
+   "person",
+   0.5234,
+   163
+  ],
+  "obstacle": [
+   "person",
+   0.9098,
+   135
+  ],
+  "ocean": [
+   "person",
+   0.5971,
+   3320
+  ],
+  "ocean on": [
+   "person",
+   0.7726,
+   188
+  ],
+  "ocean on a": [
+   "surfboard",
+   0.7033,
+   124
+  ],
+  "ocean wave": [
+   "surfboard",
+   0.9128,
+   162
+  ],
+  "ocean with": [
+   "person",
+   0.6419,
+   284
+  ],
+  "ocean with a": [
+   "surfboard",
+   0.5572,
+   111
+  ],
+  "of a bathroom": [
+   "sink",
+   0.6365,
+   735
+  ],
+  "of a busy": [
+   "car",
+   0.756,
+   169
+  ],
+  "of a cement": [
+   "skateboard",
+   0.5258,
+   108
+  ],
+  "of a desk": [
+   "mouse",
+   0.5588,
+   375
+  ],
+  "of a group": [
+   "person",
+   0.5621,
+   317
+  ],
+  "of a kitchen": [
+   "oven",
+   0.6269,
+   612
+  ],
+  "of a little": [
+   "person",
+   0.7248,
+   76
+  ],
+  "of a living": [
+   "couch",
+   0.8248,
+   312
+  ],
+  "of a pan": [
+   "pizza",
+   0.716,
+   75
+  ],
+  "of a parking": [
+   "car",
+   0.5979,
+   183
+  ],
+  "of a stop": [
+   "stop sign",
+   0.8855,
+   238
+  ],
+  "of an airport": [
+   "airplane",
+   0.8669,
+   399
+  ],
+  "of an ocean": [
+   "surfboard",
+   0.565,
+   68
+  ],
+  "of bags": [
+   "suitcase",
+   0.6897,
+   75
+  ],
+  "of bathroom": [
+   "sink",
+   0.6176,
+   67
+  ],
+  "of bears": [
+   "bear",
+   0.6606,
+   77
+  ],
+  "of beer": [
+   "dining table",
+   0.5911,
+   250
+  ],
+  "of bikes": [
+   "bicycle",
+   0.7667,
+   131
+  ],
+  "of cars": [
+   "car",
+   0.9305,
+   465
+  ],
+  "of cheese": [
+   "pizza",
+   0.6058,
+   200
+  ],
+  "of chocolate": [
+   "cake",
+   0.695,
+   174
+  ],
+  "of coffee": [
+   "cup",
+   0.946,
+   446
+  ],
+  "of computer": [
+   "keyboard",
+   0.6447,
+   74
+  ],
+  "of dogs": [
+   "dog",
+   0.9242,
+   173
+  ],
+  "of flowers": [
+   "vase",
+   0.7372,
+   666
+  ],
+  "of flowers on": [
+   "vase",
+   0.8225,
+   97
+  ],
+  "of food and": [
+   "dining table",
+   0.6942,
+   476
+  ],
+  "of food is": [
+   "dining table",
+   0.5486,
+   160
+  ],
+  "of food next": [
+   "dining table",
+   0.5726,
+   65
+  ],
+  "of food on": [
+   "dining table",
+   0.6011,
+   727
+  ],
+  "of foods": [
+   "bowl",
+   0.6299,
+   119
+  ],
+  "of fruit": [
+   "orange",
+   0.5358,
+   734
+  ],
+  "of fruit on": [
+   "apple",
+   0.5304,
+   99
+  ],
+  "of fruits": [
+   "orange",
+   0.6149,
+   321
+  ],
+  "of fruits and": [
+   "apple",
+   0.549,
+   175
+  ],
+  "of furniture": [
+   "couch",
+   0.6815,
+   201
+  ],
+  "of himself": [
+   "person",
+   0.9104,
+   136
+  ],
+  "of kids": [
+   "person",
+   0.9819,
+   552
+  ],
+  "of london": [
+   "clock",
+   0.7575,
+   67
+  ],
+  "of luggage": [
+   "suitcase",
+   0.9409,
+   825
+  ],
+  "of parking": [
+   "parking meter",
+   0.7732,
+   84
+  ],
+  "of passengers": [
+   "person",
+   0.7948,
+   70
+  ],
+  "of pie": [
+   "cake",
+   0.5876,
+   69
+  ],
+  "of salad": [
+   "bowl",
+   0.6448,
+   121
+  ],
+  "of skis": [
+   "skis",
+   0.8674,
+   238
+  ],
+  "of stuffed": [
+   "teddy bear",
+   0.8989,
+   260
+  ],
+  "of surfers": [
+   "surfboard",
+   0.9194,
+   124
+  ],
+  "of tables": [
+   "dining table",
+   0.6,
+   75
+  ],
+  "of tea": [
+   "cup",
+   0.742,
+   85
+  ],
+  "of tennis": [
+   "tennis racket",
+   0.962,
+   534
+  ],
+  "of the bed": [
+   "bed",
+   0.8687,
+   84
+  ],
+  "of the ocean": [
+   "surfboard",
+   0.5285,
+   290
+  ],
+  "of traffic": [
+   "car",
+   0.7237,
+   343
+  ],
+  "of vegetables": [
+   "broccoli",
+   0.5505,
+   642
+  ],
+  "of young": [
+   "person",
+   0.9644,
+   1018
+  ],
+  "off a": [
+   "person",
+   0.5458,
+   671
+  ],
+  "off from": [
+   "airplane",
+   0.796,
+   215
+  ],
+  "off from an": [
+   "airplane",
+   0.875,
+   80
+  ],
+  "off his": [
+   "person",
+   0.9148,
+   143
+  ],
+  "office chair": [
+   "chair",
+   0.8517,
+   75
+  ],
+  "office desk": [
+   "mouse",
+   0.6648,
+   142
+  ],
+  "office with": [
+   "keyboard",
+   0.6555,
+   165
+  ],
+  "office with a": [
+   "tv",
+   0.6131,
+   85
+  ],
+  "officer": [
+   "person",
+   0.9099,
+   208
+  ],
+  "officers": [
+   "person",
+   0.9327,
+   181
+  ],
+  "old black and": [
+   "person",
+   0.6067,
+   142
+  ],
+  "old building with": [
+   "clock",
+   0.6446,
+   75
+  ],
+  "old photo": [
+   "person",
+   0.6637,
+   244
+  ],
+  "old photograph": [
+   "person",
+   0.7148,
+   81
+  ],
+  "old picture": [
+   "person",
+   0.7298,
+   134
+  ],
+  "older": [
+   "person",
+   0.5478,
+   1408
+  ],
+  "olives": [
+   "pizza",
+   0.8053,
+   178
+  ],
+  "on a bathroom": [
+   "sink",
+   0.5733,
+   82
+  ],
+  "on a bike": [
+   "person",
+   0.8018,
+   359
+  ],
+  "on a branch": [
+   "bird",
+   0.8332,
+   251
+  ],
+  "on a building": [
+   "clock",
+   0.5269,
+   239
+  ],
+  "on a bus": [
+   "person",
+   0.7571,
+   167
+  ],
+  "on a cellphone": [
+   "person",
+   0.9319,
+   179
+  ],
+  "on a city": [
+   "car",
+   0.5209,
+   1830
+  ],
+  "on a clay": [
+   "person",
+   0.9029,
+   103
+  ],
+  "on a desk": [
+   "keyboard",
+   0.5312,
+   1307
+  ],
+  "on a field": [
+   "person",
+   0.5291,
+   1964
+  ],
+  "on a half": [
+   "person",
+   0.8331,
+   73
+  ],
+  "on a lake": [
+   "boat",
+   0.6129,
+   222
+  ],
+  "on a leash": [
+   "dog",
+   0.8236,
+   198
+  ],
+  "on a motor": [
+   "motorcycle",
+   0.9016,
+   175
+  ],
+  "on a mountain": [
+   "person",
+   0.6719,
+   290
+  ],
+  "on a pair": [
+   "person",
+   0.6702,
+   123
+  ],
+  "on a pan": [
+   "pizza",
+   0.781,
+   177
+  ],
+  "on a park": [
+   "bench",
+   0.9067,
+   411
+  ],
+  "on a phone": [
+   "person",
+   0.9466,
+   310
+  ],
+  "on a pier": [
+   "person",
+   0.607,
+   81
+  ],
+  "on a platform": [
+   "person",
+   0.5863,
+   135
+  ],
+  "on a river": [
+   "boat",
+   0.6959,
+   178
+  ],
+  "on a run": [
+   "airplane",
+   0.836,
+   111
+  ],
+  "on a snow": [
+   "person",
+   0.8684,
+   607
+  ],
+  "on a snowy": [
+   "person",
+   0.7671,
+   1046
+  ],
+  "on a steel": [
+   "train",
+   0.8769,
+   165
+  ],
+  "on a trail": [
+   "person",
+   0.5903,
+   115
+  ],
+  "on a wave": [
+   "surfboard",
+   0.9685,
+   546
+  ],
+  "on an airport": [
+   "airplane",
+   0.9096,
+   156
+  ],
+  "on as": [
+   "person",
+   0.5639,
+   78
+  ],
+  "on beach": [
+   "person",
+   0.6783,
+   194
+  ],
+  "on bench": [
+   "person",
+   0.7957,
+   81
+  ],
+  "on bicycles": [
+   "person",
+   0.8851,
+   87
+  ],
+  "on bikes": [
+   "person",
+   0.8936,
+   94
+  ],
+  "on city": [
+   "car",
+   0.5442,
+   66
+  ],
+  "on field": [
+   "person",
+   0.7285,
+   69
+  ],
+  "on her": [
+   "person",
+   0.9717,
+   1123
+  ],
+  "on his": [
+   "person",
+   0.882,
+   2915
+  ],
+  "on laptops": [
+   "person",
+   0.8529,
+   68
+  ],
+  "on motorcycle": [
+   "person",
+   0.8485,
+   66
+  ],
+  "on skateboards": [
+   "person",
+   0.9225,
+   129
+  ],
+  "on skies": [
+   "person",
+   0.9405,
+   168
+  ],
+  "on snow": [
+   "person",
+   0.8538,
+   397
+  ],
+  "on street next": [
+   "bus",
+   0.5258,
+   128
+  ],
+  "on surf": [
+   "person",
+   0.8571,
+   70
+  ],
+  "on surfboard": [
+   "person",
+   0.863,
+   73
+  ],
+  "on table": [
+   "dining table",
+   0.5463,
+   289
+  ],
+  "on tennis": [
+   "tennis racket",
+   0.851,
+   74
+  ],
+  "on the backs": [
+   "person",
+   0.8357,
+   114
+  ],
+  "on the bed": [
+   "bed",
+   0.8902,
+   486
+  ],
+  "on the field": [
+   "person",
+   0.7842,
+   613
+  ],
+  "on the keyboard": [
+   "laptop",
+   0.7269,
+   97
+  ],
+  "on the nintendo": [
+   "person",
+   0.8701,
+   77
+  ],
+  "on the ocean": [
+   "person",
+   0.7214,
+   224
+  ],
+  "on the phone": [
+   "person",
+   0.9562,
+   378
+  ],
+  "on the snow": [
+   "person",
+   0.8594,
+   444
+  ],
+  "on the water": [
+   "boat",
+   0.5764,
+   714
+  ],
+  "on the wii": [
+   "person",
+   0.8913,
+   92
+  ],
+  "on their": [
+   "person",
+   0.8013,
+   1160
+  ],
+  "on to a": [
+   "person",
+   0.7111,
+   216
+  ],
+  "on train": [
+   "train",
+   0.9195,
+   201
+  ],
+  "one foot": [
+   "person",
+   0.7112,
+   80
+  ],
+  "one hand": [
+   "person",
+   0.9474,
+   273
+  ],
+  "one slice": [
+   "pizza",
+   0.6716,
+   68
+  ],
+  "onlookers": [
+   "person",
+   0.9185,
+   203
+  ],
+  "onto": [
+   "person",
+   0.5693,
+   1387
+  ],
+  "onto a": [
+   "person",
+   0.6213,
+   851
+  ],
+  "open air": [
+   "person",
+   0.5319,
+   96
+  ],
+  "open water": [
+   "boat",
+   0.5714,
+   76
+  ],
+  "operating": [
+   "person",
+   0.7158,
+   112
+  ],
+  "operating a": [
+   "person",
+   0.8551,
+   69
+  ],
+  "opponent": [
+   "person",
+   0.9138,
+   116
+  ],
+  "opposing": [
+   "person",
+   0.8331,
+   73
+  ],
+  "orange juice": [
+   "cup",
+   0.7785,
+   99
+  ],
+  "orange on": [
+   "orange",
+   0.7734,
+   71
+  ],
+  "oranges": [
+   "orange",
+   0.9561,
+   621
+  ],
+  "ornate": [
+   "clock",
+   0.5542,
+   347
+  ],
+  "other animals": [
+   "zebra",
+   0.5246,
+   160
+  ],
+  "other fruit": [
+   "banana",
+   0.6378,
+   67
+  ],
+  "other fruits": [
+   "banana",
+   0.5864,
+   71
+  ],
+  "other holding": [
+   "person",
+   0.9153,
+   118
+  ],
+  "other vegetables": [
+   "broccoli",
+   0.5697,
+   139
+  ],
+  "others": [
+   "person",
+   0.6587,
+   989
+  ],
+  "others look": [
+   "person",
+   0.869,
+   93
+  ],
+  "others watch": [
+   "person",
+   0.9403,
+   204
+  ],
+  "ottoman": [
+   "couch",
+   0.6689,
+   71
+  ],
+  "out to": [
+   "person",
+   0.5269,
+   275
+  ],
+  "outdoor market": [
+   "person",
+   0.7606,
+   133
+  ],
+  "outdoor table": [
+   "dining table",
+   0.7953,
+   114
+  ],
+  "outfield": [
+   "person",
+   0.8507,
+   67
+  ],
+  "outfit": [
+   "person",
+   0.8559,
+   433
+  ],
+  "outfits": [
+   "person",
+   0.7701,
+   110
+  ],
+  "outside at": [
+   "person",
+   0.5349,
+   106
+  ],
+  "outside with a": [
+   "person",
+   0.5213,
+   103
+  ],
+  "outstretched": [
+   "person",
+   0.6178,
+   89
+  ],
+  "oven": [
+   "oven",
+   0.7496,
+   1448
+  ],
+  "oven and": [
+   "oven",
+   0.8833,
+   235
+  ],
+  "oven in": [
+   "oven",
+   0.8489,
+   134
+  ],
+  "ovens": [
+   "oven",
+   0.7254,
+   70
+  ],
+  "over a beach": [
+   "kite",
+   0.6032,
+   92
+  ],
+  "over a bridge": [
+   "train",
+   0.6245,
+   131
+  ],
+  "over a street": [
+   "traffic light",
+   0.6547,
+   119
+  ],
+  "over a table": [
+   "person",
+   0.6433,
+   77
+  ],
+  "over his": [
+   "person",
+   0.8377,
+   223
+  ],
+  "over their": [
+   "person",
+   0.748,
+   83
+  ],
+  "owner": [
+   "dog",
+   0.5963,
+   210
+  ],
+  "paddle": [
+   "person",
+   0.7603,
+   233
+  ],
+  "paddle board": [
+   "person",
+   0.8462,
+   65
+  ],
+  "paddling": [
+   "person",
+   0.8886,
+   129
+  ],
+  "pads": [
+   "skateboard",
+   0.5586,
+   81
+  ],
+  "pajamas": [
+   "person",
+   0.8158,
+   78
+  ],
+  "pan on": [
+   "pizza",
+   0.6096,
+   173
+  ],
+  "pan on a": [
+   "pizza",
+   0.6772,
+   101
+  ],
+  "pancakes": [
+   "dining table",
+   0.622,
+   97
+  ],
+  "pants": [
+   "person",
+   0.8315,
+   448
+  ],
+  "para": [
+   "person",
+   0.858,
+   178
+  ],
+  "parachute": [
+   "person",
+   0.7701,
+   110
+  ],
+  "parade": [
+   "person",
+   0.9411,
+   244
+  ],
+  "parasailing": [
+   "person",
+   0.8226,
+   81
+  ],
+  "parasol": [
+   "umbrella",
+   0.8353,
+   67
+  ],
+  "parents": [
+   "person",
+   0.5248,
+   67
+  ],
+  "park bench": [
+   "bench",
+   0.9776,
+   868
+  ],
+  "park with": [
+   "person",
+   0.5213,
+   363
+  ],
+  "park with a": [
+   "person",
+   0.6087,
+   126
+  ],
+  "parked at an": [
+   "airplane",
+   0.7286,
+   120
+  ],
+  "parked car": [
+   "car",
+   0.8447,
+   129
+  ],
+  "parked cars": [
+   "car",
+   0.9518,
+   277
+  ],
+  "parking lot": [
+   "car",
+   0.5223,
+   1338
+  ],
+  "parking lot with": [
+   "car",
+   0.6636,
+   169
+  ],
+  "parking space": [
+   "car",
+   0.5516,
+   82
+  ],
+  "parrot": [
+   "bird",
+   0.8717,
+   94
+  ],
+  "party": [
+   "person",
+   0.7061,
+   465
+  ],
+  "passenger bus": [
+   "bus",
+   0.93,
+   261
+  ],
+  "passenger train": [
+   "train",
+   0.9661,
+   630
+  ],
+  "passengers": [
+   "person",
+   0.6603,
+   833
+  ],
+  "passengers on": [
+   "person",
+   0.7976,
+   71
+  ],
+  "passing through": [
+   "train",
+   0.578,
+   141
+  ],
+  "passing through a": [
+   "train",
+   0.6186,
+   83
+  ],
+  "pasta": [
+   "broccoli",
+   0.5825,
+   265
+  ],
+  "pasta and": [
+   "broccoli",
+   0.6712,
+   117
+  ],
+  "pastries": [
+   "donut",
+   0.5865,
+   377
+  ],
+  "patio": [
+   "chair",
+   0.572,
+   322
+  ],
+  "paw": [
+   "cat",
+   0.5718,
+   154
+  ],
+  "pears": [
+   "apple",
+   0.6165,
+   71
+  ],
+  "pedestrians": [
+   "person",
+   0.7971,
+   426
+  ],
+  "peel": [
+   "banana",
+   0.5637,
+   79
+  ],
+  "people": [
+   "person",
+   0.9559,
+   18404
+  ],
+  "people are flying": [
+   "kite",
+   0.9459,
+   185
+  ],
+  "people flying": [
+   "kite",
+   0.9616,
+   420
+  ],
+  "pepperoni": [
+   "pizza",
+   0.9524,
+   275
+  ],
+  "perch": [
+   "bird",
+   0.6898,
+   72
+  ],
+  "perched": [
+   "bird",
+   0.7778,
+   776
+  ],
+  "perched on": [
+   "bird",
+   0.8299,
+   651
+  ],
+  "perches": [
+   "bird",
+   0.607,
+   83
+  ],
+  "perform": [
+   "person",
+   0.8158,
+   78
+  ],
+  "performing": [
+   "person",
+   0.949,
+   881
+  ],
+  "performs": [
+   "person",
+   0.9683,
+   315
+  ],
+  "person": [
+   "person",
+   0.9576,
+   15855
+  ],
+  "person flying a": [
+   "kite",
+   0.9233,
+   157
+  ],
+  "persons": [
+   "person",
+   0.8116,
+   366
+  ],
+  "pets": [
+   "person",
+   0.6758,
+   78
+  ],
+  "petting": [
+   "person",
+   0.9217,
+   267
+  ],
+  "phone": [
+   "cell phone",
+   0.8951,
+   2848
+  ],
+  "phone at": [
+   "person",
+   0.8485,
+   66
+  ],
+  "phone in": [
+   "cell phone",
+   0.9464,
+   478
+  ],
+  "phone in his": [
+   "person",
+   0.8684,
+   76
+  ],
+  "phone in the": [
+   "person",
+   0.8462,
+   65
+  ],
+  "phone to": [
+   "person",
+   0.9382,
+   197
+  ],
+  "phone up": [
+   "person",
+   0.902,
+   102
+  ],
+  "phone while": [
+   "person",
+   0.9754,
+   406
+  ],
+  "phone with": [
+   "cell phone",
+   0.9419,
+   226
+  ],
+  "phones": [
+   "cell phone",
+   0.8989,
+   439
+  ],
+  "photo in": [
+   "person",
+   0.8137,
+   124
+  ],
+  "photo with": [
+   "person",
+   0.561,
+   172
+  ],
+  "pick up": [
+   "truck",
+   0.5676,
+   328
+  ],
+  "picking": [
+   "person",
+   0.5743,
+   203
+  ],
+  "pickle": [
+   "sandwich",
+   0.633,
+   119
+  ],
+  "pickles": [
+   "sandwich",
+   0.5687,
+   106
+  ],
+  "pickup": [
+   "truck",
+   0.9013,
+   283
+  ],
+  "picnic": [
+   "dining table",
+   0.5592,
+   358
+  ],
+  "picnic table": [
+   "dining table",
+   0.6952,
+   226
+  ],
+  "picture in": [
+   "person",
+   0.8255,
+   270
+  ],
+  "picture while": [
+   "person",
+   0.8959,
+   138
+  ],
+  "picture with": [
+   "person",
+   0.6563,
+   315
+  ],
+  "pie": [
+   "pizza",
+   0.5579,
+   355
+  ],
+  "piece of chocolate": [
+   "cake",
+   0.8512,
+   81
+  ],
+  "pier": [
+   "boat",
+   0.6004,
+   364
+  ],
+  "pigeons": [
+   "bird",
+   0.8604,
+   79
+  ],
+  "pillow": [
+   "bed",
+   0.6231,
+   440
+  ],
+  "pillows": [
+   "bed",
+   0.7577,
+   561
+  ],
+  "pillows and": [
+   "bed",
+   0.8097,
+   161
+  ],
+  "pink flowers": [
+   "vase",
+   0.7392,
+   157
+  ],
+  "pipe": [
+   "skateboard",
+   0.5566,
+   313
+  ],
+  "pitch": [
+   "person",
+   0.9813,
+   887
+  ],
+  "pitched": [
+   "person",
+   0.8782,
+   100
+  ],
+  "pitcher": [
+   "baseball glove",
+   0.7813,
+   607
+  ],
+  "pitcher in": [
+   "person",
+   0.8485,
+   66
+  ],
+  "pitcher is": [
+   "baseball glove",
+   0.8301,
+   95
+  ],
+  "pitchers": [
+   "baseball glove",
+   0.7303,
+   75
+  ],
+  "pitching": [
+   "person",
+   0.9585,
+   241
+  ],
+  "pizza": [
+   "pizza",
+   0.9503,
+   3014
+  ],
+  "pizzas": [
+   "pizza",
+   0.9598,
+   453
+  ],
+  "placing": [
+   "person",
+   0.8165,
+   114
+  ],
+  "plane": [
+   "airplane",
+   0.9516,
+   2369
+  ],
+  "planes": [
+   "airplane",
+   0.9551,
+   474
+  ],
+  "plant and": [
+   "potted plant",
+   0.663,
+   79
+  ],
+  "plate and a": [
+   "dining table",
+   0.542,
+   131
+  ],
+  "plate has": [
+   "dining table",
+   0.5419,
+   228
+  ],
+  "plate holds": [
+   "dining table",
+   0.5308,
+   90
+  ],
+  "plate near": [
+   "dining table",
+   0.594,
+   104
+  ],
+  "plate next": [
+   "dining table",
+   0.6392,
+   308
+  ],
+  "plate of": [
+   "dining table",
+   0.5921,
+   2588
+  ],
+  "plate on": [
+   "dining table",
+   0.6088,
+   642
+  ],
+  "plate that": [
+   "dining table",
+   0.5561,
+   363
+  ],
+  "plate topped": [
+   "dining table",
+   0.5457,
+   932
+  ],
+  "plate with": [
+   "dining table",
+   0.541,
+   2571
+  ],
+  "plate with food": [
+   "dining table",
+   0.6367,
+   104
+  ],
+  "plates": [
+   "dining table",
+   0.7271,
+   1527
+  ],
+  "plates of": [
+   "dining table",
+   0.7869,
+   730
+  ],
+  "platform": [
+   "train",
+   0.7125,
+   928
+  ],
+  "platter": [
+   "dining table",
+   0.5419,
+   342
+  ],
+  "platter of": [
+   "dining table",
+   0.5833,
+   72
+  ],
+  "play": [
+   "person",
+   0.7856,
+   1595
+  ],
+  "play a": [
+   "person",
+   0.9739,
+   383
+  ],
+  "played": [
+   "person",
+   0.8971,
+   182
+  ],
+  "player": [
+   "person",
+   0.9695,
+   4834
+  ],
+  "players": [
+   "person",
+   0.986,
+   1490
+  ],
+  "playing": [
+   "person",
+   0.8235,
+   8075
+  ],
+  "playing a": [
+   "person",
+   0.9866,
+   2545
+  ],
+  "playing soccer": [
+   "person",
+   0.9738,
+   381
+  ],
+  "playing the": [
+   "person",
+   0.9331,
+   280
+  ],
+  "playing video": [
+   "person",
+   0.9756,
+   410
+  ],
+  "playing wii": [
+   "person",
+   0.9747,
+   395
+  ],
+  "plays": [
+   "person",
+   0.7492,
+   745
+  ],
+  "plays a": [
+   "person",
+   0.9182,
+   149
+  ],
+  "plays tennis": [
+   "tennis racket",
+   0.8649,
+   74
+  ],
+  "plaza": [
+   "person",
+   0.5723,
+   151
+  ],
+  "pointing at": [
+   "person",
+   0.7384,
+   105
+  ],
+  "poised": [
+   "person",
+   0.7964,
+   92
+  ],
+  "polar": [
+   "bear",
+   0.9019,
+   215
+  ],
+  "poles": [
+   "skis",
+   0.5874,
+   716
+  ],
+  "police": [
+   "person",
+   0.7562,
+   471
+  ],
+  "policeman": [
+   "person",
+   0.8007,
+   94
+  ],
+  "pony": [
+   "horse",
+   0.812,
+   135
+  ],
+  "pose": [
+   "person",
+   0.9319,
+   660
+  ],
+  "poses": [
+   "person",
+   0.8813,
+   728
+  ],
+  "posing": [
+   "person",
+   0.9394,
+   2218
+  ],
+  "pots": [
+   "bowl",
+   0.5276,
+   341
+  ],
+  "pots and": [
+   "bowl",
+   0.6378,
+   151
+  ],
+  "potted": [
+   "potted plant",
+   0.8834,
+   273
+  ],
+  "pottery": [
+   "vase",
+   0.8074,
+   68
+  ],
+  "powdered": [
+   "donut",
+   0.559,
+   87
+  ],
+  "practice": [
+   "person",
+   0.8832,
+   123
+  ],
+  "practicing": [
+   "person",
+   0.9618,
+   319
+  ],
+  "prepare": [
+   "person",
+   0.792,
+   216
+  ],
+  "prepares": [
+   "person",
+   0.9188,
+   742
+  ],
+  "preparing": [
+   "person",
+   0.8775,
+   1633
+  ],
+  "preparing food": [
+   "person",
+   0.9695,
+   399
+  ],
+  "pretty young": [
+   "person",
+   0.9387,
+   163
+  ],
+  "printer": [
+   "mouse",
+   0.6302,
+   71
+  ],
+  "professional": [
+   "person",
+   0.9136,
+   722
+  ],
+  "progress": [
+   "person",
+   0.82,
+   189
+  ],
+  "progress with": [
+   "person",
+   0.8958,
+   96
+  ],
+  "prop": [
+   "airplane",
+   0.6524,
+   76
+  ],
+  "propeller": [
+   "airplane",
+   0.9485,
+   294
+  ],
+  "public transportation": [
+   "person",
+   0.5638,
+   88
+  ],
+  "pug": [
+   "dog",
+   0.8649,
+   74
+  ],
+  "pull": [
+   "person",
+   0.5912,
+   158
+  ],
+  "pulled by": [
+   "person",
+   0.8905,
+   191
+  ],
+  "pulling a": [
+   "person",
+   0.5804,
+   565
+  ],
+  "pulling a cart": [
+   "horse",
+   0.7155,
+   82
+  ],
+  "pulling into": [
+   "train",
+   0.8643,
+   294
+  ],
+  "pulls a": [
+   "person",
+   0.7433,
+   90
+  ],
+  "puppy": [
+   "dog",
+   0.9234,
+   212
+  ],
+  "purse": [
+   "handbag",
+   0.8085,
+   224
+  ],
+  "pushing": [
+   "person",
+   0.6743,
+   205
+  ],
+  "pushing a": [
+   "person",
+   0.7893,
+   120
+  ],
+  "puts": [
+   "person",
+   0.569,
+   160
+  ],
+  "putting": [
+   "person",
+   0.7892,
+   638
+  ],
+  "putting a": [
+   "person",
+   0.9061,
+   153
+  ],
+  "quilt": [
+   "bed",
+   0.6983,
+   105
+  ],
+  "race": [
+   "person",
+   0.8859,
+   413
+  ],
+  "racing": [
+   "person",
+   0.8346,
+   364
+  ],
+  "racket": [
+   "tennis racket",
+   0.99,
+   2338
+  ],
+  "rackets": [
+   "tennis racket",
+   0.963,
+   298
+  ],
+  "racquet": [
+   "tennis racket",
+   0.9881,
+   1797
+  ],
+  "racquet at": [
+   "person",
+   0.902,
+   102
+  ],
+  "racquet on": [
+   "person",
+   0.9769,
+   527
+  ],
+  "racquets": [
+   "tennis racket",
+   0.9401,
+   167
+  ],
+  "raft": [
+   "boat",
+   0.7402,
+   78
+  ],
+  "rail on": [
+   "person",
+   0.7076,
+   79
+  ],
+  "rail road": [
+   "train",
+   0.8049,
+   120
+  ],
+  "railroad": [
+   "train",
+   0.8783,
+   743
+  ],
+  "rails": [
+   "train",
+   0.6181,
+   199
+  ],
+  "railway": [
+   "train",
+   0.8493,
+   210
+  ],
+  "rain": [
+   "umbrella",
+   0.7185,
+   811
+  ],
+  "rain with": [
+   "person",
+   0.9166,
+   146
+  ],
+  "rainy": [
+   "umbrella",
+   0.654,
+   322
+  ],
+  "raising": [
+   "person",
+   0.665,
+   82
+  ],
+  "ramp": [
+   "person",
+   0.901,
+   1226
+  ],
+  "ramps": [
+   "person",
+   0.7095,
+   72
+  ],
+  "reaches": [
+   "person",
+   0.7106,
+   276
+  ],
+  "reaching": [
+   "person",
+   0.5827,
+   699
+  ],
+  "reaching for": [
+   "person",
+   0.6965,
+   220
+  ],
+  "reaching for a": [
+   "person",
+   0.8113,
+   134
+  ],
+  "reaching out": [
+   "person",
+   0.8076,
+   86
+  ],
+  "reaching to": [
+   "person",
+   0.7856,
+   67
+  ],
+  "reading a": [
+   "person",
+   0.7964,
+   285
+  ],
+  "ready for a": [
+   "person",
+   0.6878,
+   74
+  ],
+  "ready to eat": [
+   "dining table",
+   0.5954,
+   184
+  ],
+  "ready to serve": [
+   "tennis racket",
+   0.7743,
+   131
+  ],
+  "red bus": [
+   "bus",
+   0.9427,
+   355
+  ],
+  "red car": [
+   "car",
+   0.8632,
+   122
+  ],
+  "red double": [
+   "bus",
+   0.9588,
+   343
+  ],
+  "red fire": [
+   "fire hydrant",
+   0.8376,
+   449
+  ],
+  "red flowers": [
+   "vase",
+   0.745,
+   112
+  ],
+  "red hair": [
+   "person",
+   0.8308,
+   72
+  ],
+  "red light": [
+   "traffic light",
+   0.8365,
+   245
+  ],
+  "red stop": [
+   "stop sign",
+   0.905,
+   511
+  ],
+  "red stop sign": [
+   "stop sign",
+   0.9761,
+   460
+  ],
+  "red table": [
+   "dining table",
+   0.6062,
+   79
+  ],
+  "red traffic": [
+   "traffic light",
+   0.8553,
+   155
+  ],
+  "red train": [
+   "train",
+   0.9684,
+   414
+  ],
+  "red wine": [
+   "wine glass",
+   0.8808,
+   101
+  ],
+  "refrigerator": [
+   "refrigerator",
+   0.9635,
+   1280
+  ],
+  "remote": [
+   "remote",
+   0.926,
+   1176
+  ],
+  "remotes": [
+   "remote",
+   0.9694,
+   327
+  ],
+  "residential street": [
+   "car",
+   0.5755,
+   84
+  ],
+  "resort": [
+   "person",
+   0.8011,
+   193
+  ],
+  "rest room": [
+   "toilet",
+   0.7493,
+   122
+  ],
+  "restaurant": [
+   "dining table",
+   0.6181,
+   1670
+  ],
+  "restaurant kitchen": [
+   "oven",
+   0.5767,
+   89
+  ],
+  "restaurant table": [
+   "dining table",
+   0.8611,
+   168
+  ],
+  "restaurant with": [
+   "dining table",
+   0.6897,
+   222
+  ],
+  "restroom": [
+   "toilet",
+   0.7893,
+   536
+  ],
+  "restroom with a": [
+   "toilet",
+   0.8622,
+   95
+  ],
+  "return": [
+   "tennis racket",
+   0.8799,
+   229
+  ],
+  "return the": [
+   "person",
+   0.8701,
+   77
+  ],
+  "returning": [
+   "person",
+   0.8464,
+   122
+  ],
+  "returning a": [
+   "tennis racket",
+   0.8157,
+   71
+  ],
+  "rice": [
+   "broccoli",
+   0.5441,
+   401
+  ],
+  "rice and": [
+   "broccoli",
+   0.601,
+   234
+  ],
+  "ridding": [
+   "person",
+   0.8239,
+   94
+  ],
+  "ride": [
+   "person",
+   0.8879,
+   1083
+  ],
+  "rider": [
+   "person",
+   0.9239,
+   476
+  ],
+  "riders": [
+   "person",
+   0.9055,
+   337
+  ],
+  "rides": [
+   "person",
+   0.8423,
+   1767
+  ],
+  "rides a": [
+   "person",
+   0.972,
+   825
+  ],
+  "rides his": [
+   "person",
+   0.932,
+   147
+  ],
+  "riding": [
+   "person",
+   0.9081,
+   10089
+  ],
+  "riding a": [
+   "person",
+   0.976,
+   5597
+  ],
+  "riding an": [
+   "person",
+   0.9503,
+   245
+  ],
+  "riding his": [
+   "person",
+   0.9762,
+   420
+  ],
+  "right hand": [
+   "person",
+   0.8974,
+   140
+  ],
+  "ripe": [
+   "banana",
+   0.8014,
+   348
+  ],
+  "river in": [
+   "boat",
+   0.5377,
+   86
+  ],
+  "rocking": [
+   "chair",
+   0.6855,
+   71
+  ],
+  "roll of": [
+   "toilet",
+   0.6324,
+   72
+  ],
+  "roman": [
+   "clock",
+   0.8485,
+   121
+  ],
+  "room and": [
+   "chair",
+   0.6994,
+   216
+  ],
+  "room area": [
+   "couch",
+   0.7629,
+   178
+  ],
+  "room decorated": [
+   "chair",
+   0.5405,
+   73
+  ],
+  "room filled": [
+   "chair",
+   0.6356,
+   612
+  ],
+  "room has": [
+   "couch",
+   0.584,
+   561
+  ],
+  "room holding": [
+   "person",
+   0.9262,
+   165
+  ],
+  "room is": [
+   "chair",
+   0.6265,
+   396
+  ],
+  "room playing": [
+   "person",
+   0.9614,
+   259
+  ],
+  "room scene": [
+   "couch",
+   0.6881,
+   92
+  ],
+  "room table": [
+   "dining table",
+   0.8525,
+   211
+  ],
+  "room that": [
+   "chair",
+   0.5314,
+   373
+  ],
+  "room with several": [
+   "chair",
+   0.5727,
+   68
+  ],
+  "room with some": [
+   "chair",
+   0.5268,
+   123
+  ],
+  "room with wooden": [
+   "chair",
+   0.5935,
+   77
+  ],
+  "rose": [
+   "vase",
+   0.524,
+   99
+  ],
+  "roses": [
+   "vase",
+   0.7883,
+   169
+  ],
+  "round table": [
+   "dining table",
+   0.7046,
+   79
+  ],
+  "rowing": [
+   "person",
+   0.8704,
+   94
+  ],
+  "run way": [
+   "airplane",
+   0.9394,
+   199
+  ],
+  "runner": [
+   "person",
+   0.6784,
+   99
+  ],
+  "running and": [
+   "person",
+   0.5886,
+   88
+  ],
+  "running to": [
+   "person",
+   0.8513,
+   126
+  ],
+  "running with": [
+   "person",
+   0.5483,
+   143
+  ],
+  "runway": [
+   "airplane",
+   0.9777,
+   1137
+  ],
+  "s hand": [
+   "person",
+   0.9189,
+   231
+  ],
+  "s in the": [
+   "person",
+   0.6149,
+   77
+  ],
+  "s lap": [
+   "person",
+   0.5782,
+   91
+  ],
+  "s mouth": [
+   "dog",
+   0.581,
+   237
+  ],
+  "s sides": [
+   "clock",
+   0.6098,
+   87
+  ],
+  "s trunk": [
+   "elephant",
+   0.862,
+   102
+  ],
+  "sail": [
+   "boat",
+   0.5596,
+   321
+  ],
+  "sailboat": [
+   "boat",
+   0.8718,
+   134
+  ],
+  "sailboats": [
+   "boat",
+   0.8894,
+   109
+  ],
+  "sailing": [
+   "boat",
+   0.6133,
+   339
+  ],
+  "sails": [
+   "boat",
+   0.5245,
+   116
+  ],
+  "salad": [
+   "dining table",
+   0.5253,
+   728
+  ],
+  "salad and": [
+   "dining table",
+   0.579,
+   227
+  ],
+  "salad and a": [
+   "bowl",
+   0.5581,
+   78
+  ],
+  "sandwich": [
+   "sandwich",
+   0.8677,
+   1688
+  ],
+  "sandwich and": [
+   "sandwich",
+   0.9291,
+   602
+  ],
+  "sandwich is": [
+   "sandwich",
+   0.9164,
+   254
+  ],
+  "sandwich on": [
+   "sandwich",
+   0.9337,
+   520
+  ],
+  "sandwiches": [
+   "sandwich",
+   0.8663,
+   441
+  ],
+  "saucer": [
+   "cup",
+   0.5659,
+   68
+  ],
+  "scissors": [
+   "scissors",
+   0.973,
+   557
+  ],
+  "scooter": [
+   "motorcycle",
+   0.8307,
+   266
+  ],
+  "scooters": [
+   "motorcycle",
+   0.8529,
+   124
+  ],
+  "screen": [
+   "tv",
+   0.6772,
+   1397
+  ],
+  "screen tv": [
+   "tv",
+   0.9663,
+   328
+  ],
+  "screens": [
+   "tv",
+   0.7622,
+   147
+  ],
+  "seagull": [
+   "bird",
+   0.9231,
+   130
+  ],
+  "seagulls": [
+   "bird",
+   0.8895,
+   137
+  ],
+  "seat up": [
+   "toilet",
+   0.8734,
+   79
+  ],
+  "seated": [
+   "person",
+   0.7081,
+   670
+  ],
+  "seated at": [
+   "person",
+   0.858,
+   178
+  ],
+  "seating": [
+   "chair",
+   0.6918,
+   127
+  ],
+  "selfie": [
+   "person",
+   0.9592,
+   245
+  ],
+  "selling": [
+   "person",
+   0.8004,
+   258
+  ],
+  "semi": [
+   "truck",
+   0.7417,
+   251
+  ],
+  "serve": [
+   "person",
+   0.9092,
+   591
+  ],
+  "served": [
+   "dining table",
+   0.5817,
+   757
+  ],
+  "served in": [
+   "bowl",
+   0.5715,
+   73
+  ],
+  "served on": [
+   "dining table",
+   0.6247,
+   305
+  ],
+  "serves": [
+   "person",
+   0.728,
+   109
+  ],
+  "serving a": [
+   "person",
+   0.8818,
+   140
+  ],
+  "serving the": [
+   "person",
+   0.8837,
+   86
+  ],
+  "set for": [
+   "dining table",
+   0.7386,
+   68
+  ],
+  "set with": [
+   "dining table",
+   0.6581,
+   195
+  ],
+  "shaking": [
+   "person",
+   0.8076,
+   86
+  ],
+  "sharing": [
+   "person",
+   0.645,
+   225
+  ],
+  "sharing a": [
+   "person",
+   0.782,
+   136
+  ],
+  "she": [
+   "person",
+   0.9345,
+   853
+  ],
+  "sheep": [
+   "sheep",
+   0.9533,
+   1451
+  ],
+  "sheets": [
+   "bed",
+   0.891,
+   357
+  ],
+  "ship": [
+   "boat",
+   0.7568,
+   307
+  ],
+  "ships": [
+   "boat",
+   0.863,
+   88
+  ],
+  "shirt": [
+   "person",
+   0.9487,
+   4070
+  ],
+  "shirtless": [
+   "person",
+   0.9518,
+   253
+  ],
+  "shirts": [
+   "person",
+   0.7218,
+   240
+  ],
+  "shopping": [
+   "person",
+   0.6175,
+   323
+  ],
+  "shops": [
+   "person",
+   0.5522,
+   154
+  ],
+  "shorts": [
+   "person",
+   0.9844,
+   640
+  ],
+  "shoulder": [
+   "person",
+   0.7151,
+   242
+  ],
+  "shoulders": [
+   "person",
+   0.7502,
+   75
+  ],
+  "shower": [
+   "toilet",
+   0.7149,
+   988
+  ],
+  "shower and": [
+   "sink",
+   0.6933,
+   294
+  ],
+  "shower curtain": [
+   "toilet",
+   0.7764,
+   215
+  ],
+  "shower door": [
+   "sink",
+   0.6589,
+   69
+  ],
+  "shower stall": [
+   "sink",
+   0.6245,
+   132
+  ],
+  "showing off": [
+   "person",
+   0.835,
+   140
+  ],
+  "shows off": [
+   "person",
+   0.6019,
+   69
+  ],
+  "side mirror": [
+   "car",
+   0.5367,
+   89
+  ],
+  "sign at": [
+   "stop sign",
+   0.5846,
+   305
+  ],
+  "sign at an": [
+   "stop sign",
+   0.6933,
+   69
+  ],
+  "sign has": [
+   "stop sign",
+   0.6002,
+   157
+  ],
+  "sign sits": [
+   "stop sign",
+   0.5828,
+   131
+  ],
+  "sign that has": [
+   "stop sign",
+   0.6677,
+   137
+  ],
+  "signal": [
+   "traffic light",
+   0.8832,
+   405
+  ],
+  "signals": [
+   "traffic light",
+   0.8358,
+   124
+  ],
+  "silly": [
+   "person",
+   0.6846,
+   94
+  ],
+  "silver train": [
+   "train",
+   0.9291,
+   141
+  ],
+  "silverware": [
+   "fork",
+   0.833,
+   171
+  ],
+  "single engine": [
+   "airplane",
+   0.8592,
+   71
+  ],
+  "sink": [
+   "sink",
+   0.9429,
+   3167
+  ],
+  "sinks": [
+   "sink",
+   0.949,
+   339
+  ],
+  "sit around": [
+   "person",
+   0.791,
+   121
+  ],
+  "sit at": [
+   "person",
+   0.7638,
+   255
+  ],
+  "sit at a": [
+   "person",
+   0.8797,
+   192
+  ],
+  "sits at a": [
+   "person",
+   0.758,
+   303
+  ],
+  "sitting and standing": [
+   "person",
+   0.5848,
+   124
+  ],
+  "sitting area": [
+   "chair",
+   0.5368,
+   70
+  ],
+  "sitting around": [
+   "person",
+   0.8886,
+   717
+  ],
+  "sitting at": [
+   "person",
+   0.809,
+   2887
+  ],
+  "sitting at a": [
+   "person",
+   0.8865,
+   2377
+  ],
+  "sitting at table": [
+   "person",
+   0.875,
+   80
+  ],
+  "sitting down": [
+   "person",
+   0.7183,
+   1082
+  ],
+  "sitting down at": [
+   "person",
+   0.9083,
+   109
+  ],
+  "sitting down with": [
+   "person",
+   0.7765,
+   162
+  ],
+  "sitting with": [
+   "person",
+   0.5456,
+   392
+  ],
+  "skate": [
+   "skateboard",
+   0.97,
+   2151
+  ],
+  "skate board on": [
+   "person",
+   0.9167,
+   225
+  ],
+  "skate boarding": [
+   "person",
+   0.9359,
+   156
+  ],
+  "skate park": [
+   "person",
+   0.9856,
+   693
+  ],
+  "skateboard": [
+   "skateboard",
+   0.9651,
+   3331
+  ],
+  "skateboard at": [
+   "person",
+   0.9593,
+   246
+  ],
+  "skateboard does": [
+   "person",
+   0.8649,
+   74
+  ],
+  "skateboard down": [
+   "person",
+   0.9742,
+   473
+  ],
+  "skateboard in front": [
+   "person",
+   0.863,
+   73
+  ],
+  "skateboard near": [
+   "person",
+   0.8649,
+   74
+  ],
+  "skateboard off": [
+   "person",
+   0.8592,
+   71
+  ],
+  "skateboard over a": [
+   "person",
+   0.8795,
+   83
+  ],
+  "skateboard park": [
+   "person",
+   0.9359,
+   156
+  ],
+  "skateboard up": [
+   "person",
+   0.9497,
+   199
+  ],
+  "skateboard while": [
+   "person",
+   0.9359,
+   156
+  ],
+  "skateboarder": [
+   "person",
+   0.9913,
+   1642
+  ],
+  "skateboarder doing": [
+   "skateboard",
+   0.9487,
+   195
+  ],
+  "skateboarder in": [
+   "skateboard",
+   0.958,
+   238
+  ],
+  "skateboarders": [
+   "person",
+   0.9588,
+   243
+  ],
+  "skateboarding": [
+   "person",
+   0.9825,
+   946
+  ],
+  "skateboards": [
+   "skateboard",
+   0.9587,
+   516
+  ],
+  "skateboards down": [
+   "person",
+   0.8551,
+   69
+  ],
+  "skateboards in": [
+   "person",
+   0.8837,
+   86
+  ],
+  "skatepark": [
+   "person",
+   0.8734,
+   79
+  ],
+  "skater": [
+   "person",
+   0.9296,
+   142
+  ],
+  "skates": [
+   "person",
+   0.8248,
+   82
+  ],
+  "skating": [
+   "person",
+   0.9796,
+   490
+  ],
+  "ski": [
+   "person",
+   0.9597,
+   2145
+  ],
+  "ski s": [
+   "skis",
+   0.8896,
+   165
+  ],
+  "skier": [
+   "person",
+   0.9837,
+   1416
+  ],
+  "skiers": [
+   "person",
+   0.9818,
+   1030
+  ],
+  "skies": [
+   "skis",
+   0.6096,
+   591
+  ],
+  "skies in": [
+   "person",
+   0.7823,
+   66
+  ],
+  "skiier": [
+   "person",
+   0.9038,
+   104
+  ],
+  "skiiers": [
+   "person",
+   0.8529,
+   68
+  ],
+  "skiing": [
+   "person",
+   0.9891,
+   2114
+  ],
+  "skiis": [
+   "person",
+   0.8982,
+   184
+  ],
+  "skirt": [
+   "person",
+   0.895,
+   220
+  ],
+  "skis": [
+   "person",
+   0.9697,
+   2781
+  ],
+  "skis and": [
+   "skis",
+   0.922,
+   286
+  ],
+  "skis are": [
+   "skis",
+   0.8371,
+   74
+  ],
+  "skis on the": [
+   "skis",
+   0.8068,
+   73
+  ],
+  "skis standing": [
+   "skis",
+   0.915,
+   178
+  ],
+  "sky with": [
+   "airplane",
+   0.5333,
+   272
+  ],
+  "sleeping on": [
+   "cat",
+   0.5624,
+   681
+  ],
+  "sleeping on top": [
+   "cat",
+   0.7383,
+   157
+  ],
+  "sleeps on": [
+   "cat",
+   0.5261,
+   102
+  ],
+  "slice": [
+   "pizza",
+   0.5715,
+   1100
+  ],
+  "slices of": [
+   "pizza",
+   0.5892,
+   417
+  ],
+  "slices on": [
+   "pizza",
+   0.5307,
+   87
+  ],
+  "slicing": [
+   "person",
+   0.8301,
+   136
+  ],
+  "slide": [
+   "person",
+   0.5687,
+   89
+  ],
+  "slides": [
+   "person",
+   0.7687,
+   81
+  ],
+  "slope": [
+   "person",
+   0.9408,
+   2455
+  ],
+  "slopes": [
+   "person",
+   0.9566,
+   281
+  ],
+  "small bathroom": [
+   "toilet",
+   0.8497,
+   772
+  ],
+  "small bed": [
+   "bed",
+   0.8861,
+   115
+  ],
+  "small bird": [
+   "bird",
+   0.9698,
+   331
+  ],
+  "small boat": [
+   "boat",
+   0.9498,
+   383
+  ],
+  "small bowl": [
+   "bowl",
+   0.7846,
+   81
+  ],
+  "small child": [
+   "person",
+   0.9719,
+   900
+  ],
+  "small children": [
+   "person",
+   0.9526,
+   211
+  ],
+  "small dog": [
+   "dog",
+   0.9596,
+   582
+  ],
+  "small hill": [
+   "person",
+   0.5318,
+   68
+  ],
+  "small kitchen": [
+   "oven",
+   0.687,
+   379
+  ],
+  "small living": [
+   "couch",
+   0.7956,
+   115
+  ],
+  "small wave": [
+   "surfboard",
+   0.9476,
+   230
+  ],
+  "smart": [
+   "cell phone",
+   0.9249,
+   383
+  ],
+  "smartphone": [
+   "cell phone",
+   0.8765,
+   81
+  ],
+  "smile": [
+   "person",
+   0.7883,
+   367
+  ],
+  "smiles": [
+   "person",
+   0.9711,
+   723
+  ],
+  "smiling": [
+   "person",
+   0.9382,
+   2248
+  ],
+  "snow": [
+   "person",
+   0.6696,
+   4914
+  ],
+  "snow board": [
+   "person",
+   0.9322,
+   502
+  ],
+  "snow boards": [
+   "snowboard",
+   0.8477,
+   79
+  ],
+  "snow covered hill": [
+   "person",
+   0.94,
+   203
+  ],
+  "snow while": [
+   "person",
+   0.8108,
+   99
+  ],
+  "snow with": [
+   "person",
+   0.7408,
+   443
+  ],
+  "snowboard": [
+   "person",
+   0.9537,
+   1159
+  ],
+  "snowboard in the": [
+   "snowboard",
+   0.9037,
+   146
+  ],
+  "snowboarder": [
+   "person",
+   0.9824,
+   817
+  ],
+  "snowboarders": [
+   "person",
+   0.9522,
+   209
+  ],
+  "snowboarding": [
+   "person",
+   0.9581,
+   447
+  ],
+  "snowboards": [
+   "snowboard",
+   0.9294,
+   271
+  ],
+  "snowy": [
+   "person",
+   0.6698,
+   2490
+  ],
+  "snowy hill": [
+   "person",
+   0.9512,
+   607
+  ],
+  "snowy mountain": [
+   "person",
+   0.8202,
+   420
+  ],
+  "snowy surface": [
+   "person",
+   0.8866,
+   223
+  ],
+  "soap": [
+   "sink",
+   0.6797,
+   106
+  ],
+  "soccer": [
+   "person",
+   0.9239,
+   677
+  ],
+  "soccer ball": [
+   "sports ball",
+   0.9636,
+   417
+  ],
+  "sofa": [
+   "couch",
+   0.9313,
+   750
+  ],
+  "sofas": [
+   "couch",
+   0.8907,
+   101
+  ],
+  "softball": [
+   "person",
+   0.9145,
+   117
+  ],
+  "soldier": [
+   "person",
+   0.7352,
+   79
+  ],
+  "soldiers": [
+   "person",
+   0.814,
+   89
+  ],
+  "some cars": [
+   "car",
+   0.9006,
+   269
+  ],
+  "some flowers": [
+   "vase",
+   0.6769,
+   181
+  ],
+  "some snow": [
+   "skis",
+   0.5625,
+   220
+  ],
+  "some steps": [
+   "person",
+   0.6768,
+   85
+  ],
+  "someone": [
+   "person",
+   0.5528,
+   2327
+  ],
+  "someone holding": [
+   "person",
+   0.8997,
+   165
+  ],
+  "someone in": [
+   "person",
+   0.6831,
+   66
+  ],
+  "someone is": [
+   "person",
+   0.7188,
+   416
+  ],
+  "someone on": [
+   "person",
+   0.7957,
+   81
+  ],
+  "something in a": [
+   "person",
+   0.6022,
+   91
+  ],
+  "something on a": [
+   "person",
+   0.7121,
+   103
+  ],
+  "something out": [
+   "person",
+   0.7361,
+   71
+  ],
+  "something with": [
+   "person",
+   0.559,
+   92
+  ],
+  "son": [
+   "person",
+   0.8375,
+   169
+  ],
+  "soup": [
+   "bowl",
+   0.8839,
+   297
+  ],
+  "spatula": [
+   "pizza",
+   0.6181,
+   80
+  ],
+  "speakers": [
+   "tv",
+   0.6793,
+   122
+  ],
+  "speaking": [
+   "person",
+   0.9001,
+   122
+  ],
+  "spectators": [
+   "person",
+   0.9693,
+   326
+  ],
+  "spinach": [
+   "pizza",
+   0.6165,
+   152
+  ],
+  "spoon": [
+   "spoon",
+   0.8551,
+   453
+  ],
+  "spoons": [
+   "spoon",
+   0.8021,
+   87
+  ],
+  "sport": [
+   "person",
+   0.8216,
+   154
+  ],
+  "sporting": [
+   "person",
+   0.6791,
+   72
+  ],
+  "sports": [
+   "person",
+   0.5634,
+   303
+  ],
+  "sprinkled": [
+   "donut",
+   0.6227,
+   99
+  ],
+  "sprinkles": [
+   "donut",
+   0.7507,
+   162
+  ],
+  "squatting": [
+   "person",
+   0.7801,
+   115
+  ],
+  "stable": [
+   "horse",
+   0.5544,
+   103
+  ],
+  "stadium": [
+   "person",
+   0.8874,
+   302
+  ],
+  "stage": [
+   "person",
+   0.696,
+   155
+  ],
+  "stainless": [
+   "oven",
+   0.5647,
+   435
+  ],
+  "stall": [
+   "toilet",
+   0.6195,
+   505
+  ],
+  "stall with": [
+   "toilet",
+   0.7883,
+   125
+  ],
+  "stance": [
+   "person",
+   0.8756,
+   133
+  ],
+  "stand around": [
+   "person",
+   0.5889,
+   189
+  ],
+  "stand around a": [
+   "person",
+   0.6831,
+   66
+  ],
+  "stand at": [
+   "person",
+   0.5532,
+   125
+  ],
+  "stand outside": [
+   "person",
+   0.5764,
+   70
+  ],
+  "standing and sitting": [
+   "person",
+   0.5551,
+   101
+  ],
+  "standing around a": [
+   "person",
+   0.7021,
+   708
+  ],
+  "standing around each": [
+   "person",
+   0.8234,
+   69
+  ],
+  "standing around with": [
+   "person",
+   0.7822,
+   76
+  ],
+  "standing at": [
+   "person",
+   0.7272,
+   909
+  ],
+  "standing at a": [
+   "person",
+   0.7998,
+   388
+  ],
+  "standing holding": [
+   "person",
+   0.9138,
+   116
+  ],
+  "standing in front": [
+   "person",
+   0.6063,
+   2022
+  ],
+  "standing outside a": [
+   "person",
+   0.6268,
+   97
+  ],
+  "standing outside of": [
+   "person",
+   0.6337,
+   230
+  ],
+  "standing over a": [
+   "person",
+   0.5266,
+   201
+  ],
+  "standing under an": [
+   "umbrella",
+   0.8292,
+   107
+  ],
+  "standing up with": [
+   "person",
+   0.5851,
+   82
+  ],
+  "standing with": [
+   "person",
+   0.6688,
+   795
+  ],
+  "standing with a": [
+   "person",
+   0.7771,
+   329
+  ],
+  "stands at": [
+   "person",
+   0.5714,
+   222
+  ],
+  "stands at a": [
+   "person",
+   0.6746,
+   71
+  ],
+  "stands with": [
+   "person",
+   0.5283,
+   211
+  ],
+  "stands with a": [
+   "person",
+   0.6433,
+   77
+  ],
+  "station": [
+   "train",
+   0.6799,
+   1990
+  ],
+  "station next": [
+   "train",
+   0.824,
+   92
+  ],
+  "station platform": [
+   "train",
+   0.7584,
+   67
+  ],
+  "station with": [
+   "train",
+   0.7205,
+   390
+  ],
+  "steam": [
+   "train",
+   0.8387,
+   273
+  ],
+  "steam engine": [
+   "train",
+   0.9088,
+   121
+  ],
+  "steamed": [
+   "broccoli",
+   0.7561,
+   66
+  ],
+  "steel appliances": [
+   "oven",
+   0.8101,
+   112
+  ],
+  "steel track": [
+   "train",
+   0.9284,
+   154
+  ],
+  "steep": [
+   "person",
+   0.5309,
+   268
+  ],
+  "steeple": [
+   "clock",
+   0.872,
+   192
+  ],
+  "steer": [
+   "cow",
+   0.7422,
+   94
+  ],
+  "stems": [
+   "vase",
+   0.5203,
+   66
+  ],
+  "stepping": [
+   "person",
+   0.5967,
+   106
+  ],
+  "stir": [
+   "broccoli",
+   0.7655,
+   112
+  ],
+  "stocked": [
+   "bottle",
+   0.5597,
+   79
+  ],
+  "stomach": [
+   "person",
+   0.6493,
+   97
+  ],
+  "stone building": [
+   "clock",
+   0.5801,
+   180
+  ],
+  "stone building with": [
+   "clock",
+   0.7419,
+   71
+  ],
+  "stools": [
+   "chair",
+   0.7315,
+   79
+  ],
+  "stop in": [
+   "bus",
+   0.5956,
+   81
+  ],
+  "stop light": [
+   "traffic light",
+   0.9653,
+   348
+  ],
+  "stop lights": [
+   "traffic light",
+   0.9153,
+   118
+  ],
+  "stop sign": [
+   "stop sign",
+   0.9334,
+   1187
+  ],
+  "stoplight": [
+   "traffic light",
+   0.9417,
+   225
+  ],
+  "stopped at an": [
+   "car",
+   0.6288,
+   66
+  ],
+  "stove": [
+   "oven",
+   0.8728,
+   1456
+  ],
+  "stove and": [
+   "oven",
+   0.9254,
+   450
+  ],
+  "street as": [
+   "person",
+   0.6413,
+   107
+  ],
+  "street at": [
+   "car",
+   0.6062,
+   422
+  ],
+  "street corner with": [
+   "car",
+   0.5245,
+   136
+  ],
+  "street filled": [
+   "car",
+   0.7551,
+   264
+  ],
+  "street from": [
+   "car",
+   0.5289,
+   97
+  ],
+  "street has": [
+   "car",
+   0.5223,
+   112
+  ],
+  "street holding": [
+   "person",
+   0.9439,
+   217
+  ],
+  "street in": [
+   "car",
+   0.5431,
+   996
+  ],
+  "street in a": [
+   "car",
+   0.611,
+   258
+  ],
+  "street in the": [
+   "car",
+   0.5999,
+   262
+  ],
+  "street light": [
+   "traffic light",
+   0.7165,
+   441
+  ],
+  "street lights": [
+   "traffic light",
+   0.7347,
+   233
+  ],
+  "street lined": [
+   "car",
+   0.6163,
+   122
+  ],
+  "street next": [
+   "car",
+   0.5316,
+   712
+  ],
+  "street on": [
+   "person",
+   0.5236,
+   296
+  ],
+  "street past": [
+   "car",
+   0.5384,
+   99
+  ],
+  "street scene": [
+   "car",
+   0.535,
+   367
+  ],
+  "street that": [
+   "car",
+   0.6129,
+   144
+  ],
+  "street under": [
+   "car",
+   0.5472,
+   96
+  ],
+  "street view": [
+   "car",
+   0.6119,
+   89
+  ],
+  "street while": [
+   "person",
+   0.8526,
+   216
+  ],
+  "street with": [
+   "car",
+   0.5908,
+   2276
+  ],
+  "street with an": [
+   "person",
+   0.7302,
+   118
+  ],
+  "streetlight": [
+   "traffic light",
+   0.6732,
+   75
+  ],
+  "strike": [
+   "person",
+   0.7878,
+   78
+  ],
+  "strip": [
+   "airplane",
+   0.5398,
+   180
+  ],
+  "strong": [
+   "person",
+   0.7161,
+   66
+  ],
+  "structure with": [
+   "clock",
+   0.5286,
+   72
+  ],
+  "students": [
+   "person",
+   0.8633,
+   137
+  ],
+  "stuffed": [
+   "teddy bear",
+   0.7949,
+   1747
+  ],
+  "stuffed animals": [
+   "teddy bear",
+   0.9079,
+   418
+  ],
+  "stuffed bear": [
+   "teddy bear",
+   0.9586,
+   487
+  ],
+  "stuffed bears": [
+   "teddy bear",
+   0.9374,
+   176
+  ],
+  "stunt": [
+   "person",
+   0.8367,
+   302
+  ],
+  "stunt on": [
+   "person",
+   0.881,
+   84
+  ],
+  "stunts": [
+   "person",
+   0.78,
+   105
+  ],
+  "sub": [
+   "sandwich",
+   0.7725,
+   174
+  ],
+  "subway": [
+   "train",
+   0.6897,
+   441
+  ],
+  "sugar": [
+   "donut",
+   0.547,
+   154
+  ],
+  "suit": [
+   "person",
+   0.8014,
+   2007
+  ],
+  "suit and": [
+   "person",
+   0.9517,
+   614
+  ],
+  "suit case": [
+   "suitcase",
+   0.9414,
+   188
+  ],
+  "suit cases": [
+   "suitcase",
+   0.875,
+   80
+  ],
+  "suit is": [
+   "person",
+   0.9403,
+   204
+  ],
+  "suit on": [
+   "person",
+   0.8861,
+   107
+  ],
+  "suit standing": [
+   "person",
+   0.8684,
+   76
+  ],
+  "suit with": [
+   "person",
+   0.8462,
+   136
+  ],
+  "suitcase": [
+   "suitcase",
+   0.9493,
+   882
+  ],
+  "suitcases": [
+   "suitcase",
+   0.9593,
+   497
+  ],
+  "suits": [
+   "person",
+   0.9591,
+   351
+  ],
+  "sunglasses": [
+   "person",
+   0.7827,
+   458
+  ],
+  "surf": [
+   "surfboard",
+   0.9383,
+   1999
+  ],
+  "surfboard": [
+   "surfboard",
+   0.9743,
+   2511
+  ],
+  "surfboard riding": [
+   "person",
+   0.9661,
+   295
+  ],
+  "surfboards": [
+   "surfboard",
+   0.9736,
+   614
+  ],
+  "surfer": [
+   "person",
+   0.9885,
+   1436
+  ],
+  "surfer is riding": [
+   "surfboard",
+   0.92,
+   125
+  ],
+  "surfers": [
+   "person",
+   0.9706,
+   489
+  ],
+  "surfing": [
+   "person",
+   0.9603,
+   1463
+  ],
+  "surfs": [
+   "surfboard",
+   0.9103,
+   169
+  ],
+  "suv": [
+   "car",
+   0.8146,
+   84
+  ],
+  "sweater": [
+   "person",
+   0.6626,
+   282
+  ],
+  "sweatshirt": [
+   "person",
+   0.8418,
+   77
+  ],
+  "swing": [
+   "person",
+   0.9603,
+   1298
+  ],
+  "swinging": [
+   "person",
+   0.9813,
+   1822
+  ],
+  "swings": [
+   "person",
+   0.9693,
+   610
+  ],
+  "swung": [
+   "person",
+   0.822,
+   93
+  ],
+  "system": [
+   "remote",
+   0.5788,
+   209
+  ],
+  "t v": [
+   "tv",
+   0.8162,
+   94
+  ],
+  "tabby": [
+   "cat",
+   0.9488,
+   236
+  ],
+  "table and": [
+   "chair",
+   0.6338,
+   1111
+  ],
+  "table at": [
+   "dining table",
+   0.7371,
+   186
+  ],
+  "table at a": [
+   "dining table",
+   0.7826,
+   138
+  ],
+  "table by": [
+   "dining table",
+   0.5578,
+   98
+  ],
+  "table cloth": [
+   "dining table",
+   0.7385,
+   170
+  ],
+  "table covered": [
+   "dining table",
+   0.6449,
+   169
+  ],
+  "table eating": [
+   "person",
+   0.9668,
+   499
+  ],
+  "table filled": [
+   "dining table",
+   0.671,
+   304
+  ],
+  "table for": [
+   "dining table",
+   0.6104,
+   77
+  ],
+  "table full": [
+   "dining table",
+   0.6191,
+   283
+  ],
+  "table has": [
+   "dining table",
+   0.6351,
+   204
+  ],
+  "table having": [
+   "person",
+   0.8458,
+   79
+  ],
+  "table holding": [
+   "dining table",
+   0.6111,
+   240
+  ],
+  "table in": [
+   "dining table",
+   0.6164,
+   1098
+  ],
+  "table in the": [
+   "chair",
+   0.584,
+   148
+  ],
+  "table is": [
+   "dining table",
+   0.6876,
+   313
+  ],
+  "table looking": [
+   "dining table",
+   0.5495,
+   111
+  ],
+  "table looking at": [
+   "person",
+   0.5694,
+   79
+  ],
+  "table near": [
+   "dining table",
+   0.5452,
+   259
+  ],
+  "table of": [
+   "dining table",
+   0.5814,
+   223
+  ],
+  "table of food": [
+   "dining table",
+   0.6537,
+   77
+  ],
+  "table on": [
+   "dining table",
+   0.5491,
+   138
+  ],
+  "table outside": [
+   "dining table",
+   0.6623,
+   102
+  ],
+  "table set": [
+   "dining table",
+   0.7934,
+   156
+  ],
+  "table sitting": [
+   "dining table",
+   0.5679,
+   72
+  ],
+  "table that": [
+   "dining table",
+   0.6754,
+   404
+  ],
+  "table together": [
+   "dining table",
+   0.7466,
+   114
+  ],
+  "table topped": [
+   "dining table",
+   0.5591,
+   683
+  ],
+  "table with": [
+   "dining table",
+   0.6678,
+   4275
+  ],
+  "table with food": [
+   "dining table",
+   0.9097,
+   246
+  ],
+  "table with plates": [
+   "dining table",
+   0.8859,
+   185
+  ],
+  "table with some": [
+   "dining table",
+   0.7097,
+   222
+  ],
+  "table with two": [
+   "dining table",
+   0.721,
+   235
+  ],
+  "tablecloth": [
+   "dining table",
+   0.685,
+   127
+  ],
+  "tables": [
+   "chair",
+   0.6193,
+   839
+  ],
+  "tables and": [
+   "chair",
+   0.7821,
+   226
+  ],
+  "tables in": [
+   "dining table",
+   0.5393,
+   82
+  ],
+  "take a": [
+   "person",
+   0.7415,
+   309
+  ],
+  "take a picture": [
+   "person",
+   0.8631,
+   89
+  ],
+  "take off": [
+   "airplane",
+   0.7983,
+   253
+  ],
+  "takeoff": [
+   "airplane",
+   0.8455,
+   78
+  ],
+  "takes": [
+   "person",
+   0.7073,
+   810
+  ],
+  "takes a": [
+   "person",
+   0.8445,
+   584
+  ],
+  "takes a picture": [
+   "person",
+   0.9304,
+   175
+  ],
+  "taking": [
+   "person",
+   0.6041,
+   2761
+  ],
+  "taking a": [
+   "person",
+   0.8086,
+   1889
+  ],
+  "taking a bite": [
+   "person",
+   0.9104,
+   136
+  ],
+  "taking a photo": [
+   "person",
+   0.9261,
+   224
+  ],
+  "taking a picture": [
+   "person",
+   0.9433,
+   600
+  ],
+  "taking off": [
+   "airplane",
+   0.8405,
+   320
+  ],
+  "taking pictures": [
+   "person",
+   0.8928,
+   134
+  ],
+  "talk": [
+   "person",
+   0.79,
+   162
+  ],
+  "talking": [
+   "person",
+   0.9772,
+   1590
+  ],
+  "talks": [
+   "person",
+   0.9656,
+   291
+  ],
+  "tall brick": [
+   "clock",
+   0.5884,
+   128
+  ],
+  "tall building with": [
+   "clock",
+   0.7141,
+   177
+  ],
+  "tall tree": [
+   "giraffe",
+   0.5415,
+   82
+  ],
+  "tank top": [
+   "person",
+   0.8684,
+   76
+  ],
+  "tarmac": [
+   "airplane",
+   0.9712,
+   703
+  ],
+  "tasting": [
+   "wine glass",
+   0.8043,
+   119
+  ],
+  "taxi": [
+   "car",
+   0.7115,
+   112
+  ],
+  "tea": [
+   "cup",
+   0.6686,
+   269
+  ],
+  "teaching": [
+   "person",
+   0.8567,
+   85
+  ],
+  "team": [
+   "person",
+   0.9241,
+   477
+  ],
+  "teams": [
+   "person",
+   0.9369,
+   193
+  ],
+  "teddy": [
+   "teddy bear",
+   0.9773,
+   1605
+  ],
+  "tee": [
+   "person",
+   0.8514,
+   82
+  ],
+  "teen": [
+   "person",
+   0.8098,
+   87
+  ],
+  "teenage": [
+   "person",
+   0.9063,
+   130
+  ],
+  "teenager": [
+   "person",
+   0.9209,
+   154
+  ],
+  "teenagers": [
+   "person",
+   0.901,
+   101
+  ],
+  "teeth": [
+   "toothbrush",
+   0.8352,
+   428
+  ],
+  "teeth in": [
+   "toothbrush",
+   0.8869,
+   133
+  ],
+  "teeth with": [
+   "toothbrush",
+   0.9202,
+   138
+  ],
+  "television": [
+   "tv",
+   0.9304,
+   1622
+  ],
+  "tending": [
+   "person",
+   0.7567,
+   77
+  ],
+  "tennis": [
+   "person",
+   0.9566,
+   3550
+  ],
+  "tennis ball and": [
+   "tennis racket",
+   0.8462,
+   65
+  ],
+  "tennis ball in": [
+   "tennis racket",
+   0.8073,
+   100
+  ],
+  "tennis ball on": [
+   "tennis racket",
+   0.9502,
+   242
+  ],
+  "tennis balls": [
+   "sports ball",
+   0.8013,
+   66
+  ],
+  "tennis court playing": [
+   "tennis racket",
+   0.8734,
+   79
+  ],
+  "tennis court with": [
+   "tennis racket",
+   0.9681,
+   313
+  ],
+  "tennis match": [
+   "tennis racket",
+   0.9695,
+   396
+  ],
+  "tennis player prepares": [
+   "tennis racket",
+   0.8765,
+   81
+  ],
+  "tent": [
+   "person",
+   0.6369,
+   226
+  ],
+  "tents": [
+   "person",
+   0.7109,
+   95
+  ],
+  "texting": [
+   "person",
+   0.8958,
+   96
+  ],
+  "that is driving": [
+   "bus",
+   0.5227,
+   138
+  ],
+  "that is flying": [
+   "airplane",
+   0.5591,
+   267
+  ],
+  "the air": [
+   "person",
+   0.5262,
+   3740
+  ],
+  "the backs": [
+   "person",
+   0.7549,
+   121
+  ],
+  "the ball": [
+   "person",
+   0.9928,
+   2302
+  ],
+  "the bathroom has": [
+   "sink",
+   0.6804,
+   116
+  ],
+  "the beach": [
+   "person",
+   0.6492,
+   2879
+  ],
+  "the beach and": [
+   "person",
+   0.7659,
+   108
+  ],
+  "the beach flying": [
+   "person",
+   0.92,
+   125
+  ],
+  "the beach with": [
+   "person",
+   0.7464,
+   470
+  ],
+  "the bear": [
+   "bear",
+   0.6178,
+   71
+  ],
+  "the bed of": [
+   "truck",
+   0.7366,
+   66
+  ],
+  "the branch": [
+   "bird",
+   0.6167,
+   69
+  ],
+  "the car": [
+   "car",
+   0.6867,
+   242
+  ],
+  "the city street": [
+   "person",
+   0.5361,
+   111
+  ],
+  "the clouds": [
+   "airplane",
+   0.5572,
+   106
+  ],
+  "the computer": [
+   "keyboard",
+   0.5939,
+   328
+  ],
+  "the couple": [
+   "person",
+   0.8418,
+   77
+  ],
+  "the crest": [
+   "person",
+   0.8208,
+   68
+  ],
+  "the desk": [
+   "keyboard",
+   0.5827,
+   368
+  ],
+  "the dock": [
+   "boat",
+   0.8379,
+   144
+  ],
+  "the dog": [
+   "dog",
+   0.9537,
+   463
+  ],
+  "the foot": [
+   "bed",
+   0.5289,
+   76
+  ],
+  "the group": [
+   "person",
+   0.5779,
+   153
+  ],
+  "the group of": [
+   "person",
+   0.643,
+   132
+  ],
+  "the hill": [
+   "person",
+   0.6003,
+   249
+  ],
+  "the hood": [
+   "car",
+   0.6733,
+   75
+  ],
+  "the jungle": [
+   "elephant",
+   0.5293,
+   84
+  ],
+  "the kitchen": [
+   "oven",
+   0.5249,
+   1242
+  ],
+  "the little": [
+   "person",
+   0.7687,
+   232
+  ],
+  "the mound": [
+   "person",
+   0.9315,
+   146
+  ],
+  "the mountain": [
+   "person",
+   0.6241,
+   288
+  ],
+  "the net": [
+   "person",
+   0.8865,
+   165
+  ],
+  "the next": [
+   "person",
+   0.5251,
+   136
+  ],
+  "the ocean with": [
+   "person",
+   0.6973,
+   235
+  ],
+  "the park": [
+   "person",
+   0.7104,
+   811
+  ],
+  "the parking": [
+   "car",
+   0.5419,
+   241
+  ],
+  "the pitcher": [
+   "person",
+   0.9029,
+   148
+  ],
+  "the platform": [
+   "train",
+   0.8707,
+   173
+  ],
+  "the racket": [
+   "person",
+   0.8462,
+   65
+  ],
+  "the rails": [
+   "train",
+   0.7478,
+   101
+  ],
+  "the rain": [
+   "umbrella",
+   0.8168,
+   642
+  ],
+  "the sidewalk with": [
+   "person",
+   0.6446,
+   108
+  ],
+  "the sky with": [
+   "airplane",
+   0.5995,
+   130
+  ],
+  "the snow": [
+   "person",
+   0.7308,
+   2981
+  ],
+  "the snow on": [
+   "person",
+   0.8514,
+   273
+  ],
+  "the snow with": [
+   "person",
+   0.8087,
+   349
+  ],
+  "the soccer": [
+   "sports ball",
+   0.8882,
+   108
+  ],
+  "the stands": [
+   "person",
+   0.9219,
+   128
+  ],
+  "the station": [
+   "train",
+   0.8837,
+   414
+  ],
+  "the stop": [
+   "stop sign",
+   0.7908,
+   203
+  ],
+  "the street at": [
+   "person",
+   0.5367,
+   97
+  ],
+  "the street in": [
+   "person",
+   0.5245,
+   370
+  ],
+  "the street with": [
+   "person",
+   0.7396,
+   466
+  ],
+  "the surf": [
+   "person",
+   0.7655,
+   173
+  ],
+  "the table": [
+   "dining table",
+   0.6365,
+   2137
+  ],
+  "the tennis": [
+   "tennis racket",
+   0.9871,
+   852
+  ],
+  "the time": [
+   "clock",
+   0.7359,
+   164
+  ],
+  "the track": [
+   "train",
+   0.8398,
+   423
+  ],
+  "the traffic": [
+   "traffic light",
+   0.7698,
+   210
+  ],
+  "the train": [
+   "train",
+   0.9398,
+   1022
+  ],
+  "the tub": [
+   "toilet",
+   0.6191,
+   83
+  ],
+  "the water near": [
+   "boat",
+   0.6297,
+   221
+  ],
+  "the water next": [
+   "boat",
+   0.5615,
+   86
+  ],
+  "the water on": [
+   "person",
+   0.5365,
+   210
+  ],
+  "the wave": [
+   "surfboard",
+   0.9286,
+   140
+  ],
+  "the waves": [
+   "person",
+   0.9238,
+   618
+  ],
+  "their": [
+   "person",
+   0.577,
+   6580
+  ],
+  "their bikes": [
+   "person",
+   0.884,
+   105
+  ],
+  "their boards": [
+   "person",
+   0.9187,
+   123
+  ],
+  "their cell": [
+   "person",
+   0.9387,
+   163
+  ],
+  "their feet": [
+   "person",
+   0.8132,
+   112
+  ],
+  "their hand": [
+   "person",
+   0.9533,
+   261
+  ],
+  "their hands": [
+   "person",
+   0.9561,
+   327
+  ],
+  "their horses": [
+   "person",
+   0.9029,
+   103
+  ],
+  "their laptops": [
+   "person",
+   0.9107,
+   112
+  ],
+  "their luggage": [
+   "person",
+   0.9104,
+   136
+  ],
+  "their phones": [
+   "person",
+   0.8947,
+   95
+  ],
+  "their skateboards": [
+   "person",
+   0.9074,
+   108
+  ],
+  "their surf": [
+   "person",
+   0.899,
+   99
+  ],
+  "their teeth": [
+   "toothbrush",
+   0.879,
+   91
+  ],
+  "their way down": [
+   "person",
+   0.65,
+   66
+  ],
+  "their wedding": [
+   "person",
+   0.901,
+   101
+  ],
+  "themselves": [
+   "person",
+   0.6372,
+   166
+  ],
+  "this bathroom": [
+   "toilet",
+   0.7659,
+   223
+  ],
+  "this kitchen": [
+   "oven",
+   0.7019,
+   147
+  ],
+  "this living": [
+   "couch",
+   0.7919,
+   93
+  ],
+  "this table": [
+   "dining table",
+   0.5714,
+   70
+  ],
+  "through a blue": [
+   "airplane",
+   0.8219,
+   131
+  ],
+  "through a cloudy": [
+   "airplane",
+   0.8314,
+   108
+  ],
+  "through an intersection": [
+   "car",
+   0.68,
+   94
+  ],
+  "through the air": [
+   "person",
+   0.5893,
+   891
+  ],
+  "through the sky": [
+   "airplane",
+   0.7701,
+   222
+  ],
+  "throw": [
+   "person",
+   0.7792,
+   510
+  ],
+  "throw a": [
+   "person",
+   0.9612,
+   258
+  ],
+  "throw the": [
+   "person",
+   0.9182,
+   149
+  ],
+  "throwing": [
+   "person",
+   0.9591,
+   938
+  ],
+  "thrown": [
+   "person",
+   0.5858,
+   235
+  ],
+  "throws": [
+   "person",
+   0.9354,
+   324
+  ],
+  "thumbs": [
+   "person",
+   0.8331,
+   73
+  ],
+  "tie": [
+   "tie",
+   0.9619,
+   1617
+  ],
+  "tiered": [
+   "cake",
+   0.5325,
+   85
+  ],
+  "ties": [
+   "tie",
+   0.8866,
+   243
+  ],
+  "tiger": [
+   "cat",
+   0.6908,
+   96
+  ],
+  "tile and": [
+   "toilet",
+   0.5778,
+   70
+  ],
+  "tiled": [
+   "toilet",
+   0.5583,
+   894
+  ],
+  "tiled bathroom": [
+   "toilet",
+   0.7334,
+   246
+  ],
+  "tiled walls": [
+   "toilet",
+   0.6406,
+   108
+  ],
+  "tiles": [
+   "toilet",
+   0.606,
+   284
+  ],
+  "tiles and": [
+   "sink",
+   0.6029,
+   75
+  ],
+  "to a bathroom": [
+   "sink",
+   0.676,
+   108
+  ],
+  "to a bowl": [
+   "bowl",
+   0.8397,
+   142
+  ],
+  "to a car": [
+   "car",
+   0.8205,
+   180
+  ],
+  "to a computer": [
+   "keyboard",
+   0.6754,
+   219
+  ],
+  "to a fire": [
+   "fire hydrant",
+   0.7685,
+   201
+  ],
+  "to a glass": [
+   "dining table",
+   0.597,
+   193
+  ],
+  "to a group": [
+   "person",
+   0.6314,
+   116
+  ],
+  "to a little": [
+   "person",
+   0.7158,
+   112
+  ],
+  "to a parking": [
+   "parking meter",
+   0.6651,
+   144
+  ],
+  "to a plate": [
+   "dining table",
+   0.6437,
+   131
+  ],
+  "to a platform": [
+   "train",
+   0.8437,
+   97
+  ],
+  "to a train": [
+   "train",
+   0.9296,
+   230
+  ],
+  "to board": [
+   "person",
+   0.7759,
+   220
+  ],
+  "to board a": [
+   "person",
+   0.8661,
+   91
+  ],
+  "to come": [
+   "person",
+   0.5639,
+   68
+  ],
+  "to cross the": [
+   "car",
+   0.546,
+   81
+  ],
+  "to cut": [
+   "person",
+   0.7692,
+   242
+  ],
+  "to do": [
+   "person",
+   0.6835,
+   142
+  ],
+  "to feed": [
+   "person",
+   0.5386,
+   69
+  ],
+  "to fly": [
+   "kite",
+   0.8295,
+   232
+  ],
+  "to her": [
+   "person",
+   0.9236,
+   445
+  ],
+  "to him": [
+   "person",
+   0.9164,
+   224
+  ],
+  "to his": [
+   "person",
+   0.8951,
+   699
+  ],
+  "to home": [
+   "person",
+   0.9405,
+   168
+  ],
+  "to kick": [
+   "person",
+   0.9065,
+   107
+  ],
+  "to land": [
+   "airplane",
+   0.6574,
+   128
+  ],
+  "to pick": [
+   "person",
+   0.597,
+   144
+  ],
+  "to play": [
+   "person",
+   0.8627,
+   359
+  ],
+  "to pull": [
+   "person",
+   0.7285,
+   69
+  ],
+  "to run": [
+   "person",
+   0.8076,
+   86
+  ],
+  "to someone": [
+   "person",
+   0.731,
+   94
+  ],
+  "to their": [
+   "person",
+   0.6522,
+   192
+  ],
+  "to throw": [
+   "person",
+   0.9518,
+   389
+  ],
+  "toast": [
+   "dining table",
+   0.6279,
+   212
+  ],
+  "toasted": [
+   "sandwich",
+   0.6617,
+   111
+  ],
+  "toaster": [
+   "oven",
+   0.5493,
+   145
+  ],
+  "toddler": [
+   "person",
+   0.9561,
+   477
+  ],
+  "together at": [
+   "person",
+   0.5457,
+   171
+  ],
+  "toilet": [
+   "toilet",
+   0.9739,
+   2948
+  ],
+  "toiletries": [
+   "sink",
+   0.5884,
+   85
+  ],
+  "toilets": [
+   "toilet",
+   0.9257,
+   190
+  ],
+  "tooth": [
+   "toothbrush",
+   0.913,
+   289
+  ],
+  "toothbrush": [
+   "toothbrush",
+   0.9621,
+   397
+  ],
+  "toothbrushes": [
+   "toothbrush",
+   0.9281,
+   139
+  ],
+  "toothpaste": [
+   "toothbrush",
+   0.8498,
+   80
+  ],
+  "top computer": [
+   "laptop",
+   0.73,
+   121
+  ],
+  "top oven": [
+   "oven",
+   0.9541,
+   240
+  ],
+  "topped with two": [
+   "dining table",
+   0.5238,
+   133
+  ],
+  "toppings": [
+   "pizza",
+   0.6909,
+   840
+  ],
+  "toppings on": [
+   "pizza",
+   0.7705,
+   263
+  ],
+  "tops and": [
+   "sink",
+   0.5492,
+   73
+  ],
+  "tossing": [
+   "person",
+   0.9459,
+   185
+  ],
+  "touches": [
+   "person",
+   0.5811,
+   76
+  ],
+  "touching a": [
+   "person",
+   0.6632,
+   101
+  ],
+  "touching the": [
+   "person",
+   0.5866,
+   77
+  ],
+  "tour": [
+   "bus",
+   0.8191,
+   387
+  ],
+  "tour bus": [
+   "bus",
+   0.9363,
+   287
+  ],
+  "tourist": [
+   "person",
+   0.583,
+   113
+  ],
+  "tourists": [
+   "person",
+   0.7794,
+   174
+  ],
+  "towed": [
+   "person",
+   0.5375,
+   83
+  ],
+  "towel rack": [
+   "sink",
+   0.6696,
+   87
+  ],
+  "towels": [
+   "sink",
+   0.5467,
+   339
+  ],
+  "tower": [
+   "clock",
+   0.8613,
+   1693
+  ],
+  "tower is": [
+   "clock",
+   0.9361,
+   189
+  ],
+  "tower on": [
+   "clock",
+   0.9125,
+   269
+  ],
+  "tower sitting": [
+   "clock",
+   0.9131,
+   127
+  ],
+  "tower that": [
+   "clock",
+   0.918,
+   122
+  ],
+  "tower towering": [
+   "clock",
+   0.92,
+   125
+  ],
+  "tower with": [
+   "clock",
+   0.9611,
+   658
+  ],
+  "towering": [
+   "clock",
+   0.7918,
+   173
+  ],
+  "towering over": [
+   "clock",
+   0.8331,
+   141
+  ],
+  "towers": [
+   "clock",
+   0.5428,
+   97
+  ],
+  "towing": [
+   "truck",
+   0.647,
+   106
+  ],
+  "track": [
+   "train",
+   0.7873,
+   2054
+  ],
+  "track in": [
+   "train",
+   0.8301,
+   156
+  ],
+  "track near": [
+   "train",
+   0.9123,
+   208
+  ],
+  "track next": [
+   "train",
+   0.8622,
+   125
+  ],
+  "track with": [
+   "train",
+   0.8337,
+   209
+  ],
+  "tracks": [
+   "train",
+   0.9466,
+   2293
+  ],
+  "tractor": [
+   "truck",
+   0.8159,
+   146
+  ],
+  "traffic": [
+   "traffic light",
+   0.6363,
+   2871
+  ],
+  "traffic and": [
+   "car",
+   0.7316,
+   137
+  ],
+  "traffic at": [
+   "car",
+   0.6745,
+   65
+  ],
+  "traffic in": [
+   "car",
+   0.7099,
+   96
+  ],
+  "traffic light": [
+   "traffic light",
+   0.9719,
+   1131
+  ],
+  "traffic lights": [
+   "traffic light",
+   0.9585,
+   466
+  ],
+  "traffic on": [
+   "car",
+   0.8335,
+   174
+  ],
+  "traffic signal": [
+   "traffic light",
+   0.9376,
+   260
+  ],
+  "trailer": [
+   "truck",
+   0.6531,
+   345
+  ],
+  "train": [
+   "train",
+   0.8672,
+   3949
+  ],
+  "train at": [
+   "train",
+   0.947,
+   286
+  ],
+  "train cars": [
+   "train",
+   0.9198,
+   189
+  ],
+  "train coming": [
+   "train",
+   0.9307,
+   174
+  ],
+  "train driving": [
+   "train",
+   0.9315,
+   146
+  ],
+  "train engine": [
+   "train",
+   0.9605,
+   384
+  ],
+  "train going": [
+   "train",
+   0.9591,
+   371
+  ],
+  "train in": [
+   "train",
+   0.9132,
+   246
+  ],
+  "train is": [
+   "train",
+   0.985,
+   1420
+  ],
+  "train moving": [
+   "train",
+   0.9457,
+   184
+  ],
+  "train on": [
+   "train",
+   0.9785,
+   1235
+  ],
+  "train parked": [
+   "train",
+   0.9491,
+   237
+  ],
+  "train passes": [
+   "train",
+   0.9153,
+   118
+  ],
+  "train passing": [
+   "train",
+   0.9588,
+   268
+  ],
+  "train pulling": [
+   "train",
+   0.9673,
+   306
+  ],
+  "train riding": [
+   "train",
+   0.9167,
+   120
+  ],
+  "train sits": [
+   "train",
+   0.933,
+   180
+  ],
+  "train sitting": [
+   "train",
+   0.9583,
+   339
+  ],
+  "train stopped": [
+   "train",
+   0.9373,
+   176
+  ],
+  "train that": [
+   "train",
+   0.9775,
+   582
+  ],
+  "train track": [
+   "train",
+   0.9329,
+   595
+  ],
+  "train traveling": [
+   "train",
+   0.9814,
+   981
+  ],
+  "trains": [
+   "train",
+   0.934,
+   464
+  ],
+  "tram": [
+   "train",
+   0.5565,
+   83
+  ],
+  "transit": [
+   "bus",
+   0.7929,
+   488
+  ],
+  "transit bus": [
+   "bus",
+   0.9536,
+   327
+  ],
+  "transport": [
+   "truck",
+   0.5523,
+   93
+  ],
+  "travelers": [
+   "person",
+   0.6118,
+   82
+  ],
+  "traveling along": [
+   "train",
+   0.5737,
+   142
+  ],
+  "traveling over": [
+   "train",
+   0.75,
+   73
+  ],
+  "traveling past": [
+   "train",
+   0.702,
+   172
+  ],
+  "traveling through": [
+   "train",
+   0.6698,
+   277
+  ],
+  "traveling through a": [
+   "train",
+   0.7425,
+   179
+  ],
+  "tree branch": [
+   "bird",
+   0.6427,
+   310
+  ],
+  "trick": [
+   "person",
+   0.981,
+   1901
+  ],
+  "tricks": [
+   "person",
+   0.9697,
+   834
+  ],
+  "tries": [
+   "person",
+   0.7077,
+   206
+  ],
+  "truck": [
+   "truck",
+   0.898,
+   2332
+  ],
+  "truck driving": [
+   "truck",
+   0.9411,
+   313
+  ],
+  "truck is": [
+   "truck",
+   0.9608,
+   659
+  ],
+  "truck parked": [
+   "truck",
+   0.9573,
+   506
+  ],
+  "truck that": [
+   "truck",
+   0.9463,
+   265
+  ],
+  "truck with": [
+   "truck",
+   0.9429,
+   581
+  ],
+  "trucks": [
+   "truck",
+   0.9173,
+   491
+  ],
+  "trunk": [
+   "elephant",
+   0.6177,
+   503
+  ],
+  "trying": [
+   "person",
+   0.7343,
+   1147
+  ],
+  "trying to catch": [
+   "person",
+   0.8289,
+   135
+  ],
+  "tub": [
+   "sink",
+   0.6804,
+   950
+  ],
+  "tub in a": [
+   "toilet",
+   0.5805,
+   68
+  ],
+  "tusks": [
+   "elephant",
+   0.9178,
+   134
+  ],
+  "tuxedo": [
+   "tie",
+   0.6991,
+   71
+  ],
+  "tv": [
+   "tv",
+   0.9095,
+   1628
+  ],
+  "twin": [
+   "bed",
+   0.5976,
+   189
+  ],
+  "two bears": [
+   "bear",
+   0.7447,
+   130
+  ],
+  "two cars": [
+   "car",
+   0.8231,
+   107
+  ],
+  "two children": [
+   "person",
+   0.9695,
+   543
+  ],
+  "two computer": [
+   "keyboard",
+   0.8242,
+   109
+  ],
+  "two computers": [
+   "tv",
+   0.7759,
+   156
+  ],
+  "two dogs": [
+   "dog",
+   0.9664,
+   359
+  ],
+  "two glasses": [
+   "dining table",
+   0.5751,
+   68
+  ],
+  "two hot": [
+   "hot dog",
+   0.8508,
+   128
+  ],
+  "two lamps": [
+   "bed",
+   0.6691,
+   77
+  ],
+  "two older": [
+   "person",
+   0.7183,
+   82
+  ],
+  "two parking": [
+   "parking meter",
+   0.8192,
+   72
+  ],
+  "two plates": [
+   "dining table",
+   0.7676,
+   263
+  ],
+  "two slices": [
+   "pizza",
+   0.7182,
+   123
+  ],
+  "two stuffed": [
+   "teddy bear",
+   0.85,
+   121
+  ],
+  "two tennis": [
+   "tennis racket",
+   0.9319,
+   162
+  ],
+  "tying": [
+   "person",
+   0.8507,
+   67
+  ],
+  "typing": [
+   "person",
+   0.9108,
+   161
+  ],
+  "ultimate": [
+   "person",
+   0.8529,
+   68
+  ],
+  "umbrella": [
+   "umbrella",
+   0.9748,
+   2077
+  ],
+  "umbrellas": [
+   "umbrella",
+   0.9823,
+   1034
+  ],
+  "umpire": [
+   "person",
+   0.9807,
+   518
+  ],
+  "uncooked": [
+   "pizza",
+   0.7001,
+   95
+  ],
+  "under a blanket": [
+   "bed",
+   0.6556,
+   71
+  ],
+  "under a mirror": [
+   "sink",
+   0.7202,
+   99
+  ],
+  "under an": [
+   "umbrella",
+   0.7595,
+   618
+  ],
+  "under his": [
+   "person",
+   0.8472,
+   94
+  ],
+  "underneath an": [
+   "umbrella",
+   0.6172,
+   91
+  ],
+  "uniform": [
+   "person",
+   0.9443,
+   963
+  ],
+  "uniformed": [
+   "person",
+   0.9091,
+   110
+  ],
+  "uniforms": [
+   "person",
+   0.9554,
+   322
+  ],
+  "unloading": [
+   "person",
+   0.595,
+   84
+  ],
+  "unmade": [
+   "bed",
+   0.9303,
+   173
+  ],
+  "unripe": [
+   "banana",
+   0.8584,
+   85
+  ],
+  "up a": [
+   "person",
+   0.7648,
+   1825
+  ],
+  "up a cell": [
+   "person",
+   0.8571,
+   70
+  ],
+  "up a snowy": [
+   "person",
+   0.8529,
+   68
+  ],
+  "up an": [
+   "person",
+   0.7762,
+   113
+  ],
+  "up his": [
+   "person",
+   0.8737,
+   131
+  ],
+  "up passengers": [
+   "bus",
+   0.6801,
+   83
+  ],
+  "up some": [
+   "person",
+   0.7139,
+   96
+  ],
+  "up the": [
+   "person",
+   0.547,
+   586
+  ],
+  "up the side": [
+   "person",
+   0.779,
+   233
+  ],
+  "up to catch": [
+   "frisbee",
+   0.769,
+   83
+  ],
+  "urban street": [
+   "car",
+   0.6531,
+   106
+  ],
+  "urinal": [
+   "toilet",
+   0.8852,
+   123
+  ],
+  "urinals": [
+   "toilet",
+   0.9115,
+   113
+  ],
+  "uses": [
+   "person",
+   0.8286,
+   364
+  ],
+  "uses a": [
+   "person",
+   0.8856,
+   202
+  ],
+  "using": [
+   "person",
+   0.896,
+   2280
+  ],
+  "using a cell": [
+   "person",
+   0.9435,
+   177
+  ],
+  "utensils": [
+   "knife",
+   0.5802,
+   323
+  ],
+  "utility": [
+   "truck",
+   0.5429,
+   128
+  ],
+  "v": [
+   "tv",
+   0.6454,
+   125
+  ],
+  "van": [
+   "truck",
+   0.607,
+   385
+  ],
+  "vandalized": [
+   "stop sign",
+   0.5832,
+   80
+  ],
+  "vanity": [
+   "sink",
+   0.8978,
+   373
+  ],
+  "variety of food": [
+   "bowl",
+   0.5532,
+   70
+  ],
+  "various food": [
+   "bowl",
+   0.6182,
+   68
+  ],
+  "various foods": [
+   "dining table",
+   0.5785,
+   87
+  ],
+  "various fruits": [
+   "apple",
+   0.5406,
+   99
+  ],
+  "various vegetables": [
+   "carrot",
+   0.5445,
+   91
+  ],
+  "vase": [
+   "vase",
+   0.9392,
+   1369
+  ],
+  "vases": [
+   "vase",
+   0.9469,
+   402
+  ],
+  "vegetables and a": [
+   "carrot",
+   0.521,
+   131
+  ],
+  "vegetables and meat": [
+   "broccoli",
+   0.5827,
+   80
+  ],
+  "vehicles": [
+   "car",
+   0.7382,
+   703
+  ],
+  "vehicles are": [
+   "truck",
+   0.5558,
+   70
+  ],
+  "vendor": [
+   "person",
+   0.7468,
+   143
+  ],
+  "very clean": [
+   "sink",
+   0.5235,
+   163
+  ],
+  "vest": [
+   "person",
+   0.7701,
+   262
+  ],
+  "video": [
+   "remote",
+   0.8866,
+   1555
+  ],
+  "video game": [
+   "remote",
+   0.9515,
+   1286
+  ],
+  "volley": [
+   "person",
+   0.8936,
+   94
+  ],
+  "wagon": [
+   "person",
+   0.5868,
+   225
+  ],
+  "wait": [
+   "person",
+   0.6921,
+   302
+  ],
+  "waiting": [
+   "person",
+   0.5405,
+   2032
+  ],
+  "waiting for": [
+   "person",
+   0.6498,
+   783
+  ],
+  "waiting for a": [
+   "person",
+   0.81,
+   202
+  ],
+  "waiting for the": [
+   "person",
+   0.7757,
+   288
+  ],
+  "waiting in": [
+   "person",
+   0.643,
+   132
+  ],
+  "waiting on": [
+   "person",
+   0.585,
+   203
+  ],
+  "waiting on a": [
+   "person",
+   0.6478,
+   78
+  ],
+  "waits": [
+   "person",
+   0.5932,
+   411
+  ],
+  "waits for": [
+   "person",
+   0.7676,
+   137
+  ],
+  "waits for the": [
+   "person",
+   0.8154,
+   66
+  ],
+  "wake": [
+   "person",
+   0.7767,
+   123
+  ],
+  "walk by": [
+   "person",
+   0.7472,
+   100
+  ],
+  "walk down": [
+   "person",
+   0.7664,
+   183
+  ],
+  "walk on the": [
+   "person",
+   0.5639,
+   78
+  ],
+  "walking a": [
+   "person",
+   0.796,
+   231
+  ],
+  "walking and": [
+   "person",
+   0.6019,
+   250
+  ],
+  "walking down": [
+   "person",
+   0.7167,
+   1461
+  ],
+  "walking down the": [
+   "person",
+   0.7796,
+   630
+  ],
+  "walking into": [
+   "person",
+   0.5477,
+   109
+  ],
+  "walking into the": [
+   "person",
+   0.6878,
+   67
+  ],
+  "walking under": [
+   "person",
+   0.696,
+   76
+  ],
+  "walking up": [
+   "person",
+   0.5883,
+   194
+  ],
+  "walking with": [
+   "person",
+   0.7363,
+   543
+  ],
+  "walks by": [
+   "person",
+   0.6911,
+   96
+  ],
+  "walks down": [
+   "person",
+   0.7652,
+   210
+  ],
+  "walks down the": [
+   "person",
+   0.8145,
+   101
+  ],
+  "wash": [
+   "sink",
+   0.6261,
+   88
+  ],
+  "watch": [
+   "person",
+   0.8546,
+   1225
+  ],
+  "watched": [
+   "person",
+   0.7986,
+   93
+  ],
+  "watches": [
+   "person",
+   0.7977,
+   956
+  ],
+  "watching": [
+   "person",
+   0.7982,
+   2333
+  ],
+  "water in front": [
+   "boat",
+   0.524,
+   90
+  ],
+  "water near a": [
+   "boat",
+   0.5971,
+   170
+  ],
+  "watering hole": [
+   "elephant",
+   0.5799,
+   162
+  ],
+  "waterway": [
+   "boat",
+   0.5993,
+   153
+  ],
+  "wave": [
+   "person",
+   0.9451,
+   1732
+  ],
+  "wave on": [
+   "surfboard",
+   0.9717,
+   717
+  ],
+  "wave while": [
+   "surfboard",
+   0.8413,
+   76
+  ],
+  "wave with": [
+   "surfboard",
+   0.9027,
+   124
+  ],
+  "waves": [
+   "person",
+   0.8641,
+   1198
+  ],
+  "waves in": [
+   "surfboard",
+   0.9072,
+   241
+  ],
+  "waves on": [
+   "person",
+   0.9507,
+   247
+  ],
+  "waving": [
+   "person",
+   0.7711,
+   120
+  ],
+  "wear": [
+   "person",
+   0.686,
+   157
+  ],
+  "wearing": [
+   "person",
+   0.8396,
+   7114
+  ],
+  "wearing a helmet": [
+   "person",
+   0.947,
+   271
+  ],
+  "wearing a shirt": [
+   "tie",
+   0.6003,
+   100
+  ],
+  "wearing a suit": [
+   "person",
+   0.947,
+   312
+  ],
+  "wearing black": [
+   "person",
+   0.9036,
+   149
+  ],
+  "wearing glasses": [
+   "person",
+   0.932,
+   404
+  ],
+  "wears": [
+   "person",
+   0.6913,
+   280
+  ],
+  "wedding": [
+   "cake",
+   0.6134,
+   307
+  ],
+  "well dressed": [
+   "person",
+   0.892,
+   133
+  ],
+  "wet suit": [
+   "person",
+   0.9652,
+   413
+  ],
+  "wet suit is": [
+   "surfboard",
+   0.8325,
+   72
+  ],
+  "wetsuit": [
+   "person",
+   0.9706,
+   340
+  ],
+  "while": [
+   "person",
+   0.725,
+   12526
+  ],
+  "while he": [
+   "person",
+   0.8633,
+   185
+  ],
+  "while his": [
+   "person",
+   0.8563,
+   100
+  ],
+  "while holding": [
+   "person",
+   0.9593,
+   1374
+  ],
+  "while others": [
+   "person",
+   0.8672,
+   322
+  ],
+  "while playing": [
+   "person",
+   0.9227,
+   327
+  ],
+  "while riding": [
+   "person",
+   0.9751,
+   665
+  ],
+  "while sitting at": [
+   "person",
+   0.8757,
+   98
+  ],
+  "while someone": [
+   "person",
+   0.7687,
+   81
+  ],
+  "while standing next": [
+   "person",
+   0.7837,
+   127
+  ],
+  "while using": [
+   "person",
+   0.9383,
+   162
+  ],
+  "while walking": [
+   "person",
+   0.8181,
+   223
+  ],
+  "whipped": [
+   "cake",
+   0.6024,
+   69
+  ],
+  "white bathroom": [
+   "sink",
+   0.7773,
+   503
+  ],
+  "white bear": [
+   "bear",
+   0.6036,
+   71
+  ],
+  "white bed": [
+   "bed",
+   0.9489,
+   236
+  ],
+  "white board": [
+   "surfboard",
+   0.7241,
+   96
+  ],
+  "white boat": [
+   "boat",
+   0.9404,
+   185
+  ],
+  "white bowl": [
+   "bowl",
+   0.837,
+   231
+  ],
+  "white bus": [
+   "bus",
+   0.9436,
+   379
+  ],
+  "white car": [
+   "car",
+   0.8144,
+   138
+  ],
+  "white dog": [
+   "dog",
+   0.971,
+   775
+  ],
+  "white double": [
+   "bus",
+   0.7388,
+   66
+  ],
+  "white fire": [
+   "fire hydrant",
+   0.8432,
+   135
+  ],
+  "white flowers": [
+   "vase",
+   0.774,
+   172
+  ],
+  "white frosting": [
+   "cake",
+   0.7287,
+   86
+  ],
+  "white is": [
+   "person",
+   0.811,
+   76
+  ],
+  "white kitchen": [
+   "oven",
+   0.6494,
+   201
+  ],
+  "white plate": [
+   "dining table",
+   0.5691,
+   2019
+  ],
+  "white plate on": [
+   "dining table",
+   0.6855,
+   106
+  ],
+  "white stove": [
+   "oven",
+   0.9213,
+   127
+  ],
+  "white table": [
+   "dining table",
+   0.5379,
+   303
+  ],
+  "white tile": [
+   "sink",
+   0.5702,
+   125
+  ],
+  "white top": [
+   "person",
+   0.6019,
+   69
+  ],
+  "white train": [
+   "train",
+   0.9419,
+   261
+  ],
+  "who": [
+   "person",
+   0.8892,
+   2633
+  ],
+  "who is holding": [
+   "person",
+   0.9362,
+   191
+  ],
+  "wii": [
+   "remote",
+   0.9829,
+   1487
+  ],
+  "wii in a": [
+   "person",
+   0.9065,
+   107
+  ],
+  "wii while": [
+   "person",
+   0.8507,
+   67
+  ],
+  "winding": [
+   "person",
+   0.6904,
+   124
+  ],
+  "winding up": [
+   "person",
+   0.8684,
+   76
+  ],
+  "windshield": [
+   "car",
+   0.5273,
+   66
+  ],
+  "windsurfing": [
+   "person",
+   0.8824,
+   85
+  ],
+  "wine": [
+   "wine glass",
+   0.8405,
+   1203
+  ],
+  "wine glass": [
+   "wine glass",
+   0.9502,
+   324
+  ],
+  "wine glasses": [
+   "wine glass",
+   0.9662,
+   356
+  ],
+  "wing": [
+   "airplane",
+   0.752,
+   152
+  ],
+  "with a ball": [
+   "sports ball",
+   0.8428,
+   189
+  ],
+  "with a bed": [
+   "bed",
+   0.9467,
+   401
+  ],
+  "with a camera": [
+   "person",
+   0.6922,
+   146
+  ],
+  "with a chair": [
+   "chair",
+   0.8574,
+   133
+  ],
+  "with a computer": [
+   "keyboard",
+   0.6593,
+   391
+  ],
+  "with a couch": [
+   "couch",
+   0.9668,
+   395
+  ],
+  "with a cut": [
+   "sandwich",
+   0.6264,
+   65
+  ],
+  "with a desk": [
+   "chair",
+   0.7204,
+   140
+  ],
+  "with a drink": [
+   "cup",
+   0.6784,
+   112
+  ],
+  "with a fireplace": [
+   "chair",
+   0.6664,
+   114
+  ],
+  "with a glove": [
+   "person",
+   0.86,
+   87
+  ],
+  "with a group": [
+   "person",
+   0.6394,
+   167
+  ],
+  "with a kite": [
+   "person",
+   0.9612,
+   370
+  ],
+  "with a mirror": [
+   "sink",
+   0.57,
+   200
+  ],
+  "with a plant": [
+   "potted plant",
+   0.6281,
+   66
+  ],
+  "with a plate": [
+   "dining table",
+   0.7199,
+   361
+  ],
+  "with a sandwich": [
+   "sandwich",
+   0.9416,
+   346
+  ],
+  "with a snowboard": [
+   "snowboard",
+   0.9195,
+   162
+  ],
+  "with a soccer": [
+   "sports ball",
+   0.8797,
+   109
+  ],
+  "with a stop": [
+   "stop sign",
+   0.7967,
+   154
+  ],
+  "with a stove": [
+   "oven",
+   0.9366,
+   271
+  ],
+  "with a table": [
+   "chair",
+   0.6513,
+   228
+  ],
+  "with bread": [
+   "dining table",
+   0.5378,
+   113
+  ],
+  "with cars": [
+   "car",
+   0.9369,
+   530
+  ],
+  "with cheese": [
+   "pizza",
+   0.6158,
+   371
+  ],
+  "with cheese and": [
+   "pizza",
+   0.7034,
+   200
+  ],
+  "with coffee": [
+   "cup",
+   0.8166,
+   90
+  ],
+  "with computer": [
+   "mouse",
+   0.702,
+   112
+  ],
+  "with dog": [
+   "dog",
+   0.8197,
+   67
+  ],
+  "with drinks": [
+   "cup",
+   0.6603,
+   122
+  ],
+  "with flowers": [
+   "vase",
+   0.7146,
+   653
+  ],
+  "with food": [
+   "dining table",
+   0.5784,
+   1049
+  ],
+  "with food and": [
+   "dining table",
+   0.6856,
+   205
+  ],
+  "with food on": [
+   "dining table",
+   0.6296,
+   210
+  ],
+  "with french": [
+   "sandwich",
+   0.5899,
+   104
+  ],
+  "with french fries": [
+   "sandwich",
+   0.6545,
+   88
+  ],
+  "with fries": [
+   "sandwich",
+   0.6585,
+   98
+  ],
+  "with fruits": [
+   "apple",
+   0.5313,
+   110
+  ],
+  "with furniture": [
+   "couch",
+   0.8034,
+   463
+  ],
+  "with glasses": [
+   "person",
+   0.8347,
+   602
+  ],
+  "with ketchup": [
+   "hot dog",
+   0.7412,
+   105
+  ],
+  "with lettuce": [
+   "sandwich",
+   0.6339,
+   97
+  ],
+  "with lit": [
+   "cake",
+   0.6432,
+   74
+  ],
+  "with mushrooms": [
+   "pizza",
+   0.585,
+   86
+  ],
+  "with parked": [
+   "car",
+   0.7688,
+   106
+  ],
+  "with passengers": [
+   "person",
+   0.9042,
+   150
+  ],
+  "with pedestrians": [
+   "person",
+   0.8571,
+   70
+  ],
+  "with plants": [
+   "potted plant",
+   0.5259,
+   100
+  ],
+  "with plates": [
+   "dining table",
+   0.8322,
+   384
+  ],
+  "with pots": [
+   "bowl",
+   0.5829,
+   75
+  ],
+  "with remotes": [
+   "person",
+   0.8701,
+   77
+  ],
+  "with skateboards": [
+   "person",
+   0.8837,
+   86
+  ],
+  "with someone": [
+   "person",
+   0.7149,
+   104
+  ],
+  "with stainless": [
+   "oven",
+   0.7166,
+   104
+  ],
+  "with tables": [
+   "chair",
+   0.7373,
+   85
+  ],
+  "with tennis": [
+   "tennis racket",
+   0.9311,
+   190
+  ],
+  "with the lid": [
+   "toilet",
+   0.8259,
+   87
+  ],
+  "with their": [
+   "person",
+   0.6443,
+   1262
+  ],
+  "with traffic": [
+   "car",
+   0.7905,
+   346
+  ],
+  "with white cabinets": [
+   "sink",
+   0.6918,
+   100
+  ],
+  "with wii": [
+   "person",
+   0.8969,
+   97
+  ],
+  "with wine": [
+   "wine glass",
+   0.908,
+   242
+  ],
+  "with wooden cabinets": [
+   "sink",
+   0.6911,
+   120
+  ],
+  "woman": [
+   "person",
+   0.9851,
+   12877
+  ],
+  "woman playing tennis": [
+   "tennis racket",
+   0.9397,
+   183
+  ],
+  "women": [
+   "person",
+   0.9797,
+   2962
+  ],
+  "wood cabinets": [
+   "sink",
+   0.6811,
+   175
+  ],
+  "wood table": [
+   "dining table",
+   0.5912,
+   193
+  ],
+  "wooden bench": [
+   "bench",
+   0.9561,
+   729
+  ],
+  "wooden cabinets": [
+   "oven",
+   0.6993,
+   265
+  ],
+  "wooden cabinets and": [
+   "sink",
+   0.6917,
+   127
+  ],
+  "wooden chair": [
+   "chair",
+   0.8651,
+   124
+  ],
+  "wooden desk": [
+   "mouse",
+   0.5836,
+   373
+  ],
+  "wooden floors": [
+   "chair",
+   0.5344,
+   125
+  ],
+  "wooden park": [
+   "bench",
+   0.8758,
+   89
+  ],
+  "wooden table": [
+   "dining table",
+   0.5914,
+   1572
+  ],
+  "worker": [
+   "person",
+   0.8251,
+   182
+  ],
+  "workers": [
+   "person",
+   0.9146,
+   245
+  ],
+  "working": [
+   "person",
+   0.8826,
+   1015
+  ],
+  "working in": [
+   "person",
+   0.9288,
+   171
+  ],
+  "working on": [
+   "person",
+   0.9363,
+   603
+  ],
+  "works": [
+   "person",
+   0.7406,
+   148
+  ],
+  "works on": [
+   "person",
+   0.8134,
+   77
+  ],
+  "yellow bus": [
+   "bus",
+   0.8967,
+   197
+  ],
+  "yellow fire": [
+   "fire hydrant",
+   0.9319,
+   281
+  ],
+  "yellow flowers": [
+   "vase",
+   0.6784,
+   185
+  ],
+  "yellow school": [
+   "bus",
+   0.8644,
+   89
+  ],
+  "yellow train": [
+   "train",
+   0.9721,
+   396
+  ],
+  "young": [
+   "person",
+   0.8932,
+   12216
+  ],
+  "young child": [
+   "person",
+   0.9794,
+   908
+  ],
+  "young children": [
+   "person",
+   0.9717,
+   353
+  ],
+  "youth": [
+   "person",
+   0.8294,
+   97
+  ],
+  "zebra": [
+   "zebra",
+   0.9351,
+   1736
+  ],
+  "zebras": [
+   "zebra",
+   0.9631,
+   1318
+  ]
+ }
+}
