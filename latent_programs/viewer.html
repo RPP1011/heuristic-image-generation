@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern inspector · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f3f2ec;color:#202821;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:32px 28px}header,nav,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #c8cbc2;padding-bottom:16px} h1{font:normal 38px/1.15 Georgia;margin:4px 0}h2{font:normal 24px Georgia;margin:0 0 14px}
+.tag,output,small{font:12px/1.5 monospace}.tag{color:#346550;text-transform:uppercase;letter-spacing:.12em}
+p{max-width:780px;margin:12px 0;color:#525a54}nav{justify-content:flex-start;margin:22px 0}
+button,.upload,select{font:inherit;background:white;color:inherit;cursor:pointer;border:1px solid #c3cac1; padding:8px 14px;border-radius:6px}
+button:hover,select:hover,.upload:hover{border-color:#244b3c}.dark{background:#194f3c;color:white}section{border:1px solid #d9dcd3;background:#fffefa;padding:20px;border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+canvas{width:100%;display:block;image-rendering:pixelated;cursor:crosshair} #tile{width:80px;cursor:auto}
+.info{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center}input[type=range]{width:100%;accent-color:#235b47}
+label{display:block} hr{border:0;border-bottom:1px solid #dedfd7;margin:18px 0}#atlas{width:min(100%,720px);margin:auto}#blurb{max-width:260px}
+footer{padding:18px 0} #list{white-space:pre;font:12px/1.6 monospace}.wide{margin-top:16px} .wide p{max-width:900px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.grid section:last-child{grid-column:1/-1}}
+@media(max-width:570px){.grid{display:block}section{margin-bottom:12px}main{padding:16px}h1{font-size:30px}}
+</style>
+<main>
+<header><div><div class="tag">Heuristic Learning / 01</div><h1>Pattern inspector</h1></div><small>128 × 128 RGB &nbsp; / &nbsp; 256 patterns</small></header>
+<p>Explore a generated program or encode a photo on your device. The sample words bias the overall layout and color. They rarely produce a recognizable object.</p>
+<nav><select id="sample" aria-label="Generated example"></select><label class="upload">Open photo<input id="upload" hidden type="file" accept="image/*"></label>
+<button id="reset">Reset</button><button id="save" class="dark">Save PNG</button><small id="status"></small></nav>
+<div class="grid">
+<section><h2>Decoded image</h2><canvas id="view" width="384" height="384"></canvas><p>Pick a cell to inspect its four-by-four pattern. The orange outline marks the selection.</p></section>
+<section><h2>Attention sources</h2><canvas id="map" width="384" height="384"></canvas><p>Brighter cells get more weight. The selected cell cannot vote for itself.</p><div id="list"></div></section>
+<section><h2>Cell controls</h2><div class="info"><canvas id="tile" width="4" height="4"></canvas><div><output id="identity"></output><p id="base"></p></div></div><hr>
+<div class="row"><label for="amp">Contrast</label><output id="reading"></output></div><input id="amp" type="range" min="0" max="15">
+<div class="row"><label for="color">Base color</label><input type="color" id="color"></div><hr><button id="repair">Predict pattern</button><p id="explain"></p></section>
+</div>
+<section class="wide"><div class="row"><h2>Learned dictionary</h2><output id="usage"></output></div>
+<p>Click a tile to use that pattern in the selected cell. Gray is the cell mean. Light and dark pixels are signed deviations from it. Increase contrast if a change is hard to see.</p>
+<canvas id="atlas" width="640" height="640"></canvas></section>
+<footer><small>Local, offline inference · Pattern counts come from a 640-image audit. Colors can clip at the display limits.</small></footer>
+</main>
+<script>
+'use strict'
+const m=/*MODEL*/null, $=id=>document.getElementById(id), gains=[0,1,2,3,5,7,10,14,19,25,32,42,54,69,88,113]
+let code,original,selected=528,best
+const rgb=c=>c.slice(0,3).map(v=>v*255/31)
+const gray=(ctx,x,y,size,v)=>{ctx.fillStyle='rgb('+[v,v,v].join(',')+')';ctx.fillRect(x,y,size,size)}
+function decode(){
+ const c=document.createElement('canvas'); c.width=c.height=128
+ const ctx=c.getContext('2d'), pixels=ctx.createImageData(128,128)
+ code.forEach((v,i)=>{
+  let color=rgb(v)
+  m.book[v[3]].forEach((d,j)=>{
+   let o=((Math.floor(i/32)*4+Math.floor(j/4))*128+(i%32)*4+j%4)*4
+   for(let k=0;k<3;k++)pixels.data[o+k]=color[k]+d*gains[v[4]]
+   pixels.data[o+3]=255
+  })
+ })
+ ctx.putImageData(pixels,0,0);return c
+}
+function attention(){
+ const keys=[],ctxs=[],color=code.map(rgb),g=color.map(x=>(x[0]+x[1]+x[2])/3)
+ color.forEach((v,i)=>{
+  const l=i%32?g[i-1]:g[i],r=i%32<31?g[i+1]:g[i],u=g[i-32]??g[i],d=g[i+32]??g[i]
+  const x=(r-l)/2,y=(d-u)/2,z=g[i]-(r+l+u+d)/4
+  keys.push([...v.map(t=>t/64),x/20,y/20,z/20])
+  ctxs.push((Math.round(Math.atan2(y,x)*4/Math.PI)+8)%8+8*[3,12,32].filter(t=>Math.hypot(x,y)>=t).length+32*[-13,0,13].filter(t=>z>=t).length)
+ })
+ const scores=keys.map((k,i)=>i===selected||!code[i][4]?-Infinity:-k.reduce((s,v,j)=>s+(v-keys[selected][j])**2,0)/m.temp)
+ const peak=Math.max(...scores),weights=scores.map(v=>v===-Infinity?0:Math.exp(v-peak)),total=weights.reduce((a,b)=>a+b)
+ const probs=m.prior[ctxs[selected]].map(v=>v*(total?1-m.alpha:1))
+ const ctx=$('map').getContext('2d')
+ weights.forEach((v,i)=>{
+  if(total)probs[code[i][3]]+=m.alpha*v/total
+  const s=Math.sqrt(v)
+  ctx.fillStyle='rgb('+[20+224*s,42+165*s,40+65*s].join(',')+')'
+  ctx.fillRect(i%32*12,Math.floor(i/32)*12,12,12)
+ })
+ best=probs.indexOf(Math.max(...probs))
+ $('list').textContent=weights.map((v,i)=>[v,i]).filter(t=>t[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([v,i])=>'Row '+Math.floor(i/32)+' col '+i%32+'   #'+code[i][3]+'   '+(100*v/total).toFixed(2)+'%').join('\n')
+ $('explain').textContent='Pattern #'+best+' leads with '+(100*probs[best]).toFixed(1)+'% probability. Attention contributes '+Math.round(100*(total?m.alpha:0))+'% of the vote. Local statistics supply the rest.'
+}
+function draw(){
+ const v=code[selected],a=$('view').getContext('2d')
+ a.imageSmoothingEnabled=false;a.drawImage(decode(),0,0,384,384);attention()
+ for(const id of ['map','view']){
+  const ctx=$(id).getContext('2d')
+  ctx.strokeStyle='#ff6534';ctx.lineWidth=2;ctx.strokeRect(selected%32*12+1,Math.floor(selected/32)*12+1,10,10)
+ }
+ $('identity').textContent='Row '+Math.floor(selected/32)+' col '+selected%32+' · #'+v[3]
+ $('base').textContent='RGB '+rgb(v).map(Math.round).join(' / ')
+ $('amp').value=v[4];$('reading').textContent=gains[v[4]]+' RMS'
+ $('color').value='#'+rgb(v).map(c=>Math.round(c).toString(16).padStart(2,'0')).join('')
+ $('usage').textContent='#'+v[3]+' · '+m.audit.uses[v[3]].toLocaleString()+' active cells in audit'
+ const atlas=$('atlas').getContext('2d')
+ atlas.fillStyle='#fffefa';atlas.fillRect(0,0,640,640)
+ m.book.forEach((b,i)=>b.forEach((d,j)=>{
+  gray(atlas,i%16*40+2+j%4*9,Math.floor(i/16)*40+2+Math.floor(j/4)*9,9,127+50*d)
+  if(i===v[3])gray($('tile').getContext('2d'),j%4,Math.floor(j/4),1,127+50*d)
+ }))
+ atlas.strokeStyle='#ff6534';atlas.lineWidth=3;atlas.strokeRect(v[3]%16*40+2,Math.floor(v[3]/16)*40+2,36,36)
+}
+function reset(){code=original.map(v=>v.slice());draw()}
+function example(){
+ const s=m.samples[$('sample').value]
+ original=s.code.flat();$('status').textContent='Layout '+s.meta.layout+' / seed '+s.meta.seed
+ selected=528;reset()
+}
+function pick(e,n){
+ const r=e.target.getBoundingClientRect()
+ return Math.min(n-1,Math.floor(n*(e.clientY-r.top)/r.height))*n+Math.min(n-1,Math.floor(n*(e.clientX-r.left)/r.width))
+}
+for(let id of ['view','map'])$(id).onclick=e=>{selected=pick(e,32);draw()}
+$('atlas').onclick=e=>{code[selected][3]=pick(e,16);draw()}
+$('color').oninput=e=>{for(let k=0;k<3;k++)code[selected][k]=Math.round(parseInt(e.target.value.slice(1+k*2,3+k*2),16)*31/255);draw()}
+$('amp').oninput=e=>{code[selected][4]=+e.target.value;draw()}
+$('repair').onclick=()=>{code[selected][3]=best;draw()}
+$('reset').onclick=reset
+$('save').onclick=()=>{let a=document.createElement('a');a.download='program.png';a.href=decode().toDataURL();a.click()}
+$('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ const image=await createImageBitmap(file), c=document.createElement('canvas')
+ c.width=c.height=128
+ const ctx=c.getContext('2d');ctx.drawImage(image,0,0,128,128);image.close()
+ const pixels=ctx.getImageData(0,0,128,128).data
+ original=Array.from({length:1024},(_,i)=>{
+  const color=[0,0,0],l=[]
+  for(let j=0;j<16;j++){
+   let o=((Math.floor(i/32)*4+Math.floor(j/4))*128+(i%32)*4+j%4)*4
+   for(let k=0;k<3;k++)color[k]+=pixels[o+k]/16
+   l.push((pixels[o]+pixels[o+1]+pixels[o+2])/3)
+  }
+  const mean=(color[0]+color[1]+color[2])/3
+  const scores=m.book.map(b=>b.reduce((s,v,j)=>s+v*(l[j]-mean),0)/16)
+  const val=Math.max(...scores),err=gains.map(g=>Math.abs(g-val))
+  return [...color.map(v=>Math.round(v*31/255)),scores.indexOf(val),err.indexOf(Math.min(...err))]
+ })
+ $('sample').selectedIndex=-1;$('status').textContent='Local image';reset()
+}
+m.samples.forEach((s,i)=>$('sample').add(new Option('Sample · '+s.word,i)))
+$('sample').onchange=example
+example()
+</script>
+</html>

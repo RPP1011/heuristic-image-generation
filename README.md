@@ -1,8 +1,10 @@
 # Heuristic image generation
 
-Three experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
+Four experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
 
 ![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
+
+The new [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. Its text sampler produces coarse color and texture studies.
 
 ## Run the interactive demos
 
@@ -18,6 +20,7 @@ python build_demos.py
 | [Fashion-MNIST](atelier/README.md) | `atelier/fashion_lab.html` | 28 × 28 grayscale sampler, training loop and model selection |
 | [Color shoes](shoe_generator/README.md) | `shoe_generator/shoe_lab.html` | 64 × 64 generator, accepted checkpoints and inspectable patch refinements |
 | [Feature controls](shoe_disentanglement/README.md) | `shoe_disentanglement/shoe_controls.html` | Interactive solver, C++ renderer, calibration and evaluation code, raw measurements |
+| [Visual programs](latent_programs/README.md) | `latent_programs/inspector.html` | 128 × 128 codec, dictionary, attention map and four-dataset training run |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 
