@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From shoes to pets · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ec;color:#152c2a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 4vw}h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(37px,6vw,60px)/1.18 Georgia,serif;letter-spacing:-.04em}h2{font-size:32px}
+header,nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header{font:600 12px monospace;text-transform:uppercase;letter-spacing:.12em;color:#096862;padding-bottom:14px;border-bottom:1px solid #9eaea9;margin-bottom:18px}
+p{max-width:72ch;margin:8px 0 18px;color:#445755}button,select{color:inherit;background:transparent;font:inherit;padding:7px 13px;border-radius:6px;border:1px solid #91a39c;cursor:pointer}
+button[aria-pressed=true],button:hover{color:white;background:#08635d;border-color:#08635d}
+nav{justify-content:flex-start;margin:20px 0 14px}select{background:white;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}img{width:100%;display:block;background:white;aspect-ratio:1;image-rendering:pixelated}
+.grid button{padding:3px;border:2px solid transparent;background:white}.grid button[aria-pressed=true],.grid button:hover{border-color:#087c72}
+article{margin:18px 0 32px;padding:20px;border-radius:10px;background:white}
+h3{font-size:18px}small,footer,figcaption{font-size:13px;color:#48605a}
+figcaption{margin-top:6px;text-align:center}section{margin:22px 0}.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+#blind{grid-template-columns:repeat(8,1fr)}#blind figure{background:white;padding:6px 2px;border-radius:6px}#blind .mix{color:#9a4400;font-weight:bold}
+#mapkey{margin-bottom:10px}footer{margin-top:24px;border-top:1px solid #9eaea9;padding-top:14px}
+a{color:#08635d}pre{overflow:auto;background:#f3f3ec;padding:12px}summary{cursor:pointer}details{margin-top:15px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.compare{grid-template-columns:1fr 1fr}#blind{grid-template-columns:repeat(4,1fr)}article{padding:12px}main{padding:18px 4vw}figcaption{font-size:11px}header{font-size:10px}nav{gap:6px}button,select{font-size:14px}#blind{gap:5px}}
+</style>
+<main>
+<header><span>Heuristic Learning &nbsp; / &nbsp; 08</span><span>64 × 64 &nbsp; · &nbsp; Non-neural</span></header>
+<h1>From shoes to pets</h1>
+<p>Can a grammar learned from shoe outlines make a cat or a dog? Each portrait combines a new shape program with color from two real photos. Change how the photos meet, or pick a portrait to inspect its sources.</p>
+<nav><button id="cat" aria-pressed="true">Cats</button><button id="dog" aria-pressed="false">Dogs</button>
+<select aria-label="Appearance method" id="mode"><option value="detail">Learned detail region</option><option value="shoe">Original shoe method</option>
+<option value="seam">Seam without warping</option><option value="center">Fixed center</option><option value="single">One source</option><option value="mask">Silhouette</option><option value="map">Source weights</option></select></nav>
+<div id="mapkey" hidden>Teal shows source A. Orange shows source B.</div>
+<div class="grid" id="gallery"></div>
+<article><div class="row"><h3 id="title"></h3><small id="counts"></small></div>
+<div class="compare" id="compare"></div>
+<p id="donors"></p>
+<small>The original shoe method warps both photos and cuts a seam through the portrait. The new method keeps one photo in the areas with the most consistent detail. Teal shows the contribution of A and orange shows B.</small>
+<details><summary>View the shape program</summary><small>Each row contains a rule ID, x, y and arguments. IDs 0 through 7 encode individual disks. Higher IDs expand recursively using the shoe grammar.</small><pre id="program"></pre></details>
+</article>
+<section><h2>What happens without species labels?</h2>
+<p>These are the first 16 draws from a separate run. The sampler saw masks and head crops. We checked the species after pairing the photos. It mixed species in 150 of 512 portraits.</p><div class="grid" id="blind"></div></section>
+<footer>The first 12 draws per species above use the supplied species labels. All examples use annotated head boxes and masks. Features of the source animals can survive blending.<br>
+Adapted from <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet</a> by Omkar M. Parkhi, Andrea Vedaldi, Andrew Zisserman and C. V. Jawahar. Original photographs © their owners. Composite images under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+</main>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id);
+let offset=0, selected=0;
+function figure(src,name) {
+ const f=document.createElement('figure'), im=new Image(), c=document.createElement('figcaption');
+ im.src=src; im.alt=name; c.textContent=name; f.append(im,c); return f;
+}
+function show(i) {
+ selected=i;
+ const d=data.examples[i+offset];
+ el('title').textContent=(offset?'Dog':'Cat')+' '+String(i+1).padStart(2,'0');
+ el('counts').textContent=d.nodes.length+' operations · '+d.disks+' disks';
+ el('donors').textContent='A   '+d.sources[0]+'     /     B   '+d.sources[1];
+ el('compare').replaceChildren(...[['shoe','Original shoe method'],['center','Fixed center'],['detail','Learned region'],['map','Source weights']].map(([k,name])=>figure(d[k],name)));
+ el('program').textContent=d.nodes.map(x=>JSON.stringify(x)).join('\n');
+ [...el('gallery').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+}
+function refresh(start) {
+ offset=start; el('cat').setAttribute('aria-pressed',!start);el('dog').setAttribute('aria-pressed',!!start);
+ el('gallery').replaceChildren(); el('mapkey').hidden=el('mode').value!=='map';
+ data.examples.slice(start,start+12).forEach((d,i)=>{
+ const b=document.createElement('button'), im=new Image(); im.src=d[el('mode').value]; im.alt=(start?'Dog ':'Cat ')+(i+1);
+ b.append(im); b.onclick=()=>show(i); el('gallery').append(b);
+ }); show(selected);
+}
+el('cat').onclick=()=>refresh(0);el('dog').onclick=()=>refresh(12);el('mode').onchange=()=>refresh(offset);
+for(const p of data.pooled){const f=figure(p.img,p.label);f.title=p.names.join(' / ');if(p.label.split(' + ')[0]!==p.label.split(' + ')[1]) f.lastChild.className='mix';el('blind').append(f)}
+refresh(0);
+</script></html>

@@ -1,12 +1,12 @@
 # Heuristic image generation
 
-Seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eight experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Run the interactive demos
 
-Download the prebuilt shoe studio, shoe atlas or shape editor below and open them locally. To build the other four pages, run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
+Download the prebuilt pet gallery, shoe studio, shoe atlas or shape editor below and open them locally. To build the other four pages, run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
 
 ```sh
 python -m pip install numpy pillow
@@ -22,6 +22,7 @@ python build_demos.py
 | [Shoe grammar](shoe_grammar/README.md) | [shoe_atlas.html](shoe_grammar/shoe_atlas.html) | Prebuilt offline atlas of 248 learned geometric rules and generated silhouettes |
 | [Parameterized operations](parametric/README.md) | [shape_programs.html](parametric/shape_programs.html) | Edit learned strokes and compose new shapes. Export JSON and SVG. |
 | [Color from shape programs](surface/README.md) | [shoe_studio.html](surface/shoe_studio.html) | 48 editable shapes, three synthesized surfaces each, recoloring and PNG export |
+| [Transfer to cats and dogs](pets/README.md) | [pet_gallery.html](pets/pet_gallery.html) | Inspect shoe rules applied to pet portraits, compare source weights and see results without species labels |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 
