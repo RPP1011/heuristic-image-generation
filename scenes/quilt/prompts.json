@@ -1,0 +1,802 @@
+[
+  {
+    "group": "subject",
+    "pair": 0,
+    "text": "A cat napping on a rug near the sofa.",
+    "seeds": [
+      764945484,
+      945710495
+    ],
+    "expected": [
+      "cat"
+    ],
+    "index": 0
+  },
+  {
+    "group": "subject",
+    "pair": 0,
+    "text": "A dog napping on a rug near the sofa.",
+    "seeds": [
+      764945484,
+      945710495
+    ],
+    "expected": [
+      "dog"
+    ],
+    "index": 1
+  },
+  {
+    "group": "subject",
+    "pair": 1,
+    "text": "A giraffe walking through a field at dawn.",
+    "seeds": [
+      587778186,
+      1989088799
+    ],
+    "expected": [
+      "giraffe"
+    ],
+    "index": 2
+  },
+  {
+    "group": "subject",
+    "pair": 1,
+    "text": "An elephant walking through a field at dawn.",
+    "seeds": [
+      587778186,
+      1989088799
+    ],
+    "expected": [
+      "elephant"
+    ],
+    "index": 3
+  },
+  {
+    "group": "subject",
+    "pair": 2,
+    "text": "A cow standing near a country road.",
+    "seeds": [
+      1830290691,
+      1573622581
+    ],
+    "expected": [
+      "cow"
+    ],
+    "index": 4
+  },
+  {
+    "group": "subject",
+    "pair": 2,
+    "text": "A horse standing near a country road.",
+    "seeds": [
+      1830290691,
+      1573622581
+    ],
+    "expected": [
+      "horse"
+    ],
+    "index": 5
+  },
+  {
+    "group": "subject",
+    "pair": 3,
+    "text": "A motorcycle leaning against a brick building.",
+    "seeds": [
+      649219494,
+      262662308
+    ],
+    "expected": [
+      "motorcycle"
+    ],
+    "index": 6
+  },
+  {
+    "group": "subject",
+    "pair": 3,
+    "text": "A bicycle leaning against a brick building.",
+    "seeds": [
+      649219494,
+      262662308
+    ],
+    "expected": [
+      "bicycle"
+    ],
+    "index": 7
+  },
+  {
+    "group": "subject",
+    "pair": 4,
+    "text": "A car waiting at a street corner.",
+    "seeds": [
+      443315756,
+      1920267419
+    ],
+    "expected": [
+      "car"
+    ],
+    "index": 8
+  },
+  {
+    "group": "subject",
+    "pair": 4,
+    "text": "A bus waiting at a street corner.",
+    "seeds": [
+      443315756,
+      1920267419
+    ],
+    "expected": [
+      "bus"
+    ],
+    "index": 9
+  },
+  {
+    "group": "subject",
+    "pair": 5,
+    "text": "A truck beneath a cloudy evening sky.",
+    "seeds": [
+      39254291,
+      1523509209
+    ],
+    "expected": [
+      "truck"
+    ],
+    "index": 10
+  },
+  {
+    "group": "subject",
+    "pair": 5,
+    "text": "A train beneath a cloudy evening sky.",
+    "seeds": [
+      39254291,
+      1523509209
+    ],
+    "expected": [
+      "train"
+    ],
+    "index": 11
+  },
+  {
+    "group": "subject",
+    "pair": 6,
+    "text": "A sheep walking along a river bank.",
+    "seeds": [
+      1794657612,
+      1672979699
+    ],
+    "expected": [
+      "sheep"
+    ],
+    "index": 12
+  },
+  {
+    "group": "subject",
+    "pair": 6,
+    "text": "A zebra walking along a river bank.",
+    "seeds": [
+      1794657612,
+      1672979699
+    ],
+    "expected": [
+      "zebra"
+    ],
+    "index": 13
+  },
+  {
+    "group": "subject",
+    "pair": 7,
+    "text": "A boat near a rocky shore at sunset.",
+    "seeds": [
+      786800698,
+      1303297786
+    ],
+    "expected": [
+      "boat"
+    ],
+    "index": 14
+  },
+  {
+    "group": "subject",
+    "pair": 7,
+    "text": "An airplane near a rocky shore at sunset.",
+    "seeds": [
+      786800698,
+      1303297786
+    ],
+    "expected": [
+      "airplane"
+    ],
+    "index": 15
+  },
+  {
+    "group": "subject",
+    "pair": 8,
+    "text": "A bear in a snowy forest clearing.",
+    "seeds": [
+      1841502756,
+      1548310446
+    ],
+    "expected": [
+      "bear"
+    ],
+    "index": 16
+  },
+  {
+    "group": "subject",
+    "pair": 8,
+    "text": "A bird in a snowy forest clearing.",
+    "seeds": [
+      1841502756,
+      1548310446
+    ],
+    "expected": [
+      "bird"
+    ],
+    "index": 17
+  },
+  {
+    "group": "subject",
+    "pair": 9,
+    "text": "A bench on a patio overlooking the ocean.",
+    "seeds": [
+      1702544157,
+      1595309619
+    ],
+    "expected": [
+      "bench"
+    ],
+    "index": 18
+  },
+  {
+    "group": "subject",
+    "pair": 9,
+    "text": "A chair on a patio overlooking the ocean.",
+    "seeds": [
+      1702544157,
+      1595309619
+    ],
+    "expected": [
+      "chair"
+    ],
+    "index": 19
+  },
+  {
+    "group": "subject",
+    "pair": 10,
+    "text": "A cup standing on a cafe table.",
+    "seeds": [
+      654590012,
+      51121195
+    ],
+    "expected": [
+      "cup"
+    ],
+    "index": 20
+  },
+  {
+    "group": "subject",
+    "pair": 10,
+    "text": "A bottle standing on a cafe table.",
+    "seeds": [
+      654590012,
+      51121195
+    ],
+    "expected": [
+      "bottle"
+    ],
+    "index": 21
+  },
+  {
+    "group": "subject",
+    "pair": 11,
+    "text": "A cake on a kitchen counter by the window.",
+    "seeds": [
+      495616828,
+      956191947
+    ],
+    "expected": [
+      "cake"
+    ],
+    "index": 22
+  },
+  {
+    "group": "subject",
+    "pair": 11,
+    "text": "A pizza on a kitchen counter by the window.",
+    "seeds": [
+      495616828,
+      956191947
+    ],
+    "expected": [
+      "pizza"
+    ],
+    "index": 23
+  },
+  {
+    "group": "subject",
+    "pair": 12,
+    "text": "A banana lying on a wooden desk.",
+    "seeds": [
+      222035373,
+      183729396
+    ],
+    "expected": [
+      "banana"
+    ],
+    "index": 24
+  },
+  {
+    "group": "subject",
+    "pair": 12,
+    "text": "An apple lying on a wooden desk.",
+    "seeds": [
+      222035373,
+      183729396
+    ],
+    "expected": [
+      "apple"
+    ],
+    "index": 25
+  },
+  {
+    "group": "subject",
+    "pair": 13,
+    "text": "A backpack on the floor of a bedroom.",
+    "seeds": [
+      281109820,
+      2122145336
+    ],
+    "expected": [
+      "backpack"
+    ],
+    "index": 26
+  },
+  {
+    "group": "subject",
+    "pair": 13,
+    "text": "A handbag on the floor of a bedroom.",
+    "seeds": [
+      281109820,
+      2122145336
+    ],
+    "expected": [
+      "handbag"
+    ],
+    "index": 27
+  },
+  {
+    "group": "subject",
+    "pair": 14,
+    "text": "A suitcase in an empty parking lot.",
+    "seeds": [
+      775852152,
+      1426139023
+    ],
+    "expected": [
+      "suitcase"
+    ],
+    "index": 28
+  },
+  {
+    "group": "subject",
+    "pair": 14,
+    "text": "A skateboard in an empty parking lot.",
+    "seeds": [
+      775852152,
+      1426139023
+    ],
+    "expected": [
+      "skateboard"
+    ],
+    "index": 29
+  },
+  {
+    "group": "subject",
+    "pair": 15,
+    "text": "A teddy bear on a shelf beside the window.",
+    "seeds": [
+      1122605655,
+      1867338704
+    ],
+    "expected": [
+      "teddy bear"
+    ],
+    "index": 30
+  },
+  {
+    "group": "subject",
+    "pair": 15,
+    "text": "A potted plant on a shelf beside the window.",
+    "seeds": [
+      1122605655,
+      1867338704
+    ],
+    "expected": [
+      "potted plant"
+    ],
+    "index": 31
+  },
+  {
+    "group": "subject",
+    "pair": 16,
+    "text": "A vase on a table in a dining room.",
+    "seeds": [
+      1018287588,
+      71481154
+    ],
+    "expected": [
+      "vase"
+    ],
+    "index": 32
+  },
+  {
+    "group": "subject",
+    "pair": 16,
+    "text": "A wine glass on a table in a dining room.",
+    "seeds": [
+      1018287588,
+      71481154
+    ],
+    "expected": [
+      "wine glass"
+    ],
+    "index": 33
+  },
+  {
+    "group": "subject",
+    "pair": 17,
+    "text": "A clock on the wall of an office.",
+    "seeds": [
+      2139989363,
+      1302706414
+    ],
+    "expected": [
+      "clock"
+    ],
+    "index": 34
+  },
+  {
+    "group": "subject",
+    "pair": 17,
+    "text": "A tv on the wall of an office.",
+    "seeds": [
+      2139989363,
+      1302706414
+    ],
+    "expected": [
+      "tv"
+    ],
+    "index": 35
+  },
+  {
+    "group": "subject",
+    "pair": 18,
+    "text": "An umbrella on the sand near the waves.",
+    "seeds": [
+      377395384,
+      1317999753
+    ],
+    "expected": [
+      "umbrella"
+    ],
+    "index": 36
+  },
+  {
+    "group": "subject",
+    "pair": 18,
+    "text": "A surfboard on the sand near the waves.",
+    "seeds": [
+      377395384,
+      1317999753
+    ],
+    "expected": [
+      "surfboard"
+    ],
+    "index": 37
+  },
+  {
+    "group": "subject",
+    "pair": 19,
+    "text": "A stop sign in a quiet neighborhood.",
+    "seeds": [
+      1349954293,
+      937410885
+    ],
+    "expected": [
+      "stop sign"
+    ],
+    "index": 38
+  },
+  {
+    "group": "subject",
+    "pair": 19,
+    "text": "A fire hydrant in a quiet neighborhood.",
+    "seeds": [
+      1349954293,
+      937410885
+    ],
+    "expected": [
+      "fire hydrant"
+    ],
+    "index": 39
+  },
+  {
+    "group": "multiple",
+    "text": "A cat to the right of a dog on the grass.",
+    "expected": [
+      "cat",
+      "dog"
+    ],
+    "seeds": [
+      1860256476,
+      596438634
+    ],
+    "index": 40
+  },
+  {
+    "group": "multiple",
+    "text": "A red car parked next to a blue bus.",
+    "expected": [
+      "car",
+      "bus"
+    ],
+    "seeds": [
+      996164189,
+      1557784876
+    ],
+    "index": 41
+  },
+  {
+    "group": "multiple",
+    "text": "A giraffe and an elephant at a watering hole.",
+    "expected": [
+      "giraffe",
+      "elephant"
+    ],
+    "seeds": [
+      469799075,
+      1664514384
+    ],
+    "index": 42
+  },
+  {
+    "group": "multiple",
+    "text": "A cup beside an apple on a kitchen table.",
+    "expected": [
+      "cup",
+      "apple"
+    ],
+    "seeds": [
+      867839628,
+      1042904351
+    ],
+    "index": 43
+  },
+  {
+    "group": "multiple",
+    "text": "A teddy bear in front of a suitcase.",
+    "expected": [
+      "teddy bear",
+      "suitcase"
+    ],
+    "seeds": [
+      1419362206,
+      882458481
+    ],
+    "index": 44
+  },
+  {
+    "group": "multiple",
+    "text": "A bicycle to the left of a wooden bench.",
+    "expected": [
+      "bicycle",
+      "bench"
+    ],
+    "seeds": [
+      1084396261,
+      983063364
+    ],
+    "index": 45
+  },
+  {
+    "group": "multiple",
+    "text": "A person holding a red surfboard by the ocean.",
+    "expected": [
+      "person",
+      "surfboard"
+    ],
+    "seeds": [
+      845635554,
+      745296627
+    ],
+    "index": 46
+  },
+  {
+    "group": "multiple",
+    "text": "A vase to the left of a clock on a shelf.",
+    "expected": [
+      "vase",
+      "clock"
+    ],
+    "seeds": [
+      1849215713,
+      1880572849
+    ],
+    "index": 47
+  },
+  {
+    "group": "val",
+    "image": 154705,
+    "caption_id": 474962,
+    "text": "a large computer set up with a desktop computer, laptop, and printer.",
+    "seeds": [
+      1456155801,
+      1334229099
+    ],
+    "index": 48
+  },
+  {
+    "group": "val",
+    "image": 430973,
+    "caption_id": 316598,
+    "text": "An olive and cheese pizza that has been placed on a table.",
+    "seeds": [
+      1001958196,
+      964667051
+    ],
+    "index": 49
+  },
+  {
+    "group": "val",
+    "image": 340451,
+    "caption_id": 270343,
+    "text": "a person sitting on a bench wearing some boots and yellow jacket",
+    "seeds": [
+      924091905,
+      149054317
+    ],
+    "index": 50
+  },
+  {
+    "group": "val",
+    "image": 401862,
+    "caption_id": 117555,
+    "text": "people standing in line beside a food truck",
+    "seeds": [
+      1066970432,
+      878078478
+    ],
+    "index": 51
+  },
+  {
+    "group": "val",
+    "image": 459887,
+    "caption_id": 274082,
+    "text": "A group of slightly bruised banana's in a bowl.",
+    "seeds": [
+      2053793856,
+      222204659
+    ],
+    "index": 52
+  },
+  {
+    "group": "val",
+    "image": 77460,
+    "caption_id": 304894,
+    "text": "Many people flying kits under a party cloudy sky.",
+    "seeds": [
+      1907039711,
+      2068759319
+    ],
+    "index": 53
+  },
+  {
+    "group": "val",
+    "image": 301376,
+    "caption_id": 377083,
+    "text": "Poplewalk on the sidewalk near the colorfully striped building.",
+    "seeds": [
+      598911753,
+      1269426720
+    ],
+    "index": 54
+  },
+  {
+    "group": "val",
+    "image": 180751,
+    "caption_id": 692411,
+    "text": "Man pouring different types of win into drinking glasses.",
+    "seeds": [
+      220796452,
+      953016099
+    ],
+    "index": 55
+  },
+  {
+    "group": "val",
+    "image": 301867,
+    "caption_id": 504231,
+    "text": "three people standing near one another with an umbrella",
+    "seeds": [
+      1489410045,
+      332960520
+    ],
+    "index": 56
+  },
+  {
+    "group": "val",
+    "image": 1532,
+    "caption_id": 410755,
+    "text": "California traffic goes by road signs on an overpass indicating famous Hollywood streets.",
+    "seeds": [
+      1973404825,
+      663248221
+    ],
+    "index": 57
+  },
+  {
+    "group": "val",
+    "image": 553669,
+    "caption_id": 367007,
+    "text": "People sitting on benches in the park, and traffic in the street",
+    "seeds": [
+      1628705565,
+      311039087
+    ],
+    "index": 58
+  },
+  {
+    "group": "val",
+    "image": 533816,
+    "caption_id": 592637,
+    "text": "some people talking to a referee on a tennis court",
+    "seeds": [
+      1821490108,
+      591827
+    ],
+    "index": 59
+  },
+  {
+    "group": "val",
+    "image": 167159,
+    "caption_id": 570554,
+    "text": "a doll with a bonnet and a book on a pillow",
+    "seeds": [
+      1695443742,
+      378956585
+    ],
+    "index": 60
+  },
+  {
+    "group": "val",
+    "image": 227898,
+    "caption_id": 136601,
+    "text": "An open carriage with people in it being drawn by a horse.",
+    "seeds": [
+      1367950871,
+      360065343
+    ],
+    "index": 61
+  },
+  {
+    "group": "val",
+    "image": 217285,
+    "caption_id": 279519,
+    "text": "A baseball player with the Cardinals getting ready to hit a baseball.",
+    "seeds": [
+      2139680645,
+      1867808918
+    ],
+    "index": 62
+  },
+  {
+    "group": "val",
+    "image": 144984,
+    "caption_id": 290536,
+    "text": "A child in a room with a remote in hand.",
+    "seeds": [
+      1252141790,
+      1511628946
+    ],
+    "index": 63
+  }
+]

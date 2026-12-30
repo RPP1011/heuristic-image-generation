@@ -1,0 +1,140 @@
+{
+  "data": {
+    "anchor_images": 236,
+    "donor_images": 657,
+    "donor_views": 666,
+    "matches": 711,
+    "median_before": 0.87152,
+    "median_after": 0.95057
+  },
+  "methods": {
+    "photo": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 1.0,
+        "0.95": 1.0,
+        "0.98": 1.0,
+        "0.995": 1.0
+      },
+      "median_max_corr": 1.0,
+      "median_anchor_corr": 1.0,
+      "median_max_share": 1.0,
+      "lowest_share": 1.0,
+      "high_corr_patches": 22372,
+      "eligible_patches": 22372,
+      "patch_rate": 1.0
+    },
+    "nearest": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 1.0,
+        "0.95": 1.0,
+        "0.98": 1.0,
+        "0.995": 1.0
+      },
+      "median_max_corr": 1.0,
+      "median_anchor_corr": 0.05869842211238711,
+      "median_max_share": 1.0,
+      "lowest_share": 1.0,
+      "high_corr_patches": 21181,
+      "eligible_patches": 21181,
+      "patch_rate": 1.0
+    },
+    "mean": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.2721638208665006,
+        "0.95": 0.1074314881205566,
+        "0.98": 0.027040165279212495,
+        "0.995": 0.0024913410706690164
+      },
+      "median_max_corr": 0.7537265181697235,
+      "median_anchor_corr": 0.6805672212183298,
+      "median_max_share": 0.33333333333333326,
+      "lowest_share": 0.33333333333333254,
+      "high_corr_patches": 2466,
+      "eligible_patches": 23428,
+      "patch_rate": 0.10525866484548403
+    },
+    "strips": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.8403111138117518,
+        "0.95": 0.8143647080269794,
+        "0.98": 0.7888436531567115,
+        "0.995": 0.7559093394907942
+      },
+      "median_max_corr": 0.5034633103510344,
+      "median_anchor_corr": 0.4273327058728218,
+      "median_max_share": 0.3353575300198722,
+      "lowest_share": 0.32241332470564477,
+      "high_corr_patches": 16997,
+      "eligible_patches": 21968,
+      "patch_rate": 0.7737163146394757
+    },
+    "quilt": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.8503372425107857,
+        "0.95": 0.8187397460047396,
+        "0.98": 0.7842863219298779,
+        "0.995": 0.7365862550890199
+      },
+      "median_max_corr": 0.5195458388226469,
+      "median_anchor_corr": 0.4240779654976285,
+      "median_max_share": 0.36816640700927666,
+      "lowest_share": 0.22653426400783852,
+      "high_corr_patches": 16887,
+      "eligible_patches": 21986,
+      "patch_rate": 0.7680796870735923
+    },
+    "foreign": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.8384881813210184,
+        "0.95": 0.8050677523242389,
+        "0.98": 0.7723764963237528,
+        "0.995": 0.7285653521297928
+      },
+      "median_max_corr": 0.5155014928532605,
+      "median_anchor_corr": 0.05834626173431419,
+      "median_max_share": 0.36601561860796406,
+      "lowest_share": 0.2301119156675482,
+      "high_corr_patches": 16306,
+      "eligible_patches": 21433,
+      "patch_rate": 0.7607894368497177
+    },
+    "average": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.3229021085252476,
+        "0.95": 0.1503919304855077,
+        "0.98": 0.049097648417086956,
+        "0.995": 0.00759555204472261
+      },
+      "median_max_corr": 0.7593304946118995,
+      "median_anchor_corr": 0.07726187207174177,
+      "median_max_share": 0.33333333333333326,
+      "lowest_share": 0.33333333333333254,
+      "high_corr_patches": 2457,
+      "eligible_patches": 22678,
+      "patch_rate": 0.10834288737983949
+    },
+    "scale": {
+      "common_count": 16457,
+      "common_rates": {
+        "0.90": 0.289238621863037,
+        "0.95": 0.12602539952603756,
+        "0.98": 0.03658017864738409,
+        "0.995": 0.002612869903384578
+      },
+      "median_max_corr": 0.8645742600702119,
+      "median_anchor_corr": 0.07258678459625419,
+      "median_max_share": null,
+      "lowest_share": null,
+      "high_corr_patches": 1214,
+      "eligible_patches": 23525,
+      "patch_rate": 0.05160467587672689
+    }
+  }
+}
