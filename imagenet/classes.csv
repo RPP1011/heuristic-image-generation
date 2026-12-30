@@ -1,0 +1,1001 @@
+class_id,wordnet,name,old_1,old_5,first_pass_1,first_pass_5,new_1,new_5,top1_wins,top1_losses
+0,n01440764,"tench, Tinca tinca",43,46,45,48,47,48,4,0
+1,n01443537,"goldfish, Carassius auratus",32,42,43,46,41,46,11,2
+2,n01484850,"great white shark, white shark, man-eater, man-eating shark, Carcharodon carcharias",27,41,36,47,35,46,10,2
+3,n01491361,"tiger shark, Galeocerdo cuvieri",30,46,35,42,34,43,6,2
+4,n01494475,"hammerhead, hammerhead shark",19,35,36,42,36,42,17,0
+5,n01496331,"electric ray, crampfish, numbfish, torpedo",24,41,33,43,38,46,17,3
+6,n01498041,stingray,23,41,33,45,34,45,15,4
+7,n01514668,cock,30,42,35,43,36,43,7,1
+8,n01514859,hen,25,38,36,44,36,42,12,1
+9,n01518878,"ostrich, Struthio camelus",35,41,46,48,48,49,13,0
+10,n01530575,"brambling, Fringilla montifringilla",32,44,40,47,42,47,10,0
+11,n01531178,"goldfinch, Carduelis carduelis",36,45,47,49,44,50,9,1
+12,n01532829,"house finch, linnet, Carpodacus mexicanus",32,38,40,48,40,48,9,1
+13,n01534433,"junco, snowbird",44,49,48,50,47,49,4,1
+14,n01537544,"indigo bunting, indigo finch, indigo bird, Passerina cyanea",30,39,45,49,44,49,14,0
+15,n01558993,"robin, American robin, Turdus migratorius",37,44,42,48,43,46,6,0
+16,n01560419,bulbul,29,46,37,45,38,45,10,1
+17,n01580077,jay,32,38,41,45,41,46,11,2
+18,n01582220,magpie,30,37,44,45,42,47,12,0
+19,n01592084,chickadee,42,46,44,47,47,50,5,0
+20,n01601694,"water ouzel, dipper",38,41,41,44,42,44,4,0
+21,n01608432,kite,25,30,30,36,30,38,7,2
+22,n01614925,"bald eagle, American eagle, Haliaeetus leucocephalus",39,50,47,50,46,50,8,1
+23,n01616318,vulture,22,36,41,46,38,46,16,0
+24,n01622779,"great grey owl, great gray owl, Strix nebulosa",41,43,49,49,48,49,7,0
+25,n01629819,"European fire salamander, Salamandra salamandra",43,47,47,49,47,49,4,0
+26,n01630670,"common newt, Triturus vulgaris",16,36,21,39,22,36,11,5
+27,n01631663,eft,31,32,37,38,36,38,6,1
+28,n01632458,"spotted salamander, Ambystoma maculatum",37,41,43,47,43,44,6,0
+29,n01632777,"axolotl, mud puppy, Ambystoma mexicanum",28,35,40,47,43,47,16,1
+30,n01641577,"bullfrog, Rana catesbeiana",33,40,39,46,38,46,6,1
+31,n01644373,"tree frog, tree-frog",26,40,36,44,40,44,15,1
+32,n01644900,"tailed frog, bell toad, ribbed toad, tailed toad, Ascaphus trui",11,21,18,30,16,30,7,2
+33,n01664065,"loggerhead, loggerhead turtle, Caretta caretta",19,34,31,41,35,43,16,0
+34,n01665541,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea",19,26,23,31,25,31,6,0
+35,n01667114,mud turtle,17,32,20,36,20,35,8,5
+36,n01667778,terrapin,16,42,22,44,24,43,9,1
+37,n01669191,"box turtle, box tortoise",31,42,38,48,40,48,10,1
+38,n01675722,banded gecko,19,28,30,35,33,38,14,0
+39,n01677366,"common iguana, iguana, Iguana iguana",27,36,33,41,36,43,9,0
+40,n01682714,"American chameleon, anole, Anolis carolinensis",17,41,15,40,16,46,2,3
+41,n01685808,"whiptail, whiptail lizard",35,40,37,41,38,44,5,2
+42,n01687978,agama,20,30,28,41,29,40,10,1
+43,n01688243,"frilled lizard, Chlamydosaurus kingi",27,36,35,37,37,42,10,0
+44,n01689811,alligator lizard,18,29,23,29,26,34,11,3
+45,n01692333,"Gila monster, Heloderma suspectum",26,38,35,41,35,40,10,1
+46,n01693334,"green lizard, Lacerta viridis",11,36,15,35,14,38,8,5
+47,n01694178,"African chameleon, Chamaeleo chamaeleon",25,34,31,41,33,42,8,0
+48,n01695060,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis",36,45,45,49,44,47,9,1
+49,n01697457,"African crocodile, Nile crocodile, Crocodylus niloticus",27,36,34,41,33,40,7,1
+50,n01698640,"American alligator, Alligator mississipiensis",20,32,31,45,28,43,12,4
+51,n01704323,triceratops,23,36,41,43,42,45,20,1
+52,n01728572,"thunder snake, worm snake, Carphophis amoenus",21,32,29,37,30,40,10,1
+53,n01728920,"ringneck snake, ring-necked snake, ring snake",30,37,34,42,35,42,5,0
+54,n01729322,"hognose snake, puff adder, sand viper",11,30,25,36,29,44,18,0
+55,n01729977,"green snake, grass snake",18,39,26,45,22,42,5,1
+56,n01734418,"king snake, kingsnake",28,37,40,45,41,45,13,0
+57,n01735189,"garter snake, grass snake",36,43,47,49,46,48,10,0
+58,n01737021,water snake,15,27,23,38,27,38,15,3
+59,n01739381,vine snake,20,30,25,32,27,35,10,3
+60,n01740131,"night snake, Hypsiglena torquata",8,28,13,30,15,32,10,3
+61,n01742172,"boa constrictor, Constrictor constrictor",25,32,37,42,38,43,13,0
+62,n01744401,"rock python, rock snake, Python sebae",13,30,26,36,21,35,12,4
+63,n01748264,"Indian cobra, Naja naja",29,38,37,43,39,44,11,1
+64,n01749939,green mamba,31,39,33,40,34,40,6,3
+65,n01751748,sea snake,21,27,22,33,27,39,7,1
+66,n01753488,"horned viper, cerastes, sand viper, horned asp, Cerastes cornutus",24,36,23,42,26,45,7,5
+67,n01755581,"diamondback, diamondback rattlesnake, Crotalus adamanteus",24,33,37,44,38,44,15,1
+68,n01756291,"sidewinder, horned rattlesnake, Crotalus cerastes",11,35,12,36,9,37,5,7
+69,n01768244,trilobite,35,42,48,49,46,48,13,2
+70,n01770081,"harvestman, daddy longlegs, Phalangium opilio",28,41,38,45,40,46,15,3
+71,n01770393,scorpion,30,41,40,44,43,45,13,0
+72,n01773157,"black and gold garden spider, Argiope aurantia",42,47,37,48,39,48,4,7
+73,n01773549,"barn spider, Araneus cavaticus",20,34,19,42,24,42,7,3
+74,n01773797,"garden spider, Aranea diademata",20,45,27,47,27,47,8,1
+75,n01774384,"black widow, Latrodectus mactans",30,38,38,45,37,47,7,0
+76,n01774750,tarantula,37,45,42,47,44,48,7,0
+77,n01775062,"wolf spider, hunting spider",17,35,32,40,31,42,15,1
+78,n01776313,tick,25,34,34,40,37,40,13,1
+79,n01784675,centipede,19,30,27,39,28,37,13,4
+80,n01795545,black grouse,40,42,43,46,44,47,4,0
+81,n01796340,ptarmigan,25,36,35,41,36,42,11,0
+82,n01797886,"ruffed grouse, partridge, Bonasa umbellus",35,45,41,48,43,49,9,1
+83,n01798484,"prairie chicken, prairie grouse, prairie fowl",42,47,46,48,45,47,4,1
+84,n01806143,peacock,29,41,44,46,45,46,16,0
+85,n01806567,quail,41,45,42,46,44,47,3,0
+86,n01807496,partridge,20,37,17,45,18,46,3,5
+87,n01817953,"African grey, African gray, Psittacus erithacus",40,46,47,48,47,49,7,0
+88,n01818515,macaw,39,46,44,45,44,46,6,1
+89,n01819313,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",33,40,43,45,43,45,10,0
+90,n01820546,lorikeet,41,48,48,50,49,50,8,0
+91,n01824575,coucal,33,39,39,47,37,45,5,1
+92,n01828970,bee eater,39,45,48,49,48,49,9,0
+93,n01829413,hornbill,20,34,30,42,34,41,14,0
+94,n01833805,hummingbird,38,43,45,46,45,46,7,0
+95,n01843065,jacamar,43,47,46,47,46,46,4,1
+96,n01843383,toucan,37,41,39,45,39,45,5,3
+97,n01847000,drake,28,40,37,41,38,44,10,0
+98,n01855032,"red-breasted merganser, Mergus serrator",37,46,42,48,42,47,8,3
+99,n01855672,goose,27,38,30,38,33,40,9,3
+100,n01860187,"black swan, Cygnus atratus",42,45,47,48,48,50,6,0
+101,n01871265,tusker,27,41,31,45,31,44,6,2
+102,n01872401,"echidna, spiny anteater, anteater",42,49,50,50,49,50,7,0
+103,n01873310,"platypus, duckbill, duckbilled platypus, duck-billed platypus, Ornithorhynchus anatinus",27,33,31,39,34,39,9,2
+104,n01877812,"wallaby, brush kangaroo",18,28,25,31,28,37,13,3
+105,n01882714,"koala, koala bear, kangaroo bear, native bear, Phascolarctos cinereus",35,42,41,42,41,42,6,0
+106,n01883070,wombat,22,27,27,35,29,39,9,2
+107,n01910747,jellyfish,31,36,37,42,38,43,7,0
+108,n01914609,"sea anemone, anemone",28,40,34,44,32,43,6,2
+109,n01917289,brain coral,34,45,46,50,45,49,11,0
+110,n01924916,"flatworm, platyhelminth",23,42,32,47,34,46,14,3
+111,n01930112,"nematode, nematode worm, roundworm",42,43,45,45,44,45,2,0
+112,n01943899,conch,16,33,27,37,36,42,21,1
+113,n01944390,snail,20,28,29,40,34,43,15,1
+114,n01945685,slug,15,24,24,34,28,37,14,1
+115,n01950731,"sea slug, nudibranch",33,45,40,49,41,48,11,3
+116,n01955084,"chiton, coat-of-mail shell, sea cradle, polyplacophore",26,37,32,42,35,44,10,1
+117,n01968897,"chambered nautilus, pearly nautilus, nautilus",31,38,40,44,43,46,12,0
+118,n01978287,"Dungeness crab, Cancer magister",25,37,36,43,37,44,13,1
+119,n01978455,"rock crab, Cancer irroratus",14,29,23,32,25,34,12,1
+120,n01980166,fiddler crab,25,36,29,38,30,40,7,2
+121,n01981276,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",18,35,33,41,33,40,18,3
+122,n01983481,"American lobster, Northern lobster, Maine lobster, Homarus americanus",18,28,39,44,38,43,22,2
+123,n01984695,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish",30,37,36,42,38,43,10,2
+124,n01985128,"crayfish, crawfish, crawdad, crawdaddy",4,14,9,25,14,30,11,1
+125,n01986214,hermit crab,24,38,32,39,37,44,14,1
+126,n01990800,isopod,13,22,22,30,26,32,16,3
+127,n02002556,"white stork, Ciconia ciconia",39,45,42,47,42,48,5,2
+128,n02002724,"black stork, Ciconia nigra",24,39,33,41,36,44,13,1
+129,n02006656,spoonbill,32,47,48,50,45,50,13,0
+130,n02007558,flamingo,40,47,47,48,48,49,8,0
+131,n02009229,"little blue heron, Egretta caerulea",34,42,41,47,41,48,8,1
+132,n02009912,"American egret, great white heron, Egretta albus",38,45,43,49,45,49,10,3
+133,n02011460,bittern,33,40,38,42,39,42,7,1
+134,n02012849,crane,17,33,29,40,28,43,11,0
+135,n02013706,"limpkin, Aramus pictus",38,48,48,50,49,50,11,0
+136,n02017213,"European gallinule, Porphyrio porphyrio",35,41,42,47,44,46,9,0
+137,n02018207,"American coot, marsh hen, mud hen, water hen, Fulica americana",32,41,44,47,44,47,12,0
+138,n02018795,bustard,32,40,38,45,40,46,8,0
+139,n02025239,"ruddy turnstone, Arenaria interpres",46,48,48,50,49,50,3,0
+140,n02027492,"red-backed sandpiper, dunlin, Erolia alpina",28,39,39,46,39,45,11,0
+141,n02028035,"redshank, Tringa totanus",36,43,41,47,43,46,9,2
+142,n02033041,dowitcher,35,42,40,48,41,47,8,2
+143,n02037110,"oystercatcher, oyster catcher",39,43,44,49,45,49,6,0
+144,n02051845,pelican,27,40,40,48,44,48,17,0
+145,n02056570,"king penguin, Aptenodytes patagonica",39,41,46,47,46,47,7,0
+146,n02058221,"albatross, mollymawk",32,42,36,47,42,45,10,0
+147,n02066245,"grey whale, gray whale, devilfish, Eschrichtius gibbosus, Eschrichtius robustus",39,40,42,44,40,44,1,0
+148,n02071294,"killer whale, killer, orca, grampus, sea wolf, Orcinus orca",41,47,46,49,46,49,6,1
+149,n02074367,"dugong, Dugong dugon",38,44,41,46,40,45,4,2
+150,n02077923,sea lion,22,36,28,39,35,44,14,1
+151,n02085620,Chihuahua,6,20,14,28,18,32,12,0
+152,n02085782,Japanese spaniel,31,45,39,49,35,45,6,2
+153,n02085936,"Maltese dog, Maltese terrier, Maltese",30,42,34,44,35,45,9,4
+154,n02086079,"Pekinese, Pekingese, Peke",25,40,28,44,33,45,10,2
+155,n02086240,Shih-Tzu,27,42,36,45,39,46,14,2
+156,n02086646,Blenheim spaniel,33,44,43,48,41,49,8,0
+157,n02086910,papillon,32,43,41,46,43,47,12,1
+158,n02087046,toy terrier,15,23,24,37,25,34,11,1
+159,n02087394,Rhodesian ridgeback,14,37,31,47,30,46,17,1
+160,n02088094,"Afghan hound, Afghan",28,40,35,44,39,44,12,1
+161,n02088238,"basset, basset hound",24,39,31,44,34,46,10,0
+162,n02088364,beagle,27,45,29,45,33,47,10,4
+163,n02088466,"bloodhound, sleuthhound",15,23,20,33,20,33,5,0
+164,n02088632,bluetick,21,33,31,41,33,43,14,2
+165,n02089078,black-and-tan coonhound,10,36,27,39,20,35,10,0
+166,n02089867,"Walker hound, Walker foxhound",16,38,28,42,34,44,19,1
+167,n02089973,English foxhound,8,23,19,38,15,35,8,1
+168,n02090379,redbone,18,36,21,42,24,41,9,3
+169,n02090622,"borzoi, Russian wolfhound",28,38,39,47,39,49,13,2
+170,n02090721,Irish wolfhound,11,26,24,40,24,40,17,4
+171,n02091032,Italian greyhound,25,36,27,42,30,43,10,5
+172,n02091134,whippet,27,34,30,40,32,43,8,3
+173,n02091244,"Ibizan hound, Ibizan Podenco",21,33,26,36,30,37,11,2
+174,n02091467,"Norwegian elkhound, elkhound",28,42,35,43,36,44,12,4
+175,n02091635,"otterhound, otter hound",14,26,30,41,25,39,12,1
+176,n02091831,"Saluki, gazelle hound",16,34,30,38,30,42,17,3
+177,n02092002,"Scottish deerhound, deerhound",28,38,40,46,44,47,17,1
+178,n02092339,Weimaraner,32,42,44,47,44,47,12,0
+179,n02093256,"Staffordshire bullterrier, Staffordshire bull terrier",27,32,24,33,25,37,1,3
+180,n02093428,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",18,34,17,38,18,40,6,6
+181,n02093647,Bedlington terrier,20,34,37,43,36,45,16,0
+182,n02093754,Border terrier,21,36,35,43,40,47,20,1
+183,n02093859,Kerry blue terrier,20,35,35,47,37,47,18,1
+184,n02093991,Irish terrier,14,28,20,36,24,39,16,6
+185,n02094114,Norfolk terrier,17,36,30,36,27,39,11,1
+186,n02094258,Norwich terrier,15,39,24,43,28,44,13,0
+187,n02094433,Yorkshire terrier,15,31,27,38,30,37,16,1
+188,n02095314,wire-haired fox terrier,19,34,41,45,40,45,21,0
+189,n02095570,Lakeland terrier,17,31,16,35,30,45,14,1
+190,n02095889,"Sealyham terrier, Sealyham",27,35,38,43,37,45,11,1
+191,n02096051,"Airedale, Airedale terrier",27,38,38,45,37,44,11,1
+192,n02096177,"cairn, cairn terrier",23,33,29,37,34,40,12,1
+193,n02096294,Australian terrier,21,35,17,39,21,41,5,5
+194,n02096437,"Dandie Dinmont, Dandie Dinmont terrier",24,39,37,43,35,42,11,0
+195,n02096585,"Boston bull, Boston terrier",36,43,44,48,45,48,10,1
+196,n02097047,miniature schnauzer,23,34,33,40,31,41,10,2
+197,n02097130,giant schnauzer,19,42,29,43,29,45,16,6
+198,n02097209,standard schnauzer,22,43,32,47,32,47,12,2
+199,n02097298,"Scotch terrier, Scottish terrier, Scottie",25,38,22,37,25,42,6,6
+200,n02097474,"Tibetan terrier, chrysanthemum dog",13,29,16,36,19,40,10,4
+201,n02097658,"silky terrier, Sydney silky",16,34,28,44,28,42,13,1
+202,n02098105,soft-coated wheaten terrier,12,27,17,39,25,43,15,2
+203,n02098286,West Highland white terrier,34,43,42,46,42,46,8,0
+204,n02098413,"Lhasa, Lhasa apso",19,36,27,45,28,44,12,3
+205,n02099267,flat-coated retriever,25,43,34,41,31,41,8,2
+206,n02099429,curly-coated retriever,14,34,35,43,36,43,22,0
+207,n02099601,golden retriever,22,34,37,43,39,43,17,0
+208,n02099712,Labrador retriever,9,35,23,34,28,43,20,1
+209,n02099849,Chesapeake Bay retriever,13,29,33,39,35,43,22,0
+210,n02100236,German short-haired pointer,23,35,33,40,36,43,14,1
+211,n02100583,"vizsla, Hungarian pointer",18,39,32,47,33,46,18,3
+212,n02100735,English setter,16,33,28,42,35,43,20,1
+213,n02100877,"Irish setter, red setter",30,42,37,45,38,44,9,1
+214,n02101006,Gordon setter,27,39,31,41,35,43,10,2
+215,n02101388,Brittany spaniel,20,36,29,42,30,46,13,3
+216,n02101556,"clumber, clumber spaniel",35,42,41,48,41,48,6,0
+217,n02102040,"English springer, English springer spaniel",31,44,40,48,40,49,10,1
+218,n02102177,Welsh springer spaniel,34,47,40,50,39,50,8,3
+219,n02102318,"cocker spaniel, English cocker spaniel, cocker",14,31,20,37,26,40,15,3
+220,n02102480,Sussex spaniel,21,28,30,34,29,34,9,1
+221,n02102973,Irish water spaniel,34,42,44,48,45,48,11,0
+222,n02104029,kuvasz,19,40,27,45,29,44,15,5
+223,n02104365,schipperke,30,38,37,43,39,45,10,1
+224,n02105056,groenendael,26,41,36,42,36,43,11,1
+225,n02105162,malinois,29,46,38,46,42,45,14,1
+226,n02105251,briard,14,28,20,31,25,32,14,3
+227,n02105412,kelpie,19,24,21,31,24,37,7,2
+228,n02105505,komondor,32,38,42,45,41,45,9,0
+229,n02105641,"Old English sheepdog, bobtail",24,38,36,43,37,44,15,2
+230,n02105855,"Shetland sheepdog, Shetland sheep dog, Shetland",16,37,26,41,27,41,11,0
+231,n02106030,collie,17,41,23,45,26,46,9,0
+232,n02106166,Border collie,28,39,30,42,34,42,7,1
+233,n02106382,"Bouvier des Flandres, Bouviers des Flandres",17,37,26,39,27,42,13,3
+234,n02106550,Rottweiler,29,42,37,45,38,45,11,2
+235,n02106662,"German shepherd, German shepherd dog, German police dog, alsatian",23,36,34,42,36,45,14,1
+236,n02107142,"Doberman, Doberman pinscher",25,42,30,42,35,45,12,2
+237,n02107312,miniature pinscher,20,35,20,38,29,40,12,3
+238,n02107574,Greater Swiss Mountain dog,17,40,26,43,29,43,12,0
+239,n02107683,Bernese mountain dog,34,45,42,48,46,48,13,1
+240,n02107908,Appenzeller,9,45,10,49,9,48,2,2
+241,n02108000,EntleBucher,33,46,39,48,38,49,8,3
+242,n02108089,boxer,15,32,26,40,32,42,17,0
+243,n02108422,bull mastiff,27,42,34,45,38,45,15,4
+244,n02108551,Tibetan mastiff,42,47,43,48,43,49,2,1
+245,n02108915,French bulldog,12,30,34,43,32,43,20,0
+246,n02109047,Great Dane,7,18,12,31,14,35,9,2
+247,n02109525,"Saint Bernard, St Bernard",28,40,40,44,41,45,14,1
+248,n02109961,"Eskimo dog, husky",20,41,25,45,24,46,11,7
+249,n02110063,"malamute, malemute, Alaskan malamute",24,44,40,46,41,46,19,2
+250,n02110185,Siberian husky,18,37,27,45,27,46,12,3
+251,n02110341,"dalmatian, coach dog, carriage dog",42,44,45,49,47,50,7,2
+252,n02110627,"affenpinscher, monkey pinscher, monkey dog",22,39,38,44,36,41,15,1
+253,n02110806,basenji,23,38,33,42,35,44,14,2
+254,n02110958,"pug, pug-dog",28,34,35,42,37,45,11,2
+255,n02111129,Leonberg,42,46,47,49,49,50,7,0
+256,n02111277,"Newfoundland, Newfoundland dog",21,34,25,36,30,38,12,3
+257,n02111500,Great Pyrenees,27,40,34,45,35,45,14,6
+258,n02111889,"Samoyed, Samoyede",39,46,47,49,46,50,8,1
+259,n02112018,Pomeranian,22,38,40,47,39,49,17,0
+260,n02112137,"chow, chow chow",34,44,40,46,40,47,7,1
+261,n02112350,keeshond,39,43,40,46,41,47,6,4
+262,n02112706,Brabancon griffon,19,28,35,43,34,42,16,1
+263,n02113023,"Pembroke, Pembroke Welsh corgi",26,38,31,41,34,46,12,4
+264,n02113186,"Cardigan, Cardigan Welsh corgi",19,36,24,41,30,46,12,1
+265,n02113624,toy poodle,5,24,14,39,20,41,18,3
+266,n02113712,miniature poodle,10,32,17,35,19,41,13,4
+267,n02113799,standard poodle,10,23,18,40,26,42,18,2
+268,n02113978,Mexican hairless,22,40,39,45,40,43,19,1
+269,n02114367,"timber wolf, grey wolf, gray wolf, Canis lupus",34,43,36,44,40,45,7,1
+270,n02114548,"white wolf, Arctic wolf, Canis lupus tundrarum",36,45,40,46,43,47,9,2
+271,n02114712,"red wolf, maned wolf, Canis rufus, Canis niger",19,25,22,35,22,37,3,0
+272,n02114855,"coyote, prairie wolf, brush wolf, Canis latrans",22,37,27,40,28,39,6,0
+273,n02115641,"dingo, warrigal, warragal, Canis dingo",24,39,28,36,30,38,9,3
+274,n02115913,"dhole, Cuon alpinus",37,46,44,47,43,48,9,3
+275,n02116738,"African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus",44,48,50,50,50,50,6,0
+276,n02117135,"hyena, hyaena",31,36,38,46,39,46,9,1
+277,n02119022,"red fox, Vulpes vulpes",22,41,25,41,26,43,7,3
+278,n02119789,"kit fox, Vulpes macrotis",24,44,28,48,28,48,8,4
+279,n02120079,"Arctic fox, white fox, Alopex lagopus",38,46,44,45,43,45,6,1
+280,n02120505,"grey fox, gray fox, Urocyon cinereoargenteus",26,38,32,42,34,42,8,0
+281,n02123045,"tabby, tabby cat",26,37,34,41,32,40,7,1
+282,n02123159,tiger cat,6,30,5,42,10,40,5,1
+283,n02123394,Persian cat,26,39,42,47,42,47,17,1
+284,n02123597,"Siamese cat, Siamese",44,45,45,49,47,49,4,1
+285,n02124075,Egyptian cat,15,28,20,38,24,38,16,7
+286,n02125311,"cougar, puma, catamount, mountain lion, painter, panther, Felis concolor",28,39,42,48,44,49,17,1
+287,n02127052,"lynx, catamount",23,32,34,41,36,40,13,0
+288,n02128385,"leopard, Panthera pardus",32,48,31,49,32,49,7,7
+289,n02128757,"snow leopard, ounce, Panthera uncia",39,46,43,48,43,48,4,0
+290,n02128925,"jaguar, panther, Panthera onca, Felis onca",34,45,41,46,40,46,6,0
+291,n02129165,"lion, king of beasts, Panthera leo",33,39,42,47,44,48,11,0
+292,n02129604,"tiger, Panthera tigris",43,48,44,48,44,46,1,0
+293,n02130308,"cheetah, chetah, Acinonyx jubatus",44,46,45,49,46,49,3,1
+294,n02132136,"brown bear, bruin, Ursus arctos",37,43,44,46,46,49,9,0
+295,n02133161,"American black bear, black bear, Ursus americanus, Euarctos americanus",24,39,33,45,34,45,12,2
+296,n02134084,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",34,41,35,45,39,44,6,1
+297,n02134418,"sloth bear, Melursus ursinus, Ursus ursinus",30,44,30,44,31,43,3,2
+298,n02137549,mongoose,8,21,29,36,29,37,22,1
+299,n02138441,"meerkat, mierkat",30,37,33,44,35,45,10,5
+300,n02165105,tiger beetle,36,42,43,47,43,46,7,0
+301,n02165456,"ladybug, ladybeetle, lady beetle, ladybird, ladybird beetle",36,43,43,45,44,46,8,0
+302,n02167151,"ground beetle, carabid beetle",20,43,29,47,29,43,12,3
+303,n02168699,"long-horned beetle, longicorn, longicorn beetle",12,32,27,40,27,40,16,1
+304,n02169497,"leaf beetle, chrysomelid",20,38,28,44,27,43,10,3
+305,n02172182,dung beetle,24,41,35,47,37,47,13,0
+306,n02174001,rhinoceros beetle,33,43,40,46,44,48,11,0
+307,n02177972,weevil,21,38,35,45,36,47,16,1
+308,n02190166,fly,21,36,33,45,39,46,18,0
+309,n02206856,bee,28,35,30,41,35,43,13,6
+310,n02219486,"ant, emmet, pismire",16,34,23,34,25,42,13,4
+311,n02226429,"grasshopper, hopper",15,31,24,39,26,44,13,2
+312,n02229544,cricket,14,34,15,36,19,37,8,3
+313,n02231487,"walking stick, walkingstick, stick insect",15,32,24,41,22,42,11,4
+314,n02233338,"cockroach, roach",15,26,24,33,28,35,14,1
+315,n02236044,"mantis, mantid",21,36,28,36,31,37,14,4
+316,n02256656,"cicada, cicala",28,39,38,46,38,46,12,2
+317,n02259212,leafhopper,31,39,37,43,38,45,8,1
+318,n02264363,"lacewing, lacewing fly",32,39,38,42,36,41,6,2
+319,n02268443,"dragonfly, darning needle, devil's darning needle, sewing needle, snake feeder, snake doctor, mosquito hawk, skeeter hawk",25,42,35,47,35,46,12,2
+320,n02268853,damselfly,34,43,38,49,40,49,9,3
+321,n02276258,admiral,43,46,50,50,50,50,7,0
+322,n02277742,"ringlet, ringlet butterfly",33,47,39,48,41,46,10,2
+323,n02279972,"monarch, monarch butterfly, milkweed butterfly, Danaus plexippus",41,46,45,48,45,47,4,0
+324,n02280649,cabbage butterfly,40,48,46,50,48,50,8,0
+325,n02281406,"sulphur butterfly, sulfur butterfly",41,44,44,49,45,48,4,0
+326,n02281787,"lycaenid, lycaenid butterfly",26,35,39,48,39,47,13,0
+327,n02317335,"starfish, sea star",27,36,34,45,40,45,13,0
+328,n02319095,sea urchin,31,38,41,47,42,48,12,1
+329,n02321529,"sea cucumber, holothurian",14,30,25,33,27,36,16,3
+330,n02325366,"wood rabbit, cottontail, cottontail rabbit",31,44,41,46,38,46,9,2
+331,n02326432,hare,30,40,34,43,36,46,9,3
+332,n02328150,"Angora, Angora rabbit",24,35,43,49,44,50,20,0
+333,n02342885,hamster,42,46,49,50,49,50,7,0
+334,n02346627,"porcupine, hedgehog",31,38,41,46,42,46,12,1
+335,n02356798,"fox squirrel, eastern fox squirrel, Sciurus niger",25,37,32,42,36,45,15,4
+336,n02361337,marmot,32,42,38,44,41,46,10,1
+337,n02363005,beaver,30,40,36,39,37,41,8,1
+338,n02364673,"guinea pig, Cavia cobaya",24,34,36,43,36,44,13,1
+339,n02389026,sorrel,33,42,48,48,45,48,12,0
+340,n02391049,zebra,47,47,48,48,48,48,1,0
+341,n02395406,"hog, pig, grunter, squealer, Sus scrofa",13,24,18,31,18,30,8,3
+342,n02396427,"wild boar, boar, Sus scrofa",28,42,36,46,36,46,9,1
+343,n02397096,warthog,32,45,42,48,46,48,15,1
+344,n02398521,"hippopotamus, hippo, river horse, Hippopotamus amphibius",31,46,38,42,38,44,8,1
+345,n02403003,ox,13,25,19,37,18,38,7,2
+346,n02408429,"water buffalo, water ox, Asiatic buffalo, Bubalus bubalis",35,42,40,44,41,45,7,1
+347,n02410509,bison,32,40,44,48,45,48,14,1
+348,n02412080,"ram, tup",17,36,20,43,24,45,12,5
+349,n02415577,"bighorn, bighorn sheep, cimarron, Rocky Mountain bighorn, Rocky Mountain sheep, Ovis canadensis",28,45,39,49,43,48,16,1
+350,n02417914,"ibex, Capra ibex",31,46,42,47,43,50,15,3
+351,n02422106,hartebeest,38,49,45,50,46,50,8,0
+352,n02422699,"impala, Aepyceros melampus",36,42,43,47,42,47,8,2
+353,n02423022,gazelle,23,36,28,44,29,43,7,1
+354,n02437312,"Arabian camel, dromedary, Camelus dromedarius",28,41,39,44,44,46,17,1
+355,n02437616,llama,23,36,33,41,36,44,13,0
+356,n02441942,weasel,11,25,17,32,19,31,8,0
+357,n02442845,mink,20,32,20,34,28,43,9,1
+358,n02443114,"polecat, fitch, foulmart, foumart, Mustela putorius",16,32,19,38,18,40,5,3
+359,n02443484,"black-footed ferret, ferret, Mustela nigripes",19,35,27,38,29,36,13,3
+360,n02444819,otter,20,33,26,37,29,40,11,2
+361,n02445715,"skunk, polecat, wood pussy",38,41,41,43,42,43,5,1
+362,n02447366,badger,35,39,40,45,41,46,6,0
+363,n02454379,armadillo,35,41,42,46,42,46,8,1
+364,n02457408,"three-toed sloth, ai, Bradypus tridactylus",34,45,38,43,44,46,11,1
+365,n02480495,"orangutan, orang, orangutang, Pongo pygmaeus",32,37,36,39,39,40,7,0
+366,n02480855,"gorilla, Gorilla gorilla",29,37,36,44,36,44,8,1
+367,n02481823,"chimpanzee, chimp, Pan troglodytes",26,38,40,44,39,44,14,1
+368,n02483362,"gibbon, Hylobates lar",29,38,33,42,35,43,7,1
+369,n02483708,"siamang, Hylobates syndactylus, Symphalangus syndactylus",30,41,33,41,35,41,9,4
+370,n02484975,"guenon, guenon monkey",28,38,36,45,35,45,8,1
+371,n02486261,"patas, hussar monkey, Erythrocebus patas",26,32,29,38,30,39,5,1
+372,n02486410,baboon,25,38,38,45,35,47,13,3
+373,n02487347,macaque,23,35,31,39,31,38,9,1
+374,n02488291,langur,14,28,22,33,23,36,9,0
+375,n02488702,"colobus, colobus monkey",29,42,40,43,40,43,11,0
+376,n02489166,"proboscis monkey, Nasalis larvatus",43,48,50,50,50,50,7,0
+377,n02490219,marmoset,23,34,26,36,32,40,10,1
+378,n02492035,"capuchin, ringtail, Cebus capucinus",28,33,29,38,32,41,6,2
+379,n02492660,"howler monkey, howler",34,40,41,47,40,45,9,3
+380,n02493509,"titi, titi monkey",14,40,20,40,20,42,6,0
+381,n02493793,"spider monkey, Ateles geoffroyi",7,28,11,25,10,30,4,1
+382,n02494079,"squirrel monkey, Saimiri sciureus",37,47,38,44,40,46,7,4
+383,n02497673,"Madagascar cat, ring-tailed lemur, Lemur catta",30,40,36,44,36,46,8,2
+384,n02500267,"indri, indris, Indri indri, Indri brevicaudatus",34,43,40,47,42,46,9,1
+385,n02504013,"Indian elephant, Elephas maximus",20,37,26,42,27,43,7,0
+386,n02504458,"African elephant, Loxodonta africana",26,44,33,48,32,48,10,4
+387,n02509815,"lesser panda, red panda, panda, bear cat, cat bear, Ailurus fulgens",43,46,47,47,47,47,4,0
+388,n02510455,"giant panda, panda, panda bear, coon bear, Ailuropoda melanoleuca",40,45,47,48,45,47,6,1
+389,n02514041,"barracouta, snoek",29,41,36,44,37,44,9,1
+390,n02526121,eel,19,25,18,30,21,33,6,4
+391,n02536864,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",27,34,35,41,38,44,11,0
+392,n02606052,"rock beauty, Holocanthus tricolor",42,45,48,49,46,48,5,1
+393,n02607072,anemone fish,37,47,45,48,47,48,10,0
+394,n02640242,sturgeon,21,30,29,39,30,41,10,1
+395,n02641379,"gar, garfish, garpike, billfish, Lepisosteus osseus",20,28,22,31,26,35,7,1
+396,n02643566,lionfish,42,45,47,50,47,49,5,0
+397,n02655020,"puffer, pufferfish, blowfish, globefish",19,37,29,43,34,44,17,2
+398,n02666196,abacus,29,32,39,43,39,44,11,1
+399,n02667093,abaya,35,43,39,46,40,45,6,1
+400,n02669723,"academic gown, academic robe, judge's robe",18,38,28,43,26,43,10,2
+401,n02672831,"accordion, piano accordion, squeeze box",18,29,37,44,38,44,22,2
+402,n02676566,acoustic guitar,15,24,24,33,25,32,10,0
+403,n02687172,"aircraft carrier, carrier, flattop, attack aircraft carrier",35,43,44,47,43,47,8,0
+404,n02690373,airliner,40,50,48,50,48,50,9,1
+405,n02692877,"airship, dirigible",24,36,34,39,35,44,11,0
+406,n02699494,altar,38,46,38,47,40,48,4,2
+407,n02701002,ambulance,39,47,45,49,46,49,8,1
+408,n02704792,"amphibian, amphibious vehicle",16,32,24,37,29,40,13,0
+409,n02708093,analog clock,16,34,26,43,27,46,12,1
+410,n02727426,"apiary, bee house",30,42,35,46,41,47,13,2
+411,n02730930,apron,23,35,27,37,31,43,12,4
+412,n02747177,"ashcan, trash can, garbage can, wastebin, ash bin, ash-bin, ashbin, dustbin, trash barrel, trash bin",12,22,12,18,18,24,8,2
+413,n02749479,"assault rifle, assault gun",13,21,19,29,21,31,8,0
+414,n02769748,"backpack, back pack, knapsack, packsack, rucksack, haversack",6,20,14,24,12,26,7,1
+415,n02776631,"bakery, bakeshop, bakehouse",9,14,11,25,18,32,9,0
+416,n02777292,"balance beam, beam",31,40,40,47,44,47,15,2
+417,n02782093,balloon,32,39,45,50,45,49,13,0
+418,n02783161,"ballpoint, ballpoint pen, ballpen, Biro",13,31,16,32,15,33,6,4
+419,n02786058,Band Aid,11,27,12,26,17,32,10,4
+420,n02787622,banjo,31,38,41,44,40,44,11,2
+421,n02788148,"bannister, banister, balustrade, balusters, handrail",23,37,30,38,33,38,13,3
+422,n02790996,barbell,27,32,29,42,31,41,4,0
+423,n02791124,barber chair,23,35,28,40,31,42,11,3
+424,n02791270,barbershop,18,23,26,36,26,37,13,5
+425,n02793495,barn,42,47,48,48,47,48,5,0
+426,n02794156,barometer,32,45,41,47,43,47,11,0
+427,n02795169,"barrel, cask",20,35,28,38,25,38,7,2
+428,n02797295,"barrow, garden cart, lawn cart, wheelbarrow",11,27,20,34,21,36,12,2
+429,n02799071,baseball,22,32,34,44,30,42,9,1
+430,n02802426,basketball,32,41,43,47,44,45,12,0
+431,n02804414,bassinet,25,38,30,43,35,43,11,1
+432,n02804610,bassoon,18,37,34,47,37,47,21,2
+433,n02807133,"bathing cap, swimming cap",16,26,20,34,28,36,12,0
+434,n02808304,bath towel,13,25,24,36,27,36,15,1
+435,n02808440,"bathtub, bathing tub, bath, tub",6,21,19,40,17,38,13,2
+436,n02814533,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",24,38,28,40,28,40,6,2
+437,n02814860,"beacon, lighthouse, beacon light, pharos",31,43,44,47,43,48,12,0
+438,n02815834,beaker,14,23,21,30,19,30,8,3
+439,n02817516,"bearskin, busby, shako",39,46,45,48,48,49,9,0
+440,n02823428,beer bottle,28,35,32,40,32,39,8,4
+441,n02823750,beer glass,25,35,31,40,32,40,9,2
+442,n02825657,"bell cote, bell cot",23,40,33,47,32,47,11,2
+443,n02834397,bib,15,29,22,32,23,33,9,1
+444,n02835271,"bicycle-built-for-two, tandem bicycle, tandem",34,45,40,46,39,45,9,4
+445,n02837789,"bikini, two-piece",15,33,29,38,26,38,13,2
+446,n02840245,"binder, ring-binder",20,32,17,31,24,36,7,3
+447,n02841315,"binoculars, field glasses, opera glasses",6,14,15,26,19,32,15,2
+448,n02843684,birdhouse,23,35,32,41,37,42,16,2
+449,n02859443,boathouse,31,45,39,47,41,47,11,1
+450,n02860847,"bobsled, bobsleigh, bob",32,43,47,49,43,49,11,0
+451,n02865351,"bolo tie, bolo, bola tie, bola",29,35,38,41,38,42,9,0
+452,n02869837,"bonnet, poke bonnet",8,20,13,31,19,34,13,2
+453,n02870880,bookcase,27,40,34,45,34,43,9,2
+454,n02871525,"bookshop, bookstore, bookstall",22,34,29,41,26,40,9,5
+455,n02877765,bottlecap,23,32,30,36,29,37,7,1
+456,n02879718,bow,7,19,16,27,22,31,16,1
+457,n02883205,"bow tie, bow-tie, bowtie",20,33,29,40,32,41,13,1
+458,n02892201,"brass, memorial tablet, plaque",42,45,43,48,45,48,4,1
+459,n02892767,"brassiere, bra, bandeau",14,28,22,32,27,33,13,0
+460,n02894605,"breakwater, groin, groyne, mole, bulwark, seawall, jetty",22,39,24,43,23,45,7,6
+461,n02895154,"breastplate, aegis, egis",11,30,14,38,17,39,10,4
+462,n02906734,broom,10,20,22,31,26,32,16,0
+463,n02909870,"bucket, pail",12,26,21,32,26,32,16,2
+464,n02910353,buckle,7,18,11,25,16,29,10,1
+465,n02916936,bulletproof vest,18,22,25,32,24,29,7,1
+466,n02917067,"bullet train, bullet",46,47,45,48,46,49,1,1
+467,n02927161,"butcher shop, meat market",31,37,38,42,39,42,8,0
+468,n02930766,"cab, hack, taxi, taxicab",28,35,31,41,33,43,6,1
+469,n02939185,"caldron, cauldron",15,22,14,22,14,28,4,5
+470,n02948072,"candle, taper, wax light",23,29,25,33,27,35,7,3
+471,n02950826,cannon,26,39,36,41,39,44,14,1
+472,n02951358,canoe,46,49,49,50,49,50,3,0
+473,n02951585,"can opener, tin opener",8,22,14,25,17,30,11,2
+474,n02963159,cardigan,26,36,31,42,32,43,10,4
+475,n02965783,car mirror,45,45,47,49,47,49,2,0
+476,n02966193,"carousel, carrousel, merry-go-round, roundabout, whirligig",36,43,46,49,46,49,10,0
+477,n02966687,"carpenter's kit, tool kit",23,35,31,38,32,38,12,3
+478,n02971356,carton,12,24,22,28,21,28,12,3
+479,n02974003,car wheel,18,25,23,33,23,33,5,0
+480,n02977058,"cash machine, cash dispenser, automated teller machine, automatic teller machine, automated teller, automatic teller, ATM",30,34,34,42,34,43,6,2
+481,n02978881,cassette,14,23,19,27,21,31,8,1
+482,n02979186,cassette player,9,39,9,42,11,42,5,3
+483,n02980441,castle,30,39,38,42,40,41,10,0
+484,n02981792,catamaran,24,44,34,46,33,47,10,1
+485,n02988304,CD player,16,33,14,37,19,37,5,2
+486,n02992211,"cello, violoncello",29,36,43,48,42,49,13,0
+487,n02992529,"cellular telephone, cellular phone, cellphone, cell, mobile phone",24,38,27,43,34,42,15,5
+488,n02999410,chain,4,22,11,30,12,30,9,1
+489,n03000134,chainlink fence,23,31,39,41,39,40,17,1
+490,n03000247,"chain mail, ring mail, mail, chain armor, chain armour, ring armor, ring armour",21,31,38,45,37,44,16,0
+491,n03000684,"chain saw, chainsaw",25,35,38,40,38,40,13,0
+492,n03014705,chest,15,24,20,33,25,37,12,2
+493,n03016953,"chiffonier, commode",7,14,17,31,12,25,5,0
+494,n03017168,"chime, bell, gong",5,12,16,30,19,31,14,0
+495,n03018349,"china cabinet, china closet",32,42,41,46,43,47,13,2
+496,n03026506,Christmas stocking,26,40,40,45,39,46,14,1
+497,n03028079,"church, church building",25,39,24,43,24,43,2,3
+498,n03032252,"cinema, movie theater, movie theatre, movie house, picture palace",20,33,28,40,33,41,13,0
+499,n03041632,"cleaver, meat cleaver, chopper",3,8,9,22,10,19,8,1
+500,n03042490,cliff dwelling,41,49,48,49,48,50,7,0
+501,n03045698,cloak,7,15,11,24,9,20,4,2
+502,n03047690,"clog, geta, patten, sabot",13,29,16,29,19,34,12,6
+503,n03062245,cocktail shaker,18,29,24,36,24,34,10,4
+504,n03063599,coffee mug,13,23,15,25,17,25,6,2
+505,n03063689,coffeepot,20,35,25,37,25,38,11,6
+506,n03065424,"coil, spiral, volute, whorl, helix",16,25,25,33,27,36,14,3
+507,n03075370,combination lock,17,26,24,34,26,38,9,0
+508,n03085013,"computer keyboard, keypad",29,36,31,40,32,40,6,3
+509,n03089624,"confectionery, confectionary, candy store",21,36,27,40,25,42,6,2
+510,n03095699,"container ship, containership, container vessel",32,40,42,49,44,49,12,0
+511,n03100240,convertible,21,48,35,49,35,47,16,2
+512,n03109150,"corkscrew, bottle screw",25,37,32,40,38,42,13,0
+513,n03110669,"cornet, horn, trumpet, trump",10,26,17,37,17,36,9,2
+514,n03124043,cowboy boot,24,28,30,35,30,35,7,1
+515,n03124170,"cowboy hat, ten-gallon hat",11,21,23,35,25,38,16,2
+516,n03125729,cradle,3,25,12,30,12,31,10,1
+517,n03126707,crane2,29,42,35,41,33,44,7,3
+518,n03127747,crash helmet,31,43,36,43,41,45,12,2
+519,n03127925,crate,19,26,28,37,32,37,13,0
+520,n03131574,"crib, cot",19,27,35,45,36,43,17,0
+521,n03133878,Crock Pot,29,40,41,44,40,45,12,1
+522,n03134739,croquet ball,20,33,31,43,34,43,16,2
+523,n03141823,crutch,10,15,18,21,17,25,8,1
+524,n03146219,cuirass,21,34,23,42,27,42,10,4
+525,n03160309,"dam, dike, dyke",24,40,34,44,36,46,13,1
+526,n03179701,desk,19,39,17,38,19,43,6,6
+527,n03180011,desktop computer,18,38,26,44,27,46,13,4
+528,n03187595,"dial telephone, dial phone",28,39,39,43,40,44,12,0
+529,n03188531,"diaper, nappy, napkin",20,31,23,33,22,35,6,4
+530,n03196217,digital clock,18,27,26,33,26,32,8,0
+531,n03197337,digital watch,14,25,23,38,27,36,16,3
+532,n03201208,"dining table, board",29,35,34,41,36,42,7,0
+533,n03207743,"dishrag, dishcloth",42,47,48,50,46,49,4,0
+534,n03207941,"dishwasher, dish washer, dishwashing machine",18,29,23,29,26,31,8,0
+535,n03208938,"disk brake, disc brake",32,42,44,49,45,49,13,0
+536,n03216828,"dock, dockage, docking facility",21,39,23,40,22,40,4,3
+537,n03218198,"dogsled, dog sled, dog sleigh",40,44,44,48,45,47,5,0
+538,n03220513,dome,26,42,33,45,34,45,11,3
+539,n03223299,"doormat, welcome mat",21,25,26,33,26,35,7,2
+540,n03240683,"drilling platform, offshore rig",38,42,46,47,46,47,8,0
+541,n03249569,"drum, membranophone, tympan",8,18,14,26,15,30,7,0
+542,n03250847,drumstick,10,20,11,16,12,23,6,4
+543,n03255030,dumbbell,12,22,19,37,19,40,10,3
+544,n03259280,Dutch oven,23,29,30,38,29,40,8,2
+545,n03271574,"electric fan, blower",30,39,36,39,36,41,9,3
+546,n03272010,electric guitar,16,31,26,35,26,35,12,2
+547,n03272562,electric locomotive,30,43,42,47,40,45,11,1
+548,n03290653,entertainment center,44,46,46,50,47,50,3,0
+549,n03291819,envelope,15,31,22,34,26,33,13,2
+550,n03297495,espresso maker,35,43,38,48,39,45,6,2
+551,n03314780,face powder,22,33,32,40,31,38,12,3
+552,n03325584,"feather boa, boa",19,33,38,42,37,40,19,1
+553,n03337140,"file, file cabinet, filing cabinet",33,43,41,46,42,46,9,0
+554,n03344393,fireboat,40,47,46,50,48,50,8,0
+555,n03345487,"fire engine, fire truck",33,41,38,44,41,45,9,1
+556,n03347037,"fire screen, fireguard",18,32,22,33,23,34,8,3
+557,n03355925,"flagpole, flagstaff",29,39,36,42,36,42,9,2
+558,n03372029,"flute, transverse flute",6,13,7,17,15,26,10,1
+559,n03376595,folding chair,19,29,30,35,31,35,13,1
+560,n03379051,football helmet,33,43,42,46,42,46,10,1
+561,n03384352,forklift,28,41,40,46,41,47,13,0
+562,n03388043,fountain,38,44,43,46,43,46,5,0
+563,n03388183,fountain pen,24,40,34,43,34,43,13,3
+564,n03388549,four-poster,38,43,41,45,42,45,5,1
+565,n03393912,freight car,46,47,49,50,49,50,3,0
+566,n03394916,"French horn, horn",25,33,33,45,35,43,11,1
+567,n03400231,"frying pan, frypan, skillet",11,27,22,30,21,32,11,1
+568,n03404251,fur coat,20,31,29,40,34,42,15,1
+569,n03417042,"garbage truck, dustcart",36,46,41,46,43,46,8,1
+570,n03424325,"gasmask, respirator, gas helmet",26,40,27,32,31,36,8,3
+571,n03425413,"gas pump, gasoline pump, petrol pump, island dispenser",28,36,39,43,38,44,11,1
+572,n03443371,goblet,21,34,26,34,26,35,7,2
+573,n03444034,go-kart,35,45,47,48,45,48,11,1
+574,n03445777,golf ball,28,40,45,46,43,46,15,0
+575,n03445924,"golfcart, golf cart",28,34,33,43,37,45,9,0
+576,n03447447,gondola,42,45,49,50,50,50,8,0
+577,n03447721,"gong, tam-tam",27,39,17,38,20,41,3,10
+578,n03450230,gown,16,36,25,46,23,42,10,3
+579,n03452741,"grand piano, grand",28,36,32,45,33,44,8,3
+580,n03457902,"greenhouse, nursery, glasshouse",21,34,39,47,38,47,17,0
+581,n03459775,"grille, radiator grille",34,43,40,44,40,44,6,0
+582,n03461385,"grocery store, grocery, food market, market",20,33,30,41,29,40,11,2
+583,n03467068,guillotine,25,38,39,44,40,45,17,2
+584,n03476684,hair slide,7,16,12,20,18,23,14,3
+585,n03476991,hair spray,5,16,7,23,7,24,4,2
+586,n03478589,half track,30,38,40,44,41,44,12,1
+587,n03481172,hammer,12,24,17,26,21,31,11,2
+588,n03482405,hamper,25,37,36,39,37,41,12,0
+589,n03483316,"hand blower, blow dryer, blow drier, hair dryer, hair drier",9,17,14,23,18,24,10,1
+590,n03485407,"hand-held computer, hand-held microcomputer",15,37,27,38,29,36,15,1
+591,n03485794,"handkerchief, hankie, hanky, hankey",29,41,37,42,36,40,10,3
+592,n03492542,"hard disc, hard disk, fixed disk",30,34,38,42,39,45,11,2
+593,n03494278,"harmonica, mouth organ, harp, mouth harp",12,20,16,26,19,32,11,4
+594,n03495258,harp,33,43,44,48,44,49,12,1
+595,n03496892,"harvester, reaper",31,42,32,45,36,44,6,1
+596,n03498962,hatchet,4,11,11,19,10,21,7,1
+597,n03527444,holster,18,32,26,37,30,38,13,1
+598,n03529860,"home theater, home theatre",25,34,32,41,35,44,10,0
+599,n03530642,honeycomb,16,29,32,38,29,40,13,0
+600,n03532672,"hook, claw",4,8,7,13,9,17,5,0
+601,n03534580,"hoopskirt, crinoline",16,29,27,34,28,35,14,2
+602,n03535780,"horizontal bar, high bar",7,28,33,44,30,45,23,0
+603,n03538406,"horse cart, horse-cart",25,36,35,42,37,43,14,2
+604,n03544143,hourglass,42,46,45,49,46,49,4,0
+605,n03584254,iPod,31,41,43,45,40,45,9,0
+606,n03584829,"iron, smoothing iron",20,27,24,31,27,38,8,1
+607,n03590841,jack-o'-lantern,44,48,48,49,47,49,3,0
+608,n03594734,"jean, blue jean, denim",32,36,33,37,33,35,5,4
+609,n03594945,"jeep, landrover",27,36,41,46,42,45,15,0
+610,n03595614,"jersey, T-shirt, tee shirt",29,43,40,45,37,44,11,3
+611,n03598930,jigsaw puzzle,26,37,44,46,45,47,19,0
+612,n03599486,"jinrikisha, ricksha, rickshaw",37,44,42,46,43,47,6,0
+613,n03602883,joystick,18,27,26,33,29,41,13,2
+614,n03617480,kimono,27,38,38,46,41,46,15,1
+615,n03623198,knee pad,22,31,30,38,33,41,12,1
+616,n03627232,knot,24,31,34,38,36,40,12,0
+617,n03630383,"lab coat, laboratory coat",32,41,39,45,40,46,9,1
+618,n03633091,ladle,3,9,2,12,7,16,4,0
+619,n03637318,"lampshade, lamp shade",16,29,18,37,20,37,7,3
+620,n03642806,"laptop, laptop computer",8,29,9,31,8,30,3,3
+621,n03649909,"lawn mower, mower",25,33,31,40,33,40,11,3
+622,n03657121,"lens cap, lens cover",14,20,19,27,18,27,4,0
+623,n03658185,"letter opener, paper knife, paperknife",4,9,9,19,8,14,6,2
+624,n03661043,library,27,37,35,42,35,43,11,3
+625,n03662601,lifeboat,41,48,48,49,46,50,5,0
+626,n03666591,"lighter, light, igniter, ignitor",12,20,16,23,19,27,8,1
+627,n03670208,"limousine, limo",25,34,31,42,33,42,10,2
+628,n03673027,"liner, ocean liner",37,45,45,47,45,48,8,0
+629,n03676483,"lipstick, lip rouge",22,38,32,40,33,40,12,1
+630,n03680355,Loafer,25,42,39,43,38,42,15,2
+631,n03690938,lotion,27,40,26,42,25,38,4,6
+632,n03691459,"loudspeaker, speaker, speaker unit, loudspeaker system, speaker system",19,29,26,31,26,32,7,0
+633,n03692522,"loupe, jeweler's loupe",5,7,6,11,7,11,4,2
+634,n03697007,"lumbermill, sawmill",23,37,27,38,30,38,11,4
+635,n03706229,magnetic compass,10,31,32,41,30,40,20,0
+636,n03709823,"mailbag, postbag",26,33,26,35,28,38,4,2
+637,n03710193,"mailbox, letter box",20,25,32,42,32,43,12,0
+638,n03710637,maillot,5,41,9,40,7,38,3,1
+639,n03710721,"maillot, tank suit",9,43,9,43,8,42,5,6
+640,n03717622,manhole cover,38,43,45,49,46,47,8,0
+641,n03720891,maraca,16,28,18,32,23,32,8,1
+642,n03721384,"marimba, xylophone",26,35,38,43,40,44,14,0
+643,n03724870,mask,8,15,19,26,20,29,12,0
+644,n03729826,matchstick,16,28,24,36,24,38,9,1
+645,n03733131,maypole,41,45,48,49,45,49,4,0
+646,n03733281,"maze, labyrinth",33,42,43,47,42,46,11,2
+647,n03733805,measuring cup,21,29,25,37,28,37,8,1
+648,n03742115,"medicine chest, medicine cabinet",24,35,28,41,29,41,10,5
+649,n03743016,"megalith, megalithic structure",28,42,42,48,39,45,12,1
+650,n03759954,"microphone, mike",6,15,16,27,20,30,14,0
+651,n03761084,"microwave, microwave oven",19,34,26,37,28,32,11,2
+652,n03763968,military uniform,21,33,27,37,31,39,13,3
+653,n03764736,milk can,18,27,23,36,25,35,8,1
+654,n03769881,minibus,26,42,35,46,36,47,12,2
+655,n03770439,"miniskirt, mini",13,26,20,26,21,28,10,2
+656,n03770679,minivan,15,36,26,41,25,40,11,1
+657,n03773504,missile,5,23,13,29,14,31,9,0
+658,n03775071,mitten,18,34,34,41,33,39,17,2
+659,n03775546,mixing bowl,38,43,41,45,40,46,4,2
+660,n03776460,"mobile home, manufactured home",21,32,26,34,27,33,9,3
+661,n03777568,Model T,41,48,49,50,49,50,8,0
+662,n03777754,modem,10,25,23,34,26,35,17,1
+663,n03781244,monastery,20,40,26,42,24,42,7,3
+664,n03782006,monitor,10,34,13,35,13,35,11,8
+665,n03785016,moped,21,36,27,42,25,42,6,2
+666,n03786901,mortar,18,30,22,34,28,37,15,5
+667,n03787032,mortarboard,16,32,26,42,23,40,10,3
+668,n03788195,mosque,37,45,47,49,47,49,10,0
+669,n03788365,mosquito net,40,43,45,48,47,48,7,0
+670,n03791053,"motor scooter, scooter",33,40,34,45,35,45,7,5
+671,n03792782,"mountain bike, all-terrain bike, off-roader",22,37,35,42,36,42,14,0
+672,n03792972,mountain tent,24,43,40,47,41,48,17,0
+673,n03793489,"mouse, computer mouse",6,11,8,24,9,26,5,2
+674,n03794056,mousetrap,16,23,23,32,31,36,15,0
+675,n03796401,moving van,8,24,20,35,17,35,10,1
+676,n03803284,muzzle,1,3,5,17,10,20,9,0
+677,n03804744,nail,13,22,17,28,20,32,13,6
+678,n03814639,neck brace,21,28,20,28,23,28,5,3
+679,n03814906,necklace,37,45,47,49,48,49,11,0
+680,n03825788,nipple,25,36,33,42,37,44,15,3
+681,n03832673,"notebook, notebook computer",11,30,17,35,18,37,9,2
+682,n03837869,obelisk,27,34,41,46,42,45,16,1
+683,n03838899,"oboe, hautboy, hautbois",17,33,24,31,25,36,9,1
+684,n03840681,"ocarina, sweet potato",27,31,34,40,37,41,11,1
+685,n03841143,"odometer, hodometer, mileometer, milometer",43,48,49,50,48,50,5,0
+686,n03843555,oil filter,9,21,17,28,18,29,9,0
+687,n03854065,"organ, pipe organ",35,43,44,46,44,47,9,0
+688,n03857828,"oscilloscope, scope, cathode-ray oscilloscope, CRO",37,42,47,48,46,47,9,0
+689,n03866082,overskirt,6,24,13,31,9,26,7,4
+690,n03868242,oxcart,30,39,31,43,35,43,8,3
+691,n03868863,oxygen mask,5,23,11,23,13,28,9,1
+692,n03871628,packet,9,22,17,29,18,32,11,2
+693,n03873416,"paddle, boat paddle",24,35,28,41,29,43,6,1
+694,n03874293,"paddlewheel, paddle wheel",31,37,43,44,45,47,14,0
+695,n03874599,padlock,16,25,21,36,25,36,9,0
+696,n03876231,paintbrush,15,21,21,30,28,35,14,1
+697,n03877472,"pajama, pyjama, pj's, jammies",21,30,26,39,27,42,9,3
+698,n03877845,palace,31,46,31,44,32,45,5,4
+699,n03884397,"panpipe, pandean pipe, syrinx",21,29,34,40,35,42,15,1
+700,n03887697,paper towel,11,25,22,33,23,34,13,1
+701,n03888257,"parachute, chute",39,46,43,48,43,47,5,1
+702,n03888605,"parallel bars, bars",20,35,25,42,27,43,11,4
+703,n03891251,park bench,21,33,32,38,35,39,14,0
+704,n03891332,parking meter,27,32,36,40,35,42,8,0
+705,n03895866,"passenger car, coach, carriage",18,29,20,35,21,35,7,4
+706,n03899768,"patio, terrace",14,30,24,38,26,37,14,2
+707,n03902125,"pay-phone, pay-station",24,34,37,45,39,44,16,1
+708,n03903868,"pedestal, plinth, footstall",11,23,31,40,31,39,20,0
+709,n03908618,"pencil box, pencil case",18,27,33,40,35,43,17,0
+710,n03908714,pencil sharpener,9,24,14,25,17,28,8,0
+711,n03916031,"perfume, essence",22,35,36,41,38,45,17,1
+712,n03920288,Petri dish,16,24,30,38,29,35,15,2
+713,n03924679,photocopier,42,45,45,49,46,49,5,1
+714,n03929660,"pick, plectrum, plectron",20,29,23,34,28,39,10,2
+715,n03929855,pickelhaube,28,43,45,49,43,46,15,0
+716,n03930313,"picket fence, paling",37,46,43,49,43,47,8,2
+717,n03930630,"pickup, pickup truck",24,39,30,42,34,44,12,2
+718,n03933933,pier,19,36,25,41,25,39,8,2
+719,n03935335,"piggy bank, penny bank",24,32,37,40,37,41,14,1
+720,n03937543,pill bottle,22,31,28,37,31,37,10,1
+721,n03938244,pillow,29,39,37,45,39,46,12,2
+722,n03942813,ping-pong ball,31,33,37,43,39,44,8,0
+723,n03944341,pinwheel,29,38,40,46,39,45,12,2
+724,n03947888,"pirate, pirate ship",32,41,39,47,38,46,7,1
+725,n03950228,"pitcher, ewer",8,26,8,28,8,28,4,4
+726,n03954731,"plane, carpenter's plane, woodworking plane",28,34,40,44,40,44,13,1
+727,n03956157,planetarium,39,42,45,48,47,48,8,0
+728,n03958227,plastic bag,4,16,15,23,15,24,11,0
+729,n03961711,plate rack,16,23,22,30,23,32,8,1
+730,n03967562,"plow, plough",15,32,26,38,30,39,16,1
+731,n03970156,"plunger, plumber's helper",7,13,5,12,10,21,5,2
+732,n03976467,"Polaroid camera, Polaroid Land camera",35,42,36,44,37,46,5,3
+733,n03976657,pole,14,23,13,21,14,27,5,5
+734,n03977966,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria",35,43,38,45,40,45,5,0
+735,n03980874,poncho,14,28,25,37,26,39,16,4
+736,n03982430,"pool table, billiard table, snooker table",28,36,39,42,40,42,13,1
+737,n03983396,"pop bottle, soda bottle",15,31,26,37,27,36,12,0
+738,n03991062,"pot, flowerpot",33,43,38,45,40,45,11,4
+739,n03992509,potter's wheel,37,41,39,44,43,46,7,1
+740,n03995372,power drill,2,8,16,21,14,22,12,0
+741,n03998194,"prayer rug, prayer mat",21,27,35,39,34,38,13,0
+742,n04004767,printer,14,32,19,37,20,35,9,3
+743,n04005630,"prison, prison house",29,38,27,37,28,38,4,5
+744,n04008634,"projectile, missile",7,20,7,29,10,32,3,0
+745,n04009552,projector,20,30,28,35,27,36,8,1
+746,n04019541,"puck, hockey puck",32,38,45,47,44,46,12,0
+747,n04023962,"punching bag, punch bag, punching ball, punchball",15,25,23,29,23,30,8,0
+748,n04026417,purse,6,19,13,27,15,28,10,1
+749,n04033901,"quill, quill pen",14,23,20,27,23,33,11,2
+750,n04033995,"quilt, comforter, comfort, puff",19,35,23,41,31,42,14,2
+751,n04037443,"racer, race car, racing car",26,40,33,43,34,43,9,1
+752,n04039381,"racket, racquet",24,34,29,37,33,38,10,1
+753,n04040759,radiator,23,28,37,41,35,39,13,1
+754,n04041544,"radio, wireless",6,29,22,36,22,38,16,0
+755,n04044716,"radio telescope, radio reflector",41,45,44,47,45,46,5,1
+756,n04049303,rain barrel,23,29,30,36,31,36,8,0
+757,n04065272,"recreational vehicle, RV, R.V.",34,40,42,47,41,48,7,0
+758,n04067472,reel,6,17,7,21,17,27,12,1
+759,n04069434,reflex camera,25,33,35,40,35,41,10,0
+760,n04070727,"refrigerator, icebox",25,39,35,43,36,43,14,3
+761,n04074963,"remote control, remote",25,39,37,41,37,44,14,2
+762,n04081281,"restaurant, eating house, eating place, eatery",20,28,21,29,23,30,6,3
+763,n04086273,"revolver, six-gun, six-shooter",38,44,41,46,41,46,6,3
+764,n04090263,rifle,10,18,14,24,17,27,9,2
+765,n04099969,"rocking chair, rocker",17,26,20,35,24,36,10,3
+766,n04111531,rotisserie,29,35,35,42,39,44,11,1
+767,n04116512,"rubber eraser, rubber, pencil eraser",10,21,19,30,20,35,12,2
+768,n04118538,rugby ball,25,34,40,45,40,44,15,0
+769,n04118776,"rule, ruler",21,32,32,40,35,40,16,2
+770,n04120489,running shoe,22,30,37,42,38,43,17,1
+771,n04125021,safe,35,43,40,44,42,43,7,0
+772,n04127249,safety pin,13,25,19,27,25,34,15,3
+773,n04131690,"saltshaker, salt shaker",14,25,22,33,27,35,14,1
+774,n04133789,sandal,10,19,24,31,24,34,14,0
+775,n04136333,sarong,10,26,14,33,23,34,14,1
+776,n04141076,"sax, saxophone",16,30,26,35,26,37,12,2
+777,n04141327,scabbard,24,36,29,42,32,42,9,1
+778,n04141975,"scale, weighing machine",5,20,16,23,20,28,15,0
+779,n04146614,school bus,39,46,44,49,46,49,7,0
+780,n04147183,schooner,33,48,38,50,34,50,5,4
+781,n04149813,scoreboard,39,44,46,48,46,47,7,0
+782,n04152593,"screen, CRT screen",9,32,10,32,8,28,4,5
+783,n04153751,screw,35,44,41,48,47,49,13,1
+784,n04154565,screwdriver,6,15,7,14,10,16,6,2
+785,n04162706,"seat belt, seatbelt",28,34,35,43,40,44,13,1
+786,n04179913,sewing machine,22,31,33,35,36,39,14,0
+787,n04192698,"shield, buckler",9,18,13,28,20,35,13,2
+788,n04200800,"shoe shop, shoe-shop, shoe store",26,38,33,44,38,47,13,1
+789,n04201297,shoji,28,45,43,48,45,48,17,0
+790,n04204238,shopping basket,9,28,23,37,22,38,13,0
+791,n04204347,shopping cart,19,33,34,39,33,40,15,1
+792,n04208210,shovel,11,20,15,24,18,30,8,1
+793,n04209133,shower cap,18,25,24,30,26,34,9,1
+794,n04209239,shower curtain,18,31,30,39,32,40,15,1
+795,n04228054,ski,27,42,31,43,33,42,8,2
+796,n04229816,ski mask,23,30,28,41,31,40,9,1
+797,n04235860,sleeping bag,16,24,26,34,25,35,11,2
+798,n04238763,"slide rule, slipstick",16,29,33,42,33,38,17,0
+799,n04239074,sliding door,17,32,17,34,17,33,5,5
+800,n04243546,"slot, one-armed bandit",38,46,47,49,47,49,10,1
+801,n04251144,snorkel,28,36,32,45,35,45,12,5
+802,n04252077,snowmobile,42,47,43,47,45,48,5,2
+803,n04252225,"snowplow, snowplough",35,44,42,44,42,45,8,1
+804,n04254120,soap dispenser,10,26,15,30,17,33,9,2
+805,n04254680,soccer ball,18,35,40,45,41,47,24,1
+806,n04254777,sock,27,33,30,37,33,38,8,2
+807,n04258138,"solar dish, solar collector, solar furnace",18,30,29,39,35,41,17,0
+808,n04259630,sombrero,13,17,22,29,27,33,14,0
+809,n04263257,soup bowl,14,33,21,35,24,37,13,3
+810,n04264628,space bar,21,34,23,42,21,39,5,5
+811,n04265275,space heater,8,20,16,31,16,32,10,2
+812,n04266014,space shuttle,29,41,41,46,42,47,13,0
+813,n04270147,spatula,5,8,4,7,6,14,5,4
+814,n04273569,speedboat,40,44,44,48,45,49,7,2
+815,n04275548,"spider web, spider's web",24,37,32,43,32,43,9,1
+816,n04277352,spindle,31,42,36,45,40,46,11,2
+817,n04285008,"sports car, sport car",18,45,28,48,26,45,11,3
+818,n04286575,"spotlight, spot",8,16,7,17,9,22,4,3
+819,n04296562,stage,25,31,31,39,35,41,11,1
+820,n04310018,steam locomotive,41,47,47,50,48,49,8,1
+821,n04311004,steel arch bridge,30,46,42,49,42,49,12,0
+822,n04311174,steel drum,28,39,36,43,42,49,16,2
+823,n04317175,stethoscope,9,17,21,27,23,30,14,0
+824,n04325704,stole,12,33,17,39,22,40,12,2
+825,n04326547,stone wall,27,32,32,40,36,39,10,1
+826,n04328186,"stopwatch, stop watch",19,32,24,35,24,36,7,2
+827,n04330267,stove,8,20,21,29,20,34,14,2
+828,n04332243,strainer,13,30,16,32,26,36,15,2
+829,n04335435,"streetcar, tram, tramcar, trolley, trolley car",41,44,45,48,45,48,4,0
+830,n04336792,stretcher,9,14,9,19,15,27,10,4
+831,n04344873,"studio couch, day bed",24,44,35,43,34,45,12,2
+832,n04346328,"stupa, tope",30,35,40,47,42,46,13,1
+833,n04347754,"submarine, pigboat, sub, U-boat",23,34,33,46,35,45,13,1
+834,n04350905,"suit, suit of clothes",19,33,21,33,22,33,7,4
+835,n04355338,sundial,14,26,22,32,27,34,13,0
+836,n04355933,sunglass,7,20,11,25,10,24,5,2
+837,n04356056,"sunglasses, dark glasses, shades",9,19,10,19,11,23,4,2
+838,n04357314,"sunscreen, sunblock, sun blocker",2,11,13,28,8,25,7,1
+839,n04366367,suspension bridge,22,35,27,44,31,43,11,2
+840,n04367480,"swab, swob, mop",22,35,26,37,33,42,15,4
+841,n04370456,sweatshirt,12,27,18,32,18,30,9,3
+842,n04371430,"swimming trunks, bathing trunks",20,34,23,34,24,37,10,6
+843,n04371774,swing,17,37,30,40,32,40,16,1
+844,n04372370,"switch, electric switch, electrical switch",15,22,25,33,27,37,12,0
+845,n04376876,syringe,5,11,7,17,12,21,8,1
+846,n04380533,table lamp,19,37,28,42,24,41,10,5
+847,n04389033,"tank, army tank, armored combat vehicle, armoured combat vehicle",26,39,35,47,36,47,12,2
+848,n04392985,tape player,10,23,14,29,16,30,11,5
+849,n04398044,teapot,19,37,34,43,37,44,20,2
+850,n04399382,"teddy, teddy bear",21,37,33,44,34,43,15,2
+851,n04404412,"television, television system",15,31,28,42,30,42,15,0
+852,n04409515,tennis ball,30,40,38,47,39,46,9,0
+853,n04417672,"thatch, thatched roof",27,40,38,45,39,45,13,1
+854,n04418357,"theater curtain, theatre curtain",26,36,41,44,41,44,15,0
+855,n04423845,thimble,19,26,27,32,30,33,12,1
+856,n04428191,"thresher, thrasher, threshing machine",24,41,28,43,27,41,8,5
+857,n04429376,throne,25,39,31,36,30,35,8,3
+858,n04435653,tile roof,25,35,33,42,35,42,10,0
+859,n04442312,toaster,18,28,24,34,26,36,12,4
+860,n04443257,"tobacco shop, tobacconist shop, tobacconist",18,25,24,34,25,33,9,2
+861,n04447861,toilet seat,22,27,30,41,38,42,17,1
+862,n04456115,torch,13,29,32,42,33,42,20,0
+863,n04458633,totem pole,40,42,46,49,46,48,7,1
+864,n04461696,"tow truck, tow car, wrecker",17,35,19,38,19,39,8,6
+865,n04462240,toyshop,20,37,32,44,36,44,17,1
+866,n04465501,tractor,31,39,37,45,38,46,7,0
+867,n04467665,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",31,39,38,46,39,47,10,2
+868,n04476259,tray,18,26,15,23,19,33,6,5
+869,n04479046,trench coat,18,31,26,36,24,37,9,3
+870,n04482393,"tricycle, trike, velocipede",16,31,25,39,30,42,15,1
+871,n04483307,trimaran,24,47,37,49,39,49,16,1
+872,n04485082,tripod,18,25,23,35,25,37,10,3
+873,n04486054,triumphal arch,40,45,46,49,46,49,6,0
+874,n04487081,"trolleybus, trolley coach, trackless trolley",30,48,48,50,50,50,20,0
+875,n04487394,trombone,15,30,24,36,27,37,13,1
+876,n04493381,"tub, vat",7,21,11,29,15,30,12,4
+877,n04501370,turnstile,27,37,38,41,38,44,11,0
+878,n04505470,typewriter keyboard,23,44,31,47,31,47,11,3
+879,n04507155,umbrella,6,16,21,26,24,28,18,0
+880,n04509417,"unicycle, monocycle",17,33,33,42,34,42,17,0
+881,n04515003,"upright, upright piano",28,36,39,42,39,44,11,0
+882,n04517823,"vacuum, vacuum cleaner",15,26,23,30,25,34,10,0
+883,n04522168,vase,6,19,7,17,8,19,2,0
+884,n04523525,vault,34,43,39,44,38,43,9,5
+885,n04525038,velvet,3,9,7,17,8,17,6,1
+886,n04525305,vending machine,37,48,48,49,47,49,10,0
+887,n04532106,vestment,16,26,21,32,24,35,11,3
+888,n04532670,viaduct,36,41,40,45,41,43,5,0
+889,n04536866,"violin, fiddle",14,26,24,34,25,32,14,3
+890,n04540053,volleyball,26,40,41,47,42,46,17,1
+891,n04542943,waffle iron,17,28,34,38,33,40,16,0
+892,n04548280,wall clock,20,39,26,40,26,41,10,4
+893,n04548362,"wallet, billfold, notecase, pocketbook",19,26,16,35,21,36,8,6
+894,n04550184,"wardrobe, closet, press",20,28,28,42,31,43,14,3
+895,n04552348,"warplane, military plane",33,45,39,47,38,48,7,2
+896,n04553703,"washbasin, handbasin, washbowl, lavabo, wash-hand basin",32,43,40,46,41,45,11,2
+897,n04554684,"washer, automatic washer, washing machine",27,35,38,43,40,41,13,0
+898,n04557648,water bottle,10,16,10,18,11,24,4,3
+899,n04560804,water jug,6,22,2,16,4,25,4,6
+900,n04562935,water tower,36,43,46,47,46,47,10,0
+901,n04579145,whiskey jug,28,34,31,37,31,37,3,0
+902,n04579432,whistle,16,26,23,37,26,39,15,5
+903,n04584207,wig,25,35,37,42,39,44,16,2
+904,n04589890,window screen,29,32,34,38,34,36,5,0
+905,n04590129,window shade,17,29,26,36,28,38,13,2
+906,n04591157,Windsor tie,13,27,18,31,16,30,5,2
+907,n04591713,wine bottle,14,24,21,32,20,30,10,4
+908,n04592741,wing,15,18,20,41,22,42,7,0
+909,n04596742,wok,16,30,24,35,24,36,9,1
+910,n04597913,wooden spoon,9,16,14,19,17,26,10,2
+911,n04599235,"wool, woolen, woollen",15,28,17,31,21,29,7,1
+912,n04604644,"worm fence, snake fence, snake-rail fence, Virginia fence",20,36,32,43,35,40,15,0
+913,n04606251,wreck,20,37,33,45,36,49,18,2
+914,n04612504,yawl,29,44,37,48,35,48,10,4
+915,n04613696,yurt,33,39,42,48,46,48,13,0
+916,n06359193,"web site, website, internet site, site",31,45,50,50,50,50,19,0
+917,n06596364,comic book,25,35,33,42,34,41,12,3
+918,n06785654,"crossword puzzle, crossword",30,35,41,45,42,46,12,0
+919,n06794110,street sign,17,29,36,41,35,40,18,0
+920,n06874185,"traffic light, traffic signal, stoplight",32,35,37,44,38,43,8,2
+921,n07248320,"book jacket, dust cover, dust jacket, dust wrapper",29,39,31,44,35,43,9,3
+922,n07565083,menu,33,40,41,46,42,45,9,0
+923,n07579787,plate,14,28,15,32,16,31,6,4
+924,n07583066,guacamole,23,39,39,46,40,48,17,0
+925,n07584110,consomme,18,38,32,41,30,42,13,1
+926,n07590611,"hot pot, hotpot",29,43,38,45,38,49,11,2
+927,n07613480,trifle,41,46,43,48,44,50,3,0
+928,n07614500,"ice cream, icecream",10,36,19,36,22,40,15,3
+929,n07615774,"ice lolly, lolly, lollipop, popsicle",12,19,19,29,23,30,13,2
+930,n07684084,French loaf,17,34,27,32,25,34,9,1
+931,n07693725,"bagel, beigel",24,38,25,39,26,41,5,3
+932,n07695742,pretzel,18,30,27,40,30,42,12,0
+933,n07697313,cheeseburger,36,45,43,47,45,47,9,0
+934,n07697537,"hotdog, hot dog, red hot",25,40,31,41,32,45,10,3
+935,n07711569,mashed potato,25,44,35,46,36,45,14,3
+936,n07714571,head cabbage,29,42,43,47,46,47,17,0
+937,n07714990,broccoli,40,45,44,47,44,48,5,1
+938,n07715103,cauliflower,34,43,42,48,42,49,8,0
+939,n07716358,"zucchini, courgette",22,43,31,45,31,43,11,2
+940,n07716906,spaghetti squash,34,44,38,45,37,44,8,5
+941,n07717410,acorn squash,18,29,31,42,35,44,18,1
+942,n07717556,butternut squash,29,40,33,42,34,46,10,5
+943,n07718472,"cucumber, cuke",21,43,26,46,25,46,12,8
+944,n07718747,"artichoke, globe artichoke",35,41,39,47,39,46,5,1
+945,n07720875,bell pepper,28,43,42,48,44,49,16,0
+946,n07730033,cardoon,26,44,47,49,47,47,21,0
+947,n07734744,mushroom,17,44,15,47,17,46,5,5
+948,n07742313,Granny Smith,35,40,42,48,44,47,10,1
+949,n07745940,strawberry,21,30,37,45,33,44,13,1
+950,n07747607,orange,26,41,38,47,35,45,11,2
+951,n07749582,lemon,31,42,34,47,35,46,8,4
+952,n07753113,fig,27,39,35,42,40,43,13,0
+953,n07753275,"pineapple, ananas",35,40,40,47,43,47,9,1
+954,n07753592,banana,29,40,38,46,39,45,13,3
+955,n07754684,"jackfruit, jak, jack",37,41,43,46,46,48,9,0
+956,n07760859,custard apple,31,41,40,45,41,48,11,1
+957,n07768694,pomegranate,34,43,42,49,41,49,8,1
+958,n07802026,hay,27,35,40,48,41,46,14,0
+959,n07831146,carbonara,34,43,46,47,45,47,11,0
+960,n07836838,"chocolate sauce, chocolate syrup",16,34,22,37,25,39,10,1
+961,n07860988,dough,11,17,15,27,19,26,9,1
+962,n07871810,"meat loaf, meatloaf",23,31,28,41,29,38,8,2
+963,n07873807,"pizza, pizza pie",31,41,41,44,39,44,8,0
+964,n07875152,potpie,20,37,32,39,31,39,12,1
+965,n07880968,burrito,19,33,22,34,29,37,11,1
+966,n07892512,red wine,25,34,32,40,28,38,4,1
+967,n07920052,espresso,24,35,31,42,31,40,9,2
+968,n07930864,cup,6,20,12,28,14,29,11,3
+969,n07932039,eggnog,12,21,19,28,23,31,14,3
+970,n09193705,alp,23,47,32,46,33,45,12,2
+971,n09229709,bubble,19,33,32,40,37,45,18,0
+972,n09246464,"cliff, drop, drop-off",18,41,29,46,29,45,12,1
+973,n09256479,coral reef,28,36,42,45,38,44,10,0
+974,n09288635,geyser,42,46,48,50,45,49,5,2
+975,n09332890,"lakeside, lakeshore",22,35,20,36,23,34,7,6
+976,n09399592,"promontory, headland, head, foreland",27,39,25,44,28,44,5,4
+977,n09421951,"sandbar, sand bar",27,41,29,48,28,46,4,3
+978,n09428293,"seashore, coast, seacoast, sea-coast",18,38,22,37,21,36,9,6
+979,n09468604,"valley, vale",31,40,38,47,37,44,8,2
+980,n09472597,volcano,32,42,38,45,38,46,9,3
+981,n09835506,"ballplayer, baseball player",22,29,38,44,38,45,17,1
+982,n10148035,"groom, bridegroom",23,31,38,42,37,43,14,0
+983,n10565667,scuba diver,20,35,40,48,39,47,20,1
+984,n11879895,rapeseed,1,17,48,50,48,48,47,0
+985,n11939491,daisy,30,47,50,50,50,50,20,0
+986,n12057211,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",50,50,50,50,50,50,0,0
+987,n12144580,corn,15,36,19,38,20,42,9,4
+988,n12267677,acorn,30,41,37,45,40,45,10,0
+989,n12620546,"hip, rose hip, rosehip",30,36,45,48,43,47,14,1
+990,n12768682,"buckeye, horse chestnut, conker",33,38,42,44,43,45,10,0
+991,n12985857,coral fungus,41,47,49,50,49,49,8,0
+992,n12998815,agaric,24,42,43,44,43,44,19,0
+993,n13037406,gyromitra,43,45,45,50,46,50,3,0
+994,n13040303,"stinkhorn, carrion fungus",32,41,40,45,39,45,7,0
+995,n13044778,earthstar,46,49,49,50,50,50,4,0
+996,n13052670,"hen-of-the-woods, hen of the woods, Polyporus frondosus, Grifola frondosa",34,43,35,45,39,46,8,3
+997,n13054560,bolete,27,34,28,42,30,45,6,3
+998,n13133613,"ear, spike, capitulum",11,37,19,44,19,44,11,3
+999,n15075141,"toilet tissue, toilet paper, bathroom tissue",9,21,17,28,15,23,7,1

@@ -34,3 +34,7 @@ These are measurements on generated images. Visually meaningful changes can stil
 ## Data and use
 
 The repository contains learned parameters, generated examples and measurements. Original dataset photos are excluded. The shoe experiments use [UT Zappos50K](https://vision.cs.utexas.edu/projects/finegrained/utzap50k/) by Aron Yu and Kristen Grauman for academic, non-commercial research. The clothing experiment uses [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) by Han Xiao, Kashif Rasul and Roland Vollgraf.
+
+## Image classification
+
+[ImageNet-1K without neural networks](imagenet/README.md) includes the training and inference code, fitted statistical models, and reproducible validation comparisons.
