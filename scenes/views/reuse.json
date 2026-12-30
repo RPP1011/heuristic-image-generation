@@ -1,0 +1,63 @@
+{
+  "data": {
+    "views": 385,
+    "photos": 1038,
+    "source_annotations": 1069,
+    "authors": 875,
+    "contrast_views": 237,
+    "median_source_iou": 0.94075,
+    "shared": 89,
+    "median_before": 0.91224,
+    "median_after": 0.96838
+  },
+  "methods": {
+    "nearest": {
+      "common_count": 18288,
+      "common_rates": {
+        "0.90": 1.0,
+        "0.95": 1.0,
+        "0.98": 1.0,
+        "0.995": 1.0
+      },
+      "median_max_corr": 1.0,
+      "median_primary_corr": 1.0,
+      "median_max_share": 1.0,
+      "lowest_share": 1.0,
+      "high_corr_patches": 18675,
+      "eligible_patches": 18675,
+      "patch_rate": 1.0
+    },
+    "scale": {
+      "common_count": 18288,
+      "common_rates": {
+        "0.90": 0.32693569553805774,
+        "0.95": 0.16026902887139108,
+        "0.98": 0.05550087489063867,
+        "0.995": 0.00426509186351706
+      },
+      "median_max_corr": 0.8749125663989074,
+      "median_primary_corr": 0.8749125663989074,
+      "median_max_share": null,
+      "lowest_share": null,
+      "high_corr_patches": 1176,
+      "eligible_patches": 21297,
+      "patch_rate": 0.055219044935906465
+    },
+    "transfer": {
+      "common_count": 18288,
+      "common_rates": {
+        "0.90": 0.9297353455818023,
+        "0.95": 0.8466207349081365,
+        "0.98": 0.6647528433945756,
+        "0.995": 0.31271872265966755
+      },
+      "median_max_corr": 0.9579402544641558,
+      "median_primary_corr": 0.9579402544641558,
+      "median_max_share": null,
+      "lowest_share": null,
+      "high_corr_patches": 12222,
+      "eligible_patches": 19600,
+      "patch_rate": 0.6235714285714286
+    }
+  }
+}

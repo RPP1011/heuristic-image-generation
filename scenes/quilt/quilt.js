@@ -1,5 +1,5 @@
 // Three-way quilting in the undeformed coordinate system. Only masks guide registration.
-function quiltRenderer(bank,registered,colors,photos=null){
+function quiltRenderer(bank,registered,colors,photos=null,customMix=null){
   const N=256;
   async function decode(data,type,width){
     const img=new Image();
@@ -112,6 +112,7 @@ function quiltRenderer(bank,registered,colors,photos=null){
     return {data:out,shares:null,weights};
   }
   function mix(mask,selected,mode,axis,show=false){
+    if(mode==='transfer'&&customMix)return customMix(mask,selected);
     const data=mask.slice(),shares=selected.map(()=>0);
     const tiles=selected.length===1?selected:normalize(selected,mask);
     if(mode==='scale')return multiscale(mask,tiles,show);
@@ -142,11 +143,11 @@ function quiltRenderer(bank,registered,colors,photos=null){
   }
   function config(src,key,mode,edit={}){
     const match=registered[src.id].matches;
-    const variants={photo:[0],nearest:[1],mean:[0,1,2],strips:[0,1,2],quilt:[0,1,2],foreign:[1,2,3],scale:[1,2,3],average:[1,2,3]};
+    const variants={photo:[0],nearest:[1],mean:[0,1,2],strips:[0,1,2],quilt:[0,1,2],foreign:[1,2,3],scale:[1,2,3],transfer:[1,2,3],average:[1,2,3]};
     const indices=variants[mode]?.slice();
     if(!indices)throw Error('Unknown variant');
     const axis=edit.axis||((key>>>9)&1?'x':'y');
-    if(indices.length===3&&mode!=='scale'){
+    if(indices.length===3&&mode!=='scale'&&mode!=='transfer'){
       const rotate=edit.order??((key>>>11)%3);
       indices.push(...indices.splice(0,rotate));
       if(key&8)indices.reverse();

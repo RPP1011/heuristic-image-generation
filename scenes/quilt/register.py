@@ -42,9 +42,9 @@ def select(train,bank,excluded):
             choices[view['id']]=picks
     return choices
 
-def align(origin,source,flip):
+def align(origin,source,flip,target=None):
     """Dense inverse motion between signed distance fields. Extend missing pixels by nearest fill."""
-    target=raster(origin,N)
+    if target is None:target=raster(origin,N)
     m=raster(source,N)
     x,y,w,h=source['bbox']
     grid=np.indices((N,N),dtype='f')[::-1].transpose(1,2,0).copy()
