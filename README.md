@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Twenty-nine experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Thirty experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try the binding studio](scenes/binding/README.md). Swap part colors, inspect seating and compare paired scenes with SANA-Sprint.
 
 [Try the region studio](scenes/regions/README.md). Inspect and edit color regions across 79 categories and compare with one-step SANA-Sprint.
 
