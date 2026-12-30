@@ -1,0 +1,90 @@
+{
+  "pair_starts": [
+    0,
+    2,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "methods": {
+    "world": {
+      "images": 60,
+      "detected": 43,
+      "matched": 45,
+      "joint": 32,
+      "both_images": 9
+    },
+    "finish": {
+      "images": 60,
+      "detected": 45,
+      "matched": 44,
+      "joint": 32,
+      "both_images": 9
+    },
+    "predict": {
+      "images": 60,
+      "detected": 44,
+      "matched": 44,
+      "joint": 31,
+      "both_images": 7
+    },
+    "fitted": {
+      "images": 60,
+      "detected": 44,
+      "matched": 46,
+      "joint": 33,
+      "both_images": 12
+    },
+    "directed": {
+      "images": 60,
+      "detected": 44,
+      "matched": 57,
+      "joint": 41,
+      "both_images": 18
+    },
+    "reference": {
+      "images": 60,
+      "detected": 59,
+      "matched": 60,
+      "joint": 59,
+      "both_images": 29
+    }
+  },
+  "intervals": {
+    "fitted_minus_world": [
+      0.016666666666666666,
+      -0.11666666666666667,
+      0.15
+    ],
+    "directed_minus_world": [
+      0.15,
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "directed_minus_fitted": [
+      0.13333333333333333,
+      0.03333333333333333,
+      0.2833333333333333
+    ],
+    "directed_minus_reference": [
+      -0.3,
+      -0.4666666666666667,
+      -0.15
+    ]
+  },
+  "same_object_program": 2,
+  "different_materials": {
+    "fitted": 28,
+    "directed": 32
+  }
+}
