@@ -10,6 +10,8 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 [Vocabulary revision](latent_programs/EVOLUTION.md) follows a learned gradient through four scales and tests which changes improved reconstruction at a fixed storage budget.
 
+[Training for prediction](latent_programs/PREDICTION.md) compares reconstruction alone with masked prediction, cross-scale prediction and both together.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
@@ -27,6 +29,7 @@ python build_demos.py
 | [Visual programs](latent_programs/README.md) | `latent_programs/inspector.html` | 128 × 128 codec, dictionary, attention map and four-dataset training run |
 | [Visual rules](latent_programs/GENERATORS.md) | `latent_programs/rule_explorer.html` | Explore 4,096 generated rules, compare hidden cases and export JSON |
 | [Vocabulary revision](latent_programs/EVOLUTION.md) | `latent_programs/evolution.html` | Trace 1,024 patterns and inspect three correction updates |
+| [Learning to predict](latent_programs/PREDICTION.md) | `latent_programs/prediction.html` | Compare matched patterns, replay masks and recover fine detail |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 

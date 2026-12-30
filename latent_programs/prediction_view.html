@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to predict · Visual vocabulary 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192b33;background:#f0f4f3;font:15px/1.52 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:20px}
+section{padding:24px 28px;margin:14px 0;background:#fff;border:1px solid #d7e1de;border-radius:16px}
+h1,h2,p{margin:0 0 8px}h1{letter-spacing:-1.3px;font-size:clamp(23px,3.7vw,34px)}h2{font-size:23px;letter-spacing:-.8px}
+p{color:#465965;max-width:890px}small,.tag{font:600 12px/1.5 ui-monospace,monospace;color:#08715f;letter-spacing:.8px}
+.tag{text-transform:uppercase}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+select,button{font:inherit;color:inherit;background:#f0f5f4;border-radius:7px;border:1px solid #c4d4d2;padding:7px;cursor:pointer}
+button:hover,select:hover{background:#d5e7e5}.strip{display:grid;grid-template-columns:145px repeat(8,minmax(0,1fr));gap:10px;align-items:center;margin:10px 0}
+.label{font-size:14px;font-weight:650}.label span{display:block;font-weight:400;color:#576e75;font-size:13px}
+.strip button{padding:0;border:none}.sel{outline:3px solid #048972}
+canvas{display:block;width:100%;border-radius:4px;image-rendering:pixelated}
+figure{margin:0;min-width:0;font-size:13px;color:#506270}figure canvas{margin-bottom:6px}
+strong{display:block;font-size:14px;color:#192b33}
+#inspect,#frames{display:grid;gap:18px;margin:16px 0;grid-template-columns:repeat(4,1fr)}#frames{grid-template-columns:repeat(6,1fr)}
+#matrix{text-align:center}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;margin:10px 0}
+th,td{padding:8px;border-bottom:1px solid #d9e2df;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+tr:nth-child(5){background:#e6f5f2}#panel{border-top:1px solid #d7e1de;margin-top:20px;padding-top:10px}
+@media(max-width:760px){main{padding:6px}section{padding:14px}.strip{grid-template-columns:repeat(4,1fr);gap:5px}.label{grid-column:1/-1}.label span{display:inline;padding-left:7px}#inspect,#frames{grid-template-columns:repeat(2,1fr);gap:10px}select{max-width:100%}}
+</style><main>
+<section id="atlas">
+<div class="tag">COCO &nbsp; / &nbsp; 05 &nbsp; · &nbsp; same starting patterns, different training goals</div>
+<h1>What changed when the model had to predict?</h1>
+<p>Each column follows one starting pattern ID through four separate fits. The first row uses reconstruction alone. The other rows add one or both prediction tasks.</p>
+<div class="bar"><select id="size" aria-label="Tile size"><option>8</option><option selected>16</option><option>32</option></select><select id="order" aria-label="Pattern ranking"><option value="shift">Largest change with both tasks</option><option value="freq">Most used for reconstruction-only corner predictions</option><option value="even">Evenly spaced IDs</option></select><small id="note"></small></div>
+<div id="matrix"></div><p id="foot"></p>
+</section>
+<section>
+<div class="bar"><h2>Inspect a pattern</h2><select id="pick" aria-label="Pattern ID"></select></div>
+<div id="inspect"></div>
+<p>The gradient fit is the fraction of brightness variation explained by a flat plane. Child IDs are in reading order and refer to the vocabulary in that row. Use counts include all four corner masks on patches with visible standard deviation above 4.</p>
+</section>
+<section id="trial">
+<div class="tag">Single patch replay</div><h2>What did each model infer?</h2>
+<p id="source"></p>
+<div class="bar"><select id="case" aria-label="Input patch"></select><select id="task" aria-label="Prediction task"><option value="3">Missing bottom right</option><option value="0">Missing top left</option><option value="1">Missing top right</option><option value="2">Missing bottom left</option><option value="4">Missing center</option><option value="5">2× detail</option><option value="6">4× detail</option></select><button id="next">Next patch</button></div>
+<div id="frames"></div>
+<p>Teal marks missing pixels. For detail prediction each model receives only the block averages. Lower RMSE means smaller errors. The large study below includes every aligned patch.</p>
+</section>
+<section>
+<div class="tag">4,952 validation photos &nbsp; / &nbsp; three training samples</div>
+<h2>Average prediction error</h2>
+<div class="bar"><select id="scope" aria-label="Score scale"><option value="-1">All tile sizes</option><option value="0">8 × 8</option><option value="1">16 × 16</option><option value="2">32 × 32</option></select></div>
+<div class="scroll"><table id="scores"></table></div>
+<p>RMSE in grayscale levels, lower is better. The center mask and 4× detail are new tasks for the four vocabulary models. The linear comparison uses a separate fit for every task, including those two. The simple comparison uses the visible mean for holes and bilinear interpolation for detail.</p>
+</section>
+</main>
+<script>
+const D=/*DATA*/null,$=id=>document.getElementById(id),names=['Reconstruction','+ Masked','+ Cross-scale','+ Both'];
+function unpack(str){return new Float32Array(Uint8Array.from(atob(str),ch=>ch.charCodeAt(0)).buffer)}
+for(const m of D.models)for(const q of m)q.data=unpack(q.data);
+const mean=a=>a.reduce((v,x)=>v+x,0)/a.length;
+function draw(a,s,pattern=false){
+ const c=document.createElement('canvas');c.width=c.height=s;const ctx=c.getContext('2d'),im=ctx.createImageData(s,s);
+ a.forEach((v,i)=>{const x=pattern?128+53*v:v;im.data.set(Number.isNaN(x)?[10,130,118,255]:[x,x,x,255],4*i)});
+ ctx.putImageData(im,0,0);return c
+}
+function fig(c,title,txt){const f=document.createElement('figure'),b=document.createElement('strong');b.textContent=title;f.append(c,b,txt);return f}
+let s,j,models,ids,replays;
+function tile(m,k){return m.data.subarray(k*s*s,(k+1)*s*s)}
+function atlas(){
+ s=+$('size').value;j=Math.log2(s)-3;models=D.models.map(m=>m[j]);const pool=Array.from({length:256},(_,i)=>i);
+ const drift=pool.map(k=>{const b=tile(models[3],k);return tile(models[0],k).reduce((sum,x,i)=>sum+(x-b[i])**2,0)});
+ const freq=models[0].usage,order=$('order').value;
+ ids=order==='even'?pool.filter(k=>k%32===0):pool.sort((a,b)=>order==='freq'?freq[b]-freq[a]:drift[b]-drift[a]).slice(0,8);
+ $('note').textContent=s+' × '+s+' tiles   /   seed 410';$('matrix').replaceChildren();
+ models.forEach((m,r)=>{
+ const row=document.createElement('div');row.className='strip';
+ const left=document.createElement('div');left.className='label';left.innerHTML=names[r]+'<span>'+Math.round(100*mean(m.plane))+'% gradient fit</span>';row.append(left);
+ ids.forEach(k=>{const b=document.createElement('button');b.dataset.key=k;b.title='Inspect #'+k;b.append(draw(tile(m,k),s,true));if(!r)b.append('#'+k);b.onclick=()=>{inspect(k);$('inspect').scrollIntoView({block:'center'})};row.append(b)});
+ $('matrix').append(row)});
+ $('foot').textContent=(order==='shift'?'These eight examples emphasize differences. ':order==='freq'?'Usage is measured on visible high-contrast contexts. ':'Every 32nd entry is shown. ')+'Gradient fit averages all 256 patterns in each row. Higher values indicate smoother, directional changes in brightness.';
+ inspect(ids[0]);if(D.patches)replays=unpack(D.patches[s]);replay()
+}
+function inspect(k){
+ $('pick').value=k;
+ document.querySelectorAll('#matrix button').forEach(b=>b.classList.toggle('sel',+b.dataset.key===k));
+ $('inspect').replaceChildren(...models.map((m,i)=>fig(draw(tile(m,k),s,true),names[i]+' · '+Math.round(m.plane[k]*100)+'%','Children '+m.children[k].join(' / ')+' · '+m.usage[k].toLocaleString('en-US')+' uses')))
+}
+function down(a,d){
+ const n=s/d,b=Array(n*n).fill(0);a.forEach((v,i)=>b[Math.floor(i/(s*d))*n+Math.floor(i%s/d)]+=v/(d*d));return b
+}
+function up(a,d){return Array.from({length:s*s},(_,i)=>a[Math.floor(i/(s*d))*s/d+Math.floor(i%s/d)])}
+function predict(a,t,m){
+ const hole=t<5,d=t===5?2:4,x=t===4?s/4:t%2*s/2,y=t===4?s/4:Math.floor(t/2)*s/2;
+ const known=(_,i)=>i%s<x||i%s>=x+s/2||Math.floor(i/s)<y||Math.floor(i/s)>=y+s/2;
+ const obs=b=>hole?Array.from(b).filter(known):down(b,d);
+ const input=obs(a),mu=mean(input);let best=-Infinity,k=0,g=0,bias=0;
+ for(let l=0;l<256;l++){
+  const v=obs(tile(m,l)),u=mean(v);let dot=0,ss=0;
+  for(let i=0;i<v.length;i++){dot+=(input[i]-mu)*(v[i]-u);ss+=(v[i]-u)**2}
+  ss=Math.max(1e-8,ss);const score=dot/Math.sqrt(ss);
+  if(score>best){best=score;k=l;g=Math.max(0,dot)/ss;bias=mu-g*u}
+ }
+ const b=tile(m,k),src=hole?a.map((v,i)=>known(v,i)?v:NaN):up(input,d),low=hole?null:up(obs(b),d);
+ const out=Array.from(b,(v,i)=>Math.min(255,Math.max(0,hole?(known(v,i)?a[i]:bias+g*v):src[i]+g*(v-low[i]))));
+ const loss=Math.sqrt(mean(out.map((v,i)=>(v-a[i])**2))*(hole?4:1));return {src,out,k,loss}
+}
+function replay(){
+ const idx=+$('case').value,t=+$('task').value;
+ const a=D.patches?Array.from(replays.subarray(idx*s*s,(idx+1)*s*s)):Array.from({length:s*s},(_,i)=>{let x=i%s/s,y=Math.floor(i/s)/s;return idx===0?40+165*(x+.55*y>.7):idx===1?40+170*(Math.abs(x-y)<.2):35+170*(x+y)/2});
+ const runs=models.map(m=>predict(a,t,m));
+ $('frames').replaceChildren(fig(draw(runs[0].src,s),'Input','Observed'),fig(draw(a,s),'Target','Reference'),...runs.map((r,i)=>fig(draw(r.out,s),names[i],'#'+r.k+' · '+r.loss.toFixed(2)+' RMSE')))
+}
+if(D.ids){
+ const bar=document.createElement('div');bar.className='bar';bar.append('Selected extremes at 16 × 16');
+ for(const [label,id] of [['Largest gain',5001],['Largest loss',7816]]){
+  const btn=document.createElement('button');btn.textContent=label;
+  btn.onclick=()=>{$('size').value='16';$('task').value='3';$('case').selectedIndex=D.ids.indexOf(id);atlas()};bar.append(btn)
+ }
+ $('frames').before(bar)
+}
+function table(){
+ let index=+$('scope').value,txt='<tr><th>Training</th><th>Corners</th><th>Center</th><th>2× detail</th><th>4× detail</th></tr>';
+ ['recon','mask','scale','joint','resize','simple','linear'].forEach((k,i)=>{const r=D.scores[k],scores=index<0?r.rmse:r.size[index];txt+='<tr><td>'+[...names,'Resized 4 × 4','Simple','Linear'][i]+'</td>'+scores.map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>'});$('scores').innerHTML=txt
+}
+for(let k=0;k<256;k++)$('pick').add(new Option('#'+k,k));
+$('source').textContent=D.ids?'One patch starting at pixel (64, 64) from each of the first 96 COCO validation photos. Select a photo and a task.':'Synthetic inputs for exercising the fitted vocabularies. The score table uses real validation photos.';
+(D.ids?D.ids.map(k=>'COCO '+k):['Slanted edge','Diagonal stripe','Gradient']).forEach((v,i)=>$('case').add(new Option(v,i)));
+$('size').onchange=$('order').onchange=atlas;$('pick').onchange=()=>inspect(+$('pick').value);
+$('case').onchange=$('task').onchange=replay;$('scope').onchange=table;
+$('next').onclick=()=>{$('case').selectedIndex=($('case').selectedIndex+1)%$('case').options.length;replay()};
+atlas();table()
+</script></html>

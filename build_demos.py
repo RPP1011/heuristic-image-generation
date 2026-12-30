@@ -28,3 +28,7 @@ if __name__ == "__main__":
             if not evolution.exists() or evolution.stat().st_size < 100000:
                 raise RuntimeError(f"Missing or incomplete demo at {evolution}")
             print(evolution)
+            prediction = folder / "prediction.html"
+            if not prediction.exists() or prediction.stat().st_size < 100000:
+                raise RuntimeError(f"Missing or incomplete demo at {prediction}")
+            print(prediction)
