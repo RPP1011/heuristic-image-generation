@@ -1,0 +1,516 @@
+{
+  "supported_prompts": 45,
+  "prompts": 48,
+  "reference_all": {
+    "aesthetic": 6.729911853869756,
+    "alignment": 0.3260486979658405,
+    "recall1": 0.9895833333333334,
+    "seed_distance": 0.07986033335328102
+  },
+  "all": {
+    "prompts": 45,
+    "studio": {
+      "aesthetic": 4.828846830791897,
+      "alignment": 0.23707582809858851,
+      "recall1": 0.5111111111111111,
+      "seed_distance": 0.20555039246877035
+    },
+    "matched": {
+      "aesthetic": 4.417820800675286,
+      "alignment": 0.25132798304160436,
+      "recall1": 0.6333333333333333,
+      "seed_distance": 0.14182004266315038,
+      "foreground_cosine": 0.6836414049069087,
+      "background_cosine": 0.6093118419249852
+    },
+    "context": {
+      "aesthetic": 4.758097532060411,
+      "alignment": 0.26534789486063853,
+      "recall1": 0.7444444444444445,
+      "seed_distance": 0.15834317869610257,
+      "foreground_cosine": 0.7081839323043824,
+      "background_cosine": 0.6794574817021688
+    },
+    "reference": {
+      "aesthetic": 6.741314050886366,
+      "alignment": 0.32526281774044036,
+      "recall1": 0.9888888888888889,
+      "seed_distance": 0.07821732097201878,
+      "foreground_cosine": 0.6744560344351662,
+      "background_cosine": 0.6982811239030626
+    },
+    "sketch": {
+      "aesthetic": 4.198443690935771,
+      "alignment": 0.2607859386338128,
+      "recall1": 0.7222222222222222,
+      "seed_distance": 0.14395610094070435,
+      "foreground_cosine": 0.6645178917381499,
+      "background_cosine": 0.667102591196696
+    },
+    "texture": {
+      "aesthetic": 4.326614101727803,
+      "alignment": 0.2623765998416477,
+      "recall1": 0.6777777777777778,
+      "seed_distance": 0.1572613451215956,
+      "foreground_cosine": 0.6584143022696177,
+      "background_cosine": 0.6618397666348351
+    },
+    "context_minus_studio": {
+      "wins": 34,
+      "mean": 0.028272066762049994,
+      "interval": [
+        0.016451444153984387,
+        0.04032227196834153
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 30,
+      "mean": 0.014019911819034152,
+      "interval": [
+        0.006234193332493305,
+        0.022200093749496674
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 3,
+      "mean": -0.05991492287980186,
+      "interval": [
+        -0.07451491919242674,
+        -0.045860421363678246
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 21,
+      "mean": 0.0015906612078348795,
+      "interval": [
+        -0.0023124236034022436,
+        0.005592113571862376
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 17,
+      "mean": -0.0029712950189908346,
+      "interval": [
+        -0.007225938911239306,
+        0.0013054407677716663
+      ]
+    }
+  },
+  "binding": {
+    "prompts": 6,
+    "studio": {
+      "aesthetic": 4.998181660970052,
+      "alignment": 0.3036889160672824,
+      "recall1": 1.0,
+      "seed_distance": 0.09830966591835022
+    },
+    "matched": {
+      "aesthetic": 4.17088250319163,
+      "alignment": 0.3024818226695061,
+      "recall1": 1.0,
+      "seed_distance": 0.16755688190460205
+    },
+    "context": {
+      "aesthetic": 4.11045257250468,
+      "alignment": 0.30780166760087013,
+      "recall1": 0.9166666666666666,
+      "seed_distance": 0.20535756150881448
+    },
+    "reference": {
+      "aesthetic": 6.730613946914673,
+      "alignment": 0.34874364485343295,
+      "recall1": 1.0,
+      "seed_distance": 0.06590423981348674
+    },
+    "sketch": {
+      "aesthetic": 3.6770952343940735,
+      "alignment": 0.2998598652581374,
+      "recall1": 0.9166666666666666,
+      "seed_distance": 0.19283296664555868
+    },
+    "texture": {
+      "aesthetic": 3.9133357206980386,
+      "alignment": 0.2963489182293415,
+      "recall1": 0.8333333333333334,
+      "seed_distance": 0.20590936144193014
+    },
+    "context_minus_studio": {
+      "wins": 3,
+      "mean": 0.004112751533587773,
+      "interval": [
+        -0.027759791662295658,
+        0.03423771262168884
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 2,
+      "mean": 0.0053198449313640594,
+      "interval": [
+        -0.009957317262887955,
+        0.02383827418088913
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 0,
+      "mean": -0.04094197725256284,
+      "interval": [
+        -0.07012728974223137,
+        -0.015010453760623932
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 2,
+      "mean": -0.003510947028795878,
+      "interval": [
+        -0.012375829120477041,
+        0.005434580147266388
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 0,
+      "mean": -0.011452749371528625,
+      "interval": [
+        -0.015702458719412487,
+        -0.0067032550772031145
+      ]
+    }
+  },
+  "coco_val": {
+    "prompts": 23,
+    "studio": {
+      "aesthetic": 4.7511731178864185,
+      "alignment": 0.23326753824949265,
+      "recall1": 0.41304347826086957,
+      "seed_distance": 0.23171795191972153
+    },
+    "matched": {
+      "aesthetic": 4.3608560199322906,
+      "alignment": 0.24710490198239035,
+      "recall1": 0.6521739130434783,
+      "seed_distance": 0.12521413875662762
+    },
+    "context": {
+      "aesthetic": 4.879026013871898,
+      "alignment": 0.26493570726850757,
+      "recall1": 0.7608695652173914,
+      "seed_distance": 0.13510482207588528
+    },
+    "reference": {
+      "aesthetic": 6.755095036133476,
+      "alignment": 0.304112504357877,
+      "recall1": 0.9782608695652174,
+      "seed_distance": 0.09602496157521787
+    },
+    "sketch": {
+      "aesthetic": 4.291984589203544,
+      "alignment": 0.26135604018750397,
+      "recall1": 0.717391304347826,
+      "seed_distance": 0.11531553320262743
+    },
+    "texture": {
+      "aesthetic": 4.397345060887544,
+      "alignment": 0.26082152193007263,
+      "recall1": 0.6521739130434783,
+      "seed_distance": 0.12293542208878891
+    },
+    "context_minus_studio": {
+      "wins": 18,
+      "mean": 0.03166816901901494,
+      "interval": [
+        0.017191376407509264,
+        0.046669226706675865
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 17,
+      "mean": 0.017830805286117222,
+      "interval": [
+        0.007236869309259498,
+        0.029046501211174153
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 3,
+      "mean": -0.0391767970893694,
+      "interval": [
+        -0.053484784698356755,
+        -0.02463887933965611
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 10,
+      "mean": -0.000534518257431362,
+      "interval": [
+        -0.0046791468139575874,
+        0.003820241696160771
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 7,
+      "mean": -0.004114185338434966,
+      "interval": [
+        -0.00840049191661503,
+        0.0004259633305280104
+      ]
+    }
+  },
+  "open": {
+    "prompts": 4,
+    "studio": {
+      "aesthetic": 4.991727143526077,
+      "alignment": 0.1398364743217826,
+      "recall1": 0.125,
+      "seed_distance": 0.2451484501361847
+    },
+    "matched": {
+      "aesthetic": 3.883434236049652,
+      "alignment": 0.16483199782669544,
+      "recall1": 0.0,
+      "seed_distance": 0.25802959501743317
+    },
+    "context": {
+      "aesthetic": 4.0854648649692535,
+      "alignment": 0.21428635343909264,
+      "recall1": 0.375,
+      "seed_distance": 0.2258351594209671
+    },
+    "reference": {
+      "aesthetic": 7.398015856742859,
+      "alignment": 0.36675379797816277,
+      "recall1": 1.0,
+      "seed_distance": 0.07559506595134735
+    },
+    "sketch": {
+      "aesthetic": 3.6094920337200165,
+      "alignment": 0.21019717119634151,
+      "recall1": 0.5,
+      "seed_distance": 0.22166430950164795
+    },
+    "texture": {
+      "aesthetic": 3.8134768307209015,
+      "alignment": 0.2063568215817213,
+      "recall1": 0.375,
+      "seed_distance": 0.25519147515296936
+    },
+    "context_minus_studio": {
+      "wins": 4,
+      "mean": 0.07444987911731005,
+      "interval": [
+        0.029211394488811493,
+        0.1196883637458086
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 4,
+      "mean": 0.049454355612397194,
+      "interval": [
+        0.03398746810853481,
+        0.06455712392926216
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 0,
+      "mean": -0.15246744453907013,
+      "interval": [
+        -0.19248653948307037,
+        -0.11022985726594925
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 1,
+      "mean": -0.0038403496146202087,
+      "interval": [
+        -0.019172485917806625,
+        0.01691032573580742
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 2,
+      "mean": -0.00792953185737133,
+      "interval": [
+        -0.030499767512083054,
+        0.014640703797340393
+      ]
+    }
+  },
+  "relations": {
+    "prompts": 6,
+    "studio": {
+      "aesthetic": 4.901633898417155,
+      "alignment": 0.25867704302072525,
+      "recall1": 0.6666666666666666,
+      "seed_distance": 0.24832346041997275
+    },
+    "matched": {
+      "aesthetic": 4.498796661694844,
+      "alignment": 0.27554727842410404,
+      "recall1": 0.6666666666666666,
+      "seed_distance": 0.17056238651275635
+    },
+    "context": {
+      "aesthetic": 4.731630523999532,
+      "alignment": 0.2613467561701934,
+      "recall1": 0.75,
+      "seed_distance": 0.2056623101234436
+    },
+    "reference": {
+      "aesthetic": 6.205028414726257,
+      "alignment": 0.3414431760708491,
+      "recall1": 1.0,
+      "seed_distance": 0.04916694760322571
+    },
+    "sketch": {
+      "aesthetic": 4.406346042950948,
+      "alignment": 0.26203864191969234,
+      "recall1": 0.6666666666666666,
+      "seed_distance": 0.18344791730244955
+    },
+    "texture": {
+      "aesthetic": 4.508894105752309,
+      "alignment": 0.2671320003767808,
+      "recall1": 0.6666666666666666,
+      "seed_distance": 0.1942001978556315
+    },
+    "context_minus_studio": {
+      "wins": 4,
+      "mean": 0.002669713149468104,
+      "interval": [
+        -0.02407622958223025,
+        0.029424160718917847
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 2,
+      "mean": -0.0142005222539107,
+      "interval": [
+        -0.026740872611602146,
+        -0.002602440615495046
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 0,
+      "mean": -0.08009641990065575,
+      "interval": [
+        -0.11256384725371997,
+        -0.05525616556406021
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 3,
+      "mean": 0.0050933584570884705,
+      "interval": [
+        -0.003024604171514511,
+        0.015297666192054749
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 4,
+      "mean": 0.005785244206587474,
+      "interval": [
+        -0.000772709151109058,
+        0.011860656241575876
+      ]
+    }
+  },
+  "settings": {
+    "prompts": 6,
+    "studio": {
+      "aesthetic": 4.775887290636699,
+      "alignment": 0.22828620548049608,
+      "recall1": 0.5,
+      "seed_distance": 0.14331036806106567
+    },
+    "matched": {
+      "aesthetic": 5.158405939737956,
+      "alignment": 0.2498073155681292,
+      "recall1": 0.5833333333333334,
+      "seed_distance": 0.07352378964424133
+    },
+    "context": {
+      "aesthetic": 5.417072097460429,
+      "alignment": 0.2625163408617179,
+      "recall1": 0.75,
+      "seed_distance": 0.10809537768363953
+    },
+    "reference": {
+      "aesthetic": 6.797671476999919,
+      "alignment": 0.3390171801050504,
+      "recall1": 1.0,
+      "seed_distance": 0.05306632320086161
+    },
+    "sketch": {
+      "aesthetic": 4.545950790246327,
+      "alignment": 0.25199976439277333,
+      "recall1": 0.75,
+      "seed_distance": 0.11357078949610393
+    },
+    "texture": {
+      "aesthetic": 4.628568649291992,
+      "alignment": 0.26695653175314266,
+      "recall1": 0.8333333333333334,
+      "seed_distance": 0.13797042767206827
+    },
+    "context_minus_studio": {
+      "wins": 5,
+      "mean": 0.03423013538122177,
+      "interval": [
+        0.009228561073541641,
+        0.06451559936006863
+      ]
+    },
+    "context_minus_matched": {
+      "wins": 5,
+      "mean": 0.012709025293588638,
+      "interval": [
+        0.00283027191956838,
+        0.02298777922987938
+      ]
+    },
+    "context_minus_reference": {
+      "wins": 0,
+      "mean": -0.07650083924333255,
+      "interval": [
+        -0.1075062279899915,
+        -0.0465627947201332
+      ]
+    },
+    "texture_minus_sketch": {
+      "wins": 5,
+      "mean": 0.014956767360369364,
+      "interval": [
+        0.0011718086898326874,
+        0.02698961893717448
+      ]
+    },
+    "texture_minus_context": {
+      "wins": 4,
+      "mean": 0.004440190891424815,
+      "interval": [
+        -0.011379942297935486,
+        0.020173564553260803
+      ]
+    }
+  },
+  "context_cost": {
+    "median_p95_ms": [
+      131.24772405717522,
+      183.13347322400656
+    ],
+    "max_rss_mib": 906.52734375,
+    "max_allocated_gpu_mib": 0.0
+  },
+  "reference_cost": {
+    "median_p95_ms": [
+      865.2446770574898,
+      877.3398508317769
+    ],
+    "max_rss_mib": 6347.3671875,
+    "max_allocated_gpu_mib": 10413.9013671875
+  },
+  "mean_foreground_coverage": 0.16949204310981764,
+  "mean_background_split": [
+    0.4722352345784505,
+    0.2803382873535156,
+    0.24742647806803386
+  ]
+}

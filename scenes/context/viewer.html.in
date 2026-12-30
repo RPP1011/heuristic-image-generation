@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene study · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#172e2b;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:26px 4vw 40px}header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+header{font:600 12px monospace;letter-spacing:.1em;padding-bottom:12px;border-bottom:1px solid #9daaa3;color:#116553}
+h1,h2,p,figure{margin:0}h1{font:normal clamp(32px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:17px 0 10px}
+p{color:#485b54;margin:10px 0;max-width:85ch}small{color:#536660;font-size:13px}
+nav{border-top:1px solid #b4bfb7;margin:20px 0;padding-top:17px}
+button,select{border:1px solid #a3b0a9;background:transparent;padding:8px 12px;font:inherit;color:inherit;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#13584e;color:white;border-color:#13584e}
+article{background:white;border-radius:12px;padding:20px}h2{font-size:clamp(18px,2.3vw,25px);font-weight:550;margin:5px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}.pic{aspect-ratio:1;background-color:#e5e7e3;background-size:400% 1200%;border-radius:5px;display:grid;place-items:center;text-align:center}
+.tex{background-size:200% 1200%}figcaption{font-size:15px;margin-top:6px;font-weight:600}
+#more{margin-top:12px}a{color:#0c6d62}summary{cursor:pointer}details{margin:12px 0;padding-top:8px;border-top:1px solid #bcc6bf;font-size:14px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;font-size:13px}footer{font-size:13px;color:#465953}
+#jump{min-width:0;flex:1;max-width:420px}#status{font-family:monospace;color:#126650}#plan{margin-bottom:4px}
+@media(max-width:710px){main{padding:16px 3.5vw}nav{gap:7px}#jump{flex-basis:100%;max-width:100%;order:3}article{padding:11px}.grid{grid-template-columns:1fr 1fr;gap:13px 8px}figcaption{font-size:13px}small{font-size:12px}button,select{font-size:14px;padding:7px 10px}header{font-size:10px}}
+/*sheets*/
+</style>
+<main>
+<header><span>HEURISTIC LEARNING / 10</span><span>48 PROMPTS · 2 SEEDS</span></header>
+<h1>What does the setting add?</h1>
+<p>Compare the same foreground on gray and in a scene assembled from three photos. The last two methods test how much can be rebuilt from a coarse sketch. All images were rendered at 1024 × 1024 and are shown here at 240 px.</p>
+<nav><div class="row"><button id="prev" aria-label="Previous prompt">←</button><button id="next" aria-label="Next prompt">→</button></div>
+<select id="jump" aria-label="Select prompt"></select>
+<div class="row"><button id="a" aria-pressed="true">Seed A</button><button id="b" aria-pressed="false">Seed B</button></div></nav>
+<article>
+<small id="status"></small><h2 id="caption"></h2>
+<div class="grid" id="grid"></div>
+<p id="plan"></p>
+<small>Scores show image–caption cosine similarity from an external CLIP evaluator. Higher scores indicate a closer match by that model. They do not measure realism.</small>
+<details><summary>Inspect the scene program</summary><pre id="program"></pre></details>
+<details><summary>Photo sources and licenses</summary><div id="credits"></div></details>
+</article>
+<p><b>How to read the rows</b></p>
+<p>Studio uses the earlier cutout baseline. Gray keeps the new donor selection and placement. Scene adds synthesized surroundings and adjusts ambient color. SANA-Sprint 1.6B is the independent one-step reference. Sketch and Texture are later exploratory runs using the same shape and a 48-pixel color guide. Texture adds detail from other images of the category.</p>
+<p>Three prompts have no supported subject. Other prompts may trigger an unrelated object. Try the open-ended prompts, numbers 19–24. Arrow keys change the prompt.</p>
+<footer>COCO 2017 photos © their respective owners. Composites are cropped, recolored, repositioned and blended. Adaptations are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The source list retains IDs when names could not be retrieved. Reference images from <a href="https://huggingface.co/Efficient-Large-Model/Sana_Sprint_1.6B_1024px_diffusers">SANA-Sprint</a>.</footer>
+</main>
+<script>
+const d=/*results*/,el=id=>document.getElementById(id);
+const names=['Studio','Gray','Scene','SANA-Sprint','Sketch','Texture'];
+const modes=['studio','matched','context','reference','sketch','texture'];
+const sets={settings:'Settings',relations:'Relationships',binding:'Colors & counts',open:'Open-ended',coco_val:'COCO validation'};
+let i=0,j=0;
+for(const [k,p] of d.prompts.entries()){el('jump').add(new Option((k+1)+'. '+p.text,k))}
+function update(){
+const p=d.prompts[i],key=String(i).padStart(2,'0')+'-'+j,plan=d.plans[key],which=Math.floor(i/6);
+el('jump').value=String(i);el('a').setAttribute('aria-pressed',j===0);el('b').setAttribute('aria-pressed',j===1);
+el('status').textContent=(i+1)+' / 48    ·    '+sets[p.group]+'    ·    Seed '+p.seeds[j];
+el('caption').textContent=p.text;el('grid').replaceChildren();
+const scores=d.scores.filter(x=>x.key===key);
+for(let k=0;k<6;k++){
+const f=document.createElement('figure'),img=document.createElement('div'),c=document.createElement('figcaption');
+const result=scores.find(x=>x.method===modes[k]);
+img.className='pic';img.setAttribute('role','img');img.setAttribute('aria-label',names[k]+' · '+p.text);
+if(result){
+img.className+=k<4?' g'+which:' tex gtex'+which;
+img.style.backgroundPosition=(k<4?100*k/3:100*(k-4))+'% '+(100*((i%6)*2+j)/11)+'%';
+}else{img.textContent='Unsupported'}
+c.textContent=names[k]+(result?'   ·   '+result.alignment.toFixed(3):'');f.append(img,c);el('grid').append(f)
+}
+el('plan').textContent=plan.error?'No supported subject was identified.':'Interpreted objects  ·  '+plan.scene.objects.map(o=>[o.color,o.name].filter(Boolean).join(' ')).join(', ');
+el('program').textContent=JSON.stringify({plan,renderer:d.run.find(x=>x.key===key)},null,2);
+el('credits').replaceChildren();
+if(plan.error){el('credits').textContent='No heuristic output.';return}
+for(const [label,ids] of [['Foreground',plan.foreground.map(x=>x.source)],['Background',plan.backgrounds],['Studio',d.studio_ids[key]]]){
+const h=document.createElement('b');h.textContent=label;el('credits').append(h);
+const items=document.createElement('ul');
+for(const id of ids){
+const v=d.sources[id],li=document.createElement('li'),a=document.createElement('a'),l=document.createElement('a');
+a.href=v.url;a.textContent=(v.author||'Name unavailable')+' · '+v.image;
+const license=v.license===4?'by':'by-sa';l.href='https://creativecommons.org/licenses/'+license+'/2.0/';l.textContent='CC '+license.toUpperCase()+' 2.0';li.append(a,' · ',l);items.append(li)
+}
+el('credits').append(items)
+}
+const t=document.createElement('p');t.textContent='Texture bank COCO images · '+[...new Set(plan.scene.objects.flatMap(o=>d.dictionary[o.name]||[]))].join(', ');el('credits').append(t)
+}
+function move(delta){i=(i+delta+48)%48;update()}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);el('jump').onchange=()=>{i=Number(el('jump').value);update()};
+el('a').onclick=()=>{j=0;update()};el('b').onclick=()=>{j=1;update()};
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT' && ['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowRight'?1:-1)});
+update();
+</script></html>

@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Nine experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Ten experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Inspect the paired scene study](scenes/context/README.md). It compares settings, relationships, color binding and open-ended prompts against one-step SANA-Sprint, with separate measurements of source reuse and resource costs.
 
 [Compare the non-neural scene models with SANA-Sprint](scenes/README.md). The photo blend scores 0.729 on GenEval. A smaller CPU model generates from grouped object templates without loading a bank of photos. Both have a limited object vocabulary.
 
