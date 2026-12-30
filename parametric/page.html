@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape programs · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#162e34;font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 32px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{font:bold 12px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid #bdc6c4;color:#13564e}h1{font:normal clamp(38px,6vw,58px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:16px 0 10px}p{max-width:840px;margin:6px 0 14px}h2{font-size:18px;letter-spacing:-.02em;margin:0 0 8px}small,.sub{font-size:14px;color:#4b6267}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:15px;margin:20px 0}
+section{background:white;border-radius:16px;border:1px solid #d6ded9;padding:20px;min-width:0}button,select,a{color:inherit;background:white;border:1px solid #b6c6c1;border-radius:7px;padding:8px 11px;font:500 14px system-ui,sans-serif;cursor:pointer;text-decoration:none;max-width:100%}button:hover,a:hover,select:hover{border-color:#145e53;background:#f0f7f4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc692a}button[aria-pressed=true],a.primary{background:#12544c;color:white;border-color:#12544c}
+#views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.paper{border-radius:10px;border:1px solid #e4e9e4;background:radial-gradient(#dde3df .9px,transparent 1px) 0 0/15px 15px;overflow:hidden}.paper svg{width:100%;display:block;aspect-ratio:4/5}.label{padding:10px 12px 0;font-weight:650;font-size:14px}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.legend span::before{display:inline-block;content:"";width:10px;height:10px;background:var(--color);border-radius:50%;margin-right:6px}
+#status{min-height:43px;margin:14px 0}.radios{display:flex;gap:5px;flex-wrap:wrap}.radios button{flex:1;padding:8px 5px;font-size:13px}
+.controls label{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px;font-weight:550;margin:12px 0 0;gap:3px}
+output{font:14px ui-monospace,monospace;color:#116151}input[type=range]{width:100%;margin:1px 0;height:20px;accent-color:#13594e}hr{height:1px;border:0;background:#dfe6e3;margin:16px 0}
+select{width:100%;padding-left:6px}#scene{width:auto;max-width:100%}#program{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:13px 16px;background:#eef5f2;color:#125048;border-radius:9px}.end{margin-top:15px}
+details{font-size:14px}summary{font-weight:650;cursor:pointer}footer{padding-top:18px;color:#526268;font-size:13px}#changed{color:#bd450e}#nextBlock[hidden]{display:none}
+@media(max-width:850px){main{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}section{padding:14px}.paper svg{max-height:335px}.label{font-size:12px}.radios button{padding:10px 6px}#scene{width:100%}}
+</style>
+<main>
+<header><span>Heuristic Learning &nbsp; / &nbsp; 06</span><span>2D &nbsp;·&nbsp; 64 px</span></header>
+<h1>Shape programs</h1>
+<p>One learned operation can build a short cuff or a tall shaft. Change the number of steps, adjust the path, or attach another operation at its tip.</p>
+<div class="grid">
+<section>
+<div class="row"><label for="scene"><strong>Test example</strong></label><select id="scene"></select></div>
+<div id="views">
+<div class="paper"><div class="label">Original disk program</div><div id="before"></div></div>
+<div class="paper"><div class="label" id="changed">Edited program</div><div id="after"></div></div>
+</div>
+<div class="legend"><span style="--color:#21464d">Fixed</span><span style="--color:#e96926">Repeated stamp</span><span style="--color:#178c86">Continuation</span></div>
+<div id="status" class="sub" aria-live="polite"></div>
+<div class="row"><button id="lines" aria-pressed="false">Show disk centers</button><div class="row"><a download="shape.json" id="save">Save program</a><a download="shape.svg" id="svg" class="primary">Save SVG</a></div></div>
+<pre id="program"></pre>
+<small id="note"></small>
+</section>
+<section class="controls">
+<h2 id="title"></h2>
+<div class="radios"><button id="fitted">Fit example</button><button id="straight">Mean step</button><button id="motion">Mean turn + taper</button></div>
+<div id="sliders"></div>
+<small>The two axes follow the main directions of variation in the training steps. Turn and taper accumulate after each stamp.</small>
+<hr>
+<h2>Compose at the tip</h2>
+<select id="tip" aria-label="Continuation"></select>
+<div id="nextBlock" hidden></div>
+<p class="sub" id="explain"></p>
+</section>
+</div>
+<section>
+<h2>What transferred to longer runs?</h2>
+<p>We learned spacing from short runs and tested where each longer run ended. Across 150 cases, average error fell from 5.14 to 3.44 pixels. For the 14 longest boot-like runs, the simple upward step did slightly better, with 2.97 pixels of error versus 3.02.</p>
+<details><summary>How to read the experiment</summary>
+<p>The search found 98 ways to add a shape before a continuation, including nine that repeat. The previous rules 31, 51 and 160 now call operation 14 once, twice and three times. Its original continuation adds two disks.</p>
+<p>The left panel shows a held-out program from the earlier disk grammar. The right panel keeps the dark disks fixed. The four continuous controls approximate only the active part. Fitting an individual example used its known geometry. Mean settings use training statistics. Replacing the continuation or exceeding the observed lengths can leave gaps or create shapes absent from training.</p>
+<p>The two panels share a scale and zoom out when necessary. The SVG contains only the result. The JSON includes the anchor and untouched disks for reuse with the Python interpreter.</p>
+</details>
+</section>
+<footer>UT Zappos50K · Aron Yu and Kristen Grauman · Academic, non-commercial research. The previews are geometric reconstructions.</footer>
+</main>
+<script>
+__PEN__
+const $=s=>document.getElementById(s);
+const keys=['count','a','b','turn','taper','next'];
+const loops=Object.keys(data.motion).map(Number);
+const label=n=>'Operation '+String(n).padStart(2,'0');
+let current,preset,show=false;
+const round=(n,d=2)=>+n.toFixed(d);
+function slider(k,name,lo,hi,step){
+ const el=document.createElement('label');
+ el.innerHTML=name+'<output for="'+k+'" id="v'+k+'"></output><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" id="'+k+'">';
+ $(k==='next'?'nextBlock':'sliders').append(el);
+ $(k).oninput=()=>{preset='';render()};
+}
+for(let [i,s] of data.examples.entries())$('scene').add(new Option(label(s.op)+' · Example '+(i+1)+' · '+s.count+' steps',i));
+$('tip').add(new Option('Original continuation',-1));
+for(let j of loops){
+ const [dx,dy]=data.model.ops[j].step;
+ $('tip').add(new Option(label(j)+' · '+(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')),j));
+}
+slider('count','Steps',0,7,1);slider('a','Axis 1',-3,3,.00001);slider('b','Axis 2',-3,3,.00001);
+slider('turn','Turn per step',-50,50,.0001);slider('taper','Scale per step',.7,1.3,.00001);slider('next','Steps at tip',1,5,1);
+function load(id){
+ preset=id;
+ current=data.examples[+$('scene').value];
+ const m=data.motion[current.op];
+ const fit=current.fit;
+ const v=[current.count,...(id==='fitted'?fit.axes:[0,0]),id==='fitted'?fit.turn:id==='motion'?m.turn:0,id==='fitted'?fit.taper:id==='motion'?m.taper:1,1];
+ keys.forEach((k,i)=>$(k).value=v[i]);$('tip').value=-1;
+ render()
+}
+function view(all,bounds,overlay){
+ const circles=all.map(([x,y,r,k])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+({fixed:'#21464d',stamp:'#e96926',tip:'#178c86'})[k]+'"/>').join('');
+ const guides=overlay?all.map(([x,y,r])=>'<g stroke="#132c31" stroke-width=".24"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none"/><circle cx="'+x+'" cy="'+y+'" r=".55" fill="white"/></g>').join(''):'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shoe silhouette" viewBox="'+bounds.join(' ')+'">'+circles+guides+'</svg>'
+}
+function render(){
+ const e=current,m=data.model.ops[e.op],tip=+$('tip').value;
+ const [count,a,b,turn,taper,next]=keys.map(k=>+$(k).value);
+ const values=[count,round(a)+' SD',round(b)+' SD',round(turn)+'°',round(taper,3)+'×',next];
+ keys.forEach((k,i)=>$('v'+k).textContent=values[i]);
+ for(const name of ['fitted','straight','motion'])$(name).setAttribute('aria-pressed',String(preset===name));
+ $('nextBlock').hidden=tip<0;
+ $('title').textContent=label(e.op)+' · '+(2*m.head+1)+'–'+(2*m.head+2)+' px radius';
+ const p={op:e.op,count,axes:[a,b],turn,taper,tail:tip<0?e.tail:{op:tip,count:next}};
+ const rest=e.other.map(d=>[...d,'fixed']);
+ const old=rest.concat(e.actual.map((d,i)=>[...d,i<e.count?'stamp':'tip']));
+ const active=run(p,e.x,e.y);
+ const result=rest.concat(active);
+ const both=old.concat(active);
+ const lo=[0,1].map(i=>Math.min(...both.map(d=>d[i]-d[2]))-3);
+ const hi=[0,1].map(i=>Math.max(...both.map(d=>d[i]+d[2]))+3);
+ const w=Math.max(hi[0]-lo[0],(hi[1]-lo[1])*.8,43);
+ const bounds=[(lo[0]+hi[0]-w)/2,(lo[1]+hi[1]-w*1.25)/2,w,w*1.25];
+ $('before').innerHTML=view(old,bounds,show);$('after').innerHTML=view(result,bounds,show);
+ const largest=Math.max(...m.branches.filter(([id])=>id===e.tail).map(t=>t[1]));
+ const extrap=count<1||count>largest;
+ $('status').textContent=(extrap?'Outside the observed count range. ':'')+(tip<0?'Original continuation. ':'Custom composition. ')+count+' stamps and '+(active.length-count)+' continuation disks. '+rest.length+' disks stay fixed.';
+ $('note').textContent='Training mean step ('+m.step.map(x=>round(x)).join(', ')+') px. '+data.motion[e.op].pairs+' adjacent step pairs informed turn and scale.';
+ $('explain').textContent=tip<0?'The original ending follows the last step. Choose another operator to build a new ending.':'The added operation inherits the final position, angle and scale. It uses its own learned mean step.';
+ $('program').textContent='op '+e.op+' × '+count+'   axes ['+round(a)+', '+round(b)+']\nturn '+round(turn)+'°    scale '+round(taper,3)+'×\nthen '+(tip<0?'original ending #'+e.tail:'op '+tip+' × '+next);
+ $('svg').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(view(result,bounds,false));
+ $('save').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({anchor:[e.x,e.y],fixed:e.other,program:p},null,2));
+}
+$('scene').onchange=()=>load('fitted');
+$('tip').onchange=()=>{preset='';render()};
+$('lines').onclick=()=>{show=!show;$('lines').setAttribute('aria-pressed',String(show));$('lines').textContent=show?'Hide disk centers':'Show disk centers';render()};
+for(const name of ['fitted','straight','motion'])$(name).onclick=()=>load(name);
+load('fitted');
+</script></html>
