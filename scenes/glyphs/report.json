@@ -1,0 +1,616 @@
+{
+  "photo": {
+    "unique": 128,
+    "unchanged": 128,
+    "controlled": {
+      "top1": 26,
+      "align": 0.28144169761799276,
+      "aesthetic": 5.745235338807106,
+      "seed_distance": 0.12122165411710739
+    },
+    "natural": {
+      "top1": 27,
+      "align": 0.2551830399315804,
+      "aesthetic": 5.970796205103397,
+      "seed_distance": 0.09658059291541576
+    },
+    "all": {
+      "top1": 53,
+      "align": 0.2683123687747866,
+      "aesthetic": 5.858015771955252,
+      "seed_distance": 0.10890112351626158
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 118,
+        "success": 54,
+        "horizontal": 28,
+        "vertical": 26,
+        "reversed": 0,
+        "missing": 10,
+        "both_directions": 25
+      },
+      "0.5": {
+        "subjects": 117,
+        "success": 53,
+        "horizontal": 28,
+        "vertical": 25,
+        "reversed": 0,
+        "missing": 11,
+        "both_directions": 25
+      },
+      "0.7": {
+        "subjects": 112,
+        "success": 48,
+        "horizontal": 26,
+        "vertical": 22,
+        "reversed": 0,
+        "missing": 16,
+        "both_directions": 24
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "rss_mb": 1068.408832,
+    "batch_ms": [
+      291.8316039722413,
+      379.3079849914647
+    ]
+  },
+  "tone": {
+    "unique": 128,
+    "unchanged": 14,
+    "controlled": {
+      "top1": 12,
+      "align": 0.2448436301201582,
+      "aesthetic": 4.910826180130243,
+      "seed_distance": 0.0669302623718977
+    },
+    "natural": {
+      "top1": 15,
+      "align": 0.24470249144360423,
+      "aesthetic": 5.589803297072649,
+      "seed_distance": 0.06707081384956837
+    },
+    "all": {
+      "top1": 27,
+      "align": 0.2447730607818812,
+      "aesthetic": 5.250314738601446,
+      "seed_distance": 0.06700053811073303
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 43,
+        "success": 2,
+        "horizontal": 2,
+        "vertical": 0,
+        "reversed": 2,
+        "missing": 60,
+        "both_directions": 1
+      },
+      "0.5": {
+        "subjects": 34,
+        "success": 1,
+        "horizontal": 1,
+        "vertical": 0,
+        "reversed": 0,
+        "missing": 63,
+        "both_directions": 0
+      },
+      "0.7": {
+        "subjects": 28,
+        "success": 0,
+        "horizontal": 0,
+        "vertical": 0,
+        "reversed": 0,
+        "missing": 64,
+        "both_directions": 0
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "rss_mb": 1056.370688,
+    "batch_ms": [
+      231.23213049257174,
+      289.3026461882982
+    ]
+  },
+  "shuffle": {
+    "unique": 128,
+    "unchanged": 14,
+    "controlled": {
+      "top1": 13,
+      "align": 0.2377778582740575,
+      "aesthetic": 4.898832030594349,
+      "seed_distance": 0.09351957030594349
+    },
+    "natural": {
+      "top1": 17,
+      "align": 0.24048742186278105,
+      "aesthetic": 5.597126230597496,
+      "seed_distance": 0.07815775088965893
+    },
+    "all": {
+      "top1": 30,
+      "align": 0.23913264006841928,
+      "aesthetic": 5.2479791305959225,
+      "seed_distance": 0.08583866059780121
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 39,
+        "success": 1,
+        "horizontal": 0,
+        "vertical": 1,
+        "reversed": 1,
+        "missing": 62,
+        "both_directions": 0
+      },
+      "0.5": {
+        "subjects": 29,
+        "success": 0,
+        "horizontal": 0,
+        "vertical": 0,
+        "reversed": 0,
+        "missing": 64,
+        "both_directions": 0
+      },
+      "0.7": {
+        "subjects": 26,
+        "success": 0,
+        "horizontal": 0,
+        "vertical": 0,
+        "reversed": 0,
+        "missing": 64,
+        "both_directions": 0
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "rss_mb": 1153.183744,
+    "batch_ms": [
+      247.93124094139785,
+      312.9679201752879
+    ]
+  },
+  "vote": {
+    "unique": 128,
+    "unchanged": 14,
+    "controlled": {
+      "top1": 20,
+      "align": 0.27269452530890703,
+      "aesthetic": 5.241896957159042,
+      "seed_distance": 0.10655527375638485
+    },
+    "natural": {
+      "top1": 24,
+      "align": 0.25193505734205246,
+      "aesthetic": 5.770247679203749,
+      "seed_distance": 0.0764781516045332
+    },
+    "all": {
+      "top1": 44,
+      "align": 0.26231479132547975,
+      "aesthetic": 5.5060723181813955,
+      "seed_distance": 0.09151671268045902
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 80,
+        "success": 26,
+        "horizontal": 15,
+        "vertical": 11,
+        "reversed": 0,
+        "missing": 38,
+        "both_directions": 11
+      },
+      "0.5": {
+        "subjects": 71,
+        "success": 20,
+        "horizontal": 13,
+        "vertical": 7,
+        "reversed": 0,
+        "missing": 44,
+        "both_directions": 8
+      },
+      "0.7": {
+        "subjects": 60,
+        "success": 13,
+        "horizontal": 9,
+        "vertical": 4,
+        "reversed": 0,
+        "missing": 51,
+        "both_directions": 3
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "rss_mb": 1240.735744,
+    "batch_ms": [
+      254.00722702033818,
+      321.1851652013138
+    ]
+  },
+  "sample": {
+    "unique": 128,
+    "unchanged": 14,
+    "controlled": {
+      "top1": 21,
+      "align": 0.2697862747590989,
+      "aesthetic": 5.180295646190643,
+      "seed_distance": 0.10368895158171654
+    },
+    "natural": {
+      "top1": 22,
+      "align": 0.2512116888538003,
+      "aesthetic": 5.757733773440123,
+      "seed_distance": 0.07761781476438046
+    },
+    "all": {
+      "top1": 43,
+      "align": 0.2604989818064496,
+      "aesthetic": 5.469014709815383,
+      "seed_distance": 0.0906533831730485
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 78,
+        "success": 23,
+        "horizontal": 16,
+        "vertical": 7,
+        "reversed": 1,
+        "missing": 40,
+        "both_directions": 10
+      },
+      "0.5": {
+        "subjects": 70,
+        "success": 20,
+        "horizontal": 14,
+        "vertical": 6,
+        "reversed": 1,
+        "missing": 43,
+        "both_directions": 9
+      },
+      "0.7": {
+        "subjects": 61,
+        "success": 16,
+        "horizontal": 13,
+        "vertical": 3,
+        "reversed": 0,
+        "missing": 48,
+        "both_directions": 6
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "rss_mb": 1282.338816,
+    "batch_ms": [
+      261.9332165340893,
+      318.0437435512431
+    ],
+    "median_p95_ms": [
+      272.6079450221732,
+      321.628173138015
+    ]
+  },
+  "primary": {
+    "unique": 128,
+    "unchanged": 14,
+    "controlled": {
+      "top1": 23,
+      "align": 0.2747654356062412,
+      "aesthetic": 5.309347953647375,
+      "seed_distance": 0.11230826936662197
+    },
+    "natural": {
+      "top1": 23,
+      "align": 0.25360654038377106,
+      "aesthetic": 5.720925711095333,
+      "seed_distance": 0.07847060263156891
+    },
+    "all": {
+      "top1": 46,
+      "align": 0.26418598799500614,
+      "aesthetic": 5.515136832371354,
+      "seed_distance": 0.09538943599909544
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 95,
+        "success": 34,
+        "horizontal": 19,
+        "vertical": 15,
+        "reversed": 1,
+        "missing": 29,
+        "both_directions": 15
+      },
+      "0.5": {
+        "subjects": 78,
+        "success": 23,
+        "horizontal": 16,
+        "vertical": 7,
+        "reversed": 0,
+        "missing": 41,
+        "both_directions": 9
+      },
+      "0.7": {
+        "subjects": 75,
+        "success": 23,
+        "horizontal": 16,
+        "vertical": 7,
+        "reversed": 0,
+        "missing": 41,
+        "both_directions": 9
+      }
+    },
+    "planned": 64,
+    "empty_natural": 4,
+    "num_inferred": 4,
+    "donor_uses": 660,
+    "all_shape_sources": 272,
+    "donor_ids": 272,
+    "batch_ms": [
+      243.44019399723038,
+      312.8526756365317
+    ]
+  },
+  "reference": {
+    "unique": 128,
+    "unchanged": 0,
+    "controlled": {
+      "top1": 36,
+      "align": 0.3379733129404485,
+      "aesthetic": 6.756114900112152,
+      "seed_distance": 0.062190378084778786
+    },
+    "natural": {
+      "top1": 61,
+      "align": 0.3200639851856977,
+      "aesthetic": 6.80978137999773,
+      "seed_distance": 0.08207225799560547
+    },
+    "all": {
+      "top1": 97,
+      "align": 0.3290186490630731,
+      "aesthetic": 6.782948140054941,
+      "seed_distance": 0.07213131804019213
+    },
+    "ordering": {
+      "0.3": {
+        "subjects": 124,
+        "success": 51,
+        "horizontal": 30,
+        "vertical": 21,
+        "reversed": 9,
+        "missing": 4,
+        "both_directions": 19
+      },
+      "0.5": {
+        "subjects": 124,
+        "success": 51,
+        "horizontal": 30,
+        "vertical": 21,
+        "reversed": 9,
+        "missing": 4,
+        "both_directions": 19
+      },
+      "0.7": {
+        "subjects": 122,
+        "success": 49,
+        "horizontal": 29,
+        "vertical": 20,
+        "reversed": 9,
+        "missing": 6,
+        "both_directions": 17
+      }
+    },
+    "rss_mb": 6461.566976,
+    "gpu_mb": 10919.76704,
+    "batch_ms": [
+      661.6484910482541,
+      671.3279199961107
+    ],
+    "median_p95_ms": [
+      803.1868165708147,
+      827.2273066977505
+    ]
+  },
+  "contrasts": {
+    "vote-tone": {
+      "order": [
+        0.296875,
+        0.125,
+        0.5
+      ],
+      "individual": [
+        0.2890625,
+        0.15625,
+        0.4296875
+      ],
+      "presence": [
+        0.296875,
+        0.125,
+        0.5
+      ],
+      "caption": [
+        0.140625,
+        0.03125,
+        0.265625
+      ]
+    },
+    "vote-shuffle": {
+      "order": [
+        0.3125,
+        0.125,
+        0.53125
+      ],
+      "individual": [
+        0.328125,
+        0.25,
+        0.3984375
+      ],
+      "presence": [
+        0.3125,
+        0.125,
+        0.53125
+      ],
+      "caption": [
+        0.109375,
+        0.0,
+        0.234375
+      ]
+    },
+    "sample-vote": {
+      "order": [
+        0.0,
+        -0.0625,
+        0.0625
+      ],
+      "individual": [
+        -0.0078125,
+        -0.0546875,
+        0.03125
+      ],
+      "presence": [
+        0.015625,
+        -0.03125,
+        0.0625
+      ],
+      "caption": [
+        -0.03125,
+        -0.09375,
+        0.03125
+      ]
+    },
+    "sample-photo": {
+      "order": [
+        -0.515625,
+        -0.703125,
+        -0.3433593750000057
+      ],
+      "individual": [
+        -0.3671875,
+        -0.5078125,
+        -0.2265625
+      ],
+      "presence": [
+        -0.5,
+        -0.6875,
+        -0.3125
+      ],
+      "caption": [
+        -0.078125,
+        -0.171875,
+        0.015625
+      ]
+    },
+    "sample-reference": {
+      "order": [
+        -0.484375,
+        -0.671875,
+        -0.296875
+      ],
+      "individual": [
+        -0.421875,
+        -0.5703125,
+        -0.265625
+      ],
+      "presence": [
+        -0.609375,
+        -0.8125,
+        -0.390625
+      ],
+      "caption": [
+        -0.609375,
+        -0.75,
+        -0.46875
+      ]
+    },
+    "primary-vote": {
+      "order": [
+        0.046875,
+        -0.046875,
+        0.15625
+      ],
+      "individual": [
+        0.0546875,
+        -0.0078125,
+        0.1328125
+      ],
+      "presence": [
+        0.046875,
+        -0.046875,
+        0.15625
+      ],
+      "caption": [
+        -0.015625,
+        -0.078125,
+        0.046875
+      ]
+    },
+    "primary-photo": {
+      "order": [
+        -0.46875,
+        -0.640625,
+        -0.296875
+      ],
+      "individual": [
+        -0.3046875,
+        -0.4296875,
+        -0.1875
+      ],
+      "presence": [
+        -0.46875,
+        -0.640625,
+        -0.296875
+      ],
+      "caption": [
+        -0.0625,
+        -0.140625,
+        0.015625
+      ]
+    },
+    "primary-reference": {
+      "order": [
+        -0.4375,
+        -0.609375,
+        -0.25
+      ],
+      "individual": [
+        -0.359375,
+        -0.4921875,
+        -0.2265625
+      ],
+      "presence": [
+        -0.578125,
+        -0.765625,
+        -0.375
+      ],
+      "caption": [
+        -0.59375,
+        -0.734375,
+        -0.453125
+      ]
+    }
+  }
+}

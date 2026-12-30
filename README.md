@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Twenty-one experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Twenty-two experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try the pattern studio](scenes/glyphs/README.md). Build foreground textures from a shared pattern library, inspect each scale and compare recognition and source reuse with the earlier renderer.
 
 [Try the pose studio](scenes/interact/README.md). Inspect how caption words change a pose, trace contact between a joint and an object, and compare the results with SANA-Sprint on 64 natural captions.
 
