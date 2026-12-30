@@ -1,0 +1,30 @@
+// Offline generator. This file contains the entire model.
+const {createCanvas}=require('@napi-rs/canvas');
+const document={createElement(type){
+  if(type!=='canvas')throw Error('Canvas expected');
+  return createCanvas(256,256);
+}};
+const bank=/*MODEL*/;
+/*ENGINE*/
+const model=gatherEngine(bank);
+function render(text,seed=123,mode='gather',options={}){
+  if(typeof text!=='string'||!text.trim()||text.length>350)throw Error('Expected a 1 to 350 character prompt');
+  if(!Number.isInteger(seed)||seed<0||seed>=4294967296)throw Error('Expected an unsigned 32-bit seed');
+  const plan=model.run(text,seed,mode,options);
+  const credit='Backdrop photographs are listed under background.sources. Masked, inpainted, quantized, sampled and blended under CC BY 2.0. Photo sources in each photo record, CC BY 2.0. Cropped, warped, blended, quantized and recolored. COCO train2017 keypoints, boxes and masks, https://cocodataset.org, CC BY 4.0. Adapted by resampling, averaging and recoloring Google Quick, Draw! sketches. https://github.com/googlecreativelab/quickdraw-dataset CC BY 4.0 https://creativecommons.org/licenses/by/4.0/';
+  return {png:model.draw(plan).toBuffer('image/png'),program:{plan,credit}};
+}
+module.exports={render,run:model.run,draw:model.draw,curves:bank.arcs};
+if(require.main===module){
+  const [text,out='sample.png',seed='123',mode='gather']=process.argv.slice(2);
+  if(!text||!out.endsWith('.png')){
+    console.error('node draw.cjs "caption" [out.png] [seed] [habitat|grid|pooled|raw|gather]');
+    process.exitCode=2;
+  }else{
+    const r=render(text,Number(seed),mode);
+    const fs=require('node:fs');
+    fs.writeFileSync(out,r.png);
+    fs.writeFileSync(out.slice(0,-4)+'.json',JSON.stringify(r.program,null,2)+'\n');
+    console.log(out,r.program.plan.objects.map(o=>o.term+' -> '+o.name).join(', ')||'No object');
+  }
+}
