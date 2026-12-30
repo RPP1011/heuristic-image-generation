@@ -1,0 +1,20 @@
+"""Build a standalone CPU generator."""
+import json,sys
+from pathlib import Path
+from build import read,engine,cat
+import gzip
+
+def main():
+    bank=read('base')
+    bank.update(read('words'))
+    bank['parts']=json.loads(Path('../assembly/parts.json').read_text())
+    bank['extra']=read('extra')
+    bank['poses']=json.loads(Path('../clay/poses.json').read_text())
+    bank['rules']=json.loads(Path('rules.json').read_text())
+    bank['outlines']=json.loads(gzip.decompress(cat('outlines')))
+    assert len(bank['outlines'])==len(bank['poses'])==2400
+    program=Path('node.cjs.in').read_text()
+    program=program.replace('/*ENGINE*/',engine())
+    program=program.replace('/*MODEL*/',json.dumps(bank,separators=(',',':')))
+    Path('draw.cjs').write_text(program)
+if __name__=='__main__':main()
