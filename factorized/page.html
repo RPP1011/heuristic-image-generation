@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoe Lab · Factor swaps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f1eb;color:#172f2c;font:15px/1.44 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:24px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd2cb;padding-bottom:15px}h1{font:normal 38px Georgia,serif;margin:0;letter-spacing:-1.4px}h2{font-size:18px;letter-spacing:-.4px;margin:0}
+small,.num,output{font:12px/1.5 monospace;color:#45625b}small{text-transform:uppercase;letter-spacing:.07em}
+nav{justify-content:flex-start;margin:15px 0}button,select,input,a{font:inherit;accent-color:#136b58;color:inherit}
+button,select,a,input[type=number]{border:1px solid #c6cfc6;border-radius:8px;padding:8px 12px;background:transparent;cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#e1eae3}button.on{background:#145745;color:white;border-color:#145745}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffa46b}
+.box{background:white;border:1px solid #d6ddd6;padding:18px;border-radius:14px;min-width:0}
+.layout{display:grid;grid-template-columns:1.85fr 1fr;gap:14px;margin-bottom:14px}
+p{font-size:13px;color:#51655e;margin:8px 0}hr{border:0;border-top:1px solid #e1e5df;margin:14px 0}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:10px 0 15px}
+figure{margin:0;border:1px solid #e5e8e4;border-radius:10px;overflow:hidden;padding-bottom:8px}figure:last-child{border-color:#96beaf;background:#eff7f1}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;background:white}
+figcaption{font-size:13px;font-weight:600;margin-top:5px}input[type=number]{width:102px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.row button{font-size:13px;padding:6px 10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}.tabs button{font-size:14px}
+select{max-width:100%;padding:7px 8px}#material,#trait,#scope{width:100%;margin:6px 0;font-size:14px}
+input[type=range]{width:100%}.status{background:#f3f6f0;border-radius:8px;padding:11px 12px;font-size:14px;margin-top:12px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.reading{padding:9px 12px;border:1px solid #e3e7df;border-radius:7px;font-size:13px}.track{position:relative;height:5px;background:#e6ece6;margin:9px 0 4px}
+.track:after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:11px;background:#80928d}
+.bar{position:absolute;top:0;height:5px;background:#207562}.warn{color:#ab4218}.warn .bar{background:#ce6034}
+footer{margin:16px 0}[hidden]{display:none!important}
+@media(max-width:850px){main{padding:14px}.layout{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}.box{padding:14px}h1{font-size:31px}}
+@media(max-width:520px){nav{display:grid;grid-template-columns:repeat(3,1fr)}button,a,input[type=number],select{padding:6px 7px;font-size:13px}input[type=number]{width:75px}.box{padding:11px}.photos{gap:4px}#stats{gap:5px}.reading{font-size:12px;padding:6px}.num,small{font-size:11px}}
+</style>
+<main>
+<header><h1>Shoe Lab <i> / Factor swaps</i></h1><small>64 × 64 RGB · five components</small></header>
+<nav id="cats"></nav>
+<div class="layout">
+<section class="box">
+<div class="line"><h2>Source and result</h2><a id="save" download="factor-edit.png">Save result ↓</a></div>
+<div class="photos">
+<figure><canvas id="base"></canvas><figcaption>Source A</figcaption></figure>
+<figure><canvas id="donor"></canvas><figcaption>Donor B</figcaption></figure>
+<figure><canvas id="out"></canvas><figcaption>Result</figcaption></figure></div>
+<div class="line"><label>A <input type="number" id="seedA" min="0" value="123"></label><label>B <input type="number" id="seedB" min="0" value="125"></label><button id="next">Next pair</button></div>
+<div class="status" id="status" role="status"></div>
+<p id="context"></p>
+</section>
+<section class="box">
+<div class="tabs"><button id="swapTab" class="on">Swap factors</button><button id="editTab">Target a trait</button></div>
+<div id="swaps"><p>Start with A. Choose the components you want from B.</p><div id="choices"></div>
+<label for="material">Material adjustment</label><select id="material"></select>
+<p id="materialHelp"></p></div>
+<div id="edits" hidden>
+<label for="trait">Measured trait</label><select id="trait"></select>
+<label for="scope">Allowed changes</label>
+<select id="scope"><option value="16">All components · 16 checks</option><option value="16b">One component · 16 checks</option><option value="12">All components · 12 checks</option><option value="12b">One component · 12 checks</option></select>
+<div class="line"><label for="amount">Requested change</label><output id="value"></output></div>
+<input id="amount" type="range" min="-1.2" max="1.2" value=".6" step=".05">
+<p id="help"></p><p>The solver edits A directly. The donor and material menu have no effect here.</p></div>
+<hr><div class="line"><button id="reset">Reset</button><button id="all">Take all from B</button></div>
+</section>
+</div>
+<section class="box"><div class="line"><h2>Measured changes from A</h2><small>Within-style standard deviations</small></div>
+<p id="explain"></p><div id="stats"></div>
+<p>Each bar extends to ±1 standard deviation. Numbers show the full change. Width and height measure foreground spread. The soft foreground detector uses brightness, so its readings can move even with the same silhouette.</p></section>
+<footer><small>Offline · UT Zappos50K · Academic, non-commercial use</small><p>Data by Aron Yu and Kristen Grauman. Shading estimates a brightness gradient. Catalog tags adjust contrast and detail, and cannot identify the actual physical properties of a material.</p></footer>
+</main>
+<script>
+__MODEL__
+__APP__
+</script></html>

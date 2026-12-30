@@ -1,4 +1,4 @@
-"""Build all three self-contained HTML viewers from the bundled parameters."""
+"""Build all four self-contained HTML viewers from the bundled parameters."""
 from pathlib import Path
 import subprocess
 import sys
@@ -8,6 +8,7 @@ DEMOS = [
     ("atelier", ["viewer.py", "."], "fashion_lab.html"),
     ("shoe_generator", ["viewer.py"], "shoe_lab.html"),
     ("shoe_disentanglement", ["build.py"], "shoe_controls.html"),
+    ("factorized", ["build.py"], "factor_lab.html"),
 ]
 
 if __name__ == "__main__":
