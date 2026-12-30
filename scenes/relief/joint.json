@@ -1,0 +1,87 @@
+{
+  "pair_starts": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30
+  ],
+  "methods": {
+    "directed": {
+      "images": 64,
+      "detected": 46,
+      "matched": 64,
+      "joint": 46,
+      "both_images": 21
+    },
+    "tone": {
+      "images": 64,
+      "detected": 48,
+      "matched": 63,
+      "joint": 47,
+      "both_images": 21
+    },
+    "grain": {
+      "images": 64,
+      "detected": 49,
+      "matched": 64,
+      "joint": 49,
+      "both_images": 24
+    },
+    "relief": {
+      "images": 64,
+      "detected": 46,
+      "matched": 63,
+      "joint": 45,
+      "both_images": 19
+    },
+    "joint": {
+      "images": 64,
+      "detected": 49,
+      "matched": 64,
+      "joint": 49,
+      "both_images": 23
+    },
+    "reference": {
+      "images": 64,
+      "detected": 62,
+      "matched": 62,
+      "joint": 60,
+      "both_images": 28
+    }
+  },
+  "intervals": {
+    "relief_minus_directed": [
+      -0.015625,
+      -0.0625,
+      0.03125
+    ],
+    "joint_minus_directed": [
+      0.046875,
+      0.0,
+      0.09375
+    ],
+    "joint_minus_relief": [
+      0.0625,
+      0.0,
+      0.125
+    ],
+    "joint_minus_reference": [
+      -0.171875,
+      -0.359375,
+      0.0
+    ]
+  },
+  "same_layout": 0
+}

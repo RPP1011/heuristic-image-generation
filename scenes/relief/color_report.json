@@ -1,0 +1,72 @@
+{
+  "directed": {
+    "found": 47,
+    "correct": 45,
+    "both": 19,
+    "rate": [
+      0.703125,
+      0.53125,
+      0.859375
+    ]
+  },
+  "grain": {
+    "found": 50,
+    "correct": 48,
+    "both": 22,
+    "rate": [
+      0.75,
+      0.5625,
+      0.90625
+    ]
+  },
+  "joint": {
+    "found": 49,
+    "correct": 45,
+    "both": 20,
+    "rate": [
+      0.703125,
+      0.515625,
+      0.875
+    ]
+  },
+  "reference": {
+    "found": 62,
+    "correct": 47,
+    "both": 16,
+    "rate": [
+      0.734375,
+      0.625,
+      0.84375
+    ]
+  },
+  "relief": {
+    "found": 46,
+    "correct": 43,
+    "both": 17,
+    "rate": [
+      0.671875,
+      0.5,
+      0.828125
+    ]
+  },
+  "tone": {
+    "found": 48,
+    "correct": 44,
+    "both": 19,
+    "rate": [
+      0.6875,
+      0.5,
+      0.859375
+    ]
+  },
+  "joint_minus_directed": [
+    0.0,
+    -0.0625,
+    0.0625
+  ],
+  "joint_minus_reference": [
+    -0.03125,
+    -0.234375,
+    0.15625
+  ]
+}
