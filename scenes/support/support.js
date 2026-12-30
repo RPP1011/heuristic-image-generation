@@ -159,21 +159,32 @@ function supportModel(db,engine,solver,rig,land){
     o.ids=[];
     return {canvas,args:args(o.box)};
   }
+  // Optional custom furniture is applied after all original spatial decisions.
+  function replacement(p,i){
+    return db.furnitureLayer?.(p,i,args) || null;
+  }
+  const customScene=compositor(null,figure,land.paint,(p,i)=>
+    replacement(p,i)||model.forms.layer(p,i));
   const solidScene=compositor(null,figure,land.paint,(p,i)=>
     p.objects[i].name==='dining table'?tableLayer(p,i):model.forms.layer(p,i));
   async function draw(p){
     const op=p.support;
     const solid=['solid','seat'].includes(op.mode)&&p.objects.some(o=>o.name==='dining table');
     if(!op.active||!p.objects.length){
+      if(p.furniture?.enabled && p.objects.length){
+        if(p.interaction.active)await base.draw(p);
+        return customScene(p);
+      }
       if(!solid)return base.draw(p);
       // Register human joints against the original silhouette to preserve the box.
       if(p.interaction.active)await base.draw(p);
       return solidScene(p);
     }
-    const [a,prior]=await Promise.all([layer(p,op.s),layer(p,op.t)]);
-    place(p,alpha(a),alpha(prior));
+    const [original,prior]=await Promise.all([layer(p,op.s),layer(p,op.t)]);
+    place(p,alpha(original),alpha(prior));
+    const a=replacement(p,op.s)||original;
     const swap=solid&&p.objects[op.t].name==='dining table';
-    const b=swap?tableLayer(p,op.t):prior;
+    const b=swap?tableLayer(p,op.t):(replacement(p,op.t)||prior);
     if(swap&&op.mode==='seat'){
       const surface=p.objects[op.t],obj=p.objects[op.s];
       const [x,y,w,h]=surface.box,[X,Y,W,H]=obj.box;
