@@ -2,6 +2,7 @@
 
 import json
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from program import ROOT, Model
@@ -36,9 +37,26 @@ def build(samples=False):
         "prior": m.prior.round(9).tolist(),
         "audit": json.loads((ROOT / "run/audit.json").read_text()),
     }
+    with np.load(ROOT / "run/groups.npz") as saved:
+        for key in ("group", "tables", "weights"):
+            data[key] = saved[key].tolist()
+        data["marginals"] = []
+        for table in saved["tables"]:
+            joint = table.reshape((16,) * 4) / table.sum()
+            data["marginals"].append(
+                [
+                    joint.sum(tuple(i for i in range(4) if i != slot)).tolist()
+                    for slot in range(4)
+                ]
+            )
+    data["rules"] = json.loads((ROOT / "run/rules.json").read_text())
+    data["stamp"] = json.loads((ROOT / "run/groups.json").read_text())["transfers"][
+        "patterns"
+    ]
     page = (
         (ROOT / "viewer.html")
         .read_text()
+        .replace("/*GROUP_CODE*/", (ROOT / "group_view.js").read_text())
         .replace("/*MODEL*/null", json.dumps(data, separators=(",", ":")))
     )
     (ROOT / "inspector.html").write_text(page)

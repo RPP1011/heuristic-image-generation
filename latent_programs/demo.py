@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 
 from codec import encode
+from compositions import RADII, Compositions, members
 from program import Model, recolor
 
 
@@ -29,6 +30,9 @@ def main():
     parser.add_argument("--shift", nargs=3, type=float)
     parser.add_argument("--edit", help="Predict a regional mean color shift only")
     parser.add_argument("--repair", nargs=2, type=int, metavar=("ROW", "COLUMN"))
+    parser.add_argument(
+        "--method", choices=["hand", "original", "multiscale"], default="multiscale"
+    )
     parser.add_argument("--out", type=Path, default=Path("sample.png"))
     args = parser.parse_args()
     m = Model()
@@ -74,11 +78,22 @@ def main():
         i, j = args.repair
         if not (0 <= i < 32 and 0 <= j < 32):
             parser.error("Coordinates must be in 0..31")
-        code, weights = m.repair(code, i, j)
-        report["top_sources"] = [
-            [int(k // 32), int(k % 32), float(weights.flat[k])]
-            for k in weights.ravel().argsort()[-5:][::-1]
+        groups = Compositions(m)
+        results = groups.inspect(code, i, j)
+        best = int(results[args.method].argmax())
+        report["method"] = args.method
+        report["predicted_id"] = best
+        report["probability"] = float(results[args.method][best])
+        report["group_members"] = {r: members(32 * i + j, r).tolist() for r in RADII}
+        report["top_attention_sources_by_head"] = [
+            [
+                [int(k // 32), int(k % 32), float(weights.flat[k])]
+                for k in weights.ravel().argsort()[-5:][::-1]
+                if weights.flat[k] > 0
+            ]
+            for weights in results["maps"]
         ]
+        code[i, j, 3] = best
     Image.fromarray(m.decode(code)).save(args.out)
     np.save(args.out.with_suffix(".npy"), code)
     print(json.dumps(report, indent=2))

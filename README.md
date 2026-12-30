@@ -4,7 +4,7 @@ Four experiments in non-neural image generation and control. Start with the feat
 
 ![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
 
-The new [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. Its text sampler produces coarse color and texture studies.
+The [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. The [composition experiment](latent_programs/COMPOSITIONS.md) tests how well groups of four cells transfer across images. The text sampler produces coarse color and texture studies.
 
 ## Run the interactive demos
 

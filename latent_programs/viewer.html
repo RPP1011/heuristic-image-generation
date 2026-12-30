@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pattern inspector · Heuristic Learning</title>
+<title>Composition inspector · Heuristic Learning</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f3f2ec;color:#202821;font:15px/1.5 system-ui,sans-serif}
 main{max-width:1140px;margin:auto;padding:32px 28px}header,nav,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -18,19 +18,39 @@ label{display:block} hr{border:0;border-bottom:1px solid #dedfd7;margin:18px 0}#
 footer{padding:18px 0} #list{white-space:pre;font:12px/1.6 monospace}.wide{margin-top:16px} .wide p{max-width:900px}
 @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.grid section:last-child{grid-column:1/-1}}
 @media(max-width:570px){.grid{display:block}section{margin-bottom:12px}main{padding:16px}h1{font-size:30px}}
+select{max-width:100%;font-size:14px}
+#members{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#members button{font:12px monospace;padding:10px 2px}
+#formula,#score,#fit{display:block;margin:10px 0}
+#contributions .row{font-size:13px;line-height:2.1;gap:2px}
+button:disabled{opacity:.45}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.actions button{font-size:13px;padding:8px 10px}
+.grid section{min-width:0}
 </style>
 <main>
-<header><div><div class="tag">Heuristic Learning / 01</div><h1>Pattern inspector</h1></div><small>128 × 128 RGB &nbsp; / &nbsp; 256 patterns</small></header>
+<header><div><div class="tag">Heuristic Learning / 02</div><h1>Composition inspector</h1></div><small>128 × 128 RGB &nbsp; / &nbsp; 256 patterns</small></header>
 <p>Explore a generated program or encode a photo on your device. The sample words bias the overall layout and color. They rarely produce a recognizable object.</p>
 <nav><select id="sample" aria-label="Generated example"></select><label class="upload">Open photo<input id="upload" hidden type="file" accept="image/*"></label>
 <button id="reset">Reset</button><button id="save" class="dark">Save PNG</button><small id="status"></small></nav>
 <div class="grid">
-<section><h2>Decoded image</h2><canvas id="view" width="384" height="384"></canvas><p>Pick a cell to inspect its four-by-four pattern. The orange outline marks the selection.</p></section>
-<section><h2>Attention sources</h2><canvas id="map" width="384" height="384"></canvas><p>Brighter cells get more weight. The selected cell cannot vote for itself.</p><div id="list"></div></section>
+<section><h2>Decoded image</h2><canvas id="view" width="384" height="384"></canvas><p>Pick a cell to inspect its four-by-four pattern. Orange marks the query. Mint marks the other three members of its group.</p></section>
+<section><h2>Attention sources</h2><canvas id="map" width="384" height="384"></canvas><p>Brighter cells vote more strongly. The selected cell is excluded.</p>
+<select id="head" aria-label="Attention map"><option value="3">4-cell slope</option><option value="2">2-cell slope</option><option value="1">Contrast</option><option value="0">Original</option></select><div id="list"></div></section>
 <section><h2>Cell controls</h2><div class="info"><canvas id="tile" width="4" height="4"></canvas><div><output id="identity"></output><p id="base"></p></div></div><hr>
 <div class="row"><label for="amp">Contrast</label><output id="reading"></output></div><input id="amp" type="range" min="0" max="15">
-<div class="row"><label for="color">Base color</label><input type="color" id="color"></div><hr><button id="repair">Predict pattern</button><p id="explain"></p></section>
+<div class="row"><label for="color">Base color</label><input type="color" id="color"></div><hr><div class="actions"><select id="method" aria-label="Predictor"><option value="multi">Multiscale</option><option value="original">Original</option><option value="hand">Hand rule</option></select>
+<button id="repair">Predict pattern</button></div><p id="explain"></p></section>
 </div>
+<div class="grid wide">
+<section><div class="row"><h2>Group members</h2><select id="span" aria-label="Group span"><option value="0">1 cell</option><option value="1">2 cells</option><option value="2">4 cells</option></select></div>
+<div id="members"></div><p id="support"></p><small># is the pattern ID. F is its family.</small></section>
+<section><h2>Multiscale prediction</h2><small id="leader"></small><div id="contributions"></div></section>
+<section><h2>Candidate rule</h2><strong id="fit"></strong><output id="formula"></output><output id="score"></output><p id="formulaNote"></p></section>
+</div>
+<section class="wide"><h2>Try a four-cell intervention</h2>
+<p>Copy a group, select another location and paste its patterns and contrast. Or stamp the same learned group used in the transfer test. Both preserve the destination colors.</p>
+<div class="actions"><button id="copy">Copy group</button><button id="paste" disabled>Paste group</button><button id="stamp" class="dark">Stamp test group</button></div><p id="effect" aria-live="polite"></p></section>
 <section class="wide"><div class="row"><h2>Learned dictionary</h2><output id="usage"></output></div>
 <p>Click a tile to use that pattern in the selected cell. Gray is the cell mean. Light and dark pixels are signed deviations from it. Increase contrast if a change is hard to see.</p>
 <canvas id="atlas" width="640" height="640"></canvas></section>
@@ -55,28 +75,7 @@ function decode(){
  })
  ctx.putImageData(pixels,0,0);return c
 }
-function attention(){
- const keys=[],ctxs=[],color=code.map(rgb),g=color.map(x=>(x[0]+x[1]+x[2])/3)
- color.forEach((v,i)=>{
-  const l=i%32?g[i-1]:g[i],r=i%32<31?g[i+1]:g[i],u=g[i-32]??g[i],d=g[i+32]??g[i]
-  const x=(r-l)/2,y=(d-u)/2,z=g[i]-(r+l+u+d)/4
-  keys.push([...v.map(t=>t/64),x/20,y/20,z/20])
-  ctxs.push((Math.round(Math.atan2(y,x)*4/Math.PI)+8)%8+8*[3,12,32].filter(t=>Math.hypot(x,y)>=t).length+32*[-13,0,13].filter(t=>z>=t).length)
- })
- const scores=keys.map((k,i)=>i===selected||!code[i][4]?-Infinity:-k.reduce((s,v,j)=>s+(v-keys[selected][j])**2,0)/m.temp)
- const peak=Math.max(...scores),weights=scores.map(v=>v===-Infinity?0:Math.exp(v-peak)),total=weights.reduce((a,b)=>a+b)
- const probs=m.prior[ctxs[selected]].map(v=>v*(total?1-m.alpha:1))
- const ctx=$('map').getContext('2d')
- weights.forEach((v,i)=>{
-  if(total)probs[code[i][3]]+=m.alpha*v/total
-  const s=Math.sqrt(v)
-  ctx.fillStyle='rgb('+[20+224*s,42+165*s,40+65*s].join(',')+')'
-  ctx.fillRect(i%32*12,Math.floor(i/32)*12,12,12)
- })
- best=probs.indexOf(Math.max(...probs))
- $('list').textContent=weights.map((v,i)=>[v,i]).filter(t=>t[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([v,i])=>'Row '+Math.floor(i/32)+' col '+i%32+'   #'+code[i][3]+'   '+(100*v/total).toFixed(2)+'%').join('\n')
- $('explain').textContent='Pattern #'+best+' leads with '+(100*probs[best]).toFixed(1)+'% probability. Attention contributes '+Math.round(100*(total?m.alpha:0))+'% of the vote. Local statistics supply the rest.'
-}
+/*GROUP_CODE*/
 function draw(){
  const v=code[selected],a=$('view').getContext('2d')
  a.imageSmoothingEnabled=false;a.drawImage(decode(),0,0,384,384);attention()
@@ -97,7 +96,7 @@ function draw(){
  }))
  atlas.strokeStyle='#ff6534';atlas.lineWidth=3;atlas.strokeRect(v[3]%16*40+2,Math.floor(v[3]/16)*40+2,36,36)
 }
-function reset(){code=original.map(v=>v.slice());draw()}
+function reset(){$('effect').textContent='';code=original.map(v=>v.slice());draw()}
 function example(){
  const s=m.samples[$('sample').value]
  original=s.code.flat();$('status').textContent='Layout '+s.meta.layout+' / seed '+s.meta.seed
