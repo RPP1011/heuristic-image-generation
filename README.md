@@ -1,12 +1,12 @@
 # Heuristic image generation
 
-Six experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
+Seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
-![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
+![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Run the interactive demos
 
-Download the prebuilt shoe atlas and shape editor below and open them locally. To build the other four pages, run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
+Download the prebuilt shoe studio, shoe atlas or shape editor below and open them locally. To build the other four pages, run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
 
 ```sh
 python -m pip install numpy pillow
@@ -21,6 +21,7 @@ python build_demos.py
 | [Factorized shoes](factorized/README.md) | `factorized/factor_lab.html` | Swap five components, solve for traits and test what a single image reveals |
 | [Shoe grammar](shoe_grammar/README.md) | [shoe_atlas.html](shoe_grammar/shoe_atlas.html) | Prebuilt offline atlas of 248 learned geometric rules and generated silhouettes |
 | [Parameterized operations](parametric/README.md) | [shape_programs.html](parametric/shape_programs.html) | Edit learned strokes and compose new shapes. Export JSON and SVG. |
+| [Color from shape programs](surface/README.md) | [shoe_studio.html](surface/shoe_studio.html) | 48 editable shapes, three synthesized surfaces each, recoloring and PNG export |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 

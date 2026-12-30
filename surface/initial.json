@@ -1,0 +1,66 @@
+{
+  "test": 1759,
+  "train": 13846,
+  "methods": {
+    "real": {
+      "balanced_accuracy": 0.8684022899138452,
+      "interior_gradient": 0.07184931804510714,
+      "mean_coverage": 0.2743459140935901,
+      "mask_iou": 1.0
+    },
+    "hard": {
+      "balanced_accuracy": 0.81203164637786,
+      "interior_gradient": 0.06712920237466333,
+      "mean_coverage": 0.2922478481203809,
+      "mask_iou": 0.9055414863309883
+    },
+    "blur": {
+      "balanced_accuracy": 0.8073939161282451,
+      "interior_gradient": 0.06629289503704859,
+      "mean_coverage": 0.29641003633101193,
+      "mask_iou": 0.8954846344641898
+    },
+    "learned": {
+      "balanced_accuracy": 0.8062605776630766,
+      "interior_gradient": 0.06647539407189776,
+      "mean_coverage": 0.29837745722889425,
+      "mask_iou": 0.8916604729894497
+    },
+    "flat": {
+      "balanced_accuracy": 0.7410874136992788,
+      "interior_gradient": 0.002425472717367199,
+      "mean_coverage": 0.30480755778318647,
+      "mask_iou": 0.8857783754069675
+    },
+    "unaligned": {
+      "balanced_accuracy": 0.8143961004343311,
+      "interior_gradient": 0.06861148897029075,
+      "mean_coverage": 0.29836316133101193,
+      "mask_iou": 0.8913783512683676
+    },
+    "random": {
+      "balanced_accuracy": 0.7310748407468036,
+      "interior_gradient": 0.06636789138720407,
+      "mean_coverage": 0.29925630796084424,
+      "mask_iou": 0.8931376227927957
+    }
+  },
+  "paired_95ci": [
+    -0.004065191169137259,
+    -0.003580648069584428
+  ],
+  "fresh": {
+    "n": 384,
+    "unique": 384,
+    "exact_matches": 0,
+    "matching_masks": 0,
+    "contribution_A": [
+      0.33495745062828064,
+      0.3863252803683281,
+      0.4871804267168045,
+      0.6062471717596053,
+      0.6642370820045471
+    ],
+    "max_donor_mask_iou": 0.8829942195929489
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoe studio · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#152e34;background:#f3f2eb}main{max-width:1170px;padding:24px 34px;margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font:bold 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid #b7c3bd;color:#145c51}
+h1{font:normal clamp(40px,6vw,58px)/1.06 Georgia,serif;margin:18px 0 8px;letter-spacing:-.05em}
+h2{font-size:18px;letter-spacing:-.02em;margin:0}p{margin:6px 0 12px;max-width:840px}button,a,select{font:600 14px system-ui,sans-serif;border-radius:8px;border:1px solid #b9c7c4;background:white;color:inherit;padding:9px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:#156252;background:#f5faf7}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e3793a}
+.primary,button.primary:hover{background:#125a50;border-color:#125a50;color:#fff}.primary:hover{background:#16423c}
+.board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:16px;margin:18px 0}
+section{background:white;padding:20px;border-radius:15px;border:1px solid #d6dfd9;min-width:0}
+.stage{display:flex;flex-direction:column;justify-content:space-between}
+#output{width:min(100%,448px);aspect-ratio:1;object-fit:contain;display:block;margin:auto;image-rendering:pixelated}
+canvas{display:block;max-width:100%}.sub,small,footer{font-size:14px;color:#4d666a}
+.pair,.colors,.tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pair button{font-size:13px}
+.pair [aria-pressed=true]{background:#e9f3ef;border-color:#22786c;color:#105044}
+#variants{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:9px 0 5px}#variants button{padding:0;display:flex;justify-content:center;align-items:center}#variants canvas{width:82px}
+hr{border:0;border-top:1px solid #e1e5df;margin:14px 0}label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:550;margin-top:12px}output{font:14px monospace;color:#135d51}input[type=range]{width:100%;accent-color:#156858;margin:5px 0;cursor:pointer}
+.colors{margin:12px 0}.colors button{padding:0;border:1px solid #0001;border-radius:50%;height:29px;width:29px}.colors [aria-pressed=true]{outline:2px solid #146452;outline-offset:3px}
+input[type=color]{border:1px solid #d1d9d9;padding:1px;background:white;width:38px;height:31px;border-radius:6px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.tiles button{padding:1px;display:flex;align-items:center;justify-content:center;border:1px solid #eef0eb}
+.tiles canvas{width:100%}#variants [aria-pressed=true],.tiles [aria-pressed=true]{box-shadow:inset 0 0 0 2px #165f54;border-color:#165f54}
+summary{cursor:pointer;font-weight:650}details{margin:15px 0;padding:0 3px;font-size:15px}footer{margin-top:20px}
+@media(max-width:830px){main{padding:16px}.board{grid-template-columns:minmax(0,1fr)}#output{width:min(100%,330px)}section{padding:14px}.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}button,a,select{font-size:13px;padding:8px 10px}.row h2{font-size:16px}}
+</style>
+<main>
+<header><span>Heuristic Learning · 07</span><span>64 × 64 &nbsp; / &nbsp; Offline</span></header>
+<div class=row><h1>Shoe studio</h1><div class=pair><button id="reset">Reset</button><button id="shuffle" class="primary">New variation</button></div></div>
+<p>Choose a generated shoe, swap its surface, and adjust the shape. Each surface combines details from two different catalog products.</p>
+<div class=board>
+<section class=stage>
+<div class=row><h2 id=title></h2><div class=pair><button id=photo>Color</button><button id=mask>Silhouette</button></div></div>
+<canvas width=64 height=64 id=output aria-label="Current edited shoe"></canvas>
+<div class=row><div class=pair><button id=prev aria-label="Previous shoe">←</button><button id=next aria-label="Next shoe">→</button></div><a id=save download="shoe.png" class=primary>Save PNG</a></div>
+</section>
+<section>
+<div class=row><h2>Surface</h2><small id=variant></small></div>
+<div id=variants></div>
+<hr>
+<h2>Color</h2>
+<div class=colors id=swatches></div>
+<label for=strength>Color strength <output id=amount></output></label>
+<input type=range min=0 max=100 step=1 id=strength>
+<label for=method>Recoloring method<select id=method><option value=".5">Balanced</option><option value="1">Learned</option><option value="0">RGB shift</option></select></label>
+<hr>
+<h2>Shape variation</h2>
+<label for=axisA>Direction 1 <output id=a></output></label>
+<input type=range min=-1.5 max=1.5 step=.01 id=axisA>
+<label for=axisB>Direction 2 <output id=b></output></label>
+<input type=range min=-1.5 max=1.5 step=.01 id=axisB>
+<p class=sub>These directions come from the 48 closest training silhouettes. Their effects vary by shoe.</p>
+</section></div>
+<section><div class=row><h2>Starting shapes</h2><small>48 programs · 3 surfaces each</small></div><div id=tiles class=tiles></div></section>
+<details><summary>What was learned?</summary>
+<p>Each base program combines groups of disks from multiple shoes. A decision tree adjusts their boundaries. Two catalog surfaces are fitted to the new outline, recolored toward a common palette and joined along a low-cost seam.</p>
+<p>The 48 starting shapes and 144 surfaces were generated in advance. New variation changes the starting example, deformation, surface and tint locally. The shape sliders move each column according to two statistical directions fitted to neighboring masks. The color model learns how different regions change across colorways of one product. Balanced averages the learned result and a simple color shift.</p>
+<p>This is a two-dimensional prototype. Seams, recognizable borrowed details, broken straps and clipping can remain. A masked preview is a view of the same geometry. Saving exports the current view at native resolution.</p>
+</details>
+<footer>UT Zappos50K · Aron Yu and Kristen Grauman · Academic, non-commercial research</footer>
+</main>
+<script>__SCRIPT__</script></html>
