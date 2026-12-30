@@ -1,0 +1,165 @@
+{
+  "overall": {
+    "self": {
+      "hits": 54,
+      "affected_hits": 32,
+      "align": 0.232804,
+      "aesthetic": 4.52146,
+      "detected": 58,
+      "multi": 7,
+      "unique": 192
+    },
+    "chroma": {
+      "hits": 55,
+      "affected_hits": 33,
+      "align": 0.231653,
+      "aesthetic": 4.5033,
+      "detected": 55,
+      "multi": 6,
+      "unique": 192
+    },
+    "luma": {
+      "hits": 48,
+      "affected_hits": 26,
+      "align": 0.230537,
+      "aesthetic": 4.52653,
+      "detected": 50,
+      "multi": 6,
+      "unique": 192
+    },
+    "palette": {
+      "hits": 48,
+      "affected_hits": 26,
+      "align": 0.230324,
+      "aesthetic": 4.50668,
+      "detected": 47,
+      "multi": 4,
+      "unique": 192
+    },
+    "bend": {
+      "hits": 53,
+      "affected_hits": 31,
+      "align": 0.231605,
+      "aesthetic": 4.50279,
+      "detected": 54,
+      "multi": 6,
+      "unique": 192
+    },
+    "chroma_bend": {
+      "hits": 49,
+      "affected_hits": 27,
+      "align": 0.231055,
+      "aesthetic": 4.48751,
+      "detected": 51,
+      "multi": 4,
+      "unique": 192
+    },
+    "luma_bend": {
+      "hits": 46,
+      "affected_hits": 24,
+      "align": 0.230056,
+      "aesthetic": 4.51837,
+      "detected": 47,
+      "multi": 5,
+      "unique": 192
+    },
+    "clarity": {
+      "hits": 44,
+      "affected_hits": 22,
+      "align": 0.230386,
+      "aesthetic": 4.50831,
+      "detected": 46,
+      "multi": 5,
+      "unique": 192
+    },
+    "anchor": {
+      "hits": 46,
+      "affected_hits": 24,
+      "align": 0.229562,
+      "aesthetic": 4.47969,
+      "detected": 41,
+      "multi": 1,
+      "unique": 192
+    }
+  },
+  "effects": {
+    "hits": {
+      "brightness": [
+        -0.072674,
+        -0.122093,
+        -0.02907
+      ],
+      "chroma": [
+        -0.014535,
+        -0.046512,
+        0.020349
+      ],
+      "shape": [
+        -0.037791,
+        -0.084302,
+        0.005814
+      ]
+    },
+    "align": {
+      "brightness": [
+        -0.003245,
+        -0.005866,
+        -0.000805
+      ],
+      "chroma": [
+        -0.000885,
+        -0.002741,
+        0.000977
+      ],
+      "shape": [
+        -0.001236,
+        -0.002974,
+        0.000562
+      ]
+    },
+    "aesthetic": {
+      "brightness": [
+        0.025019,
+        -0.019962,
+        0.070114
+      ],
+      "chroma": [
+        -0.035358,
+        -0.080236,
+        0.011458
+      ],
+      "shape": [
+        -0.022872,
+        -0.054078,
+        0.009533
+      ]
+    },
+    "detected": {
+      "brightness": [
+        -0.059322,
+        -0.103576,
+        -0.023305
+      ],
+      "chroma": [
+        -0.021186,
+        -0.040254,
+        -0.00431
+      ],
+      "shape": [
+        -0.025424,
+        -0.064817,
+        0.006048
+      ]
+    }
+  },
+  "self_minus_anchor_detection": [
+    0.144068,
+    0.025862,
+    0.267857
+  ],
+  "clarity_minus_anchor_detection": [
+    0.042373,
+    -0.067308,
+    0.153226
+  ]
+}
