@@ -27,7 +27,7 @@ function glyphModel(db,engine,solver,rig,land){
     return out;
   }
   async function synth(src,name,view,key,mode,edit={}){
-    const meta=db.glyphs.programs[src.id],book=db.glyphs.book[meta.book],atoms=banks[meta.book];
+    const meta=db.place?db.place(src,name,key,edit):db.glyphs.programs[src.id],book=db.glyphs.book[meta.book],atoms=banks[meta.book];
     const paint=bytes(meta.colors),stream=bytes(meta.stream);
     const rand=random((key^Math.imul(+src.id.slice(3),3266489917))>>>0);
     const {alpha}=await model.forms.inputs(src,name,view,[]);
@@ -79,7 +79,7 @@ function glyphModel(db,engine,solver,rig,land){
     }
     const frequent=Array.from(hist,(count,id)=>({id,count})).filter(x=>x.count)
         .sort((a,b)=>b.count-a.count);
-    return {data:out,trace:{book:meta.book,mode,limit,gain,variation,patches,changed,
+    return {data:out,trace:{placement:meta.placement,book:meta.book,mode,limit,gain,variation,patches,changed,
       distinct:frequent.length,frequent:frequent.slice(0,8)}};
   }
   const tiled=formModel(model.shapes,engine.colors,async (ctx,plan,i,src)=>{

@@ -1,0 +1,165 @@
+{
+  "export_ms": {
+    "grammar": {
+      "median": 203.98636802565306,
+      "p95": 244.2756112955976
+    },
+    "reference": {
+      "median": 585.0845339591615,
+      "p95": 595.0851728324778
+    }
+  },
+  "images": {
+    "credits": 1038,
+    "train": 237,
+    "val": 236
+  },
+  "clean_views": 187,
+  "all_blocks": {
+    "n": 2709,
+    "classes": 79,
+    "block_mean": {
+      "global": 1.3772485201929465,
+      "fixed": 1.1817368359661453,
+      "trees": 1.1814842698717194,
+      "regularized": 1.1704989194509596,
+      "oracle": 0.820175935440772
+    },
+    "class_mean_vs_fixed": [
+      -0.016053833820286717,
+      -0.039268382129509144,
+      0.007729436271078529
+    ],
+    "class_mean_vs_global": [
+      -0.22641842873642623,
+      -0.29190473238643383,
+      -0.16636513569148428
+    ]
+  },
+  "separate": {
+    "n": 2159,
+    "classes": 75,
+    "block_mean": {
+      "global": 1.4337919574734246,
+      "fixed": 1.228371572954135,
+      "trees": 1.2310072130710479,
+      "regularized": 1.2216123944047468,
+      "oracle": 0.8481900595248788
+    },
+    "class_mean_vs_fixed": [
+      -0.02477352373235113,
+      -0.05627132158759482,
+      0.004736218707741066
+    ],
+    "class_mean_vs_global": [
+      -0.25740204822890256,
+      -0.33481934065640734,
+      -0.18858458885726542
+    ]
+  },
+  "nearest": {
+    "isolated": {
+      "n": 237,
+      "shapes": 237,
+      "mixed": 0,
+      "shifted": 0,
+      "dominant_mean": 1.0,
+      "distinct_sources": 149,
+      "unchanged": 237
+    },
+    "scenes": {
+      "n": 208,
+      "shapes": 99,
+      "mixed": 0,
+      "shifted": 0,
+      "dominant_mean": 1.0,
+      "distinct_sources": 97,
+      "unchanged": 208
+    }
+  },
+  "local": {
+    "isolated": {
+      "n": 237,
+      "shapes": 237,
+      "mixed": 217,
+      "shifted": 220,
+      "dominant_mean": 0.7147398281351524,
+      "distinct_sources": 230,
+      "unchanged": 4
+    },
+    "scenes": {
+      "n": 208,
+      "shapes": 99,
+      "mixed": 138,
+      "shifted": 127,
+      "dominant_mean": 0.877135417993981,
+      "distinct_sources": 124,
+      "unchanged": 43
+    }
+  },
+  "fixed": {
+    "isolated": {
+      "n": 237,
+      "shapes": 237,
+      "mixed": 168,
+      "shifted": 189,
+      "dominant_mean": 0.8019990648466356,
+      "distinct_sources": 212,
+      "unchanged": 12
+    },
+    "scenes": {
+      "n": 208,
+      "shapes": 99,
+      "mixed": 64,
+      "shifted": 97,
+      "dominant_mean": 0.9309501714210769,
+      "distinct_sources": 109,
+      "unchanged": 75
+    }
+  },
+  "grammar": {
+    "isolated": {
+      "n": 237,
+      "shapes": 237,
+      "mixed": 167,
+      "shifted": 213,
+      "dominant_mean": 0.7935629202995412,
+      "distinct_sources": 218,
+      "unchanged": 8
+    },
+    "scenes": {
+      "n": 208,
+      "shapes": 99,
+      "mixed": 73,
+      "shifted": 98,
+      "dominant_mean": 0.9370942116255877,
+      "distinct_sources": 108,
+      "unchanged": 85
+    }
+  },
+  "axis": {
+    "horizontal": {
+      "correct": 13,
+      "subjects": 68,
+      "planned": 64,
+      "by_set": [
+        13,
+        0
+      ]
+    },
+    "vertical": {
+      "correct": 6,
+      "subjects": 58,
+      "planned": 64,
+      "by_set": [
+        6,
+        0
+      ]
+    }
+  },
+  "horizontal_minus_vertical": [
+    0.109375,
+    0.03125,
+    0.21875
+  ]
+}

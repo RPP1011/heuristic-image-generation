@@ -1,0 +1,834 @@
+[
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A cat to the left of a backpack on the floor near a window, in soft light.",
+    "seeds": [
+      859789755,
+      543673167
+    ],
+    "expected": [
+      "cat",
+      "backpack"
+    ],
+    "relation": "left",
+    "index": 0
+  },
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A cat to the right of a backpack on the floor near a window, in soft light.",
+    "seeds": [
+      859789755,
+      543673167
+    ],
+    "expected": [
+      "cat",
+      "backpack"
+    ],
+    "relation": "right",
+    "index": 1
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A vase to the left of a bottle in a watercolor still life, in soft light.",
+    "seeds": [
+      121155133,
+      1750754912
+    ],
+    "expected": [
+      "vase",
+      "bottle"
+    ],
+    "relation": "left",
+    "index": 2
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A vase to the right of a bottle in a watercolor still life, in soft light.",
+    "seeds": [
+      121155133,
+      1750754912
+    ],
+    "expected": [
+      "vase",
+      "bottle"
+    ],
+    "relation": "right",
+    "index": 3
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A dog to the left of a suitcase on a train platform at night, in soft light.",
+    "seeds": [
+      1898088438,
+      435046809
+    ],
+    "expected": [
+      "dog",
+      "suitcase"
+    ],
+    "relation": "left",
+    "index": 4
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A dog to the right of a suitcase on a train platform at night, in soft light.",
+    "seeds": [
+      1898088438,
+      435046809
+    ],
+    "expected": [
+      "dog",
+      "suitcase"
+    ],
+    "relation": "right",
+    "index": 5
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A bus to the left of a motorcycle on a rainy road, in soft light.",
+    "seeds": [
+      28657047,
+      746091090
+    ],
+    "expected": [
+      "bus",
+      "motorcycle"
+    ],
+    "relation": "left",
+    "index": 6
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A bus to the right of a motorcycle on a rainy road, in soft light.",
+    "seeds": [
+      28657047,
+      746091090
+    ],
+    "expected": [
+      "bus",
+      "motorcycle"
+    ],
+    "relation": "right",
+    "index": 7
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A bench to the left of a potted plant in a sunny plaza, in soft light.",
+    "seeds": [
+      1032738776,
+      2064152525
+    ],
+    "expected": [
+      "bench",
+      "potted plant"
+    ],
+    "relation": "left",
+    "index": 8
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A bench to the right of a potted plant in a sunny plaza, in soft light.",
+    "seeds": [
+      1032738776,
+      2064152525
+    ],
+    "expected": [
+      "bench",
+      "potted plant"
+    ],
+    "relation": "right",
+    "index": 9
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A zebra to the left of a giraffe in a savanna at sunrise, in soft light.",
+    "seeds": [
+      1793768363,
+      1770795666
+    ],
+    "expected": [
+      "zebra",
+      "giraffe"
+    ],
+    "relation": "left",
+    "index": 10
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A zebra to the right of a giraffe in a savanna at sunrise, in soft light.",
+    "seeds": [
+      1793768363,
+      1770795666
+    ],
+    "expected": [
+      "zebra",
+      "giraffe"
+    ],
+    "relation": "right",
+    "index": 11
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A bicycle to the left of a fire hydrant in a snowy street, in soft light.",
+    "seeds": [
+      415494800,
+      1440781249
+    ],
+    "expected": [
+      "bicycle",
+      "fire hydrant"
+    ],
+    "relation": "left",
+    "index": 12
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A bicycle to the right of a fire hydrant in a snowy street, in soft light.",
+    "seeds": [
+      415494800,
+      1440781249
+    ],
+    "expected": [
+      "bicycle",
+      "fire hydrant"
+    ],
+    "relation": "right",
+    "index": 13
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A sandwich to the left of a cup on a wooden counter, in soft light.",
+    "seeds": [
+      982999760,
+      1159212199
+    ],
+    "expected": [
+      "sandwich",
+      "cup"
+    ],
+    "relation": "left",
+    "index": 14
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A sandwich to the right of a cup on a wooden counter, in soft light.",
+    "seeds": [
+      982999760,
+      1159212199
+    ],
+    "expected": [
+      "sandwich",
+      "cup"
+    ],
+    "relation": "right",
+    "index": 15
+  },
+  {
+    "group": "direction",
+    "pair": 8,
+    "text": "An airplane above a boat in a painted travel poster, in soft light.",
+    "seeds": [
+      2132083289,
+      1094597159
+    ],
+    "expected": [
+      "airplane",
+      "boat"
+    ],
+    "relation": "above",
+    "index": 16
+  },
+  {
+    "group": "direction",
+    "pair": 8,
+    "text": "An airplane below a boat in a painted travel poster, in soft light.",
+    "seeds": [
+      2132083289,
+      1094597159
+    ],
+    "expected": [
+      "airplane",
+      "boat"
+    ],
+    "relation": "below",
+    "index": 17
+  },
+  {
+    "group": "direction",
+    "pair": 9,
+    "text": "A clock above a couch in a minimalist living room, in soft light.",
+    "seeds": [
+      1560905565,
+      892525992
+    ],
+    "expected": [
+      "clock",
+      "couch"
+    ],
+    "relation": "above",
+    "index": 18
+  },
+  {
+    "group": "direction",
+    "pair": 9,
+    "text": "A clock below a couch in a minimalist living room, in soft light.",
+    "seeds": [
+      1560905565,
+      892525992
+    ],
+    "expected": [
+      "clock",
+      "couch"
+    ],
+    "relation": "below",
+    "index": 19
+  },
+  {
+    "group": "direction",
+    "pair": 10,
+    "text": "A kite above a horse in a windy field, in soft light.",
+    "seeds": [
+      1126794308,
+      994578096
+    ],
+    "expected": [
+      "kite",
+      "horse"
+    ],
+    "relation": "above",
+    "index": 20
+  },
+  {
+    "group": "direction",
+    "pair": 10,
+    "text": "A kite below a horse in a windy field, in soft light.",
+    "seeds": [
+      1126794308,
+      994578096
+    ],
+    "expected": [
+      "kite",
+      "horse"
+    ],
+    "relation": "below",
+    "index": 21
+  },
+  {
+    "group": "direction",
+    "pair": 11,
+    "text": "A bird above a cow in a picture book illustration, in soft light.",
+    "seeds": [
+      127058678,
+      1407026143
+    ],
+    "expected": [
+      "bird",
+      "cow"
+    ],
+    "relation": "above",
+    "index": 22
+  },
+  {
+    "group": "direction",
+    "pair": 11,
+    "text": "A bird below a cow in a picture book illustration, in soft light.",
+    "seeds": [
+      127058678,
+      1407026143
+    ],
+    "expected": [
+      "bird",
+      "cow"
+    ],
+    "relation": "below",
+    "index": 23
+  },
+  {
+    "group": "direction",
+    "pair": 12,
+    "text": "An apple above a bowl in a bright kitchen, in soft light.",
+    "seeds": [
+      1398592689,
+      1743551096
+    ],
+    "expected": [
+      "apple",
+      "bowl"
+    ],
+    "relation": "above",
+    "index": 24
+  },
+  {
+    "group": "direction",
+    "pair": 12,
+    "text": "An apple below a bowl in a bright kitchen, in soft light.",
+    "seeds": [
+      1398592689,
+      1743551096
+    ],
+    "expected": [
+      "apple",
+      "bowl"
+    ],
+    "relation": "below",
+    "index": 25
+  },
+  {
+    "group": "direction",
+    "pair": 13,
+    "text": "An umbrella above a chair on a beach at sunset, in soft light.",
+    "seeds": [
+      1201377456,
+      1916691856
+    ],
+    "expected": [
+      "umbrella",
+      "chair"
+    ],
+    "relation": "above",
+    "index": 26
+  },
+  {
+    "group": "direction",
+    "pair": 13,
+    "text": "An umbrella below a chair on a beach at sunset, in soft light.",
+    "seeds": [
+      1201377456,
+      1916691856
+    ],
+    "expected": [
+      "umbrella",
+      "chair"
+    ],
+    "relation": "below",
+    "index": 27
+  },
+  {
+    "group": "direction",
+    "pair": 14,
+    "text": "A book above a laptop in a studio photograph, in soft light.",
+    "seeds": [
+      34770632,
+      809660708
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "above",
+    "index": 28
+  },
+  {
+    "group": "direction",
+    "pair": 14,
+    "text": "A book below a laptop in a studio photograph, in soft light.",
+    "seeds": [
+      34770632,
+      809660708
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "below",
+    "index": 29
+  },
+  {
+    "group": "direction",
+    "pair": 15,
+    "text": "A tennis racket above a sports ball on a clay court, in soft light.",
+    "seeds": [
+      1814632166,
+      42873424
+    ],
+    "expected": [
+      "tennis racket",
+      "sports ball"
+    ],
+    "relation": "above",
+    "index": 30
+  },
+  {
+    "group": "direction",
+    "pair": 15,
+    "text": "A tennis racket below a sports ball on a clay court, in soft light.",
+    "seeds": [
+      1814632166,
+      42873424
+    ],
+    "expected": [
+      "tennis racket",
+      "sports ball"
+    ],
+    "relation": "below",
+    "index": 31
+  },
+  {
+    "group": "natural",
+    "image": 535523,
+    "caption_id": 431113,
+    "text": "A bagel machine is making bagels while people people work in the background.",
+    "seeds": [
+      1737969320,
+      1579284632
+    ],
+    "index": 32
+  },
+  {
+    "group": "natural",
+    "image": 532481,
+    "caption_id": 558036,
+    "text": "A person kite boarding in rough seas near the shoreline.",
+    "seeds": [
+      501155667,
+      1251230598
+    ],
+    "index": 33
+  },
+  {
+    "group": "natural",
+    "image": 404191,
+    "caption_id": 254622,
+    "text": "A refrigerator up against a wall in a kitchen.",
+    "seeds": [
+      278506192,
+      1118027972
+    ],
+    "index": 34
+  },
+  {
+    "group": "natural",
+    "image": 47121,
+    "caption_id": 523940,
+    "text": "a cat drinking water from a sink bowl",
+    "seeds": [
+      789374425,
+      1468356869
+    ],
+    "index": 35
+  },
+  {
+    "group": "natural",
+    "image": 185157,
+    "caption_id": 180749,
+    "text": "A blue sign points the way to the road.",
+    "seeds": [
+      597162037,
+      713668590
+    ],
+    "index": 36
+  },
+  {
+    "group": "natural",
+    "image": 342367,
+    "caption_id": 677523,
+    "text": "A television with two men and a woman on the screen.",
+    "seeds": [
+      2091613549,
+      1856616521
+    ],
+    "index": 37
+  },
+  {
+    "group": "natural",
+    "image": 499031,
+    "caption_id": 243248,
+    "text": "Three women are standing outside of Chiquita Banana.",
+    "seeds": [
+      2059399745,
+      32965077
+    ],
+    "index": 38
+  },
+  {
+    "group": "natural",
+    "image": 226802,
+    "caption_id": 160624,
+    "text": "A large open area with concrete floor and a McDonalds in the background with Chinese writing on the building.",
+    "seeds": [
+      1633997083,
+      83668103
+    ],
+    "index": 39
+  },
+  {
+    "group": "natural",
+    "image": 447465,
+    "caption_id": 68069,
+    "text": "Skiers coming out of a building in ski attire.",
+    "seeds": [
+      113775883,
+      135962240
+    ],
+    "index": 40
+  },
+  {
+    "group": "natural",
+    "image": 477288,
+    "caption_id": 79385,
+    "text": "Costumed performers dance in unison with opened umbrellas.",
+    "seeds": [
+      571521395,
+      1015596710
+    ],
+    "index": 41
+  },
+  {
+    "group": "natural",
+    "image": 563882,
+    "caption_id": 227468,
+    "text": "people in a meeting and a lady with a very nice phone",
+    "seeds": [
+      418314587,
+      282123205
+    ],
+    "index": 42
+  },
+  {
+    "group": "natural",
+    "image": 10363,
+    "caption_id": 42954,
+    "text": "A cat standing on the hood of a car.",
+    "seeds": [
+      793557580,
+      193220625
+    ],
+    "index": 43
+  },
+  {
+    "group": "natural",
+    "image": 490515,
+    "caption_id": 130600,
+    "text": "Snow boarder sliding down the hill after falling in the snow",
+    "seeds": [
+      1243193109,
+      228161854
+    ],
+    "index": 44
+  },
+  {
+    "group": "natural",
+    "image": 78420,
+    "caption_id": 812172,
+    "text": "Cat sleeping in front of a powered on laptop computer.",
+    "seeds": [
+      812233444,
+      210087477
+    ],
+    "index": 45
+  },
+  {
+    "group": "natural",
+    "image": 562121,
+    "caption_id": 400834,
+    "text": "Two zebras are battling each other on hind legs.",
+    "seeds": [
+      518997035,
+      705375197
+    ],
+    "index": 46
+  },
+  {
+    "group": "natural",
+    "image": 146457,
+    "caption_id": 131923,
+    "text": "Two little girls in the kitchen making  cheese pizzas.",
+    "seeds": [
+      263418329,
+      2031889690
+    ],
+    "index": 47
+  },
+  {
+    "group": "natural",
+    "image": 78748,
+    "caption_id": 281603,
+    "text": "A couple of motorcycles in front of sign, with people standing around.",
+    "seeds": [
+      282903924,
+      877303814
+    ],
+    "index": 48
+  },
+  {
+    "group": "natural",
+    "image": 440475,
+    "caption_id": 635608,
+    "text": "a living room with a lot of chairs and  a big entertainment center",
+    "seeds": [
+      522625182,
+      1920709835
+    ],
+    "index": 49
+  },
+  {
+    "group": "natural",
+    "image": 230362,
+    "caption_id": 615101,
+    "text": "Dark clouds moving in over a harbor full of moored sailboats.",
+    "seeds": [
+      1007221000,
+      877710243
+    ],
+    "index": 50
+  },
+  {
+    "group": "natural",
+    "image": 459195,
+    "caption_id": 471616,
+    "text": "The group of three friends are sitting on a fallen tree in the woods.",
+    "seeds": [
+      1445158973,
+      2014103364
+    ],
+    "index": 51
+  },
+  {
+    "group": "natural",
+    "image": 90208,
+    "caption_id": 132162,
+    "text": "Several green and red double decker buses lined up parked.",
+    "seeds": [
+      2030551859,
+      2074037442
+    ],
+    "index": 52
+  },
+  {
+    "group": "natural",
+    "image": 25394,
+    "caption_id": 107139,
+    "text": "Bartender opening a bottle of wine while patron waits patiently",
+    "seeds": [
+      183252133,
+      1669415314
+    ],
+    "index": 53
+  },
+  {
+    "group": "natural",
+    "image": 99039,
+    "caption_id": 686204,
+    "text": "Plates of food and two glasses of red wine are on a table.",
+    "seeds": [
+      1936665160,
+      1897231493
+    ],
+    "index": 54
+  },
+  {
+    "group": "natural",
+    "image": 466416,
+    "caption_id": 396712,
+    "text": "A downtown city view from a high vantage point at night.",
+    "seeds": [
+      1293088380,
+      1894380912
+    ],
+    "index": 55
+  },
+  {
+    "group": "natural",
+    "image": 467776,
+    "caption_id": 41883,
+    "text": "A baby cow and a large cow standing next to each other.",
+    "seeds": [
+      1871228025,
+      1198603169
+    ],
+    "index": 56
+  },
+  {
+    "group": "natural",
+    "image": 378116,
+    "caption_id": 466173,
+    "text": "A surfer wearing a wetsuit is riding a wave.",
+    "seeds": [
+      453087151,
+      578882172
+    ],
+    "index": 57
+  },
+  {
+    "group": "natural",
+    "image": 198805,
+    "caption_id": 309458,
+    "text": "An old yellow truck in a parking lot.",
+    "seeds": [
+      939565379,
+      1834325494
+    ],
+    "index": 58
+  },
+  {
+    "group": "natural",
+    "image": 209972,
+    "caption_id": 546148,
+    "text": "THERE IS A BOAT THAT IS SITTING ALONG SIDE THE BEACH SHORE",
+    "seeds": [
+      804721144,
+      1990452560
+    ],
+    "index": 59
+  },
+  {
+    "group": "natural",
+    "image": 389532,
+    "caption_id": 449679,
+    "text": "A man is standing up, taking a shot of the water, while a pigeon looks on.",
+    "seeds": [
+      295179949,
+      1841527947
+    ],
+    "index": 60
+  },
+  {
+    "group": "natural",
+    "image": 463522,
+    "caption_id": 430256,
+    "text": "A horse stands on the side of the road with a harness on.",
+    "seeds": [
+      1787581901,
+      1548731080
+    ],
+    "index": 61
+  },
+  {
+    "group": "natural",
+    "image": 244019,
+    "caption_id": 85173,
+    "text": "A fire hydrant painted red white and blue",
+    "seeds": [
+      1372554116,
+      60712042
+    ],
+    "index": 62
+  },
+  {
+    "group": "natural",
+    "image": 35279,
+    "caption_id": 820118,
+    "text": "a man lies on the floor next to some gadgets",
+    "seeds": [
+      1256408721,
+      1150228618
+    ],
+    "index": 63
+  }
+]
