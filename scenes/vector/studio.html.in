@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut &amp; Join · Vector studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7f1;color:#193531;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:0 auto;padding:26px 32px}header,nav,.bar,.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid #cdcfc4;padding-bottom:16px}
+h1,h2{margin:0;font:normal 40px Georgia,serif;letter-spacing:-1.2px}h2{font-size:29px}
+sub,.small,footer{font-size:13px;color:#536560}strong,strong a{color:#145e56}
+.eyebrow{font:bold 11px monospace;letter-spacing:1.6px;text-transform:uppercase;color:#36635b}
+button,input,select{min-width:0;background:white;border:1px solid #b9c5bc;color:inherit;border-radius:7px;font:inherit;padding:9px 12px}
+button,select,summary{cursor:pointer}button:hover,button:focus-visible{background:#e2ede4}
+.primary,.primary:hover{background:#145c54;color:#fff;border-color:#145c54;font-weight:600}.primary:hover{background:#0a443c}
+form{display:grid;grid-template-columns:1fr 112px auto auto;align-items:end;gap:9px;margin:18px 0 10px}label{display:block}
+input{width:100%;display:block;margin-top:5px}input[type=range]{padding:0;accent-color:#11665b}
+input[type=checkbox]{margin:0;accent-color:#145c54;width:auto}
+section{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(305px,1fr);gap:30px;margin:22px 0}
+#canvas{display:block;width:100%;aspect-ratio:1;border-radius:9px;background:#edede6}
+nav{gap:7px}nav button,.bar button,.controls button{font-size:13px;padding:5px 11px}
+nav button{background:transparent;border-radius:24px}.bar{margin-top:10px}
+aside{min-width:0}aside .bar{margin-top:0}aside label{font-size:14px}
+hr{border:0;border-top:1px solid #d2d6cc;margin:17px 0}
+#swaps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:17px 0}select{width:100%;padding:8px 6px;margin-top:4px}
+#slot{width:auto;max-width:55%}#sliders label{margin:14px 0}output{float:right;font:13px monospace}
+#credits{overflow-wrap:anywhere;font-size:13px}#credits div{margin:6px 0}a{color:#145c54}details{margin:14px 0}
+summary{font-weight:600}footer{border-top:1px solid #c3ccc4;padding-top:12px}#error{color:#9f341f;font-weight:600}
+#words button{font-size:13px;margin:3px 2px;padding:4px 7px}#words{margin:9px 0}
+@media(max-width:750px){main{padding:16px}section{display:block;margin-top:13px}aside{margin:20px 0}header{gap:5px}
+h1{font-size:34px}form{grid-template-columns:1fr auto auto}form label:first-child{grid-column:1/-1}.bar{gap:6px}}
+</style>
+<main>
+<header><h1>Cut <i style="color:#b2542e">&amp;</i> Join</h1><span class="eyebrow">Vector studio &nbsp; / &nbsp; 80 objects</span></header>
+<form id="form">
+<label>Describe a scene<input id="prompt" value="An elephant" required maxlength="240"></label>
+<label>Seed<input id="seed" type="number" min="0" max="4294967295" value="41111" required></label>
+<button class="primary">Generate</button><button type="button" id="next">Vary seed</button>
+</form>
+<nav id="examples"></nav>
+<div id="error" role="alert"></div>
+<section>
+<div>
+<img id="canvas" alt="">
+<div class="bar"><label class="controls"><input type="checkbox" id="trace">Show sources</label>
+<div class="controls"><button id="png">PNG</button><button id="svg">SVG</button><button id="program">JSON</button></div></div>
+</div>
+<aside>
+<div class="bar"><h2>Edit object</h2><select id="slot" aria-label="Object"></select></div>
+<div id="swaps"><label>Family<select id="family"></select></label><label><span id="alabel">First</span><select id="a"></select></label><label><span id="blabel">Second</span><select id="b"></select></label></div>
+<div id="sliders"></div>
+<div class="bar"><label class="controls"><input type="checkbox" id="flip">Mirror</label><button id="reset">Reset object</button></div>
+<hr><span class="eyebrow">Fragment sources</span>
+<div id="credits"></div>
+<p class="small" id="note"></p>
+</aside>
+</section>
+<details><summary>Prompt guide and vocabulary</summary>
+<p>Use one to four objects, with optional colors. Place two objects left of, right of, above or below each other. Add “on a blue background” to set the paper color. A request for a photo still produces an illustration.</p>
+<div id="words"></div><p id="colors"></p></details>
+<footer>Local rendering · 1024 × 1024 · No network required. Each object combines two partial vector traces fitted to separate COCO training photographs. Colors, proportions and outlines change. The joins can be conspicuous. Source links open Flickr. Keep the exported JSON for the source credits. Adapted illustrations and vector data are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+</main>
+<script>
+/*ENGINE*/
+/*GROUND*/
+const phrases=/*PHRASES*/;
+const [bank,sources]=/*DATA*/;
+const el=id=>document.getElementById(id), engine=createEngine(bank);
+let promptText,seed,changes,result,slot=0,uri;
+function button(parent,text,action){
+  const b=document.createElement('button'); b.textContent=text;b.onclick=action;el(parent).append(b);
+}
+function choose(text,n=seed){el('prompt').value=text;el('seed').value=n;generate()}
+for(const [t,n] of [['An elephant',41111],['A red bus and a blue car',41215],['Two zebras',40983],['An airplane above a boat',41167]])button('examples',t,()=>choose(t,n));
+for(const text of engine.names)button('words',text,()=>{choose(text);scrollTo(0,0)});
+el('colors').textContent='Colors · '+Object.keys(engine.colors).join(', ');
+const sliders=[['joint','Join position',-.22,.22],['taper','Taper',-.1,.1],['bend','Bend',-8,8],['ratio','Width',.85,1.15]];
+for(const [key,text,min,max] of sliders){
+  const label=document.createElement('label');label.textContent=text;
+  const display=document.createElement('output');display.id=key+'Value';
+  const input=document.createElement('input'); Object.assign(input,{id:key,type:'range',min,max,step:.001});
+  input.oninput=()=>change(key,+input.value); label.append(display,input);el('sliders').append(label);
+}
+for(const key of ['a','b','family']){
+  const node=el(key);
+  for(const n of [0,1])node.add(new Option(String(n+1),n));
+  node.onchange=()=>change(key,+node.value);
+}
+function change(key,value){changes[slot]={...changes[slot],[key]:value};paint()}
+function paint(){
+  result=engine.compose(promptText,seed,{changes,trace:el('trace').checked});
+  const a=result.program[slot];
+  if(uri)URL.revokeObjectURL(uri);
+  uri=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));
+  el('canvas').src=uri;el('canvas').alt=promptText+' · Seed '+seed;
+  el('slot').replaceChildren(...result.program.map((s,i)=>new Option((i+1)+' · '+s.name,i)));
+  el('slot').value=slot;
+  for(const key of ['a','b','family',...sliders.map(s=>s[0])])el(key).value=a[key];
+  for(const [key] of sliders)el(key+'Value').value=a[key].toFixed(3);
+  el('flip').checked=a.flip;
+  const labels=a.axis?['Top','Bottom']:a.flip?['Right','Left']:['Left','Right'];
+  el('alabel').textContent=labels[0];el('blabel').textContent=labels[1];
+  el('credits').replaceChildren();
+  a.ids.forEach((id,i)=>{
+    const c=sources[id],d=document.createElement('div'),strong=document.createElement('strong');
+    strong.style.color=i?'#a44516':'#14635d';strong.textContent=labels[i]+' · ';
+    const link=document.createElement('a'),license=document.createElement('a');
+    link.href=c.url;link.textContent=c.author||'Flickr #'+c.url.split('/').at(-2);link.title=c.title||c.image;
+    license.textContent='CC '+(c.license===4?'BY':'BY-SA')+' 2.0';
+    license.href='https://creativecommons.org/licenses/'+(c.license===4?'by':'by-sa')+'/2.0/';
+    for(const e of [link,license]){e.target='_blank';e.rel='noopener noreferrer'}
+    d.append(strong,link,' · ',license);el('credits').append(d);
+  });
+  el('note').textContent='The '+labels[0].toLowerCase()+' fragment contributes about '+Math.round(100*a.partAMass)+'% of the area before deformation. Switch family to change both sources.';
+}
+function generate(){
+  try{engine.parse(el('prompt').value)}catch(e){
+    const reduced=suggest(el('prompt').value,engine,phrases);
+    el('error').textContent=e.message+' Previous image retained.';
+    if(reduced){
+      const hint=document.createElement('p');hint.className='small';
+      hint.textContent='Possible matches · '+reduced.evidence.map(m=>m.term+' → '+m.label).join(', ')+'. Other details will be dropped.';
+      el('error').append(hint);
+      button('error','Render simplified prompt “'+reduced.prompt+'”',()=>choose(reduced.prompt,+el('seed').value));
+    }
+    return;
+  }
+  el('error').textContent='';seed=+el('seed').value;promptText=el('prompt').value;slot=0;changes={};paint();
+}
+el('form').onsubmit=e=>{e.preventDefault();generate()};
+el('next').onclick=()=>choose(el('prompt').value,(+el('seed').value+1)>>>0);
+el('flip').onchange=e=>change('flip',e.target.checked);
+el('slot').onchange=e=>{slot=+e.target.value;paint()};
+el('trace').onchange=paint;
+el('reset').onclick=()=>{delete changes[slot];paint()};
+function save(blob,ext,n=seed){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='composition-'+n+'.'+ext;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function metadata(){
+  const ids=result.program.flatMap(a=>a.ids);
+  return JSON.stringify({prompt:promptText,seed,trace:el('trace').checked,objects:result.program,
+    adaptation:'Partial traces, palette and geometry edits. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
+    originals:'COCO 4 = CC BY 2.0, 5 = CC BY-SA 2.0',sources:Object.fromEntries(ids.map(id=>[id,sources[id]]))},null,2);
+}
+el('program').onclick=()=>save(new Blob([metadata()],{type:'application/json'}),'json');
+el('svg').onclick=()=>{
+  const m=metadata().replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  save(new Blob([result.svg.replace('</svg>',()=>'<metadata>'+m+'</metadata></svg>')],{type:'image/svg+xml'}),'svg')
+};
+el('png').onclick=async()=>{
+  const n=seed,canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
+  await el('canvas').decode();canvas.getContext('2d').drawImage(el('canvas'),0,0);
+  canvas.toBlob(blob=>save(blob,'png',n));
+};
+generate();
+</script></html>

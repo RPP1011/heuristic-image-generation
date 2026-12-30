@@ -1,0 +1,959 @@
+[
+  {
+    "index": 0,
+    "text": "A yellow bus parked on an empty road in the mountains.",
+    "strict": false,
+    "reduced": {
+      "prompt": "yellow bus",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "bus",
+          "label": "bus",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 1,
+    "text": "A close-up of a white coffee cup on a wooden table in a sunlit kitchen.",
+    "strict": false,
+    "reduced": {
+      "prompt": "white cup and dining table",
+      "evidence": [
+        {
+          "i": 7,
+          "j": 8,
+          "term": "cup",
+          "label": "cup",
+          "weight": 1
+        },
+        {
+          "i": 11,
+          "j": 13,
+          "term": "table in",
+          "label": "dining table",
+          "weight": 0.6164
+        }
+      ]
+    }
+  },
+  {
+    "index": 2,
+    "text": "A sailboat drifting across deep blue water near the shore.",
+    "strict": false,
+    "reduced": {
+      "prompt": "boat",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "sailboat",
+          "label": "boat",
+          "weight": 0.8718
+        }
+      ]
+    }
+  },
+  {
+    "index": 3,
+    "text": "A dog in the snow, dark pine trees in the background.",
+    "strict": false,
+    "reduced": {
+      "prompt": "dog and person",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "dog",
+          "label": "dog",
+          "weight": 1
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "term": "the snow",
+          "label": "person",
+          "weight": 0.7308
+        }
+      ]
+    }
+  },
+  {
+    "index": 4,
+    "text": "A family of elephants walking through dry grass.",
+    "strict": false,
+    "reduced": {
+      "prompt": "elephant",
+      "evidence": [
+        {
+          "i": 3,
+          "j": 4,
+          "term": "elephants",
+          "label": "elephant",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 5,
+    "text": "A bicycle leaning against a red brick wall on a narrow street.",
+    "strict": false,
+    "reduced": {
+      "prompt": "bicycle",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "bicycle",
+          "label": "bicycle",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 6,
+    "text": "A black cat sleeping on a couch next to a blue cushion.",
+    "strict": false,
+    "reduced": {
+      "prompt": "black cat and couch",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "cat",
+          "label": "cat",
+          "weight": 1
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "couch",
+          "label": "couch",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 7,
+    "text": "A child in a helmet riding a bicycle on a path through a park.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and bicycle",
+      "evidence": [
+        {
+          "i": 5,
+          "j": 7,
+          "term": "riding a",
+          "label": "person",
+          "weight": 0.976
+        },
+        {
+          "i": 7,
+          "j": 8,
+          "term": "bicycle",
+          "label": "bicycle",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 8,
+    "text": "A bird perched on the handle of a suitcase at a station.",
+    "strict": false,
+    "reduced": {
+      "prompt": "bird and suitcase and train",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "bird",
+          "label": "bird",
+          "weight": 1
+        },
+        {
+          "i": 8,
+          "j": 9,
+          "term": "suitcase",
+          "label": "suitcase",
+          "weight": 1
+        },
+        {
+          "i": 10,
+          "j": 12,
+          "term": "a station",
+          "label": "train",
+          "weight": 0.8822
+        }
+      ]
+    }
+  },
+  {
+    "index": 9,
+    "text": "A person with a red umbrella walking along a rainy sidewalk.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and red umbrella",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "person",
+          "label": "person",
+          "weight": 1
+        },
+        {
+          "i": 5,
+          "j": 6,
+          "term": "umbrella",
+          "label": "umbrella",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 10,
+    "text": "A dog catching a yellow frisbee in midair.",
+    "strict": false,
+    "reduced": {
+      "prompt": "dog and yellow frisbee and person",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "dog",
+          "label": "dog",
+          "weight": 1
+        },
+        {
+          "i": 5,
+          "j": 6,
+          "term": "frisbee",
+          "label": "frisbee",
+          "weight": 1
+        },
+        {
+          "i": 7,
+          "j": 8,
+          "term": "midair",
+          "label": "person",
+          "weight": 0.8149
+        }
+      ]
+    }
+  },
+  {
+    "index": 11,
+    "text": "Two horses standing side by side behind a white fence.",
+    "strict": false,
+    "reduced": {
+      "prompt": "horse and horse",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "horses",
+          "label": "horse",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 12,
+    "text": "A purple umbrella to the left of a green bench.",
+    "strict": true,
+    "reduced": null
+  },
+  {
+    "index": 13,
+    "text": "A red apple and a yellow banana in a white bowl.",
+    "strict": false,
+    "reduced": {
+      "prompt": "red apple and yellow banana and white bowl",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "apple",
+          "label": "apple",
+          "weight": 1
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "banana",
+          "label": "banana",
+          "weight": 1
+        },
+        {
+          "i": 10,
+          "j": 11,
+          "term": "bowl",
+          "label": "bowl",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 14,
+    "text": "A green bottle to the right of a pink vase.",
+    "strict": true,
+    "reduced": null
+  },
+  {
+    "index": 15,
+    "text": "Three orange carrots on a dark blue plate.",
+    "strict": false,
+    "reduced": {
+      "prompt": "orange carrot and orange carrot and orange carrot",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "carrots",
+          "label": "carrot",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 16,
+    "text": "A blue car in front of a yellow truck.",
+    "strict": false,
+    "reduced": {
+      "prompt": "blue car and yellow truck",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "car",
+          "label": "car",
+          "weight": 1
+        },
+        {
+          "i": 8,
+          "j": 9,
+          "term": "truck",
+          "label": "truck",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 17,
+    "text": "Two white sheep on a grassy hill under a cloudy sky.",
+    "strict": false,
+    "reduced": {
+      "prompt": "white sheep and white sheep",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "sheep",
+          "label": "sheep",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 18,
+    "text": "An astronaut tending a garden of glowing mushrooms on the Moon.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "tending",
+          "label": "person",
+          "weight": 0.7567
+        }
+      ]
+    }
+  },
+  {
+    "index": 19,
+    "text": "A watercolor painting of a stone bridge over a river at dawn.",
+    "strict": false,
+    "reduced": {
+      "prompt": "train",
+      "evidence": [
+        {
+          "i": 6,
+          "j": 8,
+          "term": "bridge over",
+          "label": "train",
+          "weight": 0.6069
+        }
+      ]
+    }
+  },
+  {
+    "index": 20,
+    "text": "A stained glass window showing a golden bird among roses.",
+    "strict": false,
+    "reduced": {
+      "prompt": "bird and vase",
+      "evidence": [
+        {
+          "i": 7,
+          "j": 8,
+          "term": "bird",
+          "label": "bird",
+          "weight": 1
+        },
+        {
+          "i": 9,
+          "j": 10,
+          "term": "roses",
+          "label": "vase",
+          "weight": 0.7883
+        }
+      ]
+    }
+  },
+  {
+    "index": 21,
+    "text": "A red panda reading a tiny book in a candlelit library.",
+    "strict": false,
+    "reduced": {
+      "prompt": "red person and book",
+      "evidence": [
+        {
+          "i": 3,
+          "j": 5,
+          "term": "reading a",
+          "label": "person",
+          "weight": 0.7964
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "book",
+          "label": "book",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 22,
+    "text": "A quiet city skyline reflected in a puddle at night.",
+    "strict": false,
+    "reduced": null
+  },
+  {
+    "index": 23,
+    "text": "A lighthouse made of white porcelain on a black velvet cloth.",
+    "strict": false,
+    "reduced": null
+  },
+  {
+    "index": 24,
+    "text": "A bus driving down the road really fast",
+    "strict": false,
+    "reduced": {
+      "prompt": "bus and car",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "bus",
+          "label": "bus",
+          "weight": 1
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "term": "driving down",
+          "label": "car",
+          "weight": 0.5623
+        }
+      ]
+    }
+  },
+  {
+    "index": 25,
+    "text": "Landing strip with two planes, several men and an SUV.",
+    "strict": false,
+    "reduced": {
+      "prompt": "airplane and airplane and person and car",
+      "evidence": [
+        {
+          "i": 4,
+          "j": 5,
+          "term": "planes",
+          "label": "airplane",
+          "weight": 1
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "men",
+          "label": "person",
+          "weight": 0.9683
+        },
+        {
+          "i": 9,
+          "j": 10,
+          "term": "suv",
+          "label": "car",
+          "weight": 0.8146
+        }
+      ]
+    }
+  },
+  {
+    "index": 26,
+    "text": "a street light on a corner with a red light on it",
+    "strict": false,
+    "reduced": {
+      "prompt": "traffic light",
+      "evidence": [
+        {
+          "i": 7,
+          "j": 10,
+          "term": "a red light",
+          "label": "traffic light",
+          "weight": 0.8855
+        }
+      ]
+    }
+  },
+  {
+    "index": 27,
+    "text": "Food is in a styrofoam take out container.",
+    "strict": false,
+    "reduced": null
+  },
+  {
+    "index": 28,
+    "text": "A template example of a bathroom is shown in bright colors.",
+    "strict": false,
+    "reduced": {
+      "prompt": "sink",
+      "evidence": [
+        {
+          "i": 5,
+          "j": 7,
+          "term": "bathroom is",
+          "label": "sink",
+          "weight": 0.752
+        }
+      ]
+    }
+  },
+  {
+    "index": 29,
+    "text": "a close up of a grill of doughnuts",
+    "strict": false,
+    "reduced": {
+      "prompt": "donut",
+      "evidence": [
+        {
+          "i": 7,
+          "j": 8,
+          "term": "doughnuts",
+          "label": "donut",
+          "weight": 0.9714
+        }
+      ]
+    }
+  },
+  {
+    "index": 30,
+    "text": "Red bus sitting in a bus station parking spot.",
+    "strict": false,
+    "reduced": {
+      "prompt": "red bus and train",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "bus",
+          "label": "bus",
+          "weight": 1
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "station",
+          "label": "train",
+          "weight": 0.6799
+        }
+      ]
+    }
+  },
+  {
+    "index": 31,
+    "text": "a woman tries to catch a frisbe as a man watches on",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and frisbee",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "woman",
+          "label": "person",
+          "weight": 0.9851
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "frisbe",
+          "label": "frisbee",
+          "weight": 0.8482
+        }
+      ]
+    }
+  },
+  {
+    "index": 32,
+    "text": "A large number of fresh vegetables have been stacked together.",
+    "strict": false,
+    "reduced": {
+      "prompt": "broccoli",
+      "evidence": [
+        {
+          "i": 4,
+          "j": 6,
+          "term": "fresh vegetables",
+          "label": "broccoli",
+          "weight": 0.5966
+        }
+      ]
+    }
+  },
+  {
+    "index": 33,
+    "text": "People on a wave using a surf board in the ocean.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and surfboard",
+      "evidence": [
+        {
+          "i": 0,
+          "j": 1,
+          "term": "people",
+          "label": "person",
+          "weight": 1
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "term": "on a wave",
+          "label": "surfboard",
+          "weight": 0.9685
+        }
+      ]
+    }
+  },
+  {
+    "index": 34,
+    "text": "a table with many plates of food on top",
+    "strict": false,
+    "reduced": {
+      "prompt": "dining table",
+      "evidence": [
+        {
+          "i": 4,
+          "j": 6,
+          "term": "plates of",
+          "label": "dining table",
+          "weight": 0.7869
+        }
+      ]
+    }
+  },
+  {
+    "index": 35,
+    "text": "A group of giraffe standing next to each other on a dirt field.",
+    "strict": false,
+    "reduced": {
+      "prompt": "giraffe",
+      "evidence": [
+        {
+          "i": 3,
+          "j": 4,
+          "term": "giraffe",
+          "label": "giraffe",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 36,
+    "text": "Traffic lights on a corner of a road with vehicles",
+    "strict": false,
+    "reduced": {
+      "prompt": "traffic light and car",
+      "evidence": [
+        {
+          "i": 0,
+          "j": 2,
+          "term": "traffic lights",
+          "label": "traffic light",
+          "weight": 1
+        },
+        {
+          "i": 9,
+          "j": 10,
+          "term": "vehicles",
+          "label": "car",
+          "weight": 0.7382
+        }
+      ]
+    }
+  },
+  {
+    "index": 37,
+    "text": "A person helping a woman put on a tie.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and tie",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "person",
+          "label": "person",
+          "weight": 1
+        },
+        {
+          "i": 8,
+          "j": 9,
+          "term": "tie",
+          "label": "tie",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 38,
+    "text": "Two boys riding on a single bicycle on a city street",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and person and bicycle and car",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "boys",
+          "label": "person",
+          "weight": 0.9807
+        },
+        {
+          "i": 6,
+          "j": 7,
+          "term": "bicycle",
+          "label": "bicycle",
+          "weight": 1
+        },
+        {
+          "i": 9,
+          "j": 11,
+          "term": "city street",
+          "label": "car",
+          "weight": 0.5966
+        }
+      ]
+    }
+  },
+  {
+    "index": 39,
+    "text": "A man has his face up to a video game monitor.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and remote and tv",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "man",
+          "label": "person",
+          "weight": 0.9785
+        },
+        {
+          "i": 8,
+          "j": 10,
+          "term": "video game",
+          "label": "remote",
+          "weight": 0.9515
+        },
+        {
+          "i": 10,
+          "j": 11,
+          "term": "monitor",
+          "label": "tv",
+          "weight": 0.9017
+        }
+      ]
+    }
+  },
+  {
+    "index": 40,
+    "text": "The child sits on the horse in the pasture.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and horse",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "child",
+          "label": "person",
+          "weight": 0.8941
+        },
+        {
+          "i": 5,
+          "j": 6,
+          "term": "horse",
+          "label": "horse",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 41,
+    "text": "Someone riding a skateboard is going up the ramp.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and skateboard",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 3,
+          "term": "riding a",
+          "label": "person",
+          "weight": 0.976
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "term": "skateboard",
+          "label": "skateboard",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 42,
+    "text": "Statue of caricature sitting on bench near roadway in urban city.",
+    "strict": false,
+    "reduced": {
+      "prompt": "bench",
+      "evidence": [
+        {
+          "i": 5,
+          "j": 6,
+          "term": "bench",
+          "label": "bench",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 43,
+    "text": "there is a duck that is sitting in the water",
+    "strict": false,
+    "reduced": {
+      "prompt": "bird",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 4,
+          "term": "a duck",
+          "label": "bird",
+          "weight": 0.7869
+        }
+      ]
+    }
+  },
+  {
+    "index": 44,
+    "text": "Overhead view of a table with a log and food on it.",
+    "strict": false,
+    "reduced": {
+      "prompt": "dining table",
+      "evidence": [
+        {
+          "i": 4,
+          "j": 6,
+          "term": "table with",
+          "label": "dining table",
+          "weight": 0.6678
+        }
+      ]
+    }
+  },
+  {
+    "index": 45,
+    "text": "A here of cattle grazing a field near trees.",
+    "strict": false,
+    "reduced": {
+      "prompt": "cow",
+      "evidence": [
+        {
+          "i": 3,
+          "j": 4,
+          "term": "cattle",
+          "label": "cow",
+          "weight": 0.9231
+        }
+      ]
+    }
+  },
+  {
+    "index": 46,
+    "text": "Two people standing on a beach next to the ocean.",
+    "strict": false,
+    "reduced": {
+      "prompt": "person and person",
+      "evidence": [
+        {
+          "i": 1,
+          "j": 2,
+          "term": "people",
+          "label": "person",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  {
+    "index": 47,
+    "text": "A black bear is walking on a open field next to some trees.",
+    "strict": false,
+    "reduced": {
+      "prompt": "black bear",
+      "evidence": [
+        {
+          "i": 2,
+          "j": 3,
+          "term": "bear",
+          "label": "bear",
+          "weight": 1
+        }
+      ]
+    }
+  }
+]

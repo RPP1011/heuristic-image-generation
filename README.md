@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Ten experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eleven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Build the offline vector studio](scenes/vector/README.md). Swap parts between objects, inspect source contributions and export SVGs. A controlled experiment tests whether recognition changes when the renderer joins fragments from different photos.
 
 [Inspect the paired scene study](scenes/context/README.md). It compares settings, relationships, color binding and open-ended prompts against one-step SANA-Sprint, with separate measurements of source reuse and resource costs.
 
