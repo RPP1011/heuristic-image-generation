@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout studio · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172f38;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px 32px}header,.bar,.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font:600 40px/1.2 Georgia,serif}i{color:#ba5136}h2{font-size:17px}button,input,select{font:inherit;color:inherit;padding:9px 11px;border:1px solid #b8c0c0;background:#fff;border-radius:7px;min-width:0;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{background:#e9efec}button:disabled{opacity:.45}button[aria-pressed=true],button.primary{background:#174858;border-color:#174858;color:white}
+form{display:grid;grid-template-columns:1fr 154px auto;gap:12px;align-items:end;margin-bottom:18px}
+label,summary{display:block;font-size:13px;font-weight:600}label input,label select{width:100%;display:block;margin-top:5px}
+summary{display:list-item}small,footer{display:block;color:#4b6469;font-size:13px}a{color:#25626a}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr);gap:24px;align-items:start}
+#canvas canvas,.tile{width:100%;display:block;border-radius:10px}#canvas{box-shadow:0 3px 16px #47382217;border-radius:10px}
+aside{padding:19px;background:#fbfaf6;border:1px solid #d9d9cf;border-radius:10px;min-width:0}
+aside>*+*,details,p{margin-top:14px}.pair>label{flex:1;min-width:110px}summary{font-size:15px}input[type=range]{accent-color:#ba5136;padding:0}
+pre{max-height:300px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font:12px/1.5 monospace;color:#173d4b}
+.bar{justify-content:flex-start}#cases{flex:1;min-width:190px}#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:19px}figure{margin:0}
+figcaption{font-weight:600;margin-bottom:6px}.tile{aspect-ratio:1;background-size:600% 100%;margin-bottom:5px}
+footer{border-top:1px solid #c3c8bf;margin-top:22px;padding-top:13px}#error{color:#ab2019}#arcmap{display:block;max-width:100%;border-radius:6px;margin:12px 0}
+#match{border-left:3px solid #b84b32;padding-left:12px;white-space:pre-line}#words{max-height:155px;overflow:auto}
+@media(max-width:730px){main{padding:14px}.board{display:block}aside{margin-top:15px}form{grid-template-columns:1fr 1fr}form label:first-child,#cases{grid-column:1/-1;flex:1 0 100%}#gallery{grid-template-columns:repeat(2,1fr);gap:10px}h1{font-size:33px}}
+</style>
+<main>
+<header><h1>Layout <i>studio</i></h1><nav><button id="create" aria-pressed="true">Generate</button> <button hidden id="study" aria-pressed="false">Compare</button></nav></header>
+<section id="live">
+<form id="form"><label>Describe a drawing<input id="text" required maxlength="350" value="A red teapot above a blue chair and beside a yellow tree"></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" required value="9471"></label><button class="primary">Generate</button></form>
+<div class="board"><div><div id="canvas"></div><div class="bar" style="margin-top:14px"><button id="png">Save PNG</button><button id="save">Save program</button><button id="again">New seed</button><button id="reset">Reset edits</button></div><p id="error" role="alert"></p>
+<details><summary>Drawing program</summary><pre id="trace"></pre></details></div>
+<aside><h2>Subject and shape</h2><label>Renderer<select id="mode"><option value="compose">Composed</option><option value="link">Direct fit</option><option value="pair">Object prior</option><option value="strip">Fixed order</option><option value="scene">Previous scene</option></select></label>
+<p>Choose Composed, then change above to below or drag the slider to recover the original order. Direct fit uses each phrase alone. Composed also learns from its inverse. Inspect the phrase counts under the slider.</p><label>Layout strength<input type="range" min="0" max="1" step=".05" id="grip" value="1"></label><div id="match"></div>
+<small id="miss"></small>
+<div class="pair"><label>First subject<select id="view"><option value="">From seed</option><option value="0">Shape 1</option><option value="1">Shape 2</option><option value="2">Shape 3</option><option value="3">Shape 4 (layout)</option></select></label><label>Color<select id="color"><option value="">From caption</option></select></label></div>
+<div class="pair"><label>Pen width<input id="width" type="range" min="1" max="13" step=".1" value="5.8"></label><label>Shape variation<input id="variation" type="range" min="0" max="2" step=".05" value="1"></label></div>
+<div class="pair"><label>Light direction<input type="range" id="sun" min="0" max="360" value="225"></label><label>Depth<input type="range" id="depth" min="0" max="2" step=".05" value="1"></label></div><label><input style="display:inline;width:auto" id="outline" type="checkbox"> Outline only</label>
+<details open id="editor"><summary>Edit a pen movement</summary>
+<div class="pair"><label>Stroke<select id="path"></select></label><label>Segment<select id="arc"></select></label></div>
+<canvas id="arcmap" width="280" height="94"></canvas>
+<label>Replace curve<select id="bend"></select></label>
+<small id="votes"></small></details>
+<details><summary>Available subjects</summary><p id="words"></p></details>
+<details><summary>Limits</summary><p>Curves and layouts come from human sketches. A lexical neighbor substitutes an existing subject when a name is missing. The renderer places up to five subjects and understands simple spatial words. It can miss unfamiliar words, actions, materials and poses.</p></details>
+</aside></div></section>
+<section id="compare" hidden><div class="bar"><button id="prev">←</button><select id="cases" aria-label="Prompt"></select><button id="next">→</button><button id="a">Seed A</button><button id="b">Seed B</button><button id="edit">Edit</button></div>
+<p id="info"></p><h2 id="title"></h2><div id="gallery"></div>
+<p>Each 1024 px image is reduced to 256 px. Rank compares all 96 captions. The first 48 are matched direction swaps. The next 24 are COCO captions with spatial phrases. The last 24 are unfiltered COCO captions.</p>
+</section>
+<footer>Poses and silhouettes adapted from <a href="https://cocodataset.org/">COCO train2017</a> annotations, CC BY 4.0. Offline drawing experiment · Adapted from the <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a> by Google and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Strokes were resampled, clustered, averaged and recolored. Keep attribution with your exports.
+<details><summary>WordNet license</summary><pre id="license"></pre></details></footer></main>
+<script>
+const bank=/*BANK*/;
+/*ENGINE*/
+const $=id=>document.getElementById(id);
+const engine=syntaxEngine(bank);
+const credit='COCO train2017 annotations, https://cocodataset.org, CC BY 4.0. Adapted from Google and contributors, Quick, Draw! dataset, https://github.com/googlecreativelab/quickdraw-dataset (CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Resampled, clustered, averaged, transformed and recolored.';
+$('license').textContent=bank.wordnetLicense;
+for(const color of ['red','orange','yellow','green','blue','purple','pink','brown','black','white'])$('color').add(new Option(color,color));
+let image,record;
+function reset(){
+  for(const k of ['view','color'])$(k).value='';
+  $('grip').value='1';$('sun').value='225';$('depth').value='1';$('width').value='5.8';$('variation').value='1';$('outline').checked=false;
+  for(const k of ['path','arc','bend'])$(k).replaceChildren();
+}
+function sync(id,n){
+  const e=$(id),v=e.selectedIndex;
+  if(e.length!==n){
+    e.replaceChildren();for(let i=0;i<n;i++)e.add(new Option(i+1,i));
+    if(v>=0&&v<n)e.selectedIndex=v;
+  }
+}
+function paint(){
+  $('error').textContent='';
+  try{
+    const text=$('text').value.trim(),mode=$('mode').value;
+    const plan=engine.run(text,Number($('seed').value)>>>0,mode,{view:$('view').value===''?null:+$('view').value,
+      strength:+$('grip').value,light:+$('sun').value,depth:+$('depth').value,color:$('color').value,width:+$('width').value,variation:+$('variation').value,outline:$('outline').checked,
+      path:+$('path').value,arc:+$('arc').value,bend:$('bend').value===''?null:+$('bend').value});
+    image=engine.draw(plan);$('canvas').replaceChildren(image);
+    $('match').textContent=plan.objects.map(o=>o.term+(o.term===o.name?'':' → '+o.name)+' · '+o.kind+' · '+(o.lines?o.lines.length+' pen paths':o.shapes?o.shapes.length+' contours':o.joints?'13 joints':o.ops.length+' strokes')).join('\n')||'No subject recognized.';
+    if(!plan.layout?.active && plan.selection?.rule)$('match').textContent+='\nJoint · '+plan.selection.rule.group+' · '+plan.selection.rule.n+' training examples';
+    if(plan.layout?.active)for(const r of plan.layout.rules){
+      const nodes=plan.layout.nodes;
+      $('match').textContent+='\n'+nodes[r.a].term+' '+(r.rel||'…')+' '+nodes[r.b].term+' · '+(mode==='strip'?'fixed order':r.from+' · '+r.n+' examples');
+    }
+    $('miss').textContent=plan.missing.length?'Unused words · '+plan.missing.join(', '):'';
+    $('words').textContent=Object.keys(bank.programs).concat(Object.keys(bank.extra)).sort().join(', ');
+    const obj=plan.objects[0];
+    $('editor').hidden=!obj||!obj.ops.length||mode==='chords';
+    if(!$('editor').hidden){
+      sync('path',obj.ops.length);
+      const op=obj.ops[+$('path').value];
+      sync('arc',op.arcs.length);
+      const a=op.arcs[+$('arc').value];
+      if(!$('bend').length){
+        $('bend').add(new Option('Fitted curve',''));
+        bank.arcs.forEach((_,i)=>$('bend').add(new Option('Curve '+(i+1),i)));
+      }
+      const c=$('arcmap').getContext('2d');c.fillStyle='#f1ede2';c.fillRect(0,0,280,94);
+      c.strokeStyle='#abb6b1';c.lineWidth=1;c.beginPath();c.moveTo(38,47);c.lineTo(242,47);c.stroke();
+      const points=bank.arcs[a.bend];c.beginPath();c.moveTo(38,47);c.strokeStyle='#b84b32';c.lineWidth=3;
+      for(let i=0;i<6;i+=2)c.lineTo(38+204*points[i],47+72*points[i+1]);
+      c.lineTo(242,47);c.stroke();
+      $('votes').textContent='Curve '+(a.bend+1)+' · '+op.votes+' aligned drawings contributed. View shows the normalized bend with vertical scale reduced.';
+    }
+    record={text,mode,plan,credit};$('trace').textContent=JSON.stringify(record,null,2);$('png').disabled=false;
+  }catch(e){$('error').textContent=e.message;$('png').disabled=true;record=null}
+}
+$('form').onsubmit=e=>{e.preventDefault();reset();paint()};
+$('again').onclick=()=>{$('seed').value=(Number($('seed').value)+1)>>>0;reset();paint()};
+$('reset').onclick=()=>{reset();paint()};
+for(const k of ['view','color','mode','path','arc','bend','variation','width','outline','sun','depth','grip'])$(k).onchange=()=>{
+  if(['path','arc','view','mode'].includes(k))$('bend').value='';
+  if(['mode','view'].includes(k))$('path').replaceChildren();
+  if(k!=='arc'&&k!=='bend')$('arc').replaceChildren();
+  paint();
+};
+function download(href,name){const a=document.createElement('a');a.download=name;a.href=href;a.click()}
+$('png').onclick=()=>download(image.toDataURL(),'drawing.png');
+$('save').onclick=()=>download('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(record,null,2)),'drawing.json');
+let index=0,j=0;
+function show(){
+  const p=bank.prompts[index],key=String(index).padStart(2,'0')+'-'+j;
+  $('title').textContent=p.text;$('cases').value=index;
+  $('info').textContent=(index+1)+' / 96 · '+p.group+' · seed '+p.seeds[j];
+  $('a').setAttribute('aria-pressed',j===0);$('b').setAttribute('aria-pressed',j===1);
+  $('gallery').replaceChildren();
+  for(const [i,m] of ['scene','strip','pair','link','compose','reference'].entries()){
+    const f=document.createElement('figure'),t=document.createElement('figcaption'),d=document.createElement('div'),s=document.createElement('small');
+    t.textContent=['Previous scene','Fixed order','Object prior','Direct fit','Composed','SANA-Sprint'][i];
+    d.className='tile';d.style.backgroundImage='url(data:image/webp;base64,'+bank.strips[key]+')';d.style.backgroundPosition=(i*20)+'% 0';
+    s.textContent='Rank '+bank.scores.find(v=>v.method===m&&v.key===key).rank+' / 96';
+    f.append(t,d,s);$('gallery').append(f);
+  }
+}
+function tab(compare){
+  $('live').hidden=compare;$('compare').hidden=!compare;
+  $('create').setAttribute('aria-pressed',!compare);$('study').setAttribute('aria-pressed',compare);if(compare)show();
+}
+$('study').hidden=!bank.strips;
+for(const p of bank.prompts||[])$('cases').add(new Option((p.index+1)+' · '+p.text,p.index));
+$('create').onclick=()=>tab(false);$('study').onclick=()=>tab(true);
+$('cases').onchange=()=>{index=+$('cases').value;show()};
+$('prev').onclick=()=>{index=(index+95)%96;show()};$('next').onclick=()=>{index=(index+1)%96;show()};
+$('a').onclick=()=>{j=0;show()};$('b').onclick=()=>{j=1;show()};
+$('edit').onclick=()=>{const p=bank.prompts[index];$('text').value=p.text;$('seed').value=p.seeds[j];tab(false);reset();paint()};
+paint();
+</script></html>
