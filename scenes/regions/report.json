@@ -1,0 +1,3282 @@
+{
+  "matched_layouts": 192,
+  "gallery": 1288,
+  "groups": {
+    "dog": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.25,
+        "retrieval": 0.25,
+        "align": 0.2236656006425619,
+        "aesthetic": 5.68306177854538,
+        "seed_distance": 0.10606920719146729,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          2,
+          2,
+          2
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.25,
+        "align": 0.2273058257997036,
+        "aesthetic": 5.696642279624939,
+        "seed_distance": 0.11161071062088013,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          1,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.375,
+        "retrieval": 0.375,
+        "align": 0.23630733042955399,
+        "aesthetic": 5.727277457714081,
+        "seed_distance": 0.1149304211139679,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          3,
+          3,
+          3
+        ]
+      },
+      "detail": {
+        "detection": 0.375,
+        "retrieval": 0.375,
+        "align": 0.2346588857471943,
+        "aesthetic": 5.735548436641693,
+        "seed_distance": 0.11840012669563293,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          5,
+          3,
+          3
+        ]
+      },
+      "remix": {
+        "detection": 0.375,
+        "retrieval": 0.125,
+        "align": 0.23069264367222786,
+        "aesthetic": 5.8321937918663025,
+        "seed_distance": 0.11666727066040039,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          3,
+          3,
+          3
+        ]
+      },
+      "source": {
+        "detection": 0.5,
+        "retrieval": 0.25,
+        "align": 0.230896957218647,
+        "aesthetic": 5.7140753865242,
+        "seed_distance": 0.12903757393360138,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          5,
+          4,
+          3
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 0.875,
+        "align": 0.3245904892683029,
+        "aesthetic": 6.058122217655182,
+        "seed_distance": 0.061427727341651917,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "car": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.5,
+        "retrieval": 0.375,
+        "align": 0.2240186259150505,
+        "aesthetic": 6.60168194770813,
+        "seed_distance": 0.05765755474567413,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          4,
+          4,
+          4
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.375,
+        "align": 0.22455186769366264,
+        "aesthetic": 6.58658230304718,
+        "seed_distance": 0.04988929629325867,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          1,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.875,
+        "retrieval": 0.5,
+        "align": 0.22695818915963173,
+        "aesthetic": 6.562030673027039,
+        "seed_distance": 0.04334615170955658,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          7,
+          7
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.22725212946534157,
+        "aesthetic": 6.560987591743469,
+        "seed_distance": 0.04380783438682556,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          7
+        ]
+      },
+      "remix": {
+        "detection": 0.75,
+        "retrieval": 0.5,
+        "align": 0.2277346085757017,
+        "aesthetic": 6.469394683837891,
+        "seed_distance": 0.04746779799461365,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          7,
+          6,
+          6
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.22731568478047848,
+        "aesthetic": 6.572543382644653,
+        "seed_distance": 0.04464377462863922,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          7
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.31760525330901146,
+        "aesthetic": 6.7163166999816895,
+        "seed_distance": 0.0576581209897995,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "bicycle": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.75,
+        "retrieval": 0.75,
+        "align": 0.2640392854809761,
+        "aesthetic": 6.191708862781525,
+        "seed_distance": 0.12522093951702118,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          6,
+          6,
+          6
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.625,
+        "align": 0.25522212497889996,
+        "aesthetic": 5.882377922534943,
+        "seed_distance": 0.08463366329669952,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.5,
+        "retrieval": 0.625,
+        "align": 0.27089641615748405,
+        "aesthetic": 6.194381415843964,
+        "seed_distance": 0.09921833872795105,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          4,
+          4,
+          4
+        ]
+      },
+      "detail": {
+        "detection": 0.5,
+        "retrieval": 0.625,
+        "align": 0.2720074411481619,
+        "aesthetic": 6.18925553560257,
+        "seed_distance": 0.09921813011169434,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          6,
+          4,
+          4
+        ]
+      },
+      "remix": {
+        "detection": 0.5,
+        "retrieval": 0.5,
+        "align": 0.26893602684140205,
+        "aesthetic": 6.201225936412811,
+        "seed_distance": 0.09449659287929535,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          5,
+          4,
+          4
+        ]
+      },
+      "source": {
+        "detection": 0.875,
+        "retrieval": 0.875,
+        "align": 0.27364905923604965,
+        "aesthetic": 6.193618059158325,
+        "seed_distance": 0.09685318171977997,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          7
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.32492929697036743,
+        "aesthetic": 7.139399349689484,
+        "seed_distance": 0.1583385020494461,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "bottle": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.75,
+        "retrieval": 0.375,
+        "align": 0.27013409696519375,
+        "aesthetic": 5.349673867225647,
+        "seed_distance": 0.15493498742580414,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          6,
+          6,
+          5
+        ]
+      },
+      "grid": {
+        "detection": 0.125,
+        "retrieval": 0.125,
+        "align": 0.24309170804917812,
+        "aesthetic": 5.560424208641052,
+        "seed_distance": 0.14922308921813965,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          3,
+          1,
+          1
+        ]
+      },
+      "regions": {
+        "detection": 0.625,
+        "retrieval": 0.375,
+        "align": 0.2624389994889498,
+        "aesthetic": 5.424767315387726,
+        "seed_distance": 0.15975293517112732,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "detail": {
+        "detection": 0.625,
+        "retrieval": 0.375,
+        "align": 0.2620535269379616,
+        "aesthetic": 5.403034746646881,
+        "seed_distance": 0.1619667261838913,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "remix": {
+        "detection": 0.625,
+        "retrieval": 0.25,
+        "align": 0.25836162455379963,
+        "aesthetic": 5.523282587528229,
+        "seed_distance": 0.13284021615982056,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "source": {
+        "detection": 0.75,
+        "retrieval": 0.375,
+        "align": 0.25994671881198883,
+        "aesthetic": 5.395048439502716,
+        "seed_distance": 0.17045339941978455,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          6,
+          6,
+          5
+        ]
+      },
+      "reference": {
+        "detection": 0.75,
+        "retrieval": 0.875,
+        "align": 0.32947220653295517,
+        "aesthetic": 6.076821982860565,
+        "seed_distance": 0.065901979804039,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          6,
+          6,
+          5
+        ]
+      }
+    },
+    "laptop": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.26147696375846863,
+        "aesthetic": 4.9337546825408936,
+        "seed_distance": 0.0818416178226471,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          7
+        ]
+      },
+      "grid": {
+        "detection": 0.25,
+        "retrieval": 0.25,
+        "align": 0.258146982640028,
+        "aesthetic": 4.613596677780151,
+        "seed_distance": 0.054980456829071045,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          2,
+          2,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.5,
+        "retrieval": 0.375,
+        "align": 0.26345333456993103,
+        "aesthetic": 4.970753610134125,
+        "seed_distance": 0.0716867744922638,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          7,
+          4,
+          4
+        ]
+      },
+      "detail": {
+        "detection": 0.5,
+        "retrieval": 0.375,
+        "align": 0.2627753261476755,
+        "aesthetic": 4.936573088169098,
+        "seed_distance": 0.07375527918338776,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          4,
+          4
+        ]
+      },
+      "remix": {
+        "detection": 0.5,
+        "retrieval": 0.375,
+        "align": 0.2582837827503681,
+        "aesthetic": 4.884183943271637,
+        "seed_distance": 0.06420651078224182,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          6,
+          4,
+          2
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2627728935331106,
+        "aesthetic": 4.947846233844757,
+        "seed_distance": 0.07788680493831635,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          7
+        ]
+      },
+      "reference": {
+        "detection": 0.625,
+        "retrieval": 1.0,
+        "align": 0.2978534996509552,
+        "aesthetic": 6.021723568439484,
+        "seed_distance": 0.05652157962322235,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "bench": {
+      "draws": 8,
+      "planned": 6,
+      "replaced": 6,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.625,
+        "retrieval": 0.625,
+        "align": 0.23622780293226242,
+        "aesthetic": 6.421783804893494,
+        "seed_distance": 0.10293750464916229,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "grid": {
+        "detection": 0.375,
+        "retrieval": 0.75,
+        "align": 0.22638959251344204,
+        "aesthetic": 6.327140927314758,
+        "seed_distance": 0.08792895078659058,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          3,
+          3,
+          3
+        ]
+      },
+      "regions": {
+        "detection": 0.625,
+        "retrieval": 0.75,
+        "align": 0.24100198782980442,
+        "aesthetic": 6.494933247566223,
+        "seed_distance": 0.08250384032726288,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "detail": {
+        "detection": 0.625,
+        "retrieval": 0.75,
+        "align": 0.2415148727595806,
+        "aesthetic": 6.493070125579834,
+        "seed_distance": 0.08179247379302979,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "remix": {
+        "detection": 0.625,
+        "retrieval": 0.625,
+        "align": 0.24160850420594215,
+        "aesthetic": 6.533848762512207,
+        "seed_distance": 0.0782247930765152,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          4
+        ]
+      },
+      "source": {
+        "detection": 0.625,
+        "retrieval": 0.75,
+        "align": 0.24299453012645245,
+        "aesthetic": 6.481429040431976,
+        "seed_distance": 0.08273988962173462,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.3327340818941593,
+        "aesthetic": 6.795490026473999,
+        "seed_distance": 0.07625770568847656,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "chair": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.125,
+        "retrieval": 0.25,
+        "align": 0.23532924428582191,
+        "aesthetic": 5.364117741584778,
+        "seed_distance": 0.09931808710098267,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          3,
+          1,
+          1
+        ]
+      },
+      "grid": {
+        "detection": 0.125,
+        "retrieval": 0.25,
+        "align": 0.22302402183413506,
+        "aesthetic": 5.247533142566681,
+        "seed_distance": 0.07335300743579865,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          1,
+          1,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.125,
+        "retrieval": 0.375,
+        "align": 0.2341576050966978,
+        "aesthetic": 5.3822267055511475,
+        "seed_distance": 0.07926259934902191,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          2,
+          1,
+          1
+        ]
+      },
+      "detail": {
+        "detection": 0.125,
+        "retrieval": 0.375,
+        "align": 0.23582711443305016,
+        "aesthetic": 5.395045280456543,
+        "seed_distance": 0.08007319271564484,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          2,
+          1,
+          1
+        ]
+      },
+      "remix": {
+        "detection": 0.125,
+        "retrieval": 0.375,
+        "align": 0.22907795757055283,
+        "aesthetic": 5.533483803272247,
+        "seed_distance": 0.0799729973077774,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          2,
+          1,
+          1
+        ]
+      },
+      "source": {
+        "detection": 0.25,
+        "retrieval": 0.375,
+        "align": 0.23432372324168682,
+        "aesthetic": 5.375214457511902,
+        "seed_distance": 0.08072534203529358,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          3,
+          2,
+          2
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.32609163224697113,
+        "aesthetic": 6.284319758415222,
+        "seed_distance": 0.08306996524333954,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "clock": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.875,
+        "retrieval": 0.125,
+        "align": 0.22619954869151115,
+        "aesthetic": 6.684099853038788,
+        "seed_distance": 0.07163402438163757,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          7
+        ]
+      },
+      "grid": {
+        "detection": 0.625,
+        "retrieval": 0.125,
+        "align": 0.22430701553821564,
+        "aesthetic": 6.650638818740845,
+        "seed_distance": 0.07894237339496613,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.125,
+        "align": 0.23021629452705383,
+        "aesthetic": 6.7920823097229,
+        "seed_distance": 0.07812078297138214,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.125,
+        "align": 0.23001370206475258,
+        "aesthetic": 6.7873575091362,
+        "seed_distance": 0.07841731607913971,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.125,
+        "align": 0.2268710471689701,
+        "aesthetic": 6.684053182601929,
+        "seed_distance": 0.0661328136920929,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.125,
+        "align": 0.230616619810462,
+        "aesthetic": 6.791040778160095,
+        "seed_distance": 0.0788085013628006,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 0.875,
+        "retrieval": 0.875,
+        "align": 0.3058619685471058,
+        "aesthetic": 6.868143260478973,
+        "seed_distance": 0.14799170196056366,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "cat": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.875,
+        "retrieval": 0.75,
+        "align": 0.269885478541255,
+        "aesthetic": 5.056351065635681,
+        "seed_distance": 0.1056935042142868,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          6
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.25,
+        "align": 0.2592930868268013,
+        "aesthetic": 4.894728779792786,
+        "seed_distance": 0.1250048726797104,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.75,
+        "retrieval": 1.0,
+        "align": 0.28440847247838974,
+        "aesthetic": 5.249166786670685,
+        "seed_distance": 0.12615716457366943,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          6,
+          6,
+          6
+        ]
+      },
+      "detail": {
+        "detection": 0.875,
+        "retrieval": 1.0,
+        "align": 0.2853950075805187,
+        "aesthetic": 5.23269110918045,
+        "seed_distance": 0.12680453062057495,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          7
+        ]
+      },
+      "remix": {
+        "detection": 0.875,
+        "retrieval": 0.875,
+        "align": 0.2899668365716934,
+        "aesthetic": 5.169693410396576,
+        "seed_distance": 0.11290493607521057,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          6
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.2855825014412403,
+        "aesthetic": 5.254503309726715,
+        "seed_distance": 0.12598291039466858,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.32989927753806114,
+        "aesthetic": 6.199747145175934,
+        "seed_distance": 0.07416029274463654,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "horse": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.24999126605689526,
+        "aesthetic": 6.682733535766602,
+        "seed_distance": 0.09018006920814514,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "grid": {
+        "detection": 0.5,
+        "retrieval": 0.375,
+        "align": 0.23088575899600983,
+        "aesthetic": 6.469407141208649,
+        "seed_distance": 0.09237627685070038,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          4,
+          4,
+          3
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.2523225527256727,
+        "aesthetic": 6.6014134883880615,
+        "seed_distance": 0.07615406811237335,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.2526185307651758,
+        "aesthetic": 6.581480383872986,
+        "seed_distance": 0.0761856734752655,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.5,
+        "align": 0.2515913899987936,
+        "aesthetic": 6.616852402687073,
+        "seed_distance": 0.07657307386398315,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.625,
+        "align": 0.25389439240098,
+        "aesthetic": 6.587383508682251,
+        "seed_distance": 0.07323358952999115,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 0.875,
+        "align": 0.3298022039234638,
+        "aesthetic": 6.488616228103638,
+        "seed_distance": 0.08078999817371368,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "elephant": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 1.0,
+        "retrieval": 0.75,
+        "align": 0.312097392976284,
+        "aesthetic": 6.370014250278473,
+        "seed_distance": 0.04534614086151123,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "grid": {
+        "detection": 0.125,
+        "retrieval": 0.625,
+        "align": 0.3099392205476761,
+        "aesthetic": 6.281957507133484,
+        "seed_distance": 0.04121562838554382,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          4,
+          1,
+          1
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.75,
+        "align": 0.31252825260162354,
+        "aesthetic": 6.425823867321014,
+        "seed_distance": 0.039344802498817444,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.75,
+        "align": 0.3124619089066982,
+        "aesthetic": 6.406338691711426,
+        "seed_distance": 0.04029013216495514,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.75,
+        "align": 0.3136402666568756,
+        "aesthetic": 6.430959403514862,
+        "seed_distance": 0.043565064668655396,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.75,
+        "align": 0.3132542409002781,
+        "aesthetic": 6.421120822429657,
+        "seed_distance": 0.04268597066402435,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.33303152769804,
+        "aesthetic": 6.606604695320129,
+        "seed_distance": 0.10372370481491089,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "zebra": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2677360847592354,
+        "aesthetic": 5.8313387632369995,
+        "seed_distance": 0.05733714997768402,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.25,
+        "align": 0.22701442427933216,
+        "aesthetic": 6.0925740003585815,
+        "seed_distance": 0.047565847635269165,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.26891539618372917,
+        "aesthetic": 6.072356641292572,
+        "seed_distance": 0.038563475012779236,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.26982033252716064,
+        "aesthetic": 6.106204569339752,
+        "seed_distance": 0.03688278794288635,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2663544472306967,
+        "aesthetic": 6.153222978115082,
+        "seed_distance": 0.042260006070137024,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2690783254802227,
+        "aesthetic": 6.122481405735016,
+        "seed_distance": 0.03538942337036133,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.3179696202278137,
+        "aesthetic": 5.524581432342529,
+        "seed_distance": 0.05658771097660065,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "airplane": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.23655114322900772,
+        "aesthetic": 5.367888271808624,
+        "seed_distance": 0.04062353074550629,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "grid": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.2377755045890808,
+        "aesthetic": 5.420626401901245,
+        "seed_distance": 0.058075860142707825,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.23932110331952572,
+        "aesthetic": 5.333812475204468,
+        "seed_distance": 0.06958664953708649,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.2395859844982624,
+        "aesthetic": 5.336276710033417,
+        "seed_distance": 0.06937813758850098,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.23454110883176327,
+        "aesthetic": 5.468193888664246,
+        "seed_distance": 0.049357086420059204,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.23995150439441204,
+        "aesthetic": 5.357106924057007,
+        "seed_distance": 0.07117354869842529,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.2933073751628399,
+        "aesthetic": 5.070976436138153,
+        "seed_distance": 0.13277466595172882,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "bus": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.875,
+        "retrieval": 0.25,
+        "align": 0.2520487420260906,
+        "aesthetic": 6.366592049598694,
+        "seed_distance": 0.07975815236568451,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          7,
+          6
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.25,
+        "align": 0.2299976348876953,
+        "aesthetic": 6.168805360794067,
+        "seed_distance": 0.08315058052539825,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.2523709163069725,
+        "aesthetic": 6.939867973327637,
+        "seed_distance": 0.07065090537071228,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.25095335207879543,
+        "aesthetic": 6.948512613773346,
+        "seed_distance": 0.07573716342449188,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "remix": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.25667983293533325,
+        "aesthetic": 6.9033854603767395,
+        "seed_distance": 0.06506220996379852,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.2502794396132231,
+        "aesthetic": 7.005837380886078,
+        "seed_distance": 0.07351996004581451,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 1.0,
+        "align": 0.3279041722416878,
+        "aesthetic": 6.722653269767761,
+        "seed_distance": 0.09973244369029999,
+        "correct": 8,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "train": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.25,
+        "retrieval": 0.75,
+        "align": 0.24571416527032852,
+        "aesthetic": 5.667049467563629,
+        "seed_distance": 0.10212749242782593,
+        "correct": 6,
+        "unique": 8,
+        "detected": [
+          3,
+          2,
+          1
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.0,
+        "align": 0.22944447956979275,
+        "aesthetic": 5.748643457889557,
+        "seed_distance": 0.08333194255828857,
+        "correct": 0,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 1.0,
+        "retrieval": 0.25,
+        "align": 0.25687320716679096,
+        "aesthetic": 5.68881630897522,
+        "seed_distance": 0.1502627283334732,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "detail": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2585729844868183,
+        "aesthetic": 5.736408233642578,
+        "seed_distance": 0.15043997764587402,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          7
+        ]
+      },
+      "remix": {
+        "detection": 0.875,
+        "retrieval": 0.25,
+        "align": 0.2582618799060583,
+        "aesthetic": 6.000657916069031,
+        "seed_distance": 0.13774682581424713,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          8,
+          7,
+          7
+        ]
+      },
+      "source": {
+        "detection": 1.0,
+        "retrieval": 0.375,
+        "align": 0.2608867362141609,
+        "aesthetic": 5.946602463722229,
+        "seed_distance": 0.14437279105186462,
+        "correct": 3,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 0.625,
+        "align": 0.2886982262134552,
+        "aesthetic": 6.1052926778793335,
+        "seed_distance": 0.082633838057518,
+        "correct": 5,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "pizza": {
+      "draws": 8,
+      "planned": 8,
+      "replaced": 8,
+      "empty": 0,
+      "activated": 8,
+      "contact": {
+        "detection": 0.25,
+        "retrieval": 0.125,
+        "align": 0.22368987277150154,
+        "aesthetic": 4.917069584131241,
+        "seed_distance": 0.09234596788883209,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          2,
+          2,
+          2
+        ]
+      },
+      "grid": {
+        "detection": 0.0,
+        "retrieval": 0.25,
+        "align": 0.2432759553194046,
+        "aesthetic": 5.48712944984436,
+        "seed_distance": 0.06994611024856567,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "regions": {
+        "detection": 0.375,
+        "retrieval": 0.125,
+        "align": 0.24293255060911179,
+        "aesthetic": 5.916044175624847,
+        "seed_distance": 0.08566790819168091,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          4,
+          3,
+          2
+        ]
+      },
+      "detail": {
+        "detection": 0.875,
+        "retrieval": 0.125,
+        "align": 0.2426150906831026,
+        "aesthetic": 5.862807035446167,
+        "seed_distance": 0.08698815107345581,
+        "correct": 1,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          5
+        ]
+      },
+      "remix": {
+        "detection": 0.625,
+        "retrieval": 0.5,
+        "align": 0.2562760189175606,
+        "aesthetic": 5.741252601146698,
+        "seed_distance": 0.07963263988494873,
+        "correct": 4,
+        "unique": 8,
+        "detected": [
+          5,
+          5,
+          5
+        ]
+      },
+      "source": {
+        "detection": 0.875,
+        "retrieval": 0.25,
+        "align": 0.24679271131753922,
+        "aesthetic": 5.8872944712638855,
+        "seed_distance": 0.07673504948616028,
+        "correct": 2,
+        "unique": 8,
+        "detected": [
+          7,
+          7,
+          7
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 0.875,
+        "align": 0.3174464739859104,
+        "aesthetic": 7.348245739936829,
+        "seed_distance": 0.05568219721317291,
+        "correct": 7,
+        "unique": 8,
+        "detected": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "random": {
+      "draws": 32,
+      "empty": 0,
+      "activated": 28,
+      "contact": {
+        "retrieval": 0.25,
+        "align": 0.23923577833920717,
+        "aesthetic": 5.6978068351745605,
+        "seed_distance": 0.10153350234031677,
+        "correct": 8,
+        "unique": 32
+      },
+      "grid": {
+        "retrieval": 0.25,
+        "align": 0.23828952386975288,
+        "aesthetic": 5.613860204815865,
+        "seed_distance": 0.11425075307488441,
+        "correct": 8,
+        "unique": 32
+      },
+      "regions": {
+        "retrieval": 0.4375,
+        "align": 0.24349458469077945,
+        "aesthetic": 5.951052248477936,
+        "seed_distance": 0.10249317437410355,
+        "correct": 14,
+        "unique": 32
+      },
+      "detail": {
+        "retrieval": 0.4375,
+        "align": 0.2440322465263307,
+        "aesthetic": 5.936419755220413,
+        "seed_distance": 0.10107732191681862,
+        "correct": 14,
+        "unique": 32
+      },
+      "remix": {
+        "retrieval": 0.34375,
+        "align": 0.24192824261263013,
+        "aesthetic": 5.842555567622185,
+        "seed_distance": 0.10714438185095787,
+        "correct": 11,
+        "unique": 32
+      },
+      "source": {
+        "retrieval": 0.46875,
+        "align": 0.24420585064217448,
+        "aesthetic": 5.9217993170022964,
+        "seed_distance": 0.10404438897967339,
+        "correct": 15,
+        "unique": 32
+      },
+      "reference": {
+        "retrieval": 1.0,
+        "align": 0.3119536470621824,
+        "aesthetic": 6.907883867621422,
+        "seed_distance": 0.0792878121137619,
+        "correct": 32,
+        "unique": 32
+      },
+      "detail_minus_contact": {
+        "retrieval": [
+          0.1875,
+          0.0625,
+          0.34375
+        ],
+        "align": [
+          0.004796468187123537,
+          -0.003616746061015874,
+          0.014339615998324003
+        ],
+        "aesthetic": [
+          0.23861292004585266,
+          0.015099118277430537,
+          0.4628778390586376
+        ],
+        "seed_distance": [
+          -0.0004561804234981537,
+          -0.01312182554975152,
+          0.012140185758471485
+        ]
+      },
+      "detail_minus_grid": {
+        "retrieval": [
+          0.1875,
+          0.03125,
+          0.375
+        ],
+        "align": [
+          0.0057427226565778255,
+          0.00046538315946236284,
+          0.01120902880793437
+        ],
+        "aesthetic": [
+          0.32255955040454865,
+          0.07571954354643821,
+          0.597710295766592
+        ],
+        "seed_distance": [
+          -0.013173431158065796,
+          -0.03038759408518672,
+          0.003374189510941505
+        ]
+      },
+      "detail_minus_regions": {
+        "retrieval": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "align": [
+          0.0005376618355512619,
+          -1.644821604713797e-05,
+          0.0012416754849255084
+        ],
+        "aesthetic": [
+          -0.014632493257522583,
+          -0.031063029542565346,
+          0.001117505878210067
+        ],
+        "seed_distance": [
+          -0.0014158524572849274,
+          -0.004043964669108391,
+          0.0009954705834388732
+        ]
+      },
+      "detail_minus_source": {
+        "retrieval": [
+          -0.03125,
+          -0.09375,
+          0.0
+        ],
+        "align": [
+          -0.0001736041158437729,
+          -0.0016540628974325954,
+          0.0009639459778554735
+        ],
+        "aesthetic": [
+          0.01462043821811676,
+          -0.020369230210781096,
+          0.05521190240979194
+        ],
+        "seed_distance": [
+          -0.002967067062854767,
+          -0.006479138322174549,
+          5.6837778538464455e-05
+        ]
+      },
+      "detail_minus_remix": {
+        "retrieval": [
+          0.09375,
+          0.0,
+          0.1875
+        ],
+        "align": [
+          0.0021040039137005806,
+          -0.002356877794954926,
+          0.006936216866597533
+        ],
+        "aesthetic": [
+          0.09386418759822845,
+          -0.0139140285551548,
+          0.21826036795973774
+        ],
+        "seed_distance": [
+          -0.006067059934139252,
+          -0.02332721007987857,
+          0.01063364958390593
+        ]
+      },
+      "detail_minus_reference": {
+        "retrieval": [
+          -0.5625,
+          -0.78125,
+          -0.34375
+        ],
+        "align": [
+          -0.06792140053585172,
+          -0.09042418060125783,
+          -0.04611371486680583
+        ],
+        "aesthetic": [
+          -0.9714641124010086,
+          -1.4398502934724093,
+          -0.5459932696074248
+        ],
+        "seed_distance": [
+          0.021789509803056717,
+          -0.02072737431153655,
+          0.06365018049255014
+        ]
+      }
+    },
+    "open": {
+      "draws": 32,
+      "empty": 6,
+      "activated": 26,
+      "contact": {
+        "retrieval": 0.25,
+        "align": 0.220310531090945,
+        "aesthetic": 6.085476249456406,
+        "seed_distance": 0.08135103806853294,
+        "correct": 8,
+        "unique": 32
+      },
+      "grid": {
+        "retrieval": 0.25,
+        "align": 0.2160552404820919,
+        "aesthetic": 6.039216116070747,
+        "seed_distance": 0.09349783509969711,
+        "correct": 8,
+        "unique": 32
+      },
+      "regions": {
+        "retrieval": 0.1875,
+        "align": 0.22100527305155993,
+        "aesthetic": 6.270905151963234,
+        "seed_distance": 0.09199526160955429,
+        "correct": 6,
+        "unique": 32
+      },
+      "detail": {
+        "retrieval": 0.1875,
+        "align": 0.22055833810009062,
+        "aesthetic": 6.288877874612808,
+        "seed_distance": 0.09359851479530334,
+        "correct": 6,
+        "unique": 32
+      },
+      "remix": {
+        "retrieval": 0.21875,
+        "align": 0.21831412566825747,
+        "aesthetic": 6.382471561431885,
+        "seed_distance": 0.07808531820774078,
+        "correct": 7,
+        "unique": 32
+      },
+      "source": {
+        "retrieval": 0.1875,
+        "align": 0.2203776012174785,
+        "aesthetic": 6.288579478859901,
+        "seed_distance": 0.09236015006899834,
+        "correct": 6,
+        "unique": 32
+      },
+      "reference": {
+        "retrieval": 1.0,
+        "align": 0.35161331854760647,
+        "aesthetic": 6.720878541469574,
+        "seed_distance": 0.07872119545936584,
+        "correct": 32,
+        "unique": 32
+      },
+      "detail_minus_contact": {
+        "retrieval": [
+          -0.0625,
+          -0.1875,
+          0.0
+        ],
+        "align": [
+          0.0002478070091456175,
+          -0.0055005721806082875,
+          0.006468894018325949
+        ],
+        "aesthetic": [
+          0.2034016251564026,
+          0.03279349617660046,
+          0.4204123649746179
+        ],
+        "seed_distance": [
+          0.012247476726770401,
+          -0.005021967366337776,
+          0.03320635175332425
+        ]
+      },
+      "detail_minus_grid": {
+        "retrieval": [
+          -0.0625,
+          -0.15625,
+          0.0
+        ],
+        "align": [
+          0.004503097617998719,
+          -0.0013188903511036187,
+          0.010446680552558972
+        ],
+        "aesthetic": [
+          0.24966175854206085,
+          0.10817753188312054,
+          0.4009351585060358
+        ],
+        "seed_distance": [
+          0.00010067969560623169,
+          -0.01033579120412469,
+          0.01130688544362783
+        ]
+      },
+      "detail_minus_regions": {
+        "retrieval": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "align": [
+          -0.0004469349514693022,
+          -0.0012012622144538909,
+          0.00023841671063564717
+        ],
+        "aesthetic": [
+          0.01797272264957428,
+          -0.0010217562317848205,
+          0.04406167529523372
+        ],
+        "seed_distance": [
+          0.001603253185749054,
+          0.00014060195535421373,
+          0.00324080167338252
+        ]
+      },
+      "detail_minus_source": {
+        "retrieval": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "align": [
+          0.00018073688261210918,
+          -0.0011680867348331958,
+          0.0015593253308907149
+        ],
+        "aesthetic": [
+          0.0002983957529067993,
+          -0.03564002066850662,
+          0.03706245906651019
+        ],
+        "seed_distance": [
+          0.001238364726305008,
+          -0.0013274173252284527,
+          0.003892960213124752
+        ]
+      },
+      "detail_minus_remix": {
+        "retrieval": [
+          -0.03125,
+          -0.09375,
+          0.0
+        ],
+        "align": [
+          0.002244212431833148,
+          -0.0016361300949938595,
+          0.006583952612709253
+        ],
+        "aesthetic": [
+          -0.09359368681907654,
+          -0.2355576865375042,
+          0.020644333958625766
+        ],
+        "seed_distance": [
+          0.015513196587562561,
+          0.0049977278336882595,
+          0.02873314507305621
+        ]
+      },
+      "detail_minus_reference": {
+        "retrieval": [
+          -0.8125,
+          -0.96875,
+          -0.625
+        ],
+        "align": [
+          -0.13105498044751585,
+          -0.15283588354359381,
+          -0.10842326211277396
+        ],
+        "aesthetic": [
+          -0.43200066685676575,
+          -0.8542051903903485,
+          -0.03517828769981869
+        ],
+        "seed_distance": [
+          0.0148773193359375,
+          -0.02905897060409188,
+          0.06193711729720231
+        ]
+      }
+    },
+    "parts": {
+      "draws": 64,
+      "planned": 62,
+      "replaced": 62,
+      "empty": 0,
+      "activated": 64,
+      "contact": {
+        "detection": 0.609375,
+        "retrieval": 0.390625,
+        "align": 0.2426363960839808,
+        "aesthetic": 5.903735317289829,
+        "seed_distance": 0.09995174035429955,
+        "correct": 25,
+        "unique": 64,
+        "detected": [
+          41,
+          39,
+          37
+        ]
+      },
+      "grid": {
+        "detection": 0.1875,
+        "retrieval": 0.34375,
+        "align": 0.23525489238090813,
+        "aesthetic": 5.820617035031319,
+        "seed_distance": 0.08632019348442554,
+        "correct": 22,
+        "unique": 64,
+        "detected": [
+          16,
+          12,
+          9
+        ]
+      },
+      "regions": {
+        "detection": 0.578125,
+        "retrieval": 0.4375,
+        "align": 0.24567876965738833,
+        "aesthetic": 5.943556591868401,
+        "seed_distance": 0.0911027304828167,
+        "correct": 28,
+        "unique": 64,
+        "detected": [
+          42,
+          37,
+          37
+        ]
+      },
+      "detail": {
+        "detection": 0.59375,
+        "retrieval": 0.4375,
+        "align": 0.24576287483796477,
+        "aesthetic": 5.937609039247036,
+        "seed_distance": 0.09217888489365578,
+        "correct": 28,
+        "unique": 64,
+        "detected": [
+          47,
+          38,
+          37
+        ]
+      },
+      "remix": {
+        "detection": 0.5625,
+        "retrieval": 0.359375,
+        "align": 0.24269577441737056,
+        "aesthetic": 5.957708336412907,
+        "seed_distance": 0.08500112406909466,
+        "correct": 23,
+        "unique": 64,
+        "detected": [
+          41,
+          36,
+          33
+        ]
+      },
+      "source": {
+        "detection": 0.75,
+        "retrieval": 0.453125,
+        "align": 0.24531452334485948,
+        "aesthetic": 5.933851972222328,
+        "seed_distance": 0.09514355845749378,
+        "correct": 29,
+        "unique": 64,
+        "detected": [
+          50,
+          48,
+          44
+        ]
+      },
+      "reference": {
+        "detection": 0.90625,
+        "retrieval": 0.953125,
+        "align": 0.31989230355247855,
+        "aesthetic": 6.495042107999325,
+        "seed_distance": 0.08839591033756733,
+        "correct": 61,
+        "unique": 64,
+        "detected": [
+          58,
+          58,
+          57
+        ]
+      },
+      "detail_minus_contact": {
+        "detection": [
+          -0.015625,
+          -0.15625,
+          0.109375
+        ],
+        "retrieval": [
+          0.046875,
+          -0.03125,
+          0.125
+        ],
+        "align": [
+          0.0031264787539839745,
+          -0.000653490365948528,
+          0.006793522875523193
+        ],
+        "aesthetic": [
+          0.033873721957206726,
+          -0.05085997600108385,
+          0.11492093056440349
+        ],
+        "seed_distance": [
+          -0.007772855460643768,
+          -0.01899094944819808,
+          0.003102460457012049
+        ]
+      },
+      "detail_minus_grid": {
+        "detection": [
+          0.40625,
+          0.265625,
+          0.546875
+        ],
+        "retrieval": [
+          0.09375,
+          0.03125,
+          0.171875
+        ],
+        "align": [
+          0.010507982457056642,
+          0.005712111463071779,
+          0.015505287423729894
+        ],
+        "aesthetic": [
+          0.11699200421571732,
+          0.01748999934643507,
+          0.22053930647671222
+        ],
+        "seed_distance": [
+          0.005858691409230232,
+          -0.0009448670316487551,
+          0.012700453121215104
+        ]
+      },
+      "detail_minus_regions": {
+        "detection": [
+          0.015625,
+          0.0,
+          0.046875
+        ],
+        "retrieval": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "align": [
+          8.410518057644367e-05,
+          -0.000403517612721771,
+          0.0005929339036811141
+        ],
+        "aesthetic": [
+          -0.0059475526213645935,
+          -0.016433600336313248,
+          0.005344059504568576
+        ],
+        "seed_distance": [
+          0.0010761544108390808,
+          0.00014105201698839666,
+          0.002082651527598499
+        ]
+      },
+      "detail_minus_source": {
+        "detection": [
+          -0.15625,
+          -0.265625,
+          -0.0625
+        ],
+        "retrieval": [
+          -0.015625,
+          -0.09375,
+          0.046875
+        ],
+        "align": [
+          0.0004483514931052923,
+          -0.0007146254763938486,
+          0.0016065185249317438
+        ],
+        "aesthetic": [
+          0.003757067024707794,
+          -0.0187221659347415,
+          0.02443764973431825
+        ],
+        "seed_distance": [
+          -0.002964673563838005,
+          -0.005577150778844952,
+          -0.00051395301707089
+        ]
+      },
+      "detail_minus_remix": {
+        "detection": [
+          0.03125,
+          -0.03125,
+          0.09375
+        ],
+        "retrieval": [
+          0.078125,
+          -0.015625,
+          0.171875
+        ],
+        "align": [
+          0.0030671004205942154,
+          0.0006548037461470812,
+          0.0055132342386059454
+        ],
+        "aesthetic": [
+          -0.020099297165870667,
+          -0.09267180170863867,
+          0.05198299996554849
+        ],
+        "seed_distance": [
+          0.007177760824561119,
+          0.00026499964296817797,
+          0.014484604634344577
+        ]
+      },
+      "detail_minus_reference": {
+        "detection": [
+          -0.3125,
+          -0.5,
+          -0.109375
+        ],
+        "retrieval": [
+          -0.515625,
+          -0.65625,
+          -0.375
+        ],
+        "align": [
+          -0.07412942871451378,
+          -0.08822801071801223,
+          -0.06068227204377764
+        ],
+        "aesthetic": [
+          -0.5574330687522888,
+          -0.754640113376081,
+          -0.3525489781051874
+        ],
+        "seed_distance": [
+          0.0037829745560884476,
+          -0.024020438408479092,
+          0.030317827081307758
+        ]
+      }
+    },
+    "patterns": {
+      "draws": 64,
+      "planned": 64,
+      "replaced": 64,
+      "empty": 0,
+      "activated": 64,
+      "contact": {
+        "detection": 0.78125,
+        "retrieval": 0.484375,
+        "align": 0.25721426820382476,
+        "aesthetic": 5.782379623502493,
+        "seed_distance": 0.0766765009611845,
+        "correct": 31,
+        "unique": 64,
+        "detected": [
+          52,
+          50,
+          47
+        ]
+      },
+      "grid": {
+        "detection": 0.203125,
+        "retrieval": 0.28125,
+        "align": 0.2459532581269741,
+        "aesthetic": 5.820484012365341,
+        "seed_distance": 0.07508338987827301,
+        "correct": 18,
+        "unique": 64,
+        "detected": [
+          16,
+          13,
+          12
+        ]
+      },
+      "regions": {
+        "detection": 0.890625,
+        "retrieval": 0.4375,
+        "align": 0.263709056423977,
+        "aesthetic": 6.028412714600563,
+        "seed_distance": 0.08204846270382404,
+        "correct": 28,
+        "unique": 64,
+        "detected": [
+          58,
+          57,
+          56
+        ]
+      },
+      "detail": {
+        "detection": 0.96875,
+        "retrieval": 0.453125,
+        "align": 0.2640028989408165,
+        "aesthetic": 6.026339918375015,
+        "seed_distance": 0.08283831924200058,
+        "correct": 29,
+        "unique": 64,
+        "detected": [
+          62,
+          62,
+          59
+        ]
+      },
+      "remix": {
+        "detection": 0.921875,
+        "retrieval": 0.46875,
+        "align": 0.26591397263109684,
+        "aesthetic": 6.060527257621288,
+        "seed_distance": 0.07588773034512997,
+        "correct": 30,
+        "unique": 64,
+        "detected": [
+          60,
+          59,
+          58
+        ]
+      },
+      "source": {
+        "detection": 0.984375,
+        "retrieval": 0.484375,
+        "align": 0.26496498147025704,
+        "aesthetic": 6.072791285812855,
+        "seed_distance": 0.08038665540516376,
+        "correct": 31,
+        "unique": 64,
+        "detected": [
+          63,
+          63,
+          63
+        ]
+      },
+      "reference": {
+        "detection": 1.0,
+        "retrieval": 0.921875,
+        "align": 0.317257359623909,
+        "aesthetic": 6.258339703083038,
+        "seed_distance": 0.08576060645282269,
+        "correct": 59,
+        "unique": 64,
+        "detected": [
+          64,
+          64,
+          64
+        ]
+      },
+      "detail_minus_contact": {
+        "detection": [
+          0.1875,
+          0.078125,
+          0.3125
+        ],
+        "retrieval": [
+          -0.03125,
+          -0.109375,
+          0.046875
+        ],
+        "align": [
+          0.006788630736991763,
+          0.002289522811770439,
+          0.011614624835783615
+        ],
+        "aesthetic": [
+          0.24396029487252235,
+          0.09849924808368087,
+          0.41312219630926844
+        ],
+        "seed_distance": [
+          0.006161818280816078,
+          -0.007091184938326478,
+          0.01991479694843292
+        ]
+      },
+      "detail_minus_grid": {
+        "detection": [
+          0.765625,
+          0.640625,
+          0.875
+        ],
+        "retrieval": [
+          0.171875,
+          0.0625,
+          0.296875
+        ],
+        "align": [
+          0.018049640813842416,
+          0.011022801202489064,
+          0.025423144898377353
+        ],
+        "aesthetic": [
+          0.20585590600967407,
+          0.08229479882866145,
+          0.3382317425683139
+        ],
+        "seed_distance": [
+          0.00775492936372757,
+          -0.00792665840126574,
+          0.023284060088917608
+        ]
+      },
+      "detail_minus_regions": {
+        "detection": [
+          0.078125,
+          0.015625,
+          0.15625
+        ],
+        "retrieval": [
+          0.015625,
+          0.0,
+          0.046875
+        ],
+        "align": [
+          0.00029384251683950424,
+          -0.0003144528600387275,
+          0.0009662247844971714
+        ],
+        "aesthetic": [
+          -0.0020727962255477905,
+          -0.018657576665282248,
+          0.015687026269733884
+        ],
+        "seed_distance": [
+          0.0007898565381765366,
+          -0.0012401194311678408,
+          0.003316414915025234
+        ]
+      },
+      "detail_minus_source": {
+        "detection": [
+          -0.015625,
+          -0.046875,
+          0.0
+        ],
+        "retrieval": [
+          -0.03125,
+          -0.078125,
+          0.0
+        ],
+        "align": [
+          -0.0009620825294405222,
+          -0.0020287780032958837,
+          -2.741316566243774e-05
+        ],
+        "aesthetic": [
+          -0.04645136743783951,
+          -0.0771393772214651,
+          -0.017628320865333096
+        ],
+        "seed_distance": [
+          0.002451663836836815,
+          0.00011173919774591924,
+          0.004991724854335187
+        ]
+      },
+      "detail_minus_remix": {
+        "detection": [
+          0.046875,
+          0.0,
+          0.125
+        ],
+        "retrieval": [
+          -0.015625,
+          -0.078125,
+          0.046875
+        ],
+        "align": [
+          -0.0019110736902803183,
+          -0.004714080539997667,
+          0.0006336078920867293
+        ],
+        "aesthetic": [
+          -0.03418733924627304,
+          -0.10934593584388494,
+          0.04825726132839914
+        ],
+        "seed_distance": [
+          0.006950588896870613,
+          0.0006029515992850066,
+          0.01357958777807652
+        ]
+      },
+      "detail_minus_reference": {
+        "detection": [
+          -0.03125,
+          -0.078125,
+          0.0
+        ],
+        "retrieval": [
+          -0.46875,
+          -0.625,
+          -0.3125
+        ],
+        "align": [
+          -0.053254460683092475,
+          -0.06524639357812703,
+          -0.041443157405592505
+        ],
+        "aesthetic": [
+          -0.23199978470802307,
+          -0.5308901278302074,
+          0.0535255447030067
+        ],
+        "seed_distance": [
+          -0.0029222872108221054,
+          -0.026439291751012204,
+          0.022428966453298924
+        ]
+      }
+    },
+    "objects": {
+      "draws": 128,
+      "planned": 126,
+      "replaced": 126,
+      "empty": 0,
+      "activated": 128,
+      "contact": {
+        "detection": 0.6953125,
+        "retrieval": 0.4375,
+        "align": 0.24992533214390278,
+        "aesthetic": 5.843057470396161,
+        "seed_distance": 0.08831412065774202,
+        "correct": 56,
+        "unique": 128,
+        "detected": [
+          93,
+          89,
+          84
+        ]
+      },
+      "grid": {
+        "detection": 0.1953125,
+        "retrieval": 0.3125,
+        "align": 0.24060407525394112,
+        "aesthetic": 5.82055052369833,
+        "seed_distance": 0.08070179168134928,
+        "correct": 40,
+        "unique": 128,
+        "detected": [
+          32,
+          25,
+          21
+        ]
+      },
+      "regions": {
+        "detection": 0.734375,
+        "retrieval": 0.4375,
+        "align": 0.2546939130406827,
+        "aesthetic": 5.985984653234482,
+        "seed_distance": 0.08657559659332037,
+        "correct": 56,
+        "unique": 128,
+        "detected": [
+          100,
+          94,
+          93
+        ]
+      },
+      "detail": {
+        "detection": 0.78125,
+        "retrieval": 0.4453125,
+        "align": 0.25488288688939065,
+        "aesthetic": 5.981974478811026,
+        "seed_distance": 0.08750860206782818,
+        "correct": 57,
+        "unique": 128,
+        "detected": [
+          109,
+          100,
+          96
+        ]
+      },
+      "remix": {
+        "detection": 0.7421875,
+        "retrieval": 0.4140625,
+        "align": 0.2543048735242337,
+        "aesthetic": 6.0091177970170975,
+        "seed_distance": 0.08044442720711231,
+        "correct": 53,
+        "unique": 128,
+        "detected": [
+          101,
+          95,
+          91
+        ]
+      },
+      "source": {
+        "detection": 0.8671875,
+        "retrieval": 0.46875,
+        "align": 0.25513975240755826,
+        "aesthetic": 6.0033216290175915,
+        "seed_distance": 0.08776510693132877,
+        "correct": 60,
+        "unique": 128,
+        "detected": [
+          113,
+          111,
+          107
+        ]
+      },
+      "reference": {
+        "detection": 0.953125,
+        "retrieval": 0.9375,
+        "align": 0.3185748315881938,
+        "aesthetic": 6.376690905541182,
+        "seed_distance": 0.08707825839519501,
+        "correct": 120,
+        "unique": 128,
+        "detected": [
+          122,
+          122,
+          121
+        ]
+      },
+      "detail_minus_contact": {
+        "detection": [
+          0.0859375,
+          -0.0078125,
+          0.1796875
+        ],
+        "retrieval": [
+          0.0078125,
+          -0.046875,
+          0.0625
+        ],
+        "align": [
+          0.004957554745487869,
+          0.00199827867327258,
+          0.008029326880932785
+        ],
+        "aesthetic": [
+          0.13891700841486454,
+          0.05232914355583489,
+          0.2356423748657107
+        ],
+        "seed_distance": [
+          -0.0008055185899138451,
+          -0.009571260772645473,
+          0.0079711104510352
+        ]
+      },
+      "detail_minus_grid": {
+        "detection": [
+          0.5859375,
+          0.484375,
+          0.6875
+        ],
+        "retrieval": [
+          0.1328125,
+          0.0703125,
+          0.203125
+        ],
+        "align": [
+          0.014278811635449529,
+          0.009893517981981858,
+          0.018760468665277585
+        ],
+        "aesthetic": [
+          0.1614239551126957,
+          0.08140612673014402,
+          0.2464804518967867
+        ],
+        "seed_distance": [
+          0.006806810386478901,
+          -0.0018578526098281143,
+          0.015253500663675363
+        ]
+      },
+      "detail_minus_regions": {
+        "detection": [
+          0.046875,
+          0.0078125,
+          0.09375
+        ],
+        "retrieval": [
+          0.0078125,
+          0.0,
+          0.0234375
+        ],
+        "align": [
+          0.00018897384870797396,
+          -0.00020635486871469765,
+          0.0006167112151160833
+        ],
+        "aesthetic": [
+          -0.004010174423456192,
+          -0.014122012723237275,
+          0.006376091390848146
+        ],
+        "seed_distance": [
+          0.0009330054745078087,
+          -0.00022861401084810494,
+          0.0022381606511771668
+        ]
+      },
+      "detail_minus_source": {
+        "detection": [
+          -0.0859375,
+          -0.1484375,
+          -0.0390625
+        ],
+        "retrieval": [
+          -0.0234375,
+          -0.0703125,
+          0.015625
+        ],
+        "align": [
+          -0.00025686551816761494,
+          -0.0010638248932082206,
+          0.000523875790531747
+        ],
+        "aesthetic": [
+          -0.021347150206565857,
+          -0.0416036413051188,
+          -0.0017707862891256812
+        ],
+        "seed_distance": [
+          -0.0002565048635005951,
+          -0.00215067092794925,
+          0.0016618136083707213
+        ]
+      },
+      "detail_minus_remix": {
+        "detection": [
+          0.0390625,
+          0.0,
+          0.0859375
+        ],
+        "retrieval": [
+          0.03125,
+          -0.03125,
+          0.09375
+        ],
+        "align": [
+          0.0005780133651569486,
+          -0.0013469276105752214,
+          0.0024358028575079504
+        ],
+        "aesthetic": [
+          -0.027143318206071854,
+          -0.08151761991903185,
+          0.02747461488470434
+        ],
+        "seed_distance": [
+          0.007064174860715866,
+          0.0022619940340518952,
+          0.011929906206205484
+        ]
+      },
+      "detail_minus_reference": {
+        "detection": [
+          -0.171875,
+          -0.2734375,
+          -0.0703125
+        ],
+        "retrieval": [
+          -0.4921875,
+          -0.6015625,
+          -0.3828125
+        ],
+        "align": [
+          -0.06369194469880313,
+          -0.07349887882883195,
+          -0.054217988968594
+        ],
+        "aesthetic": [
+          -0.39471642673015594,
+          -0.5777678118087352,
+          -0.21119870161637674
+        ],
+        "seed_distance": [
+          0.0004303436726331711,
+          -0.018242728360928596,
+          0.01887914789840579
+        ]
+      }
+    },
+    "all": {
+      "draws": 192,
+      "empty": 6,
+      "activated": 182,
+      "contact": {
+        "retrieval": 0.375,
+        "align": 0.24320793966762722,
+        "aesthetic": 5.859252161035935,
+        "seed_distance": 0.08935683717330296,
+        "correct": 72,
+        "unique": 192
+      },
+      "grid": {
+        "retrieval": 0.2916666666666667,
+        "align": 0.23612684422793487,
+        "aesthetic": 5.822546402613322,
+        "seed_distance": 0.08842595914999644,
+        "correct": 56,
+        "unique": 192
+      },
+      "regions": {
+        "retrieval": 0.3958333333333333,
+        "align": 0.24721258498417834,
+        "aesthetic": 6.027649335563183,
+        "seed_distance": 0.09013180372615655,
+        "correct": 76,
+        "unique": 192
+      },
+      "detail": {
+        "retrieval": 0.4010416666666667,
+        "align": 0.24735368869733065,
+        "aesthetic": 6.025532590846221,
+        "seed_distance": 0.09078504083057244,
+        "correct": 77,
+        "unique": 192
+      },
+      "remix": {
+        "retrieval": 0.3697916666666667,
+        "align": 0.24624364372963706,
+        "aesthetic": 6.0435830528537435,
+        "seed_distance": 0.08450123481452465,
+        "correct": 71,
+        "unique": 192
+      },
+      "source": {
+        "retrieval": 0.421875,
+        "align": 0.24752374358164766,
+        "aesthetic": 6.037277551988761,
+        "seed_distance": 0.0912441611289978,
+        "correct": 81,
+        "unique": 192
+      },
+      "reference": {
+        "retrieval": 0.9583333333333334,
+        "align": 0.322977715327094,
+        "aesthetic": 6.522587671875954,
+        "seed_distance": 0.08438700685898463,
+        "correct": 184,
+        "unique": 192
+      },
+      "detail_minus_contact": {
+        "retrieval": [
+          0.026041666666666668,
+          -0.026041666666666668,
+          0.078125
+        ],
+        "align": [
+          0.004145749029703438,
+          0.0014652984051887568,
+          0.00695208946999628
+        ],
+        "aesthetic": [
+          0.16628042981028557,
+          0.08977966206148268,
+          0.24802299331252772
+        ],
+        "seed_distance": [
+          0.0014282036572694778,
+          -0.0052909174623588726,
+          0.008757847749317685
+        ]
+      },
+      "detail_minus_grid": {
+        "retrieval": [
+          0.109375,
+          0.052083333333333336,
+          0.16666666666666666
+        ],
+        "align": [
+          0.011226844469395777,
+          0.007937358231477749,
+          0.014700925269668609
+        ],
+        "aesthetic": [
+          0.2029861882328987,
+          0.13153913275649148,
+          0.2797712768117587
+        ],
+        "seed_distance": [
+          0.0023590816805760064,
+          -0.004335816934083898,
+          0.009148881568883854
+        ]
+      },
+      "detail_minus_regions": {
+        "retrieval": [
+          0.005208333333333333,
+          0.0,
+          0.015625
+        ],
+        "align": [
+          0.00014110371315230927,
+          -0.00017244957756095875,
+          0.0004559354439455394
+        ],
+        "aesthetic": [
+          -0.0021167447169621787,
+          -0.010380436728398005,
+          0.006486059290667373
+        ],
+        "seed_distance": [
+          0.0006532371044158936,
+          -0.00027367475753029187,
+          0.001681508496403694
+        ]
+      },
+      "detail_minus_source": {
+        "retrieval": [
+          -0.020833333333333332,
+          -0.052083333333333336,
+          0.005208333333333333
+        ],
+        "align": [
+          -0.00017005488431702057,
+          -0.0007890285603934899,
+          0.00043366163057119894
+        ],
+        "aesthetic": [
+          -0.011744961142539978,
+          -0.02763005861391624,
+          0.003789489840467768
+        ],
+        "seed_distance": [
+          -0.00045912029842535657,
+          -0.0018902002833783625,
+          0.0010074876404056942
+        ]
+      },
+      "detail_minus_remix": {
+        "retrieval": [
+          0.03125,
+          -0.010416666666666666,
+          0.078125
+        ],
+        "align": [
+          0.001110044967693587,
+          -0.0005705359857529402,
+          0.0027394196823782597
+        ],
+        "aesthetic": [
+          -0.018050462007522583,
+          -0.064916971201698,
+          0.026606829650700076
+        ],
+        "seed_distance": [
+          0.006283806016047795,
+          0.0014354054816067218,
+          0.011173126380890606
+        ]
+      },
+      "detail_minus_reference": {
+        "retrieval": [
+          -0.5572916666666666,
+          -0.6458333333333334,
+          -0.46875
+        ],
+        "align": [
+          -0.07562402662976335,
+          -0.08533096907970807,
+          -0.06626649028912653
+        ],
+        "aesthetic": [
+          -0.497055081029733,
+          -0.6609299175441266,
+          -0.334735776980718
+        ],
+        "seed_distance": [
+          0.006398033971587817,
+          -0.00906267596098284,
+          0.022813149960711595
+        ]
+      }
+    }
+  },
+  "paired": {
+    "regions_minus_grid": {
+      "detection": [
+        0.5390625,
+        0.4375,
+        0.6328125
+      ],
+      "retrieval": [
+        0.125,
+        0.0625,
+        0.1953125
+      ],
+      "align": [
+        0.014089837786741555,
+        0.009778760001063347,
+        0.018514834775123744
+      ],
+      "aesthetic": [
+        0.16543412953615189,
+        0.08353070579469205,
+        0.252213532757014
+      ],
+      "seed_distance": [
+        0.005873804911971092,
+        -0.002600834006443619,
+        0.01416568409185856
+      ]
+    },
+    "detail_minus_regions": {
+      "detection": [
+        0.046875,
+        0.0078125,
+        0.09375
+      ],
+      "retrieval": [
+        0.0078125,
+        0.0,
+        0.0234375
+      ],
+      "align": [
+        0.00018897384870797396,
+        -0.00020635486871469765,
+        0.0006167112151160833
+      ],
+      "aesthetic": [
+        -0.004010174423456192,
+        -0.014122012723237275,
+        0.006376091390848146
+      ],
+      "seed_distance": [
+        0.0009330054745078087,
+        -0.00022861401084810494,
+        0.0022381606511771668
+      ]
+    },
+    "remix_minus_detail": {
+      "detection": [
+        -0.0390625,
+        -0.0859375,
+        0.0
+      ],
+      "retrieval": [
+        -0.03125,
+        -0.09375,
+        0.03125
+      ],
+      "align": [
+        -0.0005780133651569486,
+        -0.0024358028575079513,
+        0.0013469276105752212
+      ],
+      "aesthetic": [
+        0.027143318206071854,
+        -0.02747461488470435,
+        0.08151761991903184
+      ],
+      "seed_distance": [
+        -0.007064174860715866,
+        -0.011929906206205487,
+        -0.0022619940340518957
+      ]
+    },
+    "detail_minus_contact": {
+      "detection": [
+        0.0859375,
+        -0.0078125,
+        0.1796875
+      ],
+      "retrieval": [
+        0.0078125,
+        -0.046875,
+        0.0625
+      ],
+      "align": [
+        0.004957554745487869,
+        0.00199827867327258,
+        0.008029326880932785
+      ],
+      "aesthetic": [
+        0.13891700841486454,
+        0.05232914355583489,
+        0.2356423748657107
+      ],
+      "seed_distance": [
+        -0.0008055185899138451,
+        -0.009571260772645473,
+        0.0079711104510352
+      ]
+    },
+    "source_minus_detail": {
+      "detection": [
+        0.0859375,
+        0.0390625,
+        0.1484375
+      ],
+      "retrieval": [
+        0.0234375,
+        -0.015625,
+        0.0703125
+      ],
+      "align": [
+        0.00025686551816761494,
+        -0.0005238757905317471,
+        0.0010638248932082204
+      ],
+      "aesthetic": [
+        0.021347150206565857,
+        0.001770786289125681,
+        0.041603641305118795
+      ],
+      "seed_distance": [
+        0.0002565048635005951,
+        -0.0016618136083707213,
+        0.0021506709279492495
+      ]
+    }
+  },
+  "memory_bytes": {
+    "detail": 1477332992,
+    "reference": 6532915200,
+    "cuda": 10919767040
+  },
+  "timing_ms": {
+    "reference": {
+      "mean": 694.6815695167364,
+      "p50_p95": [
+        694.4698737934232,
+        707.7344563789666
+      ]
+    },
+    "detail": {
+      "mean": 129.28391704917885,
+      "p50_p95": [
+        125.14886539429426,
+        166.7202644050121
+      ]
+    }
+  },
+  "reuse": {
+    "contact": {
+      "nearest": [
+        0.7110059261322021,
+        0.784093713760376,
+        0.8072023391723633
+      ],
+      "nearest_used": 11
+    },
+    "grid": {
+      "nearest": [
+        0.7061291337013245,
+        0.770912128686905,
+        0.8010812401771545
+      ],
+      "nearest_used": 2
+    },
+    "regions": {
+      "nearest": [
+        0.718233197927475,
+        0.783264335989952,
+        0.839069128036499
+      ],
+      "nearest_used": 10
+    },
+    "detail": {
+      "nearest": [
+        0.7186315059661865,
+        0.7832074671983719,
+        0.8410328030586243
+      ],
+      "nearest_used": 10
+    },
+    "remix": {
+      "nearest": [
+        0.7166473567485809,
+        0.7807471275329589,
+        0.8431506156921387
+      ],
+      "nearest_used": 11
+    },
+    "source": {
+      "nearest": [
+        0.7198865711688995,
+        0.786294886469841,
+        0.8354262709617615
+      ],
+      "nearest_used": 12
+    },
+    "reference": {
+      "nearest": [
+        0.7700167000293732,
+        0.8798264503479003,
+        0.9253442287445068
+      ],
+      "nearest_used": null
+    }
+  }
+}

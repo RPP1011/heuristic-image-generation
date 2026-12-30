@@ -1,0 +1,3180 @@
+{
+  "cooccurrence": {
+    "draws": 78,
+    "thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "visible": {
+      "contact": 39,
+      "grid": 11,
+      "regions": 43,
+      "detail": 45,
+      "remix": 45,
+      "source": 51,
+      "reference": 68
+    },
+    "contact": [
+      42,
+      39,
+      38
+    ],
+    "grid": [
+      12,
+      11,
+      8
+    ],
+    "regions": [
+      49,
+      43,
+      40
+    ],
+    "detail": [
+      53,
+      45,
+      44
+    ],
+    "remix": [
+      48,
+      45,
+      41
+    ],
+    "source": [
+      55,
+      51,
+      45
+    ],
+    "reference": [
+      69,
+      68,
+      66
+    ],
+    "detail_minus_reference": [
+      -0.2948717948717949,
+      -0.46153846153846156,
+      -0.11538461538461539
+    ],
+    "detail_minus_contact": [
+      0.07692307692307693,
+      -0.038461538461538464,
+      0.19230769230769232
+    ],
+    "detail_minus_source": [
+      -0.07692307692307693,
+      -0.15384615384615385,
+      -0.01282051282051282
+    ],
+    "planned": 74,
+    "detail_pass_given_planned": 45,
+    "examples": [
+      {
+        "unseen": {
+          "contact": [
+            "dog",
+            "chair"
+          ],
+          "grid": [
+            "dog",
+            "chair"
+          ],
+          "regions": [
+            "dog",
+            "chair"
+          ],
+          "detail": [
+            "dog",
+            "chair"
+          ],
+          "remix": [
+            "dog",
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "02-0",
+        "text": "A couple of dogs viewing something as a person sits in a chair.",
+        "required": "person|dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "dog",
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "02-1",
+        "text": "A couple of dogs viewing something as a person sits in a chair.",
+        "required": "person|dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "03-0",
+        "text": "A person is sitting with their dog watching tv.",
+        "required": "person|dog|tv",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog"
+          ],
+          "regions": [
+            "dog"
+          ],
+          "detail": [
+            "dog"
+          ],
+          "remix": [
+            "dog"
+          ],
+          "source": [
+            "dog"
+          ],
+          "reference": []
+        },
+        "key": "03-1",
+        "text": "A person is sitting with their dog watching tv.",
+        "required": "person|dog|tv",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "car"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "06-0",
+        "text": "fire hydrant on city street with several parked cars.",
+        "required": "fire hydrant|car",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "car"
+          ],
+          "grid": [
+            "car"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "06-1",
+        "text": "fire hydrant on city street with several parked cars.",
+        "required": "fire hydrant|car",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bicycle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "09-0",
+        "text": "A woman walking next to a man riding a pink bike.",
+        "required": "person|bicycle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bicycle"
+          ],
+          "regions": [
+            "bicycle"
+          ],
+          "detail": [
+            "bicycle"
+          ],
+          "remix": [
+            "bicycle"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "09-1",
+        "text": "A woman walking next to a man riding a pink bike.",
+        "required": "person|bicycle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bicycle"
+          ],
+          "grid": [
+            "dog",
+            "bicycle"
+          ],
+          "regions": [
+            "bicycle"
+          ],
+          "detail": [
+            "bicycle"
+          ],
+          "remix": [
+            "bicycle"
+          ],
+          "source": [
+            "bicycle"
+          ],
+          "reference": []
+        },
+        "key": "11-0",
+        "text": "A blue bicycle with a puppy in its basket is parked next to the bleacher steps.",
+        "required": "dog|bicycle",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog",
+            "bicycle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "11-1",
+        "text": "A blue bicycle with a puppy in its basket is parked next to the bleacher steps.",
+        "required": "dog|bicycle",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant",
+            "bottle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "bottle"
+          ]
+        },
+        "key": "12-0",
+        "text": "A baby elephant being fed a bottle of milk.",
+        "required": "elephant|bottle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant",
+            "bottle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "bottle"
+          ]
+        },
+        "key": "12-1",
+        "text": "A baby elephant being fed a bottle of milk.",
+        "required": "elephant|bottle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog",
+            "bottle"
+          ],
+          "regions": [
+            "dog",
+            "bottle"
+          ],
+          "detail": [
+            "dog",
+            "bottle"
+          ],
+          "remix": [
+            "dog",
+            "bottle"
+          ],
+          "source": [
+            "dog",
+            "bottle"
+          ],
+          "reference": []
+        },
+        "key": "13-0",
+        "text": "A dog licking the top of a  beer bottle",
+        "required": "dog|bottle",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog",
+            "bottle"
+          ],
+          "regions": [
+            "dog"
+          ],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "13-1",
+        "text": "A dog licking the top of a  beer bottle",
+        "required": "dog|bottle",
+        "missing": [],
+        "passed": [
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bottle"
+          ],
+          "grid": [
+            "bottle"
+          ],
+          "regions": [
+            "bottle"
+          ],
+          "detail": [
+            "bottle"
+          ],
+          "remix": [
+            "bottle"
+          ],
+          "source": [
+            "bottle"
+          ],
+          "reference": []
+        },
+        "key": "14-0",
+        "text": "A television set is on next to a bottle of water.",
+        "required": "tv|bottle",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bottle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "14-1",
+        "text": "A television set is on next to a bottle of water.",
+        "required": "tv|bottle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "suitcase"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "15-0",
+        "text": "A suitcase sitting next to a bottle of champagne.",
+        "required": "suitcase|bottle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bottle"
+          ],
+          "grid": [
+            "suitcase",
+            "bottle"
+          ],
+          "regions": [
+            "bottle"
+          ],
+          "detail": [
+            "bottle"
+          ],
+          "remix": [
+            "bottle"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "15-1",
+        "text": "A suitcase sitting next to a bottle of champagne.",
+        "required": "suitcase|bottle",
+        "missing": [],
+        "passed": [
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "book"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "laptop"
+          ]
+        },
+        "key": "16-0",
+        "text": "A office desk with a monitor, laptop, and books.",
+        "required": "laptop|book",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "laptop",
+            "book"
+          ],
+          "regions": [
+            "book"
+          ],
+          "detail": [
+            "book"
+          ],
+          "remix": [
+            "book"
+          ],
+          "source": [
+            "book"
+          ],
+          "reference": [
+            "laptop"
+          ]
+        },
+        "key": "16-1",
+        "text": "A office desk with a monitor, laptop, and books.",
+        "required": "laptop|book",
+        "missing": [],
+        "passed": [
+          "contact"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog",
+            "bed",
+            "laptop"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "laptop"
+          ]
+        },
+        "key": "17-0",
+        "text": "A small dog laying on a bed next to a laptop computer.",
+        "required": "dog|bed|laptop",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog"
+          ],
+          "grid": [
+            "dog",
+            "bed",
+            "laptop"
+          ],
+          "regions": [
+            "dog"
+          ],
+          "detail": [
+            "dog"
+          ],
+          "remix": [
+            "dog",
+            "laptop"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "17-1",
+        "text": "A small dog laying on a bed next to a laptop computer.",
+        "required": "dog|bed|laptop",
+        "missing": [],
+        "passed": [
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [
+            "laptop"
+          ],
+          "detail": [
+            "laptop"
+          ],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "19-0",
+        "text": "a desk with a laptop a tea pot and a cup",
+        "required": "laptop|cup",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "laptop"
+          ],
+          "regions": [
+            "laptop"
+          ],
+          "detail": [
+            "laptop",
+            "cup"
+          ],
+          "remix": [
+            "laptop"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "19-1",
+        "text": "a desk with a laptop a tea pot and a cup",
+        "required": "laptop|cup",
+        "missing": [],
+        "passed": [
+          "contact",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "20-0",
+        "text": "Black and white photograph of women on an old park bench",
+        "required": "person|bench",
+        "missing": [],
+        "passed": [
+          "regions",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": []
+        },
+        "key": "20-1",
+        "text": "Black and white photograph of women on an old park bench",
+        "required": "person|bench",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "dog",
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": []
+        },
+        "key": "23-0",
+        "text": "Four smaller dogs are running away from the women on the bench.",
+        "required": "dog|person|bench",
+        "missing": [
+          "bench",
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "dog",
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "dog",
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": [
+            "person"
+          ]
+        },
+        "key": "23-1",
+        "text": "Four smaller dogs are running away from the women on the bench.",
+        "required": "dog|person|bench",
+        "missing": [
+          "bench",
+          "person"
+        ],
+        "passed": []
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "24-0",
+        "text": "A black bird sitting next to a couple of people in chairs.",
+        "required": "bird|person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "24-1",
+        "text": "A black bird sitting next to a couple of people in chairs.",
+        "required": "bird|person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "chair"
+          ],
+          "grid": [
+            "cat",
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "cat",
+            "chair"
+          ],
+          "source": [
+            "cat"
+          ],
+          "reference": []
+        },
+        "key": "25-0",
+        "text": "A black and white cat sitting on top of a chair.",
+        "required": "cat|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "chair"
+          ],
+          "grid": [
+            "cat",
+            "chair"
+          ],
+          "regions": [
+            "cat",
+            "chair"
+          ],
+          "detail": [
+            "cat",
+            "chair"
+          ],
+          "remix": [
+            "cat",
+            "chair"
+          ],
+          "source": [
+            "cat",
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "25-1",
+        "text": "A black and white cat sitting on top of a chair.",
+        "required": "cat|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog",
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "dog",
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "dog",
+            "chair"
+          ],
+          "source": [
+            "dog",
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "26-0",
+        "text": "A cute black dog with a white spot sitting on a chair",
+        "required": "dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog",
+            "chair"
+          ],
+          "grid": [
+            "dog",
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "26-1",
+        "text": "A cute black dog with a white spot sitting on a chair",
+        "required": "dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "27-0",
+        "text": "a man with glasses sitting on a chair with a wiimote",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "27-1",
+        "text": "a man with glasses sitting on a chair with a wiimote",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "28-0",
+        "text": "A group of people in a park with a tall clock tower in the background.",
+        "required": "person|clock",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "clock"
+          ],
+          "grid": [
+            "clock"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "clock"
+          ]
+        },
+        "key": "28-1",
+        "text": "A group of people in a park with a tall clock tower in the background.",
+        "required": "person|clock",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "suitcase"
+          ],
+          "grid": [
+            "cat",
+            "suitcase"
+          ],
+          "regions": [
+            "cat"
+          ],
+          "detail": [
+            "cat"
+          ],
+          "remix": [
+            "cat"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "32-0",
+        "text": "THERE IS A CAT THAT IS SITTION ON TOP OF THE SUITCASE",
+        "required": "cat|suitcase",
+        "missing": [],
+        "passed": [
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "suitcase"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "32-1",
+        "text": "THERE IS A CAT THAT IS SITTION ON TOP OF THE SUITCASE",
+        "required": "cat|suitcase",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bed"
+          ],
+          "grid": [
+            "cat",
+            "bed",
+            "teddy bear"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "teddy bear"
+          ]
+        },
+        "key": "34-0",
+        "text": "A bed with a cat sleeping on it next to a teddy bear and another cat.",
+        "required": "cat|bed|teddy bear",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bed",
+            "teddy bear"
+          ],
+          "grid": [
+            "cat",
+            "teddy bear"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [
+            "bed"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "34-1",
+        "text": "A bed with a cat sleeping on it next to a teddy bear and another cat.",
+        "required": "cat|bed|teddy bear",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "sink"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "35-0",
+        "text": "A calico cat standing upon a bathroom sink.",
+        "required": "cat|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "sink"
+          ],
+          "regions": [
+            "cat"
+          ],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "35-1",
+        "text": "A calico cat standing upon a bathroom sink.",
+        "required": "cat|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "36-0",
+        "text": "A very big pretty horse and some people.",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "horse"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "36-1",
+        "text": "A very big pretty horse and some people.",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "37-0",
+        "text": "A woman in tight blue jeans standing next to a brown horse.",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "horse"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "37-1",
+        "text": "A woman in tight blue jeans standing next to a brown horse.",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "horse"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "38-0",
+        "text": "people riding horses partially submerged in a body of water",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "38-1",
+        "text": "people riding horses partially submerged in a body of water",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person",
+            "horse"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "39-0",
+        "text": "Four cops on the back of horses stand in the street.",
+        "required": "person|horse",
+        "missing": [
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "39-1",
+        "text": "Four cops on the back of horses stand in the street.",
+        "required": "person|horse",
+        "missing": [
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "42-0",
+        "text": "Three people ride on an elephant in front of a forest.",
+        "required": "person|elephant",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "42-1",
+        "text": "Three people ride on an elephant in front of a forest.",
+        "required": "person|elephant",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "zebra",
+            "giraffe"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "45-0",
+        "text": "A zebra and a giraffe eat some hay together.",
+        "required": "zebra|giraffe",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "zebra",
+            "giraffe"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "45-1",
+        "text": "A zebra and a giraffe eat some hay together.",
+        "required": "zebra|giraffe",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "48-0",
+        "text": "People are gathered to see the blue jet plane on display.",
+        "required": "person|airplane",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "48-1",
+        "text": "People are gathered to see the blue jet plane on display.",
+        "required": "person|airplane",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bus"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "53-0",
+        "text": "A man standing in front of the open door of a bus.",
+        "required": "person|bus",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bus"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "53-1",
+        "text": "A man standing in front of the open door of a bus.",
+        "required": "person|bus",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bus"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "54-0",
+        "text": "A group of people pushing a bus down a road.",
+        "required": "person|bus",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bus"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "54-1",
+        "text": "A group of people pushing a bus down a road.",
+        "required": "person|bus",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "train"
+          ],
+          "grid": [
+            "train"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "56-0",
+        "text": "A long locomotive train parked in a station next to a person.",
+        "required": "person|train",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "train"
+          ],
+          "grid": [
+            "train"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "56-1",
+        "text": "A long locomotive train parked in a station next to a person.",
+        "required": "person|train",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "pizza"
+          ],
+          "grid": [
+            "pizza"
+          ],
+          "regions": [
+            "pizza"
+          ],
+          "detail": [
+            "pizza"
+          ],
+          "remix": [
+            "pizza"
+          ],
+          "source": [
+            "pizza"
+          ],
+          "reference": []
+        },
+        "key": "62-0",
+        "text": "A girl takes a bite of her pepperoni pizza.",
+        "required": "person|pizza",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "pizza"
+          ],
+          "grid": [
+            "pizza"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "62-1",
+        "text": "A girl takes a bite of her pepperoni pizza.",
+        "required": "person|pizza",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "sports ball"
+          ],
+          "regions": [
+            "sports ball"
+          ],
+          "detail": [
+            "sports ball"
+          ],
+          "remix": [
+            "sports ball"
+          ],
+          "source": [
+            "sports ball"
+          ],
+          "reference": []
+        },
+        "key": "71-0",
+        "text": "A group of small children chasing a soccer ball",
+        "required": "person|sports ball",
+        "missing": [],
+        "passed": [
+          "contact",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [
+            "sports ball"
+          ],
+          "detail": [],
+          "remix": [
+            "sports ball"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "71-1",
+        "text": "A group of small children chasing a soccer ball",
+        "required": "person|sports ball",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "detail",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "sink"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "73-0",
+        "text": "The tiny white bathroom has a toilet and pedestal sink.",
+        "required": "toilet|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "sink"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "73-1",
+        "text": "The tiny white bathroom has a toilet and pedestal sink.",
+        "required": "toilet|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "suitcase"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "75-0",
+        "text": "A man standing beside several small orange suitcases.",
+        "required": "person|suitcase",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "suitcase"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "75-1",
+        "text": "A man standing beside several small orange suitcases.",
+        "required": "person|suitcase",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "tie"
+          ],
+          "grid": [
+            "tie"
+          ],
+          "regions": [
+            "tie"
+          ],
+          "detail": [
+            "tie"
+          ],
+          "remix": [
+            "tie"
+          ],
+          "source": [
+            "tie"
+          ],
+          "reference": []
+        },
+        "key": "77-0",
+        "text": "A young girl wearing a formal dress, and young man in a tie.",
+        "required": "person|tie",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "tie"
+          ],
+          "grid": [
+            "tie"
+          ],
+          "regions": [
+            "tie"
+          ],
+          "detail": [
+            "tie"
+          ],
+          "remix": [
+            "tie"
+          ],
+          "source": [
+            "tie"
+          ],
+          "reference": []
+        },
+        "key": "77-1",
+        "text": "A young girl wearing a formal dress, and young man in a tie.",
+        "required": "person|tie",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "sports ball"
+          ]
+        },
+        "key": "78-0",
+        "text": "A baseball player hit the ball during a game.",
+        "required": "person|sports ball",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": [
+            "sports ball"
+          ]
+        },
+        "key": "78-1",
+        "text": "A baseball player hit the ball during a game.",
+        "required": "person|sports ball",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "kite"
+          ],
+          "grid": [],
+          "regions": [
+            "kite"
+          ],
+          "detail": [
+            "kite"
+          ],
+          "remix": [],
+          "source": [
+            "kite"
+          ],
+          "reference": []
+        },
+        "key": "92-0",
+        "text": "A child in a red coat flying a diamond shaped kite on a beach.",
+        "required": "person|kite",
+        "missing": [],
+        "passed": [
+          "grid",
+          "remix",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "kite"
+          ],
+          "grid": [
+            "kite"
+          ],
+          "regions": [
+            "kite"
+          ],
+          "detail": [
+            "kite"
+          ],
+          "remix": [
+            "kite"
+          ],
+          "source": [
+            "kite"
+          ],
+          "reference": []
+        },
+        "key": "92-1",
+        "text": "A child in a red coat flying a diamond shaped kite on a beach.",
+        "required": "person|kite",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      }
+    ]
+  },
+  "vertical_order": {
+    "draws": 28,
+    "thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "visible": {
+      "contact": 9,
+      "grid": 1,
+      "regions": 10,
+      "detail": 10,
+      "remix": 9,
+      "source": 12,
+      "reference": 27
+    },
+    "contact": [
+      10,
+      9,
+      9
+    ],
+    "grid": [
+      2,
+      1,
+      1
+    ],
+    "regions": [
+      10,
+      10,
+      9
+    ],
+    "detail": [
+      13,
+      10,
+      10
+    ],
+    "remix": [
+      11,
+      9,
+      8
+    ],
+    "source": [
+      14,
+      12,
+      12
+    ],
+    "reference": [
+      25,
+      25,
+      25
+    ],
+    "detail_minus_reference": [
+      -0.5357142857142857,
+      -0.8214285714285714,
+      -0.25
+    ],
+    "detail_minus_contact": [
+      0.03571428571428571,
+      -0.10714285714285714,
+      0.21428571428571427
+    ],
+    "detail_minus_source": [
+      -0.07142857142857142,
+      -0.17857142857142858,
+      0.0
+    ],
+    "planned": 24,
+    "detail_pass_given_planned": 10,
+    "examples": [
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "02-0",
+        "text": "A couple of dogs viewing something as a person sits in a chair.",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "02-1",
+        "text": "A couple of dogs viewing something as a person sits in a chair.",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bicycle"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "09-0",
+        "text": "A woman walking next to a man riding a pink bike.",
+        "required": "person|bicycle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "bicycle"
+          ],
+          "regions": [
+            "bicycle"
+          ],
+          "detail": [
+            "bicycle"
+          ],
+          "remix": [
+            "bicycle"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "09-1",
+        "text": "A woman walking next to a man riding a pink bike.",
+        "required": "person|bicycle",
+        "missing": [],
+        "passed": [
+          "contact",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "20-0",
+        "text": "Black and white photograph of women on an old park bench",
+        "required": "person|bench",
+        "missing": [],
+        "passed": [
+          "regions",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": []
+        },
+        "key": "20-1",
+        "text": "Black and white photograph of women on an old park bench",
+        "required": "person|bench",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": []
+        },
+        "key": "23-0",
+        "text": "Four smaller dogs are running away from the women on the bench.",
+        "required": "person|bench",
+        "missing": [
+          "bench",
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person",
+            "bench"
+          ],
+          "grid": [
+            "person",
+            "bench"
+          ],
+          "regions": [
+            "person",
+            "bench"
+          ],
+          "detail": [
+            "person",
+            "bench"
+          ],
+          "remix": [
+            "person",
+            "bench"
+          ],
+          "source": [
+            "person",
+            "bench"
+          ],
+          "reference": [
+            "person"
+          ]
+        },
+        "key": "23-1",
+        "text": "Four smaller dogs are running away from the women on the bench.",
+        "required": "person|bench",
+        "missing": [
+          "bench",
+          "person"
+        ],
+        "passed": []
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "24-0",
+        "text": "A black bird sitting next to a couple of people in chairs.",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "24-1",
+        "text": "A black bird sitting next to a couple of people in chairs.",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "chair"
+          ],
+          "grid": [
+            "cat",
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "cat",
+            "chair"
+          ],
+          "source": [
+            "cat"
+          ],
+          "reference": []
+        },
+        "key": "25-0",
+        "text": "A black and white cat sitting on top of a chair.",
+        "required": "cat|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "chair"
+          ],
+          "grid": [
+            "cat",
+            "chair"
+          ],
+          "regions": [
+            "cat",
+            "chair"
+          ],
+          "detail": [
+            "cat",
+            "chair"
+          ],
+          "remix": [
+            "cat",
+            "chair"
+          ],
+          "source": [
+            "cat",
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "25-1",
+        "text": "A black and white cat sitting on top of a chair.",
+        "required": "cat|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog",
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "dog",
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "dog",
+            "chair"
+          ],
+          "source": [
+            "dog",
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "26-0",
+        "text": "A cute black dog with a white spot sitting on a chair",
+        "required": "dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "dog",
+            "chair"
+          ],
+          "grid": [
+            "dog",
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "26-1",
+        "text": "A cute black dog with a white spot sitting on a chair",
+        "required": "dog|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "chair"
+          ],
+          "grid": [
+            "chair"
+          ],
+          "regions": [
+            "chair"
+          ],
+          "detail": [
+            "chair"
+          ],
+          "remix": [
+            "chair"
+          ],
+          "source": [
+            "chair"
+          ],
+          "reference": []
+        },
+        "key": "27-0",
+        "text": "a man with glasses sitting on a chair with a wiimote",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "27-1",
+        "text": "a man with glasses sitting on a chair with a wiimote",
+        "required": "person|chair",
+        "missing": [],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "cat",
+            "suitcase"
+          ],
+          "grid": [
+            "cat",
+            "suitcase"
+          ],
+          "regions": [
+            "cat"
+          ],
+          "detail": [
+            "cat"
+          ],
+          "remix": [
+            "cat"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "32-0",
+        "text": "THERE IS A CAT THAT IS SITTION ON TOP OF THE SUITCASE",
+        "required": "cat|suitcase",
+        "missing": [],
+        "passed": [
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "suitcase"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "32-1",
+        "text": "THERE IS A CAT THAT IS SITTION ON TOP OF THE SUITCASE",
+        "required": "cat|suitcase",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bed"
+          ],
+          "grid": [
+            "cat",
+            "bed"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "34-0",
+        "text": "A bed with a cat sleeping on it next to a teddy bear and another cat.",
+        "required": "cat|bed",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "bed"
+          ],
+          "grid": [
+            "cat"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [
+            "bed"
+          ],
+          "source": [],
+          "reference": []
+        },
+        "key": "34-1",
+        "text": "A bed with a cat sleeping on it next to a teddy bear and another cat.",
+        "required": "cat|bed",
+        "missing": [],
+        "passed": [
+          "regions",
+          "detail",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "sink"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "35-0",
+        "text": "A calico cat standing upon a bathroom sink.",
+        "required": "cat|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "cat",
+            "sink"
+          ],
+          "regions": [
+            "cat"
+          ],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "35-1",
+        "text": "A calico cat standing upon a bathroom sink.",
+        "required": "cat|sink",
+        "missing": [],
+        "passed": [
+          "contact",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "horse"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "38-0",
+        "text": "people riding horses partially submerged in a body of water",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "38-1",
+        "text": "people riding horses partially submerged in a body of water",
+        "required": "person|horse",
+        "missing": [],
+        "passed": [
+          "contact",
+          "grid",
+          "regions",
+          "detail",
+          "remix",
+          "source"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person",
+            "horse"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "39-0",
+        "text": "Four cops on the back of horses stand in the street.",
+        "required": "person|horse",
+        "missing": [
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [
+            "person"
+          ],
+          "grid": [
+            "person"
+          ],
+          "regions": [
+            "person"
+          ],
+          "detail": [
+            "person"
+          ],
+          "remix": [
+            "person"
+          ],
+          "source": [
+            "person"
+          ],
+          "reference": []
+        },
+        "key": "39-1",
+        "text": "Four cops on the back of horses stand in the street.",
+        "required": "person|horse",
+        "missing": [
+          "person"
+        ],
+        "passed": [
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "42-0",
+        "text": "Three people ride on an elephant in front of a forest.",
+        "required": "person|elephant",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      },
+      {
+        "unseen": {
+          "contact": [],
+          "grid": [
+            "elephant"
+          ],
+          "regions": [],
+          "detail": [],
+          "remix": [],
+          "source": [],
+          "reference": []
+        },
+        "key": "42-1",
+        "text": "Three people ride on an elephant in front of a forest.",
+        "required": "person|elephant",
+        "missing": [],
+        "passed": [
+          "contact",
+          "regions",
+          "detail",
+          "remix",
+          "source",
+          "reference"
+        ]
+      }
+    ]
+  }
+}
