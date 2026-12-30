@@ -74,3 +74,32 @@ python check_prediction.py  # optional, needs Playwright and Chromium
 ```
 
 [Aggregate metrics](run/predict.json) include per-size and per-seed RMSE. Shape rows in scale order contain mean plane fit, number at or above 80%, count of identical four-child IDs, neighbor difference energy and selection-weighted plane fit. Each `predict_scores_SEED.npz` has rows in the ID order of `run/evolution_scores.npz`, verified against the current validation IDs. Columns are corner, center, 2× and 4× MSE at each of 8, 16 and 32 pixels, followed for codecs by RGB MSE and payload bits. The linear archive stores the same first twelve measures as three groups of four. The learned child triples and selection histograms are stored separately. Raw photo patches stay outside version control.
+
+## Manual decoder test
+
+Can a hand-written code recover a better patch when prediction fails? On the selected COCO 7816 example above, hold the three context tiles fixed and edit only the fourth. Each tile stores a 5-bit level repeated in RGB, an 8-bit ID and a 4-bit gain index, plus two tag bits. A split bit and four 29-bit leaves cost 117 bits.
+
+| Source of bottom-right code | Grey level, pattern ID, gain index | Corner RMSE |
+|---|---|---:|
+| Masked prediction encoded into a leaf | 14, 232, 13 | 122.13 |
+| Hand-selected narrow right edge | 26, 64, 12 | 37.36 |
+| Ordinary encoder with the true corner visible | 26, 97, 12 | 35.25 |
+| Exhaustive search of all 131,072 single grey tiles | 26, 97, 12 | 35.25 |
+
+The 16 × 16 masked predictor selected #219 and produced 123.23 RMSE before quantization. Encoding its proposed 8 × 8 corner selects #232. The manual choice was made after looking at the target. It reduced error by about 69% relative to the encoded prediction and changed no other decoded pixel. Here the visible-target encoder already matched the best single tile. The failure was inferring a hidden corner. The residual error shows the limit of this particular single-tile representation. This is a selected illustration and supplies no estimate of automatic prediction gains.
+
+Reproduce the three decodes without any source data. These are real program edits using the existing tree decoder.
+
+```python
+from manual_case import write_tree
+from predict import library
+from vocabulary import decode
+
+levels = library("joint", 410)[:3]
+context = [(29, 161, 10), (21, 102, 14), (21, 208, 13)]
+for corner in [(14, 232, 13), (26, 64, 12), (26, 97, 12)]:
+    bits = write_tree(context + [corner])
+    image = decode(bits, levels, side=16)
+```
+
+After running `measure_predict.py`, run `python manual_case.py` to build `manual_case.html` from the local evaluation patches. Move the sliders, select any of the 256 learned tiles, and export a bitstream as JSON. The optional `python check_manual.py` replays five browser exports through the Python decoder.

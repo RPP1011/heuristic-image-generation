@@ -52,3 +52,22 @@ class TestPrediction(unittest.TestCase):
                     self.assertEqual(a.shape, (4952, 14))
                     self.assertTrue(np.isfinite(a).all() and (a >= 0).all())
                     self.assertLessEqual(a[:, 13].max() + 15, 27648)
+
+
+class ManualTests(unittest.TestCase):
+    def test_edit_is_local(self):
+        from manual_case import HAND, write_tree
+        from vocabulary import decode
+
+        context = [(29, 161, 10), (21, 102, 14), (21, 208, 13)]
+        b = library("joint")[:3]
+        codes = [write_tree(context + [leaf]) for leaf in [(14, 232, 13), HAND]]
+        self.assertEqual(codes[0][:-29], codes[1][:-29])
+        self.assertEqual([len(v) for v in codes], [117, 117])
+        x, y = [decode(v, b, 16) for v in codes]
+        mask = visible(16, 3)
+        delta = (x - y).reshape(-1, 3)
+        self.assertFalse(delta[mask].any())
+        self.assertTrue(delta[~mask].any())
+        with self.assertRaises(ValueError):
+            write_tree(context + [(1, 256, 0)])
