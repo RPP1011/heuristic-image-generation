@@ -1,0 +1,128 @@
+{
+  "interactions": {
+    "draws": 128,
+    "prompts": 64,
+    "old": {
+      "top1": 40,
+      "prompts_with_a_hit": 25,
+      "unique_images": 128,
+      "aligned": 43,
+      "simultaneous": 15
+    },
+    "geometry": {
+      "top1": 51,
+      "prompts_with_a_hit": 29,
+      "unique_images": 476,
+      "aligned": 65,
+      "simultaneous": 22
+    },
+    "initial": {
+      "top1": 57,
+      "prompts_with_a_hit": 32,
+      "unique_images": 728,
+      "aligned": 80,
+      "simultaneous": 27
+    },
+    "all_seven": {
+      "top1": 57,
+      "prompts_with_a_hit": 32,
+      "unique_images": 847,
+      "aligned": 81,
+      "simultaneous": 28
+    },
+    "reference": {
+      "top1": 117,
+      "prompts_with_a_hit": 62,
+      "unique_images": 128,
+      "aligned": 103,
+      "simultaneous": 94
+    }
+  },
+  "random": {
+    "draws": 32,
+    "prompts": 16,
+    "old": {
+      "top1": 13,
+      "prompts_with_a_hit": 9,
+      "unique_images": 32
+    },
+    "geometry": {
+      "top1": 13,
+      "prompts_with_a_hit": 9,
+      "unique_images": 44
+    },
+    "initial": {
+      "top1": 15,
+      "prompts_with_a_hit": 10,
+      "unique_images": 66
+    },
+    "all_seven": {
+      "top1": 15,
+      "prompts_with_a_hit": 10,
+      "unique_images": 80
+    },
+    "reference": {
+      "top1": 32,
+      "prompts_with_a_hit": 16,
+      "unique_images": 32
+    }
+  },
+  "open": {
+    "draws": 32,
+    "prompts": 16,
+    "old": {
+      "top1": 9,
+      "prompts_with_a_hit": 6,
+      "unique_images": 32
+    },
+    "geometry": {
+      "top1": 9,
+      "prompts_with_a_hit": 6,
+      "unique_images": 32
+    },
+    "initial": {
+      "top1": 9,
+      "prompts_with_a_hit": 6,
+      "unique_images": 40
+    },
+    "all_seven": {
+      "top1": 9,
+      "prompts_with_a_hit": 6,
+      "unique_images": 46
+    },
+    "reference": {
+      "top1": 32,
+      "prompts_with_a_hit": 16,
+      "unique_images": 32
+    }
+  },
+  "all": {
+    "draws": 192,
+    "prompts": 96,
+    "old": {
+      "top1": 62,
+      "prompts_with_a_hit": 40,
+      "unique_images": 192
+    },
+    "geometry": {
+      "top1": 73,
+      "prompts_with_a_hit": 44,
+      "unique_images": 552
+    },
+    "initial": {
+      "top1": 81,
+      "prompts_with_a_hit": 48,
+      "unique_images": 834
+    },
+    "all_seven": {
+      "top1": 81,
+      "prompts_with_a_hit": 48,
+      "unique_images": 973
+    },
+    "reference": {
+      "top1": 181,
+      "prompts_with_a_hit": 94,
+      "unique_images": 192
+    }
+  }
+}
