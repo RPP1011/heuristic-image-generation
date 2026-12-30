@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImageNet · Pattern atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#172e32;font:16px/1.48 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:30px 32px 40px}.mark,.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}header{display:flex;gap:10px;align-items:center;border-bottom:1px solid #c5d0c8;padding-bottom:18px}header span:last-child{margin-left:auto;color:#45605e}h1{font:500 clamp(34px,5vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:32px 0 12px}p{color:#415858;margin:7px 0 12px}p.intro{max-width:850px;font-size:17px}button,input,select{color:inherit;font:inherit}button,select{cursor:pointer}input,select{width:100%;padding:9px;border:1px solid #b5c5bd;background:white;border-radius:6px}button{border:1px solid transparent;border-radius:5px;background:transparent}button:focus-visible{outline:3px solid #e99630;outline-offset:2px}.layout{display:grid;grid-template-columns:260px 1fr;gap:30px;margin:32px 0}.sidebar{display:flex;flex-direction:column;gap:10px;min-width:0}.items{height:490px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding:3px}.item{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;padding:9px 7px}.item:hover{background:#e4eae4}.item[aria-pressed=true]{background:#17393b;color:white}.item span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item b{font-size:11px;letter-spacing:.07em}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:42px;height:42px}.panel{background:white;border:1px solid #d5dcd6;border-radius:14px;padding:26px}h2{margin:0;font:500 32px Georgia,serif}h3{margin:26px 0 12px;font-size:17px}.title{display:flex;align-items:center;gap:10px;justify-content:space-between}.title button{padding:5px 12px;background:#e5eee9;font-size:13px}.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;aspect-ratio:1;margin:16px 0 10px}.cell{font:600 clamp(14px,2vw,20px) ui-monospace,monospace}.cell[aria-pressed=true]{background:#172e32;color:white;box-shadow:inset 0 0 0 3px white,0 0 0 1px #172e32}.key{height:7px;border-radius:5px;background:linear-gradient(90deg,#278579,#f6f1df,#e99442)}.sm{font-size:13px;color:#47605f}.row{display:flex;gap:8px;justify-content:space-between;margin:4px 0 9px}.pill{padding:5px 10px;border-radius:5px;background:#eff4f1}.bar{background:#e2e9e3;height:8px;border-radius:4px;margin-bottom:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:#27796f}.classrow{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:15px;border-bottom:1px solid #e6ece7;padding:8px 0}.classrow b{color:#236d64;font-variant-numeric:tabular-nums}.fine{border-top:1px solid #dde5dd;margin-top:24px;padding-top:15px}details{margin-bottom:16px}summary{cursor:pointer;font-weight:600}#number{margin-left:6px}footer{font-size:13px;color:#527169}
+@media(max-width:900px){.layout{grid-template-columns:190px 1fr;gap:12px}.columns{grid-template-columns:1fr}.grid{max-width:350px}.panel{padding:18px}.items{height:760px}}
+@media(max-width:640px){main{padding:18px 15px}.layout{display:flex;flex-direction:column}.items{height:146px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.item{min-width:0}.grid{margin:auto}.cell{font-size:17px}.mark{font-size:9px}.columns{gap:5px}h2{font-size:26px}}
+</style></head>
+<body><main>
+<header class="mark"><svg width="27" height="27" viewBox="0 0 30 30" aria-hidden="true"><path fill="#236d64" d="M0 0h8v8H0zM11 0h8v8h-8zM22 0h8v8h-8zM0 11h8v8H0zM22 11h8v8h-8zM0 22h8v8H0zM11 22h8v8h-8zM22 22h8v8h-8z"/><circle cx="15" cy="15" r="4.6" fill="#ea9a44"/></svg>Heuristic learning<span>ImageNet-1K &nbsp; / &nbsp; 384 patterns</span></header>
+<h1>Which regions look alike?</h1>
+<p class="intro">Each pattern describes a recurring arrangement of nine image regions. Choose a square to compare it with its neighbors. The colors show how similar their textures and edges tend to be across matching examples.</p>
+<div class="layout">
+<aside class="sidebar"><label class="eyebrow" for="search">Find a pattern <span id="number"></span></label><input id="search" placeholder="Class name or ID" type="search">
+<select id="sort" aria-label="Sort patterns"><option value="contrast">Strongest contrasts</option><option value="share">Most frequent</option><option value="id">Pattern ID</option></select><div class="items" id="items"></div></aside>
+<section class="panel"><div class="title"><h2 id="title"></h2><button id="reset">Use center</button></div><p class="sm" id="stats"></p>
+<div class="columns"><div><h3>Relative difference</h3><p class="sm" id="detail"></p><div class="grid" id="grid"></div>
+<div class="key"></div><div class="row sm"><span>More alike</span><span>Typical</span><span>Less alike</span></div>
+<p class="sm">A value of 1.00 is the average across all pairs of distinct regions in a neighborhood. A value of 0.50 means half the usual squared difference.</p></div>
+<div><h3>Spacing of matches</h3><div id="scales"></div><p class="sm">Spacing is measured on a 12 × 12 grid. More windows fit at the smallest spacing.</p>
+<h3>Associated classes</h3><div id="classes"></div>
+<p class="sm">These classes show higher average match weights than the full sample. Names are descriptive clues. A pattern can appear in several different objects.</p></div></div>
+<p class="sm fine" id="example"></p></section></div>
+<details><summary>How to read this atlas</summary>
+<p>For each template, we average nine-region comparisons over soft matches in 14,880 training holdout images, using both mirror orientations. The model learned the templates on a separate fitting split. Each region is represented by 64 coordinates of a visual-word histogram. The atlas compares squared distances in those coordinates and normalizes for the amount of variation in each neighborhood.</p>
+<p>The displayed class ratios divide the average match weight within a class by the overall average, after adding the equivalent of 12 average images to each class. The search covers the five displayed associations. These associations use the holdout labels for interpretation only. They do not enter the classifier. The thumbnails use the center as the reference.</p>
+<p>Each image supplies 100 small, 64 medium, and 36 large neighborhoods. The classifier multiplies those contributions by 1, 1.35, and 1.70 respectively. The grid shows an aggregate statistic, not an individual photograph or a semantic segmentation mask.</p></details>
+<footer>Pattern IDs are zero-based and correspond to the IDs printed by classify_motifs.py --explain.</footer>
+</main>
+<script>
+const records=/*RECORDS*/;
+const el=id=>document.getElementById(id),names=['Top left','Top middle','Top right','Middle left','Center','Middle right','Bottom left','Bottom middle','Bottom right'];
+const label=n=>String(n).padStart(3,'0'),pct=x=>(x*100).toFixed(1)+'%';
+const distance=(r,a,b)=>r.distance[a*9+b]*8/9;
+let current,anchor=4;
+for(const r of records){const d=r.distance.filter((q,i)=>i%10);r.contrast=Math.max(...d)-Math.min(...d)}
+function color(q){const a=[246,241,223],b=q<1?[39,133,121]:[233,148,66],t=Math.min(1,Math.abs(q-1)/.6);return 'rgb('+a.map((x,i)=>Math.round((1-t)*x+t*b[i])).join(',')+')'}
+function detail(r,i){
+ current=r;anchor=i;
+ for(const child of el('items').children)child.setAttribute('aria-pressed',Number(child.dataset.id)===r.id);
+ el('title').textContent='Pattern '+label(r.id);
+ el('stats').textContent=(r.share*100).toFixed(3)+'% of weighted matches across 14,880 images';
+ el('detail').textContent='Reference region · '+names[i].toLowerCase();
+ const g=el('grid');g.replaceChildren();
+ for(let j=0;j<9;j++){
+  let q=distance(r,i,j),b=document.createElement('button');b.className='cell';b.textContent=j===i?'Ref':q.toFixed(2);b.setAttribute('aria-pressed',i===j);b.setAttribute('aria-label',names[j]+', '+b.textContent);b.title=names[j];
+  if(i!==j)b.style.backgroundColor=color(q);b.onclick=()=>{detail(r,j);g.children[j].focus({preventScroll:true})};g.append(b)
+ }
+ el('scales').innerHTML=r.scale.map((s,j)=>'<div class="row sm"><span>'+['One cell','Two cells','Three cells'][j]+'</span><b>'+pct(s)+'</b></div><div class="bar"><i style="width:'+pct(s)+'"></i></div>').join('');
+ el('classes').replaceChildren();
+ for(const [name,v,n] of r.associations){const row=document.createElement('div');row.className='classrow';row.append(document.createTextNode(name));const value=document.createElement('b');value.textContent=v.toFixed(2)+'×';value.title=n+' holdout images';row.append(value);el('classes').append(row)}
+ const near=Array.from({length:9},(_,j)=>j).filter(j=>j!==i).sort((a,b)=>distance(r,i,a)-distance(r,i,b));
+ el('example').textContent='For this pattern, the '+names[i].toLowerCase()+' region is most similar to the '+names[near[0]].toLowerCase()+' and most different from the '+names[near[7]].toLowerCase()+'.'
+}
+function list(){
+ const s=el('search').value.toLowerCase().trim(),key=el('sort').value,items=el('items');items.replaceChildren();
+ const results=records.filter(r=>label(r.id).includes(s)||r.associations.some(a=>a[0].toLowerCase().includes(s))).sort((a,b)=>key==='id'?a.id-b.id:b[key]-a[key]);
+ el('number').textContent=results.length;
+ for(const r of results){const b=document.createElement('button');b.dataset.id=r.id;b.className='item';b.onclick=()=>detail(r,4);
+ b.innerHTML='<div class="mini">'+names.map((_,j)=>'<i style="background:'+(j===4?'#849695':color(distance(r,4,j)))+'"></i>').join('')+'</div><span><b>'+label(r.id)+'</b><br></span>';
+ b.lastElementChild.append(document.createTextNode(r.associations[0][0]));items.append(b)}
+ if(results.length)detail(results[0],4);else items.textContent='No matching patterns.';
+ items.scrollTop=0
+}
+el('search').oninput=list;el('sort').onchange=list;el('reset').onclick=()=>detail(current,4);list();
+</script></body></html>

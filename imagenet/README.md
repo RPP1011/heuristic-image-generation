@@ -1,6 +1,15 @@
 # ImageNet-1K without neural networks
 
-The best spatial classifier reached **66.366% top-1 and 83.568% top-5** on the 50,000 validation images. The repository contains the training scripts, fitted weights, validation class IDs, and experiment records. ImageNet photographs are excluded. See [the spatial study](SPATIAL_RESULTS.md) and [the earlier comparison](RESULTS.md).
+**Use the pairwise classifier for top-1 accuracy.** It scored 66.366% on the 50,000 ImageNet-1K validation images. The latest experiment added 384 learned arrangements of nine regions at three spacings. It scored 66.310% top-1 and 83.618% top-5. The top-1 result fell by 28 correct predictions, so the experimental classifier remains optional.
+
+Read [the results](MOTIF_RESULTS.md) and [the method](ARRANGEMENTS.md). Download [patterns.html](patterns.html) and open it locally to explore the 384 learned patterns. No dataset photos are included.
+
+In a Git checkout, run `python restore_weights.py` from this directory first. With NumPy installed, `python verify_motifs.py` audits both classifiers from their saved predictions. With the CUDA environment in [BASELINE.md](BASELINE.md), run `python compare_reduced.py photo.jpg` for the top-1 model or `python classify_motifs.py --explain photo.jpg` for the new experiment.
+
+## Earlier spatial model
+
+
+The preceding pairwise classifier reached **66.366% top-1 and 83.568% top-5** on the 50,000 validation images. The repository contains the training scripts, fitted weights, validation class IDs, and experiment records. ImageNet photographs are excluded. See [the spatial study](SPATIAL_RESULTS.md) and [the earlier comparison](RESULTS.md).
 
 ## First run
 

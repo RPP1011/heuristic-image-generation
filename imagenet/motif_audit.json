@@ -1,0 +1,248 @@
+{
+  "confirmation": {
+    "n": 14880,
+    "counts": {
+      "pair": [
+        6788,
+        9969
+      ],
+      "bag": [
+        4608,
+        7779
+      ],
+      "pair_bag": [
+        6786,
+        10036
+      ],
+      "motif": [
+        4683,
+        7820
+      ],
+      "pair_motif": [
+        6813,
+        10042
+      ],
+      "equal_weight_bag": [
+        6786,
+        10036
+      ],
+      "permuted": [
+        2577,
+        4995
+      ],
+      "pair_permuted": [
+        6789,
+        10007
+      ],
+      "previous": [
+        6784,
+        9973
+      ]
+    },
+    "pair_to_pair_motif": [
+      {
+        "gains": 167,
+        "losses": 142,
+        "points": 0.16801,
+        "interval": [
+          -0.0635,
+          0.3995
+        ]
+      },
+      {
+        "gains": 170,
+        "losses": 97,
+        "points": 0.49059,
+        "interval": [
+          0.2755,
+          0.7057
+        ]
+      }
+    ],
+    "pair_to_pair_bag": [
+      {
+        "gains": 171,
+        "losses": 173,
+        "points": -0.01344,
+        "interval": [
+          -0.2577,
+          0.2309
+        ]
+      },
+      {
+        "gains": 168,
+        "losses": 101,
+        "points": 0.45027,
+        "interval": [
+          0.2344,
+          0.6662
+        ]
+      }
+    ],
+    "pair_bag_to_pair_motif": [
+      {
+        "gains": 163,
+        "losses": 136,
+        "points": 0.18145,
+        "interval": [
+          -0.0463,
+          0.4092
+        ]
+      },
+      {
+        "gains": 134,
+        "losses": 128,
+        "points": 0.04032,
+        "interval": [
+          -0.1729,
+          0.2535
+        ]
+      }
+    ],
+    "bag_to_motif": [
+      {
+        "gains": 924,
+        "losses": 849,
+        "points": 0.50403,
+        "interval": [
+          -0.0505,
+          1.0586
+        ]
+      },
+      {
+        "gains": 1058,
+        "losses": 1017,
+        "points": 0.27554,
+        "interval": [
+          -0.3245,
+          0.8755
+        ]
+      }
+    ],
+    "equal_weight_bag_to_pair_motif": [
+      {
+        "gains": 163,
+        "losses": 136,
+        "points": 0.18145,
+        "interval": [
+          -0.0463,
+          0.4092
+        ]
+      },
+      {
+        "gains": 134,
+        "losses": 128,
+        "points": 0.04032,
+        "interval": [
+          -0.1729,
+          0.2535
+        ]
+      }
+    ],
+    "pair_permuted_to_pair_motif": [
+      {
+        "gains": 169,
+        "losses": 145,
+        "points": 0.16129,
+        "interval": [
+          -0.0721,
+          0.3947
+        ]
+      },
+      {
+        "gains": 140,
+        "losses": 105,
+        "points": 0.23522,
+        "interval": [
+          0.0291,
+          0.4414
+        ]
+      }
+    ],
+    "permuted_to_motif": [
+      {
+        "gains": 2483,
+        "losses": 377,
+        "points": 14.15323,
+        "interval": [
+          13.4865,
+          14.8199
+        ]
+      },
+      {
+        "gains": 3234,
+        "losses": 409,
+        "points": 18.98522,
+        "interval": [
+          18.251,
+          19.7194
+        ]
+      }
+    ],
+    "changed_control_top1": 65
+  },
+  "validation": {
+    "n": 50000,
+    "counts": {
+      "baseline": [
+        33183,
+        41784
+      ],
+      "arrangements": [
+        33155,
+        41809
+      ],
+      "archived": [
+        33183,
+        41784
+      ]
+    },
+    "baseline_to_arrangements": [
+      {
+        "gains": 108,
+        "losses": 136,
+        "points": -0.056,
+        "interval": [
+          -0.1172,
+          0.0052
+        ]
+      },
+      {
+        "gains": 98,
+        "losses": 73,
+        "points": 0.05,
+        "interval": [
+          -0.0013,
+          0.1013
+        ]
+      }
+    ],
+    "archived_to_arrangements": [
+      {
+        "gains": 108,
+        "losses": 136,
+        "points": -0.056,
+        "interval": [
+          -0.1172,
+          0.0052
+        ]
+      },
+      {
+        "gains": 98,
+        "losses": 73,
+        "points": 0.05,
+        "interval": [
+          -0.0013,
+          0.1013
+        ]
+      }
+    ],
+    "changed_baseline_top1": 0,
+    "changed_baseline_top5": 0,
+    "improved_tied_declined": [
+      85,
+      800,
+      115
+    ]
+  }
+}
