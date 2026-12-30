@@ -1,0 +1,37 @@
+{
+  "train": 6467,
+  "validation": 282,
+  "train_images": 5946,
+  "val_images": 252,
+  "groups": {
+    "*": 6467,
+    "bed": 751,
+    "bench": 255,
+    "blanket": 69,
+    "chair": 263,
+    "couch": 424,
+    "dining table": 4464,
+    "pillow": 30,
+    "rug": 211
+  },
+  "columns": [
+    "log span ratio",
+    "x center",
+    "bottom",
+    "contact fraction"
+  ],
+  "mae": [
+    0.4161208003252726,
+    0.12786708220407683,
+    0.19154896545049024,
+    0.19369744063491418
+  ],
+  "global_mae": [
+    0.47240377941709233,
+    0.12943230752981996,
+    0.20180743123435055,
+    0.20920167201030934
+  ],
+  "fabrics": 12,
+  "attributed": 11
+}

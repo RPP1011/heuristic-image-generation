@@ -1,0 +1,306 @@
+{
+  "main": {
+    "on": {
+      "draws": 8,
+      "planned": 8,
+      "contact": {
+        "top1": 0,
+        "aesthetic": 4.496719241142273,
+        "seed_distance": 0.16837070882320404,
+        "subject": 5,
+        "table": 0,
+        "both": 0,
+        "contact_proxy": 0
+      },
+      "solid": {
+        "top1": 0,
+        "aesthetic": 5.844663500785828,
+        "seed_distance": 0.11178582906723022,
+        "subject": 5,
+        "table": 6,
+        "both": 4,
+        "contact_proxy": 2
+      },
+      "seat": {
+        "top1": 0,
+        "aesthetic": 6.041317582130432,
+        "seed_distance": 0.09537343680858612,
+        "subject": 6,
+        "table": 6,
+        "both": 5,
+        "contact_proxy": 4
+      },
+      "reference": {
+        "top1": 0,
+        "aesthetic": 6.693657636642456,
+        "seed_distance": 0.03566750884056091,
+        "subject": 8,
+        "table": 8,
+        "both": 8,
+        "contact_proxy": 5
+      },
+      "solid_delta": {
+        "subject": [
+          0.0,
+          -0.375,
+          0.375
+        ],
+        "table": [
+          0.75,
+          0.5,
+          1.0
+        ],
+        "both": [
+          0.5,
+          0.125,
+          0.875
+        ],
+        "contact_proxy": [
+          0.25,
+          0.0,
+          0.75
+        ]
+      },
+      "seat_delta": {
+        "subject": [
+          0.125,
+          0.0,
+          0.375
+        ],
+        "table": [
+          0.75,
+          0.25,
+          1.0
+        ],
+        "both": [
+          0.625,
+          0.25,
+          1.0
+        ],
+        "contact_proxy": [
+          0.5,
+          0.125,
+          0.875
+        ]
+      }
+    },
+    "beside": {
+      "draws": 8,
+      "planned": 8,
+      "contact": {
+        "top1": 5,
+        "aesthetic": 4.579240828752518,
+        "seed_distance": 0.10287286341190338,
+        "subject": 6,
+        "table": 1,
+        "both": 1,
+        "contact_proxy": 1
+      },
+      "solid": {
+        "top1": 8,
+        "aesthetic": 5.364074110984802,
+        "seed_distance": 0.08740405738353729,
+        "subject": 6,
+        "table": 4,
+        "both": 3,
+        "contact_proxy": 0
+      },
+      "seat": {
+        "top1": 8,
+        "aesthetic": 5.364074110984802,
+        "seed_distance": 0.08740405738353729,
+        "subject": 6,
+        "table": 4,
+        "both": 3,
+        "contact_proxy": 0
+      },
+      "reference": {
+        "top1": 8,
+        "aesthetic": 6.897128701210022,
+        "seed_distance": 0.0356261283159256,
+        "subject": 8,
+        "table": 8,
+        "both": 8,
+        "contact_proxy": 6
+      },
+      "solid_delta": {
+        "subject": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "table": [
+          0.375,
+          0.0,
+          0.75
+        ],
+        "both": [
+          0.25,
+          0.0,
+          0.75
+        ],
+        "contact_proxy": [
+          -0.125,
+          -0.375,
+          0.0
+        ]
+      },
+      "seat_delta": {
+        "subject": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "table": [
+          0.375,
+          0.0,
+          0.75
+        ],
+        "both": [
+          0.25,
+          0.0,
+          0.75
+        ],
+        "contact_proxy": [
+          -0.125,
+          -0.375,
+          0.0
+        ]
+      }
+    },
+    "all": {
+      "draws": 192,
+      "planned": 22,
+      "contact": {
+        "top1": 54,
+        "aesthetic": 5.7088067171474295,
+        "seed_distance": 0.08886100724339485
+      },
+      "solid": {
+        "top1": 56,
+        "aesthetic": 5.827319512764613,
+        "seed_distance": 0.08398231988151868
+      },
+      "seat": {
+        "top1": 56,
+        "aesthetic": 5.835513432820638,
+        "seed_distance": 0.08329847020407517
+      },
+      "reference": {
+        "top1": 156,
+        "aesthetic": 6.5730944921573,
+        "seed_distance": 0.07926627745230992
+      }
+    }
+  },
+  "observed": {
+    "on": {
+      "draws": 44,
+      "planned": 42,
+      "contact": {
+        "top1": 10,
+        "aesthetic": 4.613626528869975,
+        "seed_distance": 0.15165191346948798,
+        "subject": 23,
+        "table": 0,
+        "both": 0,
+        "contact_proxy": 0
+      },
+      "solid": {
+        "top1": 15,
+        "aesthetic": 5.598377227783203,
+        "seed_distance": 0.10749045014381409,
+        "subject": 24,
+        "table": 8,
+        "both": 6,
+        "contact_proxy": 2
+      },
+      "seat": {
+        "top1": 12,
+        "aesthetic": 5.5795792232860215,
+        "seed_distance": 0.10223416035825555,
+        "subject": 24,
+        "table": 9,
+        "both": 6,
+        "contact_proxy": 4
+      },
+      "reference": {
+        "top1": 33,
+        "aesthetic": 6.254444154826078,
+        "seed_distance": 0.060975459488955414,
+        "subject": 36,
+        "table": 26,
+        "both": 23,
+        "contact_proxy": 11
+      },
+      "solid_delta": {
+        "subject": [
+          0.022727272727272728,
+          -0.045454545454545456,
+          0.09090909090909091
+        ],
+        "table": [
+          0.18181818181818182,
+          0.09090909090909091,
+          0.29545454545454547
+        ],
+        "both": [
+          0.13636363636363635,
+          0.045454545454545456,
+          0.22727272727272727
+        ],
+        "contact_proxy": [
+          0.045454545454545456,
+          0.0,
+          0.11363636363636363
+        ]
+      },
+      "seat_delta": {
+        "subject": [
+          0.022727272727272728,
+          -0.045454545454545456,
+          0.09090909090909091
+        ],
+        "table": [
+          0.20454545454545456,
+          0.09090909090909091,
+          0.3409090909090909
+        ],
+        "both": [
+          0.13636363636363635,
+          0.045454545454545456,
+          0.25
+        ],
+        "contact_proxy": [
+          0.09090909090909091,
+          0.0,
+          0.20454545454545456
+        ]
+      }
+    },
+    "all": {
+      "draws": 64,
+      "planned": 44,
+      "contact": {
+        "top1": 16,
+        "aesthetic": 4.778624262660742,
+        "seed_distance": 0.13172303140163422
+      },
+      "solid": {
+        "top1": 21,
+        "aesthetic": 5.4871121272444725,
+        "seed_distance": 0.10105918534100056
+      },
+      "seat": {
+        "top1": 18,
+        "aesthetic": 5.47418849915266,
+        "seed_distance": 0.09744548611342907
+      },
+      "reference": {
+        "top1": 50,
+        "aesthetic": 6.207459002733231,
+        "seed_distance": 0.06838427297770977
+      }
+    }
+  }
+}
