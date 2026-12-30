@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoe Lab · Inspect a generator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#252422;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #c6c3ba}h1{font:normal 38px/1.1 Georgia,serif;margin:0;letter-spacing:-1.5px}
+h2{margin:0 0 12px;font-size:17px;font-weight:600;letter-spacing:-.3px}
+small,.mono,output{font:12px/1.4 ui-monospace,monospace;letter-spacing:.025em;color:#665f57}
+small{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.09em}nav{margin:18px 0;justify-content:flex-start;gap:6px}
+button,select,input,a{font:inherit;color:inherit;accent-color:#aa411f}
+button,select,a,input[type=number]{border:1px solid #ccc7bb;border-radius:7px;padding:8px 12px;background:transparent;text-decoration:none;cursor:pointer}
+button:hover,a:hover{background:#eae7df}button.on,.ink{color:white;background:#292723;border-color:#292723}
+.layout{display:grid;grid-template-columns:27% 1fr 28%;gap:16px}.box{background:#fdfcf9;border:1px solid #dcd8cf;border-radius:13px;padding:19px;min-width:0}
+label{display:block;font-size:14px;font-weight:550}input[type=range],select{width:100%;margin:5px 0 10px}input[type=number]{width:104px}
+p{font-size:13px;color:#645f58;margin:8px 0}hr{border:0;border-top:1px solid #e0ddd4;margin:16px 0}
+.accent,output{color:#a03a16}.art{background:white;display:flex;flex-direction:column;justify-content:space-between;padding:15px}
+canvas{image-rendering:pixelated;display:block;width:100%;height:auto;aspect-ratio:1;background:white}
+#hero{cursor:crosshair;max-width:395px;align-self:center;touch-action:manipulation}.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:12px;color:#645f58}
+.trip canvas{border-radius:6px;border:1px solid #e3dfd8;margin-bottom:4px}
+#trace{display:grid;grid-template-columns:1fr auto;font:13px/2 monospace;gap:1px 6px}
+#trace b{font-weight:500;text-align:right}.swatch{display:inline-block;width:13px;height:13px;vertical-align:middle;border:1px solid #ccc;margin-right:7px;border-radius:3px}
+#gallery{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:12px 0}#gallery button{padding:0;border:2px solid transparent;background:white;overflow:hidden}#gallery .pick{border-color:#a03a16}
+footer{margin-top:18px;padding-top:10px;border-top:1px solid #c6c3ba}
+@media(max-width:900px){.layout{grid-template-columns:1fr 1.4fr}.probe{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:20px}.probe hr{display:none}}
+@media(max-width:630px){main{padding:14px}.layout{display:flex;flex-direction:column}.art{order:-1}#hero{max-width:275px}.probe{display:block}.probe hr{display:block}nav{display:grid;grid-template-columns:repeat(3,1fr)}button,a{padding:8px;font-size:13px}#gallery{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main><header><h1>Shoe Lab<span class="accent">.</span></h1><small>64 × 64 RGB &nbsp; / &nbsp; Statistical generator</small></header>
+<nav id="cats"></nav>
+<div class="layout">
+<section class="box">
+<h2>Shape &amp; color</h2>
+<div class="row"><label for="seed">Seed</label><input id="seed" type="number" min="0" max="4294967295" value="123"><button id="next" class="ink">Next</button></div>
+<label for="style" style="margin-top:13px">Style cluster</label><select id="style"></select>
+<div class="row"><label for="axis">PCA direction</label><button id="reset" style="font-size:12px;padding:3px 7px">Reset</button></div><select id="axis"></select>
+<div class="row"><label for="z">Position</label><output id="val"></output></div>
+<input id="z" type="range" min="-3" max="3" step=".01">
+<div class="trip"><div><canvas id="left"></canvas>−2σ</div><div><canvas id="zero"></canvas>0</div><div><canvas id="right"></canvas>+2σ</div></div>
+<p>Only the chosen direction changes across these three images. Watch for shifts in color as the outline moves.</p>
+</section>
+<section class="box art">
+<div class="row"><small id="tag"></small><a id="save" download="shoe.png">Save PNG ↓</a></div>
+<canvas id="hero" width="64" height="64" aria-label="Generated shoe. Select a pixel to inspect its final calculation."></canvas>
+<div class="row"><label><input type="checkbox" id="detail" checked> Patch correction</label><label><input type="checkbox" id="texture" checked> Texture</label></div>
+</section>
+<section class="box probe">
+<div><h2>Refinement passes</h2>
+<div class="trip"><div><canvas id="lo"></canvas>16 px</div><div><canvas id="mid"></canvas>32 px</div><div><canvas id="end"></canvas>64 px</div></div>
+<p id="explain"></p></div><hr>
+<div><h2>Pixel inspector</h2><p>Tap the large image to trace the final pass at a pixel. Values use 8-bit units.</p>
+<div class="row"><small id="xy"></small><small id="expert" class="accent"></small></div>
+<div id="trace"></div>
+<p>The nearest 5 × 5 pattern selects a local regression. Its correction and sampled texture apply equally to red, green and blue before clipping.</p></div>
+</section></div>
+<div class="row" style="margin-top:24px"><h2 style="margin:0">Explore this category</h2><button id="shuffle">New batch ↻</button></div>
+<div id="gallery"></div><p>Choose a thumbnail to load its seed, sampled style and original coordinates.</p>
+<footer><small>Offline · No neural network · UT Zappos50K</small><p>For academic, non-commercial use. Data by Aron Yu and Kristen Grauman. This page samples learned distributions entirely on your device. Browser and Python random sequences differ.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), F=n=>new Float32Array(n),clip=v=>Math.max(0,Math.min(1,v));
+const db=__WEIGHTS__;
+for(const model of [...db.models,db.bank])for(const k in model){
+ const u=Uint8Array.from(atob(model[k]),c=>c.charCodeAt(0));model[k]=k==='axes'?new Int8Array(u.buffer):new Float32Array(u.buffer)
+}
+function random(seed){
+ let s=seed>>>0;
+ const u=()=>{s=(s+0x6D2B79F5)|0;let v=Math.imul(s^(s>>>15),1|s);v^=v+Math.imul(v^(v>>>7),61|v);return ((v^(v>>>14))>>>0)/4294967296};
+ return {u,g:()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(Math.PI*2*u())}
+}
+const idx=(x,y,s)=>Math.min(s-1,Math.max(0,x))+s*Math.min(s-1,Math.max(0,y));
+function up(a,s,c){
+ const r=F(s*s*4*c);
+ for(let y=0;y<2*s;y++)for(let x=0;x<2*s;x++){
+  let u=x*.5-.25,v=y*.5-.25,i=Math.floor(u),j=Math.floor(v);u-=i;v-=j;
+  for(let l=0;l<c;l++){
+   let at=(b,d)=>a[idx(b,d,s)*c+l];
+   r[(y*s*2+x)*c+l]=(at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v
+  }
+ }return r
+}
+function refine(a,s,gain,noise,rng){
+ const b=db.bank,n=2*s,C=b['c'+n],W=b['w'+n],L=b['l'+n],out=up(a,s,3),gray=F(s*s),patch=F(25),trace=[];
+ for(let i=0;i<s*s;i++)gray[i]=(a[i*3]+a[i*3+1]+a[i*3+2])/3;
+ for(let i=0;i<s*s;i++){
+  let x=i%s,y=i/s|0,sum=0;
+  for(let j=0;j<25;j++){let d=gray[idx(x+j%5-2,y+Math.floor(j/5)-2,s)]-gray[i];sum+=d*d;patch[j]=d}
+  let scale=Math.sqrt(sum/25+.035**2);
+  for(let j=0;j<25;j++)patch[j]/=scale;
+  let best=Infinity,k=0;
+  for(let j=0;j<C.length;j+=25){
+    let dist=0;
+    for(let l=0;l<25;l++){let q=patch[l]-C[j+l];dist+=q*q;if(dist>=best)break}
+    if(dist<best){best=dist;k=j/25}
+  }
+  let z=[rng.g(),rng.g(),rng.g(),rng.g()];
+  for(let e=0;e<4;e++){
+    let reg=0,t=0;
+    for(let j=0;j<25;j++)reg+=patch[j]*W[k*100+j*4+e];
+    for(let j=0;j<4;j++)t+=z[j]*L[k*16+j*4+e];
+    let p=(2*y+(e>>1))*n+2*x+(e%2);
+    reg*=scale*gain;t*=scale*gain*noise*clip((1-gray[i])*8);
+    if(n===64)trace[p]={k,reg,t,base:out.slice(p*3,p*3+3)};
+    for(let j=3*p;j<3*p+3;j++)out[j]=clip(out[j]+reg+t)
+  }
+ }return {out,trace}
+}
+const names=['Sneakers','Heels','Ankle boots','Sandals','Tall boots','Flats'];
+let cat=0,m,dim,rank,style,z,active,point=32*64+32,batch=123;
+function draw(canvas,data){
+ const s=Math.sqrt(data.length/3);canvas.width=canvas.height=s;
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(s,s);
+ for(let i=0;i<s*s;i++){for(let j=0;j<3;j++)img.data[i*4+j]=255*data[3*i+j];img.data[4*i+3]=255}
+ ctx.putImageData(img,0,0)
+}
+function init(seed,override=-1){
+ let rng=random(seed),q=rng.u(),k=0;
+ while(k<m.prob.length-1 && q>m.prob[k])q-=m.prob[k++];
+ if(override>=0)k=override;
+ return [k,Array.from({length:rank},()=>rng.g())]
+}
+function sample(seed,k,v,detail=true,texture=true){
+ const f=m.mean.slice(k*dim,(k+1)*dim),rng=random(seed^0xde7711);
+ for(let i=0;i<rank;i++){
+  const j=k*rank+(rank-1-i),w=m.scale[j]*v[i];
+  for(let p=0;p<dim;p++)f[p]+=m.axes[j*dim+p]*w
+ }
+ const fine=dim>1024;
+ const [g,t,e]=m.params;
+ function render(s){
+   let u=s===16?f:up(f,16,4),rgb=F(3*s*s);
+   for(let i=0;i<s*s;i++){
+    const extra=fine&&s===32,sd=extra?f[1024+i]:u[i*4],l=extra?f[2048+i]:0;
+    const a=clip(.5+sd*e*s/32);
+    for(let j=0;j<3;j++)rgb[i*3+j]=1-a*(1-clip(u[i*4+1+j]+l))
+   }return rgb
+ }
+ const lo=render(16),base=render(32),gain=detail?g:0,noise=texture?t:0;
+ const mid=refine(lo,16,gain,noise,rng).out,mix=fine?.82:.35;
+ for(let i=0;i<mid.length;i++)mid[i]=mid[i]*(1-mix)+mix*base[i];
+ return {lo,mid,...refine(mid,32,gain,noise,rng)}
+}
+const seed=()=>Number($('seed').value)>>>0;
+function probe(){
+ let {k,reg,t,base}=active.trace[point],v=active.out.slice(point*3,point*3+3);
+ let format=a=>Array.from(a,x=>Math.round(255*x)).join(' ');
+ let signed=x=>(x>=0?'+':'')+(x*255).toFixed(2);
+ $('xy').textContent='x '+point%64+' · y '+Math.floor(point/64);
+ $('expert').textContent=$('detail').checked?'Pattern '+(k+1)+' / 192':'Bypassed';
+ $('trace').innerHTML='<span>Base RGB</span><b>'+format(base)+'</b><span>Regression</span><b>'+signed(reg)+'</b><span>Texture</span><b>'+signed(t)+'</b><span>Final RGB</span><b><i class="swatch" style="background:rgb('+format(v)+')"></i>'+format(v)+'</b>';
+}
+function display(full=true){
+ let i=+$('axis').value;
+ $('val').textContent=z[i].toFixed(2)+' σ';
+ $('z').value=z[i];
+ $('texture').disabled=!$('detail').checked;
+ let make=v=>sample(seed(),style,v,$('detail').checked,$('texture').checked);
+ active=make(z);
+ for(let [id,key] of [['hero','out'],['lo','lo'],['mid','mid'],['end','out']])draw($(id),active[key]);
+ $('save').href=$('hero').toDataURL();
+ $('tag').textContent=names[cat]+' · style '+(style+1);
+ if(full)for(let [id,value] of [['left',-2],['zero',0],['right',2]]){
+  let a=z.slice();a[i]=value;draw($(id),make(a).out)
+ }
+ probe();
+}
+function reset(k=-1){
+ [style,z]=init(seed(),k);$('style').value=style;
+ for(let el of $('gallery').children)el.classList.toggle('pick',Number(el.dataset.n)===seed());
+ display()
+}
+function gallery(){
+ $('gallery').replaceChildren();
+ for(let j=0;j<8;j++){
+  let n=(batch+j)>>>0,b=document.createElement('button'),c=document.createElement('canvas');
+  b.dataset.n=n;b.title='Load seed '+n;b.setAttribute('aria-label',b.title);b.classList.toggle('pick',n===seed());
+  b.onclick=()=>{$('seed').value=n;$('texture').checked=$('detail').checked=true;reset()};
+  b.append(c);$('gallery').append(b);draw(c,sample(n,...init(n)).out)
+ }
+}
+function choose(c){
+ cat=c;m=db.models[c];dim=m.mean.length/m.prob.length;rank=m.scale.length/m.prob.length;
+ [...$('cats').children].forEach((b,i)=>b.classList.toggle('on',i===c));
+ $('style').innerHTML=Array.from(m.prob,(p,k)=>'<option value="'+k+'">Style '+(k+1)+' · '+(p*100).toFixed(1)+'%</option>').join('');
+ $('axis').innerHTML=Array.from({length:rank},(_,i)=>'<option value="'+i+'">PC '+(i+1)+'</option>').join('');
+ $('explain').textContent=(dim===1024?'A coarse silhouette and RGB field guide the first pass.':'A second silhouette and brightness field add structure at 32 px.')+' Both passes use a dictionary of 192 local patterns.';
+ batch=seed();reset();gallery()
+}
+names.forEach((v,c)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>choose(c);$('cats').append(b)});
+$('axis').onchange=()=>display();
+$('z').oninput=()=>{z[+$('axis').value]=+$('z').value;display(false)};
+$('seed').onchange=()=>{$('seed').value=seed();reset()};
+$('style').onchange=()=>reset(+$('style').value);
+$('reset').onclick=()=>reset(style);
+$('texture').onchange=$('detail').onchange=()=>display();
+$('next').onclick=()=>{$('seed').value=(seed()+1)>>>0;reset()};
+$('shuffle').onclick=()=>{batch=(batch+8)>>>0;gallery()};
+$('hero').onclick=ev=>{let r=$('hero').getBoundingClientRect();point=idx(Math.floor((ev.clientX-r.left)/r.width*64),Math.floor((ev.clientY-r.top)/r.height*64),64);probe()};
+choose(0)
+</script></html>

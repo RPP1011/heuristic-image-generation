@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoe Lab · Feature controls</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#1c2926;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:24px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #c9cdc5}h1{font:normal 38px/1 Georgia,serif;margin:0;letter-spacing:-1.7px}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+small,output,.mono{font:12px/1.4 ui-monospace,monospace;color:#455650}
+small{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+nav{margin:16px 0;justify-content:flex-start;gap:6px}
+button,select,input,a{font:inherit;color:inherit;accent-color:#14765f}
+button,select,a,input[type=number]{border:1px solid #c6ccc4;border-radius:7px;padding:7px 10px;background:transparent;text-decoration:none;cursor:pointer}
+button:hover,a:hover{background:#e3e8de}button.on{background:#184a3d;color:white;border-color:#184a3d}
+.layout{display:grid;grid-template-columns:1.16fr 1fr;gap:16px;align-items:start}.box{background:#fff;border:1px solid #dce0d8;border-radius:14px;padding:20px;min-width:0}
+p{font-size:13px;color:#57605b;margin:7px 0}hr{border:0;border-top:1px solid #e0e4df;margin:15px 0}
+input[type=range]{width:100%;margin:0;cursor:pointer;min-width:0}
+input[type=number]{width:98px}
+.green,.value{color:#13755d}.warn{color:#b64a1b;font-weight:600}
+canvas{image-rendering:pixelated;display:block;width:100%;height:auto;aspect-ratio:1;background:white}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:12px 0}
+.pair>div{border:1px solid #e3e7e3;border-radius:9px;overflow:hidden;padding-bottom:8px}
+#after{cursor:crosshair}.metric{display:grid;grid-template-columns:1.25fr 1fr 52px 52px;gap:10px;align-items:center;min-height:37px;font-size:14px;border-bottom:1px solid #f1f2ef}
+.metric output,.metric small:last-child,.metric small:nth-child(3){text-align:right}.metric label{cursor:pointer}.active{color:#09755a;font-weight:600}
+.note{padding:11px 13px;background:#f2f6f2;border-radius:9px;margin:10px 0;font-size:13px}
+figure{margin:0}.audit{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.audit div{background:#f7f6f1;padding:9px;border-radius:6px;font-size:13px}.audit output{display:block;margin-top:3px}
+summary{cursor:pointer;font-size:14px;font-weight:550}footer{margin-top:16px;border-top:1px solid #ccc;padding:15px 0}
+#methods{max-width:100%;font-size:14px}#residual{width:100%}#reset{font-size:13px}
+@media(max-width:940px){.layout{grid-template-columns:1fr 1fr}.metric{grid-template-columns:1.3fr 1fr 44px 44px;gap:4px;font-size:13px}.box{padding:14px}.audit{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){main{padding:12px}.layout{display:block}.box{margin-bottom:12px}nav{display:grid;grid-template-columns:repeat(3,1fr)}button,select,a{font-size:13px;padding:7px}h1{font-size:31px}.metric{min-height:39px}.metric small{font-size:10px}.audit{grid-template-columns:repeat(4,1fr)}.audit div{font-size:11px;padding:6px}.box{padding:12px}.metric output{font-size:11px}#methods{font-size:13px}}
+[hidden]{display:none!important}</style>
+<main>
+<header><h1>Shoe Lab<span class="green">.</span> <span style="font-style:italic">Feature controls</span></h1><small>64 × 64 RGB &nbsp; / &nbsp; No neural network</small></header>
+<nav id="cats"></nav>
+<div class="layout"><section class="box">
+<div class="row"><div><label for="seed">Seed </label><input type="number" id="seed" min="0" max="4294967295" value="123"> <button id="next">Next</button></div><select id="style" aria-label="Style"></select></div>
+<div class="pair"><div><canvas id="before"></canvas><small>Original</small></div><div><canvas id="after"></canvas><small>Edited</small></div></div>
+<div class="row"><select id="methods" aria-label="Editing method">
+<option value="extended">All 16 · adaptive</option><option value="refreshed" selected>Adaptive · second pass</option><option value="adaptive">Adaptive · one pass</option><option value="linear">Linear inverse</option><option value="rotation">Orthogonal rotation</option><option value="pca">Best single PC per trait</option>
+</select><a id="save" download="shoe-edit.png">Save PNG ↓</a></div>
+<div class="note" id="summary" role="status"></div>
+<h2>Other changes</h2>
+<p id="audittext"></p>
+<div id="audit" class="audit"></div>
+<hr><details><summary>Inspect the final pixel</summary><p>Click or tap the edited image to inspect its final regression and texture contributions before clipping.</p>
+<div class="mono" id="trace"></div></details>
+<hr><details><summary>Explore the remaining directions</summary>
+<p>These directions have zero predicted effect on the original 12 traits in the linear model. Move one to check what the renderer actually changes. Adaptive mode tries to correct any drift.</p>
+<select id="residual" aria-label="Residual direction"></select>
+<div class="row"><label for="amount">Residual input</label><output id="resval"></output></div>
+<input type="range" id="amount" step=".1" min="-2" max="2" value="0"></details>
+</section>
+<section class="box">
+<div class="row"><h2>Requested edits</h2><button id="reset">Reset all</button></div>
+<p>Move a slider to request a change. Each unit is one standard deviation within this style. The last column shows what the model achieved. Click a label to clear that row.</p>
+<div class="metric"><small>Trait</small><span></span><small>Goal</small><small>Actual</small></div>
+<div id="traits"></div>
+<p>Orange marks a miss greater than 0.15. Width and height measure foreground spread. Tilt and bend describe the distribution of the silhouette. Right and lower light measure shading gradients.</p>
+</section></div>
+<footer><details><summary>How to read the experiment</summary>
+<p>Try the same edit across methods. Each starts from the original seed and holds the style and random texture draws fixed. The PCA baseline uses the strongest individual direction for each trait. Rotation preserves the Gaussian sampling distribution. The inverse cancels other predicted effects in a linear approximation. Adaptive editing probes the current sample and searches for the closest response, with a maximum latent step of three. The second pass recalculates the response near difficult edits.</p>
+<p>Measurements use floating point pixels before 8-bit export. Area is soft foreground mass, edge strength uses vertical brightness differences, color range measures differences between color channels, and skew measures horizontal asymmetry. Zero drift in the displayed measurements does not imply every detail stays fixed.</p></details>
+<p>Offline model · UT Zappos50K by Aron Yu and Kristen Grauman · Academic, non-commercial use.</p></footer>
+</main>
+<script>
+__RENDER__
+__SOLVER__
+__APP__
+</script></html>

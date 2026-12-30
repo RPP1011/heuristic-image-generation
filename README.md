@@ -1,0 +1,36 @@
+# Heuristic image generation
+
+Three experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
+
+![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
+
+## Run the interactive demos
+
+Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
+
+```sh
+python -m pip install numpy pillow
+python build_demos.py
+```
+
+| Experiment | Generated page | Included materials |
+|---|---|---|
+| [Fashion-MNIST](atelier/README.md) | `atelier/fashion_lab.html` | 28 × 28 grayscale sampler, training loop and model selection |
+| [Color shoes](shoe_generator/README.md) | `shoe_generator/shoe_lab.html` | 64 × 64 generator, accepted checkpoints and inspectable patch refinements |
+| [Feature controls](shoe_disentanglement/README.md) | `shoe_disentanglement/shoe_controls.html` | Interactive solver, C++ renderer, calibration and evaluation code, raw measurements |
+
+Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
+
+## How independent are the controls?
+
+The solver estimates each shoe's local response to changes in its PCA coordinates. It adjusts the coordinates until the measured properties approach the requested values. The solver keeps the style and random texture draws fixed.
+
+On the same 3,168 single-feature requests, the 12-control solver with a second correction passed 94.2% when judged on its 12 targets. Checking four more properties reduced that figure to 17.9%. Explicitly optimizing all 16 brought it to 68.6% on those same requests. When all 16 properties were themselves tested as edit targets, 60.4% of 4,224 attempts passed. Success requires every measured change to be within 0.15 within-style standard deviations of its goal for a requested step of ±0.60.
+
+![Mean changes in measured properties](shoe_disentanglement/feature_response.png)
+
+These are measurements on generated images. Visually meaningful changes can still escape the measured properties. See the [protocol and limitations](shoe_disentanglement/README.md) for details.
+
+## Data and use
+
+The repository contains learned parameters, generated examples and measurements. Original dataset photos are excluded. The shoe experiments use [UT Zappos50K](https://vision.cs.utexas.edu/projects/finegrained/utzap50k/) by Aron Yu and Kristen Grauman for academic, non-commercial research. The clothing experiment uses [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) by Han Xiao, Kashif Rasul and Roland Vollgraf.

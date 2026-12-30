@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28 × 28 • A clothing generator</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ea;color:#202822;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1020px;margin:auto;padding:32px 24px}header,footer,.bar,.field,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer,.mono,.bar,output{font:12px/1.4 ui-monospace,monospace;letter-spacing:.06em}header{border-bottom:1px solid #b4b9a9;padding-bottom:15px}strong:before{content:"";display:inline-block;background:#497146;width:9px;height:9px;border-radius:50%;margin-right:10px}h1{font:normal clamp(34px,6vw,59px)/1.08 Georgia,serif;margin:26px 0 10px;letter-spacing:-.045em}p{margin:0 0 25px;color:#525d54;max-width:690px}button,input,select,a{font:inherit;color:inherit}button,a,select,input[type=number]{border:1px solid #b4b9a9;background:transparent;color:#27332b;border-radius:7px;padding:10px 13px;cursor:pointer}button:hover,a:hover{background:#e5e8d8}button.active,button#next{background:#253f30;border-color:#253f30;color:white}button#next{padding-inline:21px}nav{justify-content:flex-start;gap:7px;margin:20px 0;font-size:14px}nav button{padding:7px 12px}input[type=range]{accent-color:#446946;max-width:140px}input[type=number]{width:100px}section{background:#111512;color:#e6eddc;border-radius:13px;padding:17px;margin:18px 0}canvas{display:block;width:100%;image-rendering:pixelated} .bar{color:#dcebbd;padding:0 5px 12px}a{text-decoration:none;border:none;padding:0;color:inherit}a:hover{text-decoration:underline;background:none}.field{gap:8px}label{font-size:14px;font-weight:500}.controls{justify-content:flex-start;gap:18px}#next{margin-left:auto}.legend{font-size:14px;max-width:none;margin-bottom:18px}footer{border-top:1px solid #b4b9a9;padding:16px 0;letter-spacing:0;color:#535e50}#help{margin:12px 0;max-width:680px;font-size:14px}summary{cursor:pointer} @media(max-width:640px){main{padding:18px 14px}.controls{gap:10px}.bar{font-size:10px}section{padding:12px}nav button{padding:5px 9px}#next{margin-left:0}header{font-size:10px}}
+</style>
+<main>
+<header><strong>GENERATIVE STUDY &nbsp; / &nbsp; 01</strong><span>28 × 28 PX &nbsp; · &nbsp; OFFLINE</span></header>
+<h1>A wardrobe from noise</h1>
+<p>Choose a garment and generate 18 variations. Switch to the baseline to see what changes when the model learns shape and brightness separately.</p>
+<nav id="classes" aria-label="Garment"></nav>
+<div class="controls">
+<select id="version" aria-label="Sampler"><option value="1">Selected model</option><option value="0">Pixel baseline</option></select>
+<div class="field"><label for="seed">Seed</label><input type="number" min="0" max="999999" id="seed" value="42"></div>
+<div class="field"><label for="temp">Variation</label><input type="range" id="temp" min="0" max="1.6" step=".05" value="1"><output id="number">1.00</output></div>
+<button id="next">New samples ↻</button>
+</div>
+<section><div class="bar"><span id="caption"></span><a id="download" download="samples.png" href="#">Save grid ↓</a></div><canvas id="grid" width="192" height="96" aria-label="18 generated clothing images"></canvas></section>
+<p class="legend" id="meta"></p>
+<details><summary>How the sampler works</summary><p id="help">The selected model draws a style from a learned distribution, then varies its average silhouette and brightness with Gaussian noise along principal directions. A fitted ridge regression maps local measurements to each pixel. The baseline varies a single mean image per class. Variation controls the noise amplitude, so at zero you see style averages. Both models are embedded in this file. Samples are calculated locally without training photos. The browser and Python use different random number generators.</p></details>
+<footer><span>Fashion-MNIST &nbsp; / &nbsp; Xiao, Rasul &amp; Vollgraf</span><span>7,500 fitting images · 10 classes</span></footer>
+</main>
+<script>
+const models=MODEL_DATA;
+const $=id=>document.getElementById(id);
+const classes=['T-shirt','Trouser','Pullover','Dress','Coat','Sandal','Shirt','Sneaker','Bag','Ankle boot'];
+let selected=9;
+const canvas=$('grid'),ctx=canvas.getContext('2d');
+function unpack(model){
+ if(model.weights)return model.weights;
+ const raw=atob(model.b),a=new Float32Array(raw.length/2);
+ for(let i=0;i<a.length;i++){
+  let n=raw.charCodeAt(2*i)+256*raw.charCodeAt(2*i+1),e=(n>>10)&31,f=n&1023;
+  a[i]=(n&32768?-1:1)*(e?(1024+f)*2**(e-25):f*2**-24);
+ }
+ return model.weights=a;
+}
+function randomStream(seed){
+ let a=seed|0;
+ return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);
+ t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296};
+}
+const clip=x=>Math.max(0,Math.min(1,x));
+function decode(a,i,w){
+ const d=a[i],l=clip(a[i+784]),m=clip(d*2.2+.5);
+ let up=a[i>=28?i-28:i],dn=a[i<756?i+28:i],left=a[i%28?i-1:i],right=a[i%28<27?i+1:i];
+ let b=(up+dn+left+right)/4-d,s=Math.hypot(up-dn,left-right)/2;
+ let y=w[0]+w[1]*l+w[2]*d+w[3]*b+w[4]*s+m*(w[5]+l*w[6]+l*l*w[7]+b*w[8]+s*w[9]);
+ for(let t=0;t<5;t++){let j=10+4*t;y+=Math.max(0,d+.5-.25*t)*(w[j]+l*w[j+1]+b*w[j+2]+s*w[j+3]);}
+ return clip(y)
+}
+function render(){
+ const v=+$('version').value,t=+$('temp').value,seed=+$('seed').value;
+ const model=models[v][selected],weights=unpack(model),dim=v?1568:784;
+ $('number').value=t.toFixed(2);
+ $('caption').textContent=classes[selected].toUpperCase()+'   /   '+(v?'SELECTED':'BASELINE');
+ $('meta').textContent=model.p.length+' learned '+(v?'styles':'style')+' · '+model.r+' variation axes per style · '+(v?'Shape and brightness with a fitted pixel decoder':'Direct grayscale sampling');
+ const cols=window.innerWidth<610?3:6;
+ canvas.width=cols*32;canvas.height=18/cols*32;
+ ctx.fillStyle='#101411';ctx.fillRect(0,0,canvas.width,canvas.height);
+ for(let n=0;n<18;n++){
+   let rnd=randomStream(seed+n*15317+selected*100003),u=rnd(),k=0;
+   while(k<model.p.length-1 && u>model.p[k])u-=model.p[k++];
+   let start=k*(model.r+1)*dim, a=weights.slice(start,start+dim);
+   for(let j=0;j<model.r;j++){
+    let z=t*Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+    let off=start+(j+1)*dim;
+    for(let i=0;i<dim;i++)a[i]+=z*weights[off+i];
+   }
+   const tile=ctx.createImageData(28,28);
+   for(let i=0;i<784;i++){
+    let level=255*(v?decode(a,i,model.w):clip(a[i]));
+    tile.data[4*i]=tile.data[4*i+1]=tile.data[4*i+2]=level;tile.data[4*i+3]=255;
+   }
+   ctx.putImageData(tile,n%cols*32+2,Math.floor(n/cols)*32+2)
+ }
+ $('download').href=canvas.toDataURL();
+ $('download').download=classes[selected]+'-'+seed+'.png';
+ Array.from($('classes').children).forEach((b,i)=>{b.classList.toggle('active',i===selected);b.setAttribute('aria-pressed',i===selected)})
+}
+classes.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{selected=i;render()};$('classes').append(b)});
+['version','seed','temp'].forEach(id=>$(id).oninput=render);
+$('next').onclick=()=>{$('seed').value=(Number($('seed').value)+1)%1000000;render()};
+window.onresize=render;render();
+</script></html>
