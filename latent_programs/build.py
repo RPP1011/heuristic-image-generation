@@ -5,6 +5,7 @@ import json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from build_rules import build as build_rules
 from program import ROOT, Model
 
 
@@ -60,6 +61,7 @@ def build(samples=False):
         .replace("/*MODEL*/null", json.dumps(data, separators=(",", ":")))
     )
     (ROOT / "inspector.html").write_text(page)
+    build_rules()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual rule explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f2ec;color:#202b24;margin:0;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:30px 24px 50px}
+h1,h2{font:normal 38px Georgia,serif;margin:4px 0}h2{font-size:24px;margin-bottom:12px}
+p{color:#525c56;margin:10px 0;max-width:780px}
+small,output,code,.mono{font:13px/1.5 ui-monospace,monospace}
+.tag{color:#24644e;letter-spacing:.12em;font:12px monospace}
+header,.row,nav{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #c8cfc3}
+nav{justify-content:flex-start;margin:22px 0}
+button,select{color:inherit;background:white;cursor:pointer;border:1px solid #c3cac1;border-radius:6px;padding:8px 12px;font:inherit}
+button:hover,select:hover{border-color:#16553c}button.main{color:white;background:#18523e}
+.panels{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:14px}
+section{min-width:0;background:#fffefa;padding:20px;border:1px solid #d8ddd1;border-radius:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:16px 0}
+.cell{border-radius:7px;padding:8px;background:#efefe9}
+.cell:last-child{background:#ccead6;color:#12452e}
+canvas{width:100%;image-rendering:pixelated;display:block;aspect-ratio:1;border-radius:3px}
+.cell select{padding:3px;font:14px monospace}.cell .row{margin-top:6px;min-height:27px;gap:2px}
+#trace{display:flex;flex-direction:column-reverse;gap:4px}
+#trace button{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:6px 7px;font:13px monospace}
+#trace button:first-child{border-left:3px solid #18523e}
+#trace button.active{background:#18523e;color:white}
+#trace button span:last-child{font-size:12px;opacity:.85}
+#explain{margin-top:14px;font-size:14px}
+#stat{display:inline-block;border-radius:6px;background:#e4efe3;padding:6px 8px}
+#result{font:26px Georgia;margin:14px 0}
+.bar{display:grid;grid-template-columns:30px 1fr 44px;gap:6px;align-items:center;font:12px monospace;min-height:22px}
+.track{background:#eeeee9;height:12px}
+.track i{display:block;height:6px;background:#217453}.track i+ i{background:#ca7749}
+#legend{font:12px monospace;margin-top:16px;display:flex;flex-wrap:wrap;gap:12px}
+#legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#217453;margin-right:5px}
+#legend span+span:before{background:#ca7749}
+#case{font-size:14px}footer{padding-top:20px}#formula{overflow-wrap:anywhere}
+@media(max-width:930px){.panels{grid-template-columns:1fr 1fr}.panels section:last-child{grid-column:1/-1}}
+@media(max-width:630px){main{padding:16px}h1{font-size:31px}.panels{display:block}section{margin-top:12px;padding:16px}#trace button{margin-left:0!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="tag">HEURISTIC LEARNING / 03</div><h1>Visual rule explorer</h1></div>
+<small>16 pattern families · 4,096 input combinations</small></header>
+<p>Choose three patterns and predict the fourth. The program combines rules that each see at most two neighbors. Explore how the answer changes as it builds on earlier rules.</p>
+<nav>
+<button class="main" id="success">Where recursion helped</button>
+<button id="failure">Where it failed</button>
+<button id="next">Next hidden case →</button>
+<label>Spacing <select id="radius"><option value="0">1 cell</option><option value="1">2 cells</option><option value="2">4 cells</option></select></label>
+<button id="save">Export rule</button>
+</nav>
+<div class="panels">
+<section>
+<h2>1. Bind the inputs</h2>
+<div id="stat" class="mono"></div>
+<div class="tiles" id="tiles"></div>
+<p>Each tile shows one representative of its family. D is the final prediction. Wider spacing samples more distant corners.</p>
+<small id="binding"></small>
+</section>
+<section>
+<h2>2. Trace the program</h2>
+<select id="depth" aria-label="Maximum search depth"><option value="0">Best single rule</option><option value="1">After one round</option><option value="2">After two rounds</option><option selected value="4">Final program</option></select>
+<p>Pick a step to inspect its votes. Indented rows feed the step above.</p>
+<div id="trace"></div>
+<p id="explain"></p>
+</section>
+<section>
+<h2>3. Check the votes</h2>
+<small id="focus"></small><div id="result"></div>
+<div id="bars"></div>
+<div id="legend"><span>Step</span><span>Observed</span></div>
+<p id="case"></p><small id="compare"></small>
+</section>
+</div>
+<footer>
+<div class="tag">COMPILED EXPRESSION</div>
+<p><code id="formula"></code></p>
+<p>The orange bars use independent COCO validation photos. Only the 1,024 combinations withheld from the first search show these comparisons. Bars share a scale within each view. Percentages at right show the selected step.</p>
+</footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/null, $=id=>document.getElementById(id)
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const norm=a=>{const z=sum(a);return a.map(x=>x/z)}
+const argmax=a=>a.indexOf(Math.max(...a))
+const percent=x=>(100*x).toFixed(1)+'%'
+const info={average:'Average the two probability distributions equally.',consensus:'Take the geometric mean and normalize. Families supported by both branches retain more weight.',join:'Multiply the distributions, divide by the shared input distribution or prior, then normalize.',contrast:'Multiply the first vote by the square root of its ratio to the second. This favors families with a relative advantage.'}
+let input=[6,6,9],current,hidden,counts,steps
+for(const s of 'ABCD'){
+ const tile=document.createElement('div')
+ tile.className='cell'
+ tile.innerHTML='<canvas width="4" height="4" id="tile'+s+'"></canvas><div class="row"><strong>'+s+'</strong>'+(s==='D'?'<output id="D"></output>':'<select aria-label="Family '+s+'" id="'+s+'"></select>')+'</div>'
+ $('tiles').append(tile)
+ if(s!=='D'){
+  for(let k=0;k<16;k++)$(s).add(new Option('F'+k,k))
+  $(s).onchange=()=>{input['ABC'.indexOf(s)]=+$(s).value;draw()}
+ }
+}
+function paint(letter,k){
+ const c=$('tile'+letter).getContext('2d')
+ data.patterns[k].forEach((x,i)=>{
+  const shade=128+48*x
+  c.fillStyle='rgb('+[shade,shade,shade].join(',')+')'
+  c.fillRect(i%4,i>>2,1,1)
+ })
+}
+function execute(tree,leaves,bindings){
+ const nodes=[]
+ function atom(name){
+  let idx=0
+  if(name!=='prior')for(const key of name)idx=idx*16+bindings['ABC'.indexOf(key)]
+  return leaves[name][idx]
+ }
+ function walk(t,level){
+  let n
+  if(typeof t==='string'){
+   n={label:t,prob:atom(t),scope:t==='prior'?'':t,expr:t,level}
+  }else{
+   const [op,a,b]=t,x=walk(a,level+1),y=walk(b,level+1)
+   const scope=Array.from('ABC').filter(s=>x.scope.includes(s)||y.scope.includes(s)).join('')
+   const shared=Array.from('ABC').filter(s=>x.scope.includes(s)&&y.scope.includes(s)).join('')
+   const base=atom(leaves[shared]?shared:'prior')
+   const p=x.prob.map((u,i)=>{
+    const v=y.prob[i]
+    if(op==='average')return .5*(u+v)
+    if(op==='join')return u*v/base[i]
+    if(op==='consensus')return Math.sqrt(u*v)
+    if(op==='contrast')return u*Math.sqrt(u/v)
+    throw Error(op)
+   })
+   n={label:op,expr:op+'('+x.expr+', '+y.expr+')',scope,prob:norm(p),level}
+  }
+  nodes.push(n)
+  return n
+ }
+ walk(tree,0)
+ return nodes
+}
+function inspect(i){
+ const step=steps[i],k=argmax(step.prob)
+ for(const [j,btn] of Array.from($('trace').children).entries())btn.classList.toggle('active',j===i)
+ $('focus').textContent=i===steps.length-1?'Final distribution':'Intermediate · '+step.label
+ $('result').textContent='F'+k+' leads at '+percent(step.prob[k])
+ $('explain').textContent=info[step.label]||'Look up the outcome distribution using only '+step.label.split('').join(' and ')+'.'
+ const observed=counts?norm(counts):Array(16).fill(0)
+ const largest=Math.max(...step.prob,...observed)
+ $('bars').replaceChildren()
+ for(let j=0;j<16;j++){
+  const row=document.createElement('div')
+  row.className='bar'
+  const title='F'+j
+  row.title=title+'  '+percent(step.prob[j])+(counts?' predicted / '+percent(observed[j])+' observed':'')
+  row.innerHTML='<span>'+title+'</span><div class="track"><i style="width:'+100*step.prob[j]/largest+'%"></i><i style="width:'+100*observed[j]/largest+'%"></i></div><span>'+percent(step.prob[j])+'</span>'
+  $('bars').append(row)
+ }
+ $('case').textContent=counts?'F'+argmax(counts)+' occurred most often. F'+k+' appeared in '+counts[k].toLocaleString()+' of '+sum(counts).toLocaleString()+' matching groups ('+percent(observed[k])+').':'This combination was available during fitting. Use a hidden case for an independent comparison.'
+ $('legend').lastElementChild.hidden=!counts
+}
+function draw(){
+ current=input[0]*256+input[1]*16+input[2]
+ const radius=+$('radius').value
+ steps=execute(data.trees[+$('depth').value],data.leaves[radius],input)
+ const final=steps.at(-1)
+ hidden=data.keys.indexOf(current)
+ counts=hidden<0?null:data.outcomes[radius][hidden]
+ $('stat').textContent=(counts?'Withheld':'Available')+' · rule '+current
+ for(const [i,s] of Array.from('ABC').entries()){$(s).value=input[i];paint(s,input[i])}
+ paint('D',argmax(final.prob));$('D').textContent='F'+argmax(final.prob)
+ const [a,b,c]=input,table=data.leaves[radius]
+ const pairs=table.AB[a*16+b].map((v,i)=>(v+table.AC[a*16+c][i]+table.BC[b*16+c][i])/3)
+ const fallback=argmax(pairs)
+ $('compare').textContent='The pair average favors F'+fallback+' ('+percent(pairs[fallback])+').'+(counts?' It occurred '+counts[fallback].toLocaleString()+' times.':'')
+ $('binding').textContent='A = F'+input[0]+' → 256 rules\nA, B fixed → 16 rules\nA, B, C fixed → 1 rule'
+ $('binding').style.whiteSpace='pre-line'
+ $('trace').replaceChildren()
+ steps.forEach((s,i)=>{
+  const b=document.createElement('button')
+  b.style.marginLeft=(s.level*13)+'px'
+  b.innerHTML='<span>'+s.label+'</span><span>F'+argmax(s.prob)+' · '+percent(Math.max(...s.prob))+'</span>'
+  b.onclick=()=>inspect(i)
+  $('trace').append(b)
+ })
+ $('formula').textContent=final.expr
+ inspect(steps.length-1)
+}
+function preset(a){input=a;$('radius').value='0';$('depth').value='4';draw()}
+$('success').onclick=()=>preset([6,6,9])
+$('failure').onclick=()=>preset([0,2,1])
+$('next').onclick=()=>{const key=data.keys[(hidden+1)%data.keys.length];input=[key>>8,(key>>4)&15,key&15];draw()}
+$('radius').onchange=$('depth').onchange=draw
+$('save').onclick=()=>{
+ const rule={context:input,spacing:2**(+$('radius').value),masked:hidden>=0,generator:steps.at(-1).expr,distribution:steps.at(-1).prob,steps}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rule,null,2)],{type:'application/json'}))
+ a.download='rule-'+current+'.json'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+draw()
+</script></body></html>

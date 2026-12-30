@@ -2,6 +2,8 @@
 
 Can a small vocabulary of reusable patterns explain a photo, support explicit edits and generate new images? This first experiment tests those questions separately. It learns visual patterns from RGB patches without labels. Words, pointer traces and edit instructions enter later as supervision for specific tasks.
 
+**[Third experiment · Programs that generate rules](GENERATORS.md)** tests whether simpler rules can be combined to fill in missing entries. Run `python build.py` and open `rule_explorer.html` to change the inputs and trace every vote.
+
 **[Second experiment · Reusable four-cell compositions](COMPOSITIONS.md)** compares hand-written rules, single-scale attention and multiscale attention. The full model reaches 10.76% hidden-ID accuracy versus 8.94% originally. It leaves the generator and decoder unchanged. The results below describe the first experiment.
 
 **Try the inspector first.** Open a photo, click a cell and change its pattern. The 256 entries in the dictionary always have the same pre-clipping effect at a fixed strength. The attention pane shows the other cells that vote to replace the selected ID. The eight included samples illustrate the limited quality of generation from text.

@@ -6,6 +6,8 @@ Four experiments in non-neural image generation and control. Start with the feat
 
 The [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. The [composition experiment](latent_programs/COMPOSITIONS.md) tests how well groups of four cells transfer across images. The text sampler produces coarse color and texture studies.
 
+[Recursive rule discovery](latent_programs/GENERATORS.md) tests whether short programs can infer missing visual rules. The offline explorer traces each vote and compares the result with independent COCO photos.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
@@ -21,6 +23,7 @@ python build_demos.py
 | [Color shoes](shoe_generator/README.md) | `shoe_generator/shoe_lab.html` | 64 × 64 generator, accepted checkpoints and inspectable patch refinements |
 | [Feature controls](shoe_disentanglement/README.md) | `shoe_disentanglement/shoe_controls.html` | Interactive solver, C++ renderer, calibration and evaluation code, raw measurements |
 | [Visual programs](latent_programs/README.md) | `latent_programs/inspector.html` | 128 × 128 codec, dictionary, attention map and four-dataset training run |
+| [Visual rules](latent_programs/GENERATORS.md) | `latent_programs/rule_explorer.html` | Explore 4,096 generated rules, compare hidden cases and export JSON |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 

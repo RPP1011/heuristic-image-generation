@@ -19,3 +19,8 @@ if __name__ == "__main__":
         if not page.exists() or page.stat().st_size < 100000:
             raise RuntimeError(f"Missing or incomplete demo at {page}")
         print(page)
+        if directory == "latent_programs":
+            rules = folder / "rule_explorer.html"
+            if not rules.exists() or rules.stat().st_size < 100000:
+                raise RuntimeError(f"Missing or incomplete demo at {rules}")
+            print(rules)
