@@ -1,0 +1,532 @@
+{
+  "geneval": {
+    "predict_vector": {
+      "tasks": {
+        "color_attr": {
+          "n": 100,
+          "A": 12,
+          "B": 7,
+          "gained": 8,
+          "lost": 3
+        },
+        "colors": {
+          "n": 94,
+          "A": 27,
+          "B": 17,
+          "gained": 17,
+          "lost": 7
+        },
+        "counting": {
+          "n": 80,
+          "A": 31,
+          "B": 14,
+          "gained": 20,
+          "lost": 3
+        },
+        "position": {
+          "n": 100,
+          "A": 52,
+          "B": 12,
+          "gained": 42,
+          "lost": 2
+        },
+        "single_object": {
+          "n": 80,
+          "A": 49,
+          "B": 16,
+          "gained": 35,
+          "lost": 2
+        },
+        "two_object": {
+          "n": 99,
+          "A": 44,
+          "B": 10,
+          "gained": 36,
+          "lost": 2
+        }
+      },
+      "A": 0.39527974783293934,
+      "B": 0.1411435274733147,
+      "interval": [
+        0.2124190486424529,
+        0.2958324221828211
+      ]
+    },
+    "coded_vector": {
+      "tasks": {
+        "color_attr": {
+          "n": 100,
+          "A": 31,
+          "B": 7,
+          "gained": 25,
+          "lost": 1
+        },
+        "colors": {
+          "n": 94,
+          "A": 53,
+          "B": 17,
+          "gained": 39,
+          "lost": 3
+        },
+        "counting": {
+          "n": 80,
+          "A": 49,
+          "B": 14,
+          "gained": 36,
+          "lost": 1
+        },
+        "position": {
+          "n": 100,
+          "A": 68,
+          "B": 12,
+          "gained": 56,
+          "lost": 0
+        },
+        "single_object": {
+          "n": 80,
+          "A": 69,
+          "B": 16,
+          "gained": 53,
+          "lost": 0
+        },
+        "two_object": {
+          "n": 99,
+          "A": 60,
+          "B": 10,
+          "gained": 52,
+          "lost": 2
+        }
+      },
+      "A": 0.605815065549108,
+      "B": 0.1411435274733147,
+      "interval": [
+        0.4222104936779139,
+        0.5066485757396662
+      ]
+    },
+    "coded_predict": {
+      "tasks": {
+        "color_attr": {
+          "n": 100,
+          "A": 31,
+          "B": 12,
+          "gained": 19,
+          "lost": 0
+        },
+        "colors": {
+          "n": 94,
+          "A": 53,
+          "B": 27,
+          "gained": 29,
+          "lost": 3
+        },
+        "counting": {
+          "n": 80,
+          "A": 49,
+          "B": 31,
+          "gained": 21,
+          "lost": 3
+        },
+        "position": {
+          "n": 100,
+          "A": 68,
+          "B": 52,
+          "gained": 21,
+          "lost": 5
+        },
+        "single_object": {
+          "n": 80,
+          "A": 69,
+          "B": 49,
+          "gained": 23,
+          "lost": 3
+        },
+        "two_object": {
+          "n": 99,
+          "A": 60,
+          "B": 44,
+          "gained": 20,
+          "lost": 4
+        }
+      },
+      "A": 0.605815065549108,
+      "B": 0.39527974783293934,
+      "interval": [
+        0.17027966052367646,
+        0.25117738779640375
+      ]
+    },
+    "coded_blend": {
+      "tasks": {
+        "color_attr": {
+          "n": 100,
+          "A": 31,
+          "B": 46,
+          "gained": 12,
+          "lost": 27
+        },
+        "colors": {
+          "n": 94,
+          "A": 53,
+          "B": 77,
+          "gained": 6,
+          "lost": 30
+        },
+        "counting": {
+          "n": 80,
+          "A": 49,
+          "B": 58,
+          "gained": 4,
+          "lost": 13
+        },
+        "position": {
+          "n": 100,
+          "A": 68,
+          "B": 78,
+          "gained": 9,
+          "lost": 19
+        },
+        "single_object": {
+          "n": 80,
+          "A": 69,
+          "B": 72,
+          "gained": 6,
+          "lost": 9
+        },
+        "two_object": {
+          "n": 99,
+          "A": 60,
+          "B": 73,
+          "gained": 13,
+          "lost": 26
+        }
+      },
+      "A": 0.605815065549108,
+      "B": 0.7369204455906583,
+      "interval": [
+        -0.17627219670105307,
+        -0.08698247994125659
+      ]
+    },
+    "predict_coarse": {
+      "tasks": {
+        "single_object": {
+          "n": 80,
+          "A": 49,
+          "B": 46,
+          "gained": 7,
+          "lost": 4
+        }
+      },
+      "A": 0.6125,
+      "B": 0.575,
+      "interval": [
+        -0.0375,
+        0.125
+      ]
+    },
+    "coded_coarse": {
+      "tasks": {
+        "single_object": {
+          "n": 80,
+          "A": 69,
+          "B": 46,
+          "gained": 26,
+          "lost": 3
+        }
+      },
+      "A": 0.8625,
+      "B": 0.575,
+      "interval": [
+        0.175,
+        0.4
+      ]
+    },
+    "coded_rotate": {
+      "tasks": {
+        "single_object": {
+          "n": 80,
+          "A": 69,
+          "B": 43,
+          "gained": 27,
+          "lost": 1
+        }
+      },
+      "A": 0.8625,
+      "B": 0.5375,
+      "interval": [
+        0.225,
+        0.4375
+      ]
+    },
+    "four_predict_vector": {
+      "tasks": {
+        "single_object": {
+          "n": 320,
+          "A": 205,
+          "B": 59,
+          "gained": 154,
+          "lost": 8
+        }
+      },
+      "A": 0.640625,
+      "B": 0.184375,
+      "interval": [
+        0.365625,
+        0.540625
+      ]
+    }
+  },
+  "captions": {
+    "coverage": {
+      "paired": {
+        "prompts": 12,
+        "strict": 4,
+        "supported": 12
+      },
+      "open": {
+        "prompts": 8,
+        "strict": 0,
+        "supported": 7
+      },
+      "val": {
+        "prompts": 12,
+        "strict": 0,
+        "supported": 12
+      }
+    },
+    "matched_draws": 62,
+    "metrics": {
+      "vector": {
+        "alignment": 0.21529100835323334,
+        "aesthetic": 4.334091609524142,
+        "nearest": 0.7138553684757601,
+        "source_max": 0.6206231809431507,
+        "source_first": 0.0,
+        "distance": 0.1483095961232339,
+        "matched_top1": 20,
+        "all_top1": 20,
+        "all_pair_wins": 11,
+        "matched_pair_wins": 11,
+        "matched_pair_n": 24,
+        "wins_by_group": {
+          "paired": 11,
+          "open": 2,
+          "val": 7
+        },
+        "median_p95_ms": [
+          7.799999952316284,
+          10.299999952316284
+        ]
+      },
+      "coarse": {
+        "alignment": 0.21879304993537166,
+        "aesthetic": 3.7080831143163864,
+        "nearest": 0.7200248895152923,
+        "source_max": 0.6097080414333651,
+        "source_first": 0.0,
+        "distance": 0.12411639959581437,
+        "matched_top1": 21,
+        "all_top1": 21,
+        "all_pair_wins": 12,
+        "matched_pair_wins": 12,
+        "matched_pair_n": 24,
+        "wins_by_group": {
+          "paired": 11,
+          "open": 2,
+          "val": 8
+        },
+        "median_p95_ms": [
+          50.19999980926514,
+          78.19999980926514
+        ]
+      },
+      "predict": {
+        "alignment": 0.22190851357675367,
+        "aesthetic": 3.746396403158865,
+        "nearest": 0.7107366092743412,
+        "source_max": 0.6132897768289812,
+        "source_first": 0.0,
+        "distance": 0.130697904094573,
+        "matched_top1": 21,
+        "all_top1": 21,
+        "all_pair_wins": 11,
+        "matched_pair_wins": 11,
+        "matched_pair_n": 24,
+        "wins_by_group": {
+          "paired": 11,
+          "open": 2,
+          "val": 8
+        },
+        "median_p95_ms": [
+          58.40000009536743,
+          91.0
+        ]
+      },
+      "coded": {
+        "alignment": 0.2283593485912969,
+        "aesthetic": 4.305312864242062,
+        "nearest": 0.7178825649522966,
+        "source_max": 0.6389657210919165,
+        "source_first": 0.08064516129032258,
+        "distance": 0.14101641985677904,
+        "matched_top1": 23,
+        "all_top1": 23,
+        "all_pair_wins": 12,
+        "matched_pair_wins": 12,
+        "matched_pair_n": 24,
+        "wins_by_group": {
+          "paired": 12,
+          "open": 2,
+          "val": 9
+        },
+        "median_p95_ms": [
+          54.0,
+          83.20000004768372
+        ]
+      },
+      "reference": {
+        "alignment": 0.3414225039943572,
+        "aesthetic": 6.692766704866963,
+        "nearest": 0.7727628167598478,
+        "source_max": 0.6609083216997885,
+        "source_first": 0.016129032258064516,
+        "distance": 0.07127158680269795,
+        "matched_top1": 54,
+        "all_top1": 56,
+        "all_pair_wins": 16,
+        "matched_pair_wins": 16,
+        "matched_pair_n": 24,
+        "wins_by_group": {
+          "paired": 16,
+          "open": 16,
+          "val": 24
+        },
+        "median_p95_ms": [
+          847.5846329238266,
+          933.3648330066353
+        ]
+      }
+    },
+    "gaps": {
+      "predict_reference": {
+        "aesthetic": {
+          "mean": -2.9463703017080984,
+          "interval": [
+            -3.3180180949695184,
+            -2.5742427414239093
+          ]
+        },
+        "alignment": {
+          "mean": -0.11951399041760352,
+          "interval": [
+            -0.14316541676276495,
+            -0.09781155630617458
+          ]
+        },
+        "top1": {
+          "mean": -0.546875,
+          "interval": [
+            -0.7413793103448276,
+            -0.3709677419354839
+          ]
+        }
+      },
+      "coded_reference": {
+        "aesthetic": {
+          "mean": -2.3874538406249015,
+          "interval": [
+            -2.7377799777047973,
+            -2.0356641960516573
+          ]
+        },
+        "alignment": {
+          "mean": -0.11306315540306029,
+          "interval": [
+            -0.13946022865592791,
+            -0.0889472495452912
+          ]
+        },
+        "top1": {
+          "mean": -0.515625,
+          "interval": [
+            -0.7241379310344828,
+            -0.3181818181818182
+          ]
+        }
+      },
+      "coded_predict": {
+        "aesthetic": {
+          "mean": 0.5589164610831968,
+          "interval": [
+            0.45022468591108916,
+            0.6821331871833117
+          ]
+        },
+        "alignment": {
+          "mean": 0.006450835014543225,
+          "interval": [
+            0.001559927346894429,
+            0.01113206094864773
+          ]
+        },
+        "top1": {
+          "mean": 0.03125,
+          "interval": [
+            -0.04415106951871655,
+            0.10344827586206896
+          ]
+        }
+      },
+      "predict_coarse": {
+        "aesthetic": {
+          "mean": 0.03831328884247811,
+          "interval": [
+            -0.026949138316357958,
+            0.1056609786229749
+          ]
+        },
+        "alignment": {
+          "mean": 0.0031154636413820327,
+          "interval": [
+            -0.0007267951095415341,
+            0.007615808273355166
+          ]
+        },
+        "top1": {
+          "mean": 0.0,
+          "interval": [
+            -0.04411764705882353,
+            0.045454545454545456
+          ]
+        }
+      }
+    },
+    "sprint_gpu": 10919767040,
+    "sprint_rss_kb": 6222676,
+    "cpu_rss": 815144960
+  },
+  "reuse": {
+    "coarse": {
+      "corr": 0.2736377072436152,
+      "rms": 2.7801756858825684,
+      "mae": 11.313140869140625
+    },
+    "predict": {
+      "corr": 0.2964056445918443,
+      "rms": 5.011448860168457,
+      "mae": 10.168092727661133
+    },
+    "coded": {
+      "corr": 0.8777121218318533,
+      "rms": 9.099283218383789,
+      "mae": 5.947772979736328
+    },
+    "scramble": {
+      "corr": 0.15047267058972016,
+      "rms": 6.769209861755371,
+      "mae": 12.835403442382812
+    }
+  },
+  "n": 639
+}

@@ -32,7 +32,7 @@ def contours(mask, epsilon, area):
     return base64.b64encode(values).decode()
 
 
-def fragment(entry, flip, axis, split, right, boundary):
+def warp_fragment(entry, flip, axis, split, right, boundary):
     image, mask = entry['image'],entry['mask']
     if flip:
         image,mask = image[:,::-1],mask[:,::-1]
@@ -60,6 +60,11 @@ def fragment(entry, flip, axis, split, right, boundary):
         mask[:,split+1:] = False
     if axis:
         image,mask = image.transpose(1,0,2),mask.T
+    return image,mask
+
+
+def fragment(entry, flip, axis, split, right, boundary):
+    image,mask = warp_fragment(entry,flip,axis,split,right,boundary)
     region = contours(mask,.78,12)
     assert region and mask.sum()>45
     # Fit local pigments. Position is excluded from palette learning.

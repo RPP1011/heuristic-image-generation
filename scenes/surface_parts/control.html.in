@@ -1,0 +1,9 @@
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+<label for="mode">Surface</label>
+<select id="mode" style="margin-top:0">
+<option value="predict">Predicted detail</option>
+<option value="coarse">Coarse color</option>
+<option value="coded">Encoded source detail</option>
+<option value="scramble">Rotated source detail</option>
+<option value="vector">Original vector</option>
+</select></div>

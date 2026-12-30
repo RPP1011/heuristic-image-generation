@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface study · 32 prompts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#16332f;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1190px;padding:26px 30px;margin:auto}
+header,nav,.line{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1,h2,h3,figure,p{margin:0}h1,h2{font-weight:normal;font-family:Georgia,serif;letter-spacing:-.6px}
+h1{font-size:36px}h2{font-size:29px;line-height:1.24;margin:17px 0 8px}
+#label,.tiny{color:#496560;font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase}
+nav{margin-top:18px;border-top:1px solid #c1cfc3;padding-top:17px}button,select{max-width:100%;font:inherit;background:#fffefa;border:1px solid #b9c6bc;border-radius:6px;padding:8px 11px;color:inherit;cursor:pointer}
+button:hover{background:#dfede2}button[aria-pressed=true]{background:#155d59;color:white}
+#jump{flex:1;min-width:160px}
+#reduction{color:#7d441b}
+#grid{margin:19px 0 13px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#grid.all{grid-template-columns:repeat(5,1fr)}
+.frame{background-size:500% 100%;aspect-ratio:1;border-radius:8px;background-color:#eeebe1}
+figcaption{font-weight:650;margin-bottom:6px}small{display:block;color:#4a6059;margin:6px 0;font-size:13px}
+footer{font-size:13px;border-top:1px solid #c1cfc3;margin-top:18px;padding-top:12px;color:#50635d}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffdfa;padding:14px;font-size:13px}
+a{color:#255f58}#sources{font-size:14px}
+#both{display:flex;gap:5px;align-items:center}#extra{accent-color:#155d59}
+@media(max-width:850px){#grid.all{grid-template-columns:repeat(2,1fr)}main{padding:14px}h2{font-size:25px}}
+@media(max-width:630px){nav{gap:6px}#jump{order:-1;flex-basis:100%}#grid,#grid.all{grid-template-columns:1fr 1fr;gap:10px}#grid figure:last-child{grid-column:1/-1;max-width:360px}figcaption{font-size:14px}small{font-size:12px}.frame{border-radius:5px}}
+</style>
+<main>
+<header><h1>Surface study</h1><span id="label"></span></header>
+<nav><button id="prev" aria-label="Previous prompt">←</button><select id="jump" aria-label="Prompt"></select><button id="next" aria-label="Next prompt">→</button>
+<div id="both"><button id="a">Seed A</button><button id="b">Seed B</button></div></nav>
+<h2 id="caption"></h2><p id="reduction"></p>
+<div id="grid"></div>
+<div class="line"><label><input id="extra" type="checkbox"> Include vector and coarse controls</label><span id="seed" class="tiny"></span></div>
+<details open><summary>How to read the comparison</summary>
+<p>Predicted detail uses edge filters learned from other objects. Encoded detail preserves source-specific patterns. Both start from the same partial color sketches and share the same geometric program. SANA-Sprint 1.6B uses one step on the original prompt. All outputs are 1024 × 1024, shown here at 320 px.</p>
+<p>Rank is the position of the original prompt among all 32 when matched to the image by OpenCLIP. Nearest is the largest image cosine similarity among 3,200 training photographs. A large value can reflect subject similarity or reuse. Neither metric measures human preference.</p></details>
+<details><summary>Program and rendering times</summary><pre id="program"></pre></details>
+<details><summary>Source photographs</summary><div id="sources"></div></details>
+<footer>Two seeds for every prompt, including failures. No live inference or network access is required. Vector and surface adaptations are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Author names are shown when available. Original photo links open Flickr.</footer>
+</main>
+<script>
+const {prompts,plans,scores,sheets,credits}=/*PAYLOAD*/;
+const el=id=>document.getElementById(id);
+const labels=['Vector','Coarse color','Predicted detail','Encoded detail','SANA-Sprint'];
+const methods=['vector','coarse','predict','coded','reference'];
+prompts.forEach((p,i)=>el('jump').add(new Option((i+1)+' · '+p.text,i)));
+let index=0,seedIndex=0;
+function show(){
+  const p=prompts[index],plan=plans[2*index+seedIndex], k=plan.key;
+  el('caption').textContent=p.text;
+  el('jump').value=index;
+  el('label').textContent=(index+1)+' / 32 · '+({paired:'Prompt pair',open:'Open description',val:'COCO validation'})[p.group];
+  el('a').setAttribute('aria-pressed',String(seedIndex===0));
+  el('b').setAttribute('aria-pressed',String(seedIndex===1));
+  el('seed').textContent='Seed '+plan.seed;
+  el('reduction').textContent=plan.error?'Heuristic renderer · No supported object':plan.strict?'Heuristic renderer · Direct parse':'Reduced prompt · '+plan.prompt;
+  el('program').textContent=JSON.stringify(plan,null,2);
+  const grid=el('grid');grid.replaceChildren();
+  grid.className=el('extra').checked?'all':'';
+  for(const j of (el('extra').checked?[0,1,2,3,4]:[2,3,4])){
+    const f=document.createElement('figure'), title=document.createElement('figcaption'), pic=document.createElement('div'),info=document.createElement('small');
+    title.textContent=labels[j];pic.className='frame';
+    pic.style.backgroundImage='url(data:image/webp;base64,'+sheets[k]+')';
+    pic.style.backgroundPosition=(j*25)+'% 0';
+    const r=scores.find(v=>v.key===k&&v.method===methods[j]);
+    info.textContent=r?'Rank '+r.rank+'/32 · Nearest '+r.nearest.toFixed(3):'No output';
+    f.append(title,pic,info);grid.append(f);
+  }
+  el('sources').replaceChildren();
+  if(!plan.program)el('sources').textContent='No source fragments were selected.';
+  for(const item of plan.program||[])for(const id of item.ids){
+    const c=credits[id],link=document.createElement('a'),row=document.createElement('p');
+    link.textContent=(c.author||'Unknown author')+' · '+(c.title||c.image);
+    link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';
+    row.append(item.name+' · '+id+' · ',link,c.license===4?' · CC BY 2.0':' · CC BY-SA 2.0');
+    el('sources').append(row);
+  }
+}
+el('jump').onchange=()=>{index=+el('jump').value;show()};
+el('prev').onclick=()=>{index=(index+31)%32;show()};
+el('next').onclick=()=>{index=(index+1)%32;show()};
+el('a').onclick=()=>{seedIndex=0;show()};
+el('b').onclick=()=>{seedIndex=1;show()};
+el('extra').onchange=show;
+show();
+</script></html>

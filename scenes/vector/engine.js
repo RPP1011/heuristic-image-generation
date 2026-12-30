@@ -130,6 +130,7 @@ function createEngine(bank) {
       const w=Math.min(mw,mh*ratio), h=w/ratio;
       if((n===2&&!vert)||n===3) y=742-h/2;
       if(!options.clear) svg+='<ellipse cx="'+x+'" cy="'+dec(y+h*.52)+'" rx="'+dec(w*.60)+'" ry="'+dec(h*.074+12)+'" fill="url(#cast)"/>';
+      if(options.backgroundOnly || (options.only!==undefined && options.only!==i))continue;
       const sx=cfg.flip?-w:w;
       svg+='<g transform="translate('+dec(x-sx/2)+' '+dec(y-h/2)+') scale('+sx/191+' '+h/191+')">';
       svg+=sprite(family,cfg,i,item.color,options.trace,options.blind)+'</g>';

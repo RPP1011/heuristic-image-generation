@@ -39,6 +39,7 @@ h1{font-size:34px}form{grid-template-columns:1fr auto auto}form label:first-chil
 <div id="error" role="alert"></div>
 <section>
 <div>
+<!--SURFACE-->
 <img id="canvas" alt="">
 <div class="bar"><label class="controls"><input type="checkbox" id="trace">Show sources</label>
 <div class="controls"><button id="png">PNG</button><button id="svg">SVG</button><button id="program">JSON</button></div></div>
@@ -65,6 +66,7 @@ const phrases=/*PHRASES*/;
 const [bank,sources]=/*DATA*/;
 const el=id=>document.getElementById(id), engine=createEngine(bank);
 let promptText,seed,changes,result,slot=0,uri;
+/*PLUGIN*/
 function button(parent,text,action){
   const b=document.createElement('button'); b.textContent=text;b.onclick=action;el(parent).append(b);
 }
@@ -88,9 +90,13 @@ function change(key,value){changes[slot]={...changes[slot],[key]:value};paint()}
 function paint(){
   result=engine.compose(promptText,seed,{changes,trace:el('trace').checked});
   const a=result.program[slot];
-  if(uri)URL.revokeObjectURL(uri);
-  uri=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));
-  el('canvas').src=uri;el('canvas').alt=promptText+' · Seed '+seed;
+  if(typeof surfaceView==='function')surfaceView();
+  else{
+    if(uri)URL.revokeObjectURL(uri);
+    uri=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));
+    el('canvas').src=uri;
+  }
+  el('canvas').alt=promptText+' · Seed '+seed;
   el('slot').replaceChildren(...result.program.map((s,i)=>new Option((i+1)+' · '+s.name,i)));
   el('slot').value=slot;
   for(const key of ['a','b','family',...sliders.map(s=>s[0])])el(key).value=a[key];
@@ -137,7 +143,7 @@ function save(blob,ext,n=seed){
 }
 function metadata(){
   const ids=result.program.flatMap(a=>a.ids);
-  return JSON.stringify({prompt:promptText,seed,trace:el('trace').checked,objects:result.program,
+  return JSON.stringify({prompt:promptText,seed,mode:el('mode')?.value,trace:el('trace').checked,objects:result.program,
     adaptation:'Partial traces, palette and geometry edits. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
     originals:'COCO 4 = CC BY 2.0, 5 = CC BY-SA 2.0',sources:Object.fromEntries(ids.map(id=>[id,sources[id]]))},null,2);
 }
