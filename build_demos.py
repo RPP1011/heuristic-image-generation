@@ -1,4 +1,4 @@
-"""Build all four self-contained HTML viewers from the bundled parameters."""
+"""Build the four parameter-based HTML viewers from the bundled parameters."""
 from pathlib import Path
 import subprocess
 import sys
