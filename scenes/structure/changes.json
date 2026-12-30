@@ -1,0 +1,640 @@
+{
+  "summary": {
+    "n": 24,
+    "median_changed_fraction": {
+      "predicted": 0.11412286758422852,
+      "annotated": 0.11009645462036133,
+      "reference": 0.2532062530517578
+    },
+    "outside_fraction": 0.25455423924586074,
+    "missed_fraction": 0.14359656974710372,
+    "sign_agreement": 0.901023009222731,
+    "mean_overlap": 0.615654899550849
+  },
+  "rows": [
+    {
+      "key": "00-0",
+      "name": "bicycle",
+      "predicted": {
+        "changed": 216641,
+        "exact": 222803,
+        "redder": 211341,
+        "bluer": 4341
+      },
+      "annotated": {
+        "changed": 197062,
+        "exact": 206255,
+        "redder": 190732,
+        "bluer": 5064
+      },
+      "reference": {
+        "changed": 234246,
+        "exact": 1048323,
+        "redder": 47208,
+        "bluer": 10533
+      },
+      "outside": 24873,
+      "missed": 5294,
+      "matched": 191768,
+      "same_polarity": 191768
+    },
+    {
+      "key": "00-1",
+      "name": "bicycle",
+      "predicted": {
+        "changed": 259066,
+        "exact": 267374,
+        "redder": 249717,
+        "bluer": 8065
+      },
+      "annotated": {
+        "changed": 234442,
+        "exact": 245740,
+        "redder": 224313,
+        "bluer": 8583
+      },
+      "reference": {
+        "changed": 157830,
+        "exact": 1025464,
+        "redder": 49012,
+        "bluer": 9135
+      },
+      "outside": 40955,
+      "missed": 16331,
+      "matched": 218111,
+      "same_polarity": 218111
+    },
+    {
+      "key": "02-0",
+      "name": "chair",
+      "predicted": {
+        "changed": 75302,
+        "exact": 79968,
+        "redder": 18376,
+        "bluer": 56154
+      },
+      "annotated": {
+        "changed": 82062,
+        "exact": 86657,
+        "redder": 26656,
+        "bluer": 54598
+      },
+      "reference": {
+        "changed": 643033,
+        "exact": 1048573,
+        "redder": 64671,
+        "bluer": 255166
+      },
+      "outside": 52544,
+      "missed": 59304,
+      "matched": 22758,
+      "same_polarity": 21778
+    },
+    {
+      "key": "02-1",
+      "name": "chair",
+      "predicted": {
+        "changed": 265151,
+        "exact": 270001,
+        "redder": 0,
+        "bluer": 264378
+      },
+      "annotated": {
+        "changed": 101718,
+        "exact": 105452,
+        "redder": 3680,
+        "bluer": 97396
+      },
+      "reference": {
+        "changed": 763200,
+        "exact": 1048534,
+        "redder": 48149,
+        "bluer": 331302
+      },
+      "outside": 168385,
+      "missed": 4952,
+      "matched": 96766,
+      "same_polarity": 94355
+    },
+    {
+      "key": "04-0",
+      "name": "car",
+      "predicted": {
+        "changed": 30909,
+        "exact": 34575,
+        "redder": 23194,
+        "bluer": 7155
+      },
+      "annotated": {
+        "changed": 43898,
+        "exact": 47623,
+        "redder": 22676,
+        "bluer": 20611
+      },
+      "reference": {
+        "changed": 230171,
+        "exact": 1048492,
+        "redder": 41396,
+        "bluer": 17490
+      },
+      "outside": 13520,
+      "missed": 26509,
+      "matched": 17389,
+      "same_polarity": 17389
+    },
+    {
+      "key": "04-1",
+      "name": "car",
+      "predicted": {
+        "changed": 33001,
+        "exact": 36647,
+        "redder": 25094,
+        "bluer": 7286
+      },
+      "annotated": {
+        "changed": 46759,
+        "exact": 50808,
+        "redder": 25203,
+        "bluer": 20957
+      },
+      "reference": {
+        "changed": 182754,
+        "exact": 1045917,
+        "redder": 52264,
+        "bluer": 55275
+      },
+      "outside": 14075,
+      "missed": 27833,
+      "matched": 18926,
+      "same_polarity": 18926
+    },
+    {
+      "key": "06-0",
+      "name": "dog",
+      "predicted": {
+        "changed": 116157,
+        "exact": 119875,
+        "redder": 2792,
+        "bluer": 112751
+      },
+      "annotated": {
+        "changed": 113411,
+        "exact": 119131,
+        "redder": 24607,
+        "bluer": 87966
+      },
+      "reference": {
+        "changed": 991615,
+        "exact": 1048571,
+        "redder": 116377,
+        "bluer": 707693
+      },
+      "outside": 37546,
+      "missed": 34800,
+      "matched": 78611,
+      "same_polarity": 72985
+    },
+    {
+      "key": "06-1",
+      "name": "dog",
+      "predicted": {
+        "changed": 107898,
+        "exact": 112558,
+        "redder": 4588,
+        "bluer": 102515
+      },
+      "annotated": {
+        "changed": 117478,
+        "exact": 123746,
+        "redder": 37088,
+        "bluer": 79468
+      },
+      "reference": {
+        "changed": 364394,
+        "exact": 1048571,
+        "redder": 34315,
+        "bluer": 143963
+      },
+      "outside": 36563,
+      "missed": 46143,
+      "matched": 71335,
+      "same_polarity": 63922
+    },
+    {
+      "key": "08-0",
+      "name": "bench",
+      "predicted": {
+        "changed": 96225,
+        "exact": 100586,
+        "redder": 18979,
+        "bluer": 76540
+      },
+      "annotated": {
+        "changed": 108409,
+        "exact": 112738,
+        "redder": 17101,
+        "bluer": 90632
+      },
+      "reference": {
+        "changed": 262988,
+        "exact": 1048286,
+        "redder": 36159,
+        "bluer": 205909
+      },
+      "outside": 6764,
+      "missed": 18948,
+      "matched": 89461,
+      "same_polarity": 87231
+    },
+    {
+      "key": "08-1",
+      "name": "bench",
+      "predicted": {
+        "changed": 109436,
+        "exact": 117168,
+        "redder": 27205,
+        "bluer": 80874
+      },
+      "annotated": {
+        "changed": 126044,
+        "exact": 131531,
+        "redder": 37265,
+        "bluer": 87841
+      },
+      "reference": {
+        "changed": 446148,
+        "exact": 1048524,
+        "redder": 64441,
+        "bluer": 289887
+      },
+      "outside": 55260,
+      "missed": 71868,
+      "matched": 54176,
+      "same_polarity": 45809
+    },
+    {
+      "key": "10-0",
+      "name": "bottle",
+      "predicted": {
+        "changed": 79392,
+        "exact": 82681,
+        "redder": 9611,
+        "bluer": 69165
+      },
+      "annotated": {
+        "changed": 99058,
+        "exact": 103167,
+        "redder": 8779,
+        "bluer": 89470
+      },
+      "reference": {
+        "changed": 173570,
+        "exact": 1047813,
+        "redder": 30632,
+        "bluer": 77507
+      },
+      "outside": 36889,
+      "missed": 56555,
+      "matched": 42503,
+      "same_polarity": 42503
+    },
+    {
+      "key": "10-1",
+      "name": "bottle",
+      "predicted": {
+        "changed": 137844,
+        "exact": 140674,
+        "redder": 8092,
+        "bluer": 129266
+      },
+      "annotated": {
+        "changed": 83316,
+        "exact": 86430,
+        "redder": 7900,
+        "bluer": 74859
+      },
+      "reference": {
+        "changed": 214312,
+        "exact": 1048574,
+        "redder": 41205,
+        "bluer": 142626
+      },
+      "outside": 62944,
+      "missed": 8416,
+      "matched": 74900,
+      "same_polarity": 74900
+    },
+    {
+      "key": "12-0",
+      "name": "cell phone",
+      "predicted": {
+        "changed": 114187,
+        "exact": 118145,
+        "redder": 78174,
+        "bluer": 35311
+      },
+      "annotated": {
+        "changed": 105386,
+        "exact": 108416,
+        "redder": 49532,
+        "bluer": 55326
+      },
+      "reference": {
+        "changed": 1003039,
+        "exact": 1048576,
+        "redder": 299327,
+        "bluer": 82502
+      },
+      "outside": 29983,
+      "missed": 21182,
+      "matched": 84204,
+      "same_polarity": 56069
+    },
+    {
+      "key": "12-1",
+      "name": "cell phone",
+      "predicted": {
+        "changed": 364183,
+        "exact": 369655,
+        "redder": 191072,
+        "bluer": 172102
+      },
+      "annotated": {
+        "changed": 329991,
+        "exact": 342009,
+        "redder": 83248,
+        "bluer": 244511
+      },
+      "reference": {
+        "changed": 372994,
+        "exact": 1048332,
+        "redder": 304087,
+        "bluer": 29338
+      },
+      "outside": 55696,
+      "missed": 21504,
+      "matched": 308487,
+      "same_polarity": 199462
+    },
+    {
+      "key": "14-0",
+      "name": "laptop",
+      "predicted": {
+        "changed": 360143,
+        "exact": 365617,
+        "redder": 94906,
+        "bluer": 264266
+      },
+      "annotated": {
+        "changed": 339192,
+        "exact": 345527,
+        "redder": 68485,
+        "bluer": 269678
+      },
+      "reference": {
+        "changed": 786465,
+        "exact": 1048549,
+        "redder": 381470,
+        "bluer": 136390
+      },
+      "outside": 34873,
+      "missed": 13922,
+      "matched": 325270,
+      "same_polarity": 324045
+    },
+    {
+      "key": "14-1",
+      "name": "laptop",
+      "predicted": {
+        "changed": 366931,
+        "exact": 372191,
+        "redder": 96189,
+        "bluer": 269564
+      },
+      "annotated": {
+        "changed": 344627,
+        "exact": 351235,
+        "redder": 68706,
+        "bluer": 274832
+      },
+      "reference": {
+        "changed": 550014,
+        "exact": 1048561,
+        "redder": 145066,
+        "bluer": 224756
+      },
+      "outside": 36131,
+      "missed": 13827,
+      "matched": 330800,
+      "same_polarity": 329568
+    },
+    {
+      "key": "16-0",
+      "name": "handbag",
+      "predicted": {
+        "changed": 442920,
+        "exact": 449774,
+        "redder": 757,
+        "bluer": 441112
+      },
+      "annotated": {
+        "changed": 268485,
+        "exact": 281458,
+        "redder": 87298,
+        "bluer": 179194
+      },
+      "reference": {
+        "changed": 531549,
+        "exact": 1048573,
+        "redder": 30377,
+        "bluer": 251561
+      },
+      "outside": 189392,
+      "missed": 14957,
+      "matched": 253528,
+      "same_polarity": 176378
+    },
+    {
+      "key": "16-1",
+      "name": "handbag",
+      "predicted": {
+        "changed": 331093,
+        "exact": 335586,
+        "redder": 9710,
+        "bluer": 320546
+      },
+      "annotated": {
+        "changed": 252797,
+        "exact": 259477,
+        "redder": 24062,
+        "bluer": 227821
+      },
+      "reference": {
+        "changed": 464028,
+        "exact": 1048055,
+        "redder": 80078,
+        "bluer": 292689
+      },
+      "outside": 96588,
+      "missed": 18292,
+      "matched": 234505,
+      "same_polarity": 220600
+    },
+    {
+      "key": "18-0",
+      "name": "scissors",
+      "predicted": {
+        "changed": 107207,
+        "exact": 112635,
+        "redder": 58457,
+        "bluer": 47906
+      },
+      "annotated": {
+        "changed": 129156,
+        "exact": 136424,
+        "redder": 50214,
+        "bluer": 77916
+      },
+      "reference": {
+        "changed": 136448,
+        "exact": 1040881,
+        "redder": 48138,
+        "bluer": 3531
+      },
+      "outside": 5728,
+      "missed": 27677,
+      "matched": 101479,
+      "same_polarity": 72472
+    },
+    {
+      "key": "18-1",
+      "name": "scissors",
+      "predicted": {
+        "changed": 123176,
+        "exact": 128753,
+        "redder": 66156,
+        "bluer": 56118
+      },
+      "annotated": {
+        "changed": 145093,
+        "exact": 153036,
+        "redder": 53048,
+        "bluer": 90951
+      },
+      "reference": {
+        "changed": 127836,
+        "exact": 1040858,
+        "redder": 16880,
+        "bluer": 8041
+      },
+      "outside": 6185,
+      "missed": 28102,
+      "matched": 116991,
+      "same_polarity": 82821
+    },
+    {
+      "key": "20-0",
+      "name": "vase",
+      "predicted": {
+        "changed": 412650,
+        "exact": 418713,
+        "redder": 25160,
+        "bluer": 386519
+      },
+      "annotated": {
+        "changed": 428348,
+        "exact": 434934,
+        "redder": 25366,
+        "bluer": 401968
+      },
+      "reference": {
+        "changed": 268024,
+        "exact": 1048382,
+        "redder": 44104,
+        "bluer": 151713
+      },
+      "outside": 1910,
+      "missed": 17608,
+      "matched": 410740,
+      "same_polarity": 408160
+    },
+    {
+      "key": "20-1",
+      "name": "vase",
+      "predicted": {
+        "changed": 192164,
+        "exact": 193881,
+        "redder": 0,
+        "bluer": 191846
+      },
+      "annotated": {
+        "changed": 64799,
+        "exact": 65841,
+        "redder": 0,
+        "bluer": 64599
+      },
+      "reference": {
+        "changed": 230305,
+        "exact": 1048527,
+        "redder": 11229,
+        "bluer": 162446
+      },
+      "outside": 127387,
+      "missed": 22,
+      "matched": 64777,
+      "same_polarity": 64777
+    },
+    {
+      "key": "22-0",
+      "name": "knife",
+      "predicted": {
+        "changed": 61498,
+        "exact": 66988,
+        "redder": 21911,
+        "bluer": 38898
+      },
+      "annotated": {
+        "changed": 62252,
+        "exact": 67780,
+        "redder": 17725,
+        "bluer": 43831
+      },
+      "reference": {
+        "changed": 126102,
+        "exact": 1048330,
+        "redder": 23979,
+        "bluer": 1382
+      },
+      "outside": 1338,
+      "missed": 2092,
+      "matched": 60160,
+      "same_polarity": 56803
+    },
+    {
+      "key": "22-1",
+      "name": "knife",
+      "predicted": {
+        "changed": 63269,
+        "exact": 68336,
+        "redder": 23368,
+        "bluer": 39200
+      },
+      "annotated": {
+        "changed": 63977,
+        "exact": 69388,
+        "redder": 19668,
+        "bluer": 43656
+      },
+      "reference": {
+        "changed": 134838,
+        "exact": 1048482,
+        "redder": 33032,
+        "bluer": 22445
+      },
+      "outside": 1423,
+      "missed": 2131,
+      "matched": 61846,
+      "same_polarity": 59116
+    }
+  ]
+}

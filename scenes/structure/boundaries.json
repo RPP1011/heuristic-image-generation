@@ -1,0 +1,251 @@
+{
+  "all": {
+    "subjects": 128,
+    "mean_iou": 0.47210446585983235,
+    "hits": {
+      "whole": 86,
+      "blind": 72,
+      "annotated": 90,
+      "predicted": 66,
+      "reference": 108
+    },
+    "recovered": 27,
+    "lost": 3
+  },
+  "below_half": {
+    "subjects": 68,
+    "mean_iou": 0.2710820322866144,
+    "hits": {
+      "whole": 42,
+      "blind": 33,
+      "annotated": 40,
+      "predicted": 29,
+      "reference": 61
+    },
+    "recovered": 14,
+    "lost": 3
+  },
+  "half_or_more": {
+    "subjects": 60,
+    "mean_iou": 0.6999298905761463,
+    "hits": {
+      "whole": 44,
+      "blind": 39,
+      "annotated": 50,
+      "predicted": 37,
+      "reference": 47
+    },
+    "recovered": 13,
+    "lost": 0
+  },
+  "by_name": {
+    "bench": {
+      "subjects": 8,
+      "mean_iou": 0.4938371298369925,
+      "hits": {
+        "whole": 6,
+        "blind": 7,
+        "annotated": 5,
+        "predicted": 7,
+        "reference": 8
+      },
+      "recovered": 1,
+      "lost": 3
+    },
+    "bicycle": {
+      "subjects": 8,
+      "mean_iou": 0.7118944271750374,
+      "hits": {
+        "whole": 8,
+        "blind": 8,
+        "annotated": 8,
+        "predicted": 8,
+        "reference": 8
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "book": {
+      "subjects": 8,
+      "mean_iou": 0.7863422670840738,
+      "hits": {
+        "whole": 0,
+        "blind": 0,
+        "annotated": 4,
+        "predicted": 0,
+        "reference": 8
+      },
+      "recovered": 4,
+      "lost": 0
+    },
+    "bottle": {
+      "subjects": 8,
+      "mean_iou": 0.3655953723040529,
+      "hits": {
+        "whole": 8,
+        "blind": 5,
+        "annotated": 8,
+        "predicted": 6,
+        "reference": 6
+      },
+      "recovered": 2,
+      "lost": 0
+    },
+    "bowl": {
+      "subjects": 8,
+      "mean_iou": 0.2228585255686401,
+      "hits": {
+        "whole": 0,
+        "blind": 0,
+        "annotated": 0,
+        "predicted": 0,
+        "reference": 7
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "car": {
+      "subjects": 8,
+      "mean_iou": 0.1491682656919513,
+      "hits": {
+        "whole": 7,
+        "blind": 7,
+        "annotated": 7,
+        "predicted": 3,
+        "reference": 7
+      },
+      "recovered": 4,
+      "lost": 0
+    },
+    "cell phone": {
+      "subjects": 8,
+      "mean_iou": 0.49903650003195854,
+      "hits": {
+        "whole": 5,
+        "blind": 5,
+        "annotated": 5,
+        "predicted": 5,
+        "reference": 6
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "chair": {
+      "subjects": 8,
+      "mean_iou": 0.202858341630912,
+      "hits": {
+        "whole": 4,
+        "blind": 4,
+        "annotated": 4,
+        "predicted": 3,
+        "reference": 8
+      },
+      "recovered": 1,
+      "lost": 0
+    },
+    "clock": {
+      "subjects": 8,
+      "mean_iou": 0.41685286184241716,
+      "hits": {
+        "whole": 8,
+        "blind": 8,
+        "annotated": 8,
+        "predicted": 8,
+        "reference": 8
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "cup": {
+      "subjects": 8,
+      "mean_iou": 0.5817140874392783,
+      "hits": {
+        "whole": 3,
+        "blind": 3,
+        "annotated": 6,
+        "predicted": 4,
+        "reference": 8
+      },
+      "recovered": 2,
+      "lost": 0
+    },
+    "dog": {
+      "subjects": 8,
+      "mean_iou": 0.2143518993471748,
+      "hits": {
+        "whole": 4,
+        "blind": 0,
+        "annotated": 0,
+        "predicted": 0,
+        "reference": 8
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "handbag": {
+      "subjects": 8,
+      "mean_iou": 0.4686802807314491,
+      "hits": {
+        "whole": 1,
+        "blind": 0,
+        "annotated": 5,
+        "predicted": 1,
+        "reference": 8
+      },
+      "recovered": 4,
+      "lost": 0
+    },
+    "laptop": {
+      "subjects": 8,
+      "mean_iou": 0.7722972698508493,
+      "hits": {
+        "whole": 8,
+        "blind": 6,
+        "annotated": 7,
+        "predicted": 2,
+        "reference": 2
+      },
+      "recovered": 5,
+      "lost": 0
+    },
+    "scissors": {
+      "subjects": 8,
+      "mean_iou": 0.49665671388419996,
+      "hits": {
+        "whole": 8,
+        "blind": 4,
+        "annotated": 8,
+        "predicted": 4,
+        "reference": 7
+      },
+      "recovered": 4,
+      "lost": 0
+    },
+    "spoon": {
+      "subjects": 8,
+      "mean_iou": 0.8257374306001534,
+      "hits": {
+        "whole": 8,
+        "blind": 7,
+        "annotated": 7,
+        "predicted": 7,
+        "reference": 2
+      },
+      "recovered": 0,
+      "lost": 0
+    },
+    "vase": {
+      "subjects": 8,
+      "mean_iou": 0.34579008073817763,
+      "hits": {
+        "whole": 8,
+        "blind": 8,
+        "annotated": 8,
+        "predicted": 8,
+        "reference": 7
+      },
+      "recovered": 0,
+      "lost": 0
+    }
+  }
+}

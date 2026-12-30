@@ -1,0 +1,834 @@
+[
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A bicycle to the left of a car on a cobbled city street, with soft shadows.",
+    "seeds": [
+      80650391,
+      698668474
+    ],
+    "expected": [
+      "bicycle",
+      "car"
+    ],
+    "relation": "left",
+    "index": 0
+  },
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A bicycle to the right of a car on a cobbled city street, with soft shadows.",
+    "seeds": [
+      80650391,
+      698668474
+    ],
+    "expected": [
+      "bicycle",
+      "car"
+    ],
+    "relation": "right",
+    "index": 1
+  },
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A bicycle above a car on a cobbled city street, with soft shadows.",
+    "seeds": [
+      80650391,
+      698668474
+    ],
+    "expected": [
+      "bicycle",
+      "car"
+    ],
+    "relation": "above",
+    "index": 2
+  },
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A bicycle below a car on a cobbled city street, with soft shadows.",
+    "seeds": [
+      80650391,
+      698668474
+    ],
+    "expected": [
+      "bicycle",
+      "car"
+    ],
+    "relation": "below",
+    "index": 3
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A dog to the left of a bench in a park in autumn, with soft shadows.",
+    "seeds": [
+      1326437723,
+      946336427
+    ],
+    "expected": [
+      "dog",
+      "bench"
+    ],
+    "relation": "left",
+    "index": 4
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A dog to the right of a bench in a park in autumn, with soft shadows.",
+    "seeds": [
+      1326437723,
+      946336427
+    ],
+    "expected": [
+      "dog",
+      "bench"
+    ],
+    "relation": "right",
+    "index": 5
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A dog above a bench in a park in autumn, with soft shadows.",
+    "seeds": [
+      1326437723,
+      946336427
+    ],
+    "expected": [
+      "dog",
+      "bench"
+    ],
+    "relation": "above",
+    "index": 6
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A dog below a bench in a park in autumn, with soft shadows.",
+    "seeds": [
+      1326437723,
+      946336427
+    ],
+    "expected": [
+      "dog",
+      "bench"
+    ],
+    "relation": "below",
+    "index": 7
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A bottle to the left of a cup on a kitchen table, with soft shadows.",
+    "seeds": [
+      1143321069,
+      340088906
+    ],
+    "expected": [
+      "bottle",
+      "cup"
+    ],
+    "relation": "left",
+    "index": 8
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A bottle to the right of a cup on a kitchen table, with soft shadows.",
+    "seeds": [
+      1143321069,
+      340088906
+    ],
+    "expected": [
+      "bottle",
+      "cup"
+    ],
+    "relation": "right",
+    "index": 9
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A bottle above a cup on a kitchen table, with soft shadows.",
+    "seeds": [
+      1143321069,
+      340088906
+    ],
+    "expected": [
+      "bottle",
+      "cup"
+    ],
+    "relation": "above",
+    "index": 10
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A bottle below a cup on a kitchen table, with soft shadows.",
+    "seeds": [
+      1143321069,
+      340088906
+    ],
+    "expected": [
+      "bottle",
+      "cup"
+    ],
+    "relation": "below",
+    "index": 11
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A chair to the left of a clock in a sunlit room, with soft shadows.",
+    "seeds": [
+      1300895170,
+      2051873121
+    ],
+    "expected": [
+      "chair",
+      "clock"
+    ],
+    "relation": "left",
+    "index": 12
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A chair to the right of a clock in a sunlit room, with soft shadows.",
+    "seeds": [
+      1300895170,
+      2051873121
+    ],
+    "expected": [
+      "chair",
+      "clock"
+    ],
+    "relation": "right",
+    "index": 13
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A chair above a clock in a sunlit room, with soft shadows.",
+    "seeds": [
+      1300895170,
+      2051873121
+    ],
+    "expected": [
+      "chair",
+      "clock"
+    ],
+    "relation": "above",
+    "index": 14
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A chair below a clock in a sunlit room, with soft shadows.",
+    "seeds": [
+      1300895170,
+      2051873121
+    ],
+    "expected": [
+      "chair",
+      "clock"
+    ],
+    "relation": "below",
+    "index": 15
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A book to the left of a laptop in a university library, with soft shadows.",
+    "seeds": [
+      1321030870,
+      368134150
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "left",
+    "index": 16
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A book to the right of a laptop in a university library, with soft shadows.",
+    "seeds": [
+      1321030870,
+      368134150
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "right",
+    "index": 17
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A book above a laptop in a university library, with soft shadows.",
+    "seeds": [
+      1321030870,
+      368134150
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "above",
+    "index": 18
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A book below a laptop in a university library, with soft shadows.",
+    "seeds": [
+      1321030870,
+      368134150
+    ],
+    "expected": [
+      "book",
+      "laptop"
+    ],
+    "relation": "below",
+    "index": 19
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A handbag to the left of a cell phone in a fashion photograph, with soft shadows.",
+    "seeds": [
+      1524255575,
+      1353859355
+    ],
+    "expected": [
+      "handbag",
+      "cell phone"
+    ],
+    "relation": "left",
+    "index": 20
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A handbag to the right of a cell phone in a fashion photograph, with soft shadows.",
+    "seeds": [
+      1524255575,
+      1353859355
+    ],
+    "expected": [
+      "handbag",
+      "cell phone"
+    ],
+    "relation": "right",
+    "index": 21
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A handbag above a cell phone in a fashion photograph, with soft shadows.",
+    "seeds": [
+      1524255575,
+      1353859355
+    ],
+    "expected": [
+      "handbag",
+      "cell phone"
+    ],
+    "relation": "above",
+    "index": 22
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A handbag below a cell phone in a fashion photograph, with soft shadows.",
+    "seeds": [
+      1524255575,
+      1353859355
+    ],
+    "expected": [
+      "handbag",
+      "cell phone"
+    ],
+    "relation": "below",
+    "index": 23
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A vase to the left of a bowl in a painted still life, with soft shadows.",
+    "seeds": [
+      1482600049,
+      830998991
+    ],
+    "expected": [
+      "vase",
+      "bowl"
+    ],
+    "relation": "left",
+    "index": 24
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A vase to the right of a bowl in a painted still life, with soft shadows.",
+    "seeds": [
+      1482600049,
+      830998991
+    ],
+    "expected": [
+      "vase",
+      "bowl"
+    ],
+    "relation": "right",
+    "index": 25
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A vase above a bowl in a painted still life, with soft shadows.",
+    "seeds": [
+      1482600049,
+      830998991
+    ],
+    "expected": [
+      "vase",
+      "bowl"
+    ],
+    "relation": "above",
+    "index": 26
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A vase below a bowl in a painted still life, with soft shadows.",
+    "seeds": [
+      1482600049,
+      830998991
+    ],
+    "expected": [
+      "vase",
+      "bowl"
+    ],
+    "relation": "below",
+    "index": 27
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A scissors to the left of a spoon on a white counter, with soft shadows.",
+    "seeds": [
+      1533320753,
+      1462829165
+    ],
+    "expected": [
+      "scissors",
+      "spoon"
+    ],
+    "relation": "left",
+    "index": 28
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A scissors to the right of a spoon on a white counter, with soft shadows.",
+    "seeds": [
+      1533320753,
+      1462829165
+    ],
+    "expected": [
+      "scissors",
+      "spoon"
+    ],
+    "relation": "right",
+    "index": 29
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A scissors above a spoon on a white counter, with soft shadows.",
+    "seeds": [
+      1533320753,
+      1462829165
+    ],
+    "expected": [
+      "scissors",
+      "spoon"
+    ],
+    "relation": "above",
+    "index": 30
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A scissors below a spoon on a white counter, with soft shadows.",
+    "seeds": [
+      1533320753,
+      1462829165
+    ],
+    "expected": [
+      "scissors",
+      "spoon"
+    ],
+    "relation": "below",
+    "index": 31
+  },
+  {
+    "group": "natural",
+    "image": 507975,
+    "caption_id": 720267,
+    "text": "three men riding horses through a grassy field",
+    "seeds": [
+      1632681628,
+      648001940
+    ],
+    "index": 32
+  },
+  {
+    "group": "natural",
+    "image": 148999,
+    "caption_id": 8265,
+    "text": "Large bulletin board of a train and a group of people.",
+    "seeds": [
+      1608334324,
+      1624483416
+    ],
+    "index": 33
+  },
+  {
+    "group": "natural",
+    "image": 161799,
+    "caption_id": 188018,
+    "text": "A skateboarder rolling across a thin plank on two wheels",
+    "seeds": [
+      1281635384,
+      101191465
+    ],
+    "index": 34
+  },
+  {
+    "group": "natural",
+    "image": 191614,
+    "caption_id": 232443,
+    "text": "A rider is riding a horse at a race track.",
+    "seeds": [
+      1024279163,
+      1636638992
+    ],
+    "index": 35
+  },
+  {
+    "group": "natural",
+    "image": 25603,
+    "caption_id": 544143,
+    "text": "A YOUNG GIRL EATING PIZZA DRESSED AS A EGYPTION",
+    "seeds": [
+      1778426545,
+      884410614
+    ],
+    "index": 36
+  },
+  {
+    "group": "natural",
+    "image": 454404,
+    "caption_id": 129031,
+    "text": "A lady is sitting on a bench barefooted while using her phone.",
+    "seeds": [
+      160688491,
+      716527647
+    ],
+    "index": 37
+  },
+  {
+    "group": "natural",
+    "image": 304404,
+    "caption_id": 66911,
+    "text": "An organized baseball match between two teams with the batter swinging",
+    "seeds": [
+      1131205445,
+      1295516662
+    ],
+    "index": 38
+  },
+  {
+    "group": "natural",
+    "image": 151662,
+    "caption_id": 48342,
+    "text": "A giraffe standing on a fence to eat some grass.",
+    "seeds": [
+      325327784,
+      1953933352
+    ],
+    "index": 39
+  },
+  {
+    "group": "natural",
+    "image": 566524,
+    "caption_id": 615220,
+    "text": "A trolley train is traveling on a track along the beach.",
+    "seeds": [
+      1818444640,
+      1511186298
+    ],
+    "index": 40
+  },
+  {
+    "group": "natural",
+    "image": 114049,
+    "caption_id": 403167,
+    "text": "A group of people sitting and standing on top of a train.",
+    "seeds": [
+      814692850,
+      842885508
+    ],
+    "index": 41
+  },
+  {
+    "group": "natural",
+    "image": 496597,
+    "caption_id": 46680,
+    "text": "Two people riding a small boat across a massive lake surrounded by mountains.",
+    "seeds": [
+      849386698,
+      1555302473
+    ],
+    "index": 42
+  },
+  {
+    "group": "natural",
+    "image": 384808,
+    "caption_id": 592223,
+    "text": "A man taking a picture of his reflection in a mirror.",
+    "seeds": [
+      1725518759,
+      1401462138
+    ],
+    "index": 43
+  },
+  {
+    "group": "natural",
+    "image": 417249,
+    "caption_id": 756594,
+    "text": "A person carrying a large stack of luggage.",
+    "seeds": [
+      1820851475,
+      2063697184
+    ],
+    "index": 44
+  },
+  {
+    "group": "natural",
+    "image": 524850,
+    "caption_id": 354950,
+    "text": "A crowd of people standing around a bus next to a parked jetliner.",
+    "seeds": [
+      1091240772,
+      1176975723
+    ],
+    "index": 45
+  },
+  {
+    "group": "natural",
+    "image": 243989,
+    "caption_id": 472944,
+    "text": "A group of young men holding skateboards in front of a building.",
+    "seeds": [
+      878339788,
+      787709098
+    ],
+    "index": 46
+  },
+  {
+    "group": "natural",
+    "image": 17031,
+    "caption_id": 465871,
+    "text": "A portrait of a giraffe eating in a zoo.",
+    "seeds": [
+      264152223,
+      123889993
+    ],
+    "index": 47
+  },
+  {
+    "group": "natural",
+    "image": 429623,
+    "caption_id": 498301,
+    "text": "A very large pizza on top of a pan on a table.",
+    "seeds": [
+      1628306505,
+      1416984927
+    ],
+    "index": 48
+  },
+  {
+    "group": "natural",
+    "image": 464144,
+    "caption_id": 570905,
+    "text": "The man is skiing down the hill with his goggles up.",
+    "seeds": [
+      1613050998,
+      1458105320
+    ],
+    "index": 49
+  },
+  {
+    "group": "natural",
+    "image": 349594,
+    "caption_id": 703898,
+    "text": "A young boy is standing against a wall eating an apple.",
+    "seeds": [
+      2053827682,
+      2027548467
+    ],
+    "index": 50
+  },
+  {
+    "group": "natural",
+    "image": 371472,
+    "caption_id": 476134,
+    "text": "many pienapples and bannanas sitting on a stand",
+    "seeds": [
+      345121722,
+      191467142
+    ],
+    "index": 51
+  },
+  {
+    "group": "natural",
+    "image": 2149,
+    "caption_id": 297199,
+    "text": "A bowl full of fresh green apples are kept.",
+    "seeds": [
+      2055252817,
+      1603783994
+    ],
+    "index": 52
+  },
+  {
+    "group": "natural",
+    "image": 471087,
+    "caption_id": 656785,
+    "text": "A man wearing a tie poses for a photo",
+    "seeds": [
+      1692483063,
+      1776591592
+    ],
+    "index": 53
+  },
+  {
+    "group": "natural",
+    "image": 333956,
+    "caption_id": 760680,
+    "text": "The ocean sits near a sidewalk and viewing contraption.",
+    "seeds": [
+      653308072,
+      586917465
+    ],
+    "index": 54
+  },
+  {
+    "group": "natural",
+    "image": 544605,
+    "caption_id": 747682,
+    "text": "A bunch of brown signs on a pole.",
+    "seeds": [
+      762457412,
+      1080040552
+    ],
+    "index": 55
+  },
+  {
+    "group": "natural",
+    "image": 47740,
+    "caption_id": 494820,
+    "text": "A person with their legs in the sand near a kite",
+    "seeds": [
+      2068156447,
+      1185731131
+    ],
+    "index": 56
+  },
+  {
+    "group": "natural",
+    "image": 8690,
+    "caption_id": 638750,
+    "text": "This is an image of two girls with goats",
+    "seeds": [
+      1847730369,
+      1751371876
+    ],
+    "index": 57
+  },
+  {
+    "group": "natural",
+    "image": 366199,
+    "caption_id": 447319,
+    "text": "A very cute cat hiding under a blanket.",
+    "seeds": [
+      400831825,
+      1989961887
+    ],
+    "index": 58
+  },
+  {
+    "group": "natural",
+    "image": 89556,
+    "caption_id": 714333,
+    "text": "some cars a yellow fire hydrant and some buildings",
+    "seeds": [
+      282990287,
+      148552637
+    ],
+    "index": 59
+  },
+  {
+    "group": "natural",
+    "image": 2587,
+    "caption_id": 245714,
+    "text": "Closeup of a bag containing a banana and a doughnut.",
+    "seeds": [
+      2075060593,
+      1364974980
+    ],
+    "index": 60
+  },
+  {
+    "group": "natural",
+    "image": 36539,
+    "caption_id": 282265,
+    "text": "A man and a little girl wearing snowboards.",
+    "seeds": [
+      1629709536,
+      1715805279
+    ],
+    "index": 61
+  },
+  {
+    "group": "natural",
+    "image": 402992,
+    "caption_id": 408972,
+    "text": "A heard of cows with yellow tags on their ears in a field of grass.",
+    "seeds": [
+      1241563958,
+      52202877
+    ],
+    "index": 62
+  },
+  {
+    "group": "natural",
+    "image": 497568,
+    "caption_id": 542380,
+    "text": "An airplane sits on a runway in a airport",
+    "seeds": [
+      364687552,
+      469701898
+    ],
+    "index": 63
+  }
+]

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part studio · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3eb;color:#173b38;font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1170px;margin:0 auto;padding:22px 26px}
+.bar,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bar{justify-content:space-between}header{border-bottom:1px solid #c8cfc7;padding-bottom:15px}
+h1,h2{font:normal 36px Georgia,serif;letter-spacing:-1px;margin:0}h2{font-size:26px;margin-top:16px}
+i{color:#b24e24}small,footer{color:#486761;font-size:13px;display:block}a{color:#12504a}
+button,input,select{font:inherit;color:inherit;min-width:0;padding:8px 11px;border:1px solid #bcc6bf;border-radius:7px;background:white;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{background:#e2ece5}
+button[aria-pressed=true],button.primary{background:#165853;color:white;border-color:#165853}
+form{display:grid;grid-template-columns:1fr 125px auto;gap:10px;margin-top:16px;align-items:end}
+form input,aside input,aside select{display:block;width:100%;margin-top:5px}
+.row{margin:13px 0}.row button{padding:6px 10px;font-size:14px}
+#layout{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+canvas{width:100%;border-radius:12px}aside{min-width:0}
+details{margin:12px 0}summary{font-weight:600}pre{padding:10px;background:white;max-height:375px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#terms{font-size:18px;margin:9px 0}#error{color:#ab4724}
+
+#bands span{text-align:center;padding:3px 0;border-radius:3px}
+#jump{flex:1}#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:13px 0}
+figure{margin:0}figcaption{font-weight:650;margin-bottom:6px}.image{aspect-ratio:1;background-size:600% 100%;border-radius:8px}
+footer{border-top:1px solid #c3cabe;margin-top:24px;padding-top:17px}
+@media(max-width:760px){main{padding:15px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}#layout{display:block}aside{margin-top:10px}#gallery{grid-template-columns:1fr 1fr}#jump{flex:1 0 100%;order:-1}h1{font-size:32px}nav button{padding:6px 9px}}
+[hidden]{display:none!important}
+#controls label{display:block;margin-top:8px;font-size:13px}input[type=range]{padding:0;accent-color:#165853}
+</style>
+<main>
+<header class="bar"><h1>Part <i>studio</i></h1><nav><button id="create" aria-pressed="true">Generate</button><button id="study" aria-pressed="false">Comparisons</button></nav></header>
+<section id="live">
+<form id="form"><label>Scene description<input id="text" required maxlength="350" value="A bicycle to the left of a car on a cobbled city street, with soft shadows."></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" required value="80650391"></label><button class="primary">Generate</button></form>
+<div class="row" id="examples"><button id="vary">Vary seed</button></div>
+<div id="error" role="alert"></div>
+<div id="layout"><div><canvas id="result" width="1024" height="1024"></canvas>
+<div class="bar"><small>1024 × 1024 · Local generation</small><div class="row"><button id="png">Export PNG</button><button id="json">Program JSON</button></div></div></div>
+<aside>
+<label>Surface program<select id="mode"><option value="predicted">Predicted parts</option><option value="annotated">Annotated parts</option><option value="blind">No part registration</option><option value="whole">Whole view</option></select></label>
+<label>Source variation<input id="variation" type="range" min="0" max=".9" step=".01" value=".19"></label>
+<label>Part to edit<select id="part"><option value="">From prompt</option></select></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Source<select id="slot"><option value="">Automatic</option><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></label><label>Color<select id="tint"><option value="">From prompt</option></select></label></div>
+<p id="summary"></p><div id="atoms" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:10px"></div>
+<label>Pose pattern<select id="motion"><option value="">Automatic</option></select></label><p id="contact"></p>
+<div id="inputs" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:12px"></div>
+<div id="viewinfo" style="margin:8px 0;font-size:13px"></div>
+<label style="margin-top:12px"><input type="checkbox" id="show"> Compare object boxes on the canvas</label>
+<small>The orange joint marks the selected contact. Dashed boxes show the initial layout. Solid boxes show the final layout. The PNG export stays clean.</small>
+<div style="margin:12px 0 6px"><strong id="terms"></strong></div><small id="tokens"></small>
+<div id="shares"></div>
+<h2>Shape controls</h2>
+<p id="objects"></p>
+<label>Source view<select id="view"><option value="">From seed</option><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
+<div id="controls"></div><div class="row"><button id="reset">Reset edits</button></div>
+<small>Controls apply to the first non-person object. Each slider moves along one direction learned from nearby silhouettes. These directions vary by view and can change several features at once. The evidence panel lists positive and negative contributions to the class scores. The program records every retained term.</small>
+<details><summary>Program and source credits</summary><button id="library">Export pattern library credits</button><div id="refs"></div><pre id="program"></pre></details>
+</aside></div>
+<details><summary>Limits of the experiment</summary><p>The learned interaction requires a single person and one object with enough training examples. Nearby joints can be mistaken for intentional contact. Each object starts from a training outline. Part programs cover 23 classes. Other objects use the previous pattern library. Part names come from human annotations. The predicted model estimates regions by matching silhouettes. Source photographs may still be recognizable. Predicted objects may be plausible but absent from your prompt. The planner recognizes up to four foreground objects. Unsupported prompts can produce a background alone.</p></details>
+</section>
+<section id="compare" hidden>
+<details id="colorStudy"><summary>Color swaps · 12 objects × 2 seeds</summary>
+<label>Object and seed <select id="pair"></select></label>
+<p>Both prompts hold the object and seed fixed. Columns show annotated parts, predicted parts and SANA-Sprint.</p>
+<div id="pairRows"></div><div id="pairSources"></div></details>
+<div class="row"><button id="prev" aria-label="Previous">←</button><select id="jump" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></div>
+<div class="bar"><small id="info"></small><button id="edit">Open in generator</button></div><h2 id="title"></h2>
+<div id="gallery"></div>
+<small>All methods rendered at 1024 px. Previews are 256 px. Rank uses OpenCLIP to compare an image to all 64 texts. The first five methods share a planner. The first 32 prompts test direction with object detections at 0.5 confidence. The final 32 are natural captions. SANA-Sprint 1.6B ran separately at one step.</small>
+<details><summary>Recorded programs and credits</summary><div id="sources"></div><pre id="trace"></pre></details></section>
+<footer>Offline study · PACO-LVIS parts · COCO panoptic annotations and captions · Visual Genome relations · Foreground photo adaptations under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Keep the program JSON with exported images for attribution.</footer>
+</main><script>
+/*LIB*/
+const db=/*DATA*/;
+const $=id=>document.getElementById(id);
+const engine=createEngine(db.parts),solver=planner(db.model,engine);
+const rig=poseControl(db.atlas,solver),land=environment(db.world);
+$('study').hidden=!db.strips;
+const runner=structureModel(db,engine,solver,rig,land);
+if(db.views)$('mode').add(new Option('Original views','native'));
+for(const id of ['part','slot','tint','variation'])$(id).onchange=paint;
+for(const color of Object.keys(engine.colors))$('tint').add(new Option(color,color));
+$('library').onclick=()=>download(new Blob([JSON.stringify({sources:db.glyphs.book.map(b=>b.sources),credits:db.credits},null,2)],{type:'application/json'}),'credits.json');
+$('motion').onchange=paint;
+async function previewInputs(plan,token){
+  const o=plan.objects[plan.focus],sel=$('part'),old=sel.value;
+  $('inputs').replaceChildren();$('viewinfo').textContent='';
+  $('atoms').replaceChildren();sel.length=1;
+  const rows=o?.parts?.choices||[];
+  for(const r of rows)sel.add(new Option(r.name.replaceAll('_',' '),r.name));
+  if(rows.some(r=>r.name===old))sel.value=old;
+  sel.disabled=!rows.length;
+  for(const id of ['slot','tint'])$(id).disabled=!sel.value;
+  if(!rows.length){$('summary').textContent='This view uses the earlier renderer. No labeled regions available.';return}
+  const src=db.structures[o.name][o.form.view];
+  $('summary').textContent=o.name+' · '+rows.length+' regions · '+Object.keys(o.parts.uses).length+' sources. Map shown before pose and color adjustments.';
+  for(const r of rows){
+    const d=document.createElement('div');
+    d.textContent=r.name.replaceAll('_',' ')+' → '+(r.slot+1)+' ('+r.donor+')'+(r.color?' · '+r.color:'');
+    d.style.padding='3px 0';$('viewinfo').append(d)
+  }
+  const z=await runner.synth(src,o.key,plan.assignment,plan.options);
+  if(token!==serial)return;
+  for(const [name,data] of [['Regions',z.regions],['Surface',z.pixels]]){
+    const c=document.createElement('canvas'),box=document.createElement('div');
+    c.width=c.height=256;c.style.cssText='width:100%;display:block;background:white';
+    c.getContext('2d').putImageData(new ImageData(data,256,256),0,0);
+    box.append(c,name);$('inputs').append(box)
+  }
+}
+let serial=0,record,image,index=0,which=0;
+function credits(node,objects){
+  const ids=[...new Set(objects.flatMap(o=>o.ids))];
+  node.replaceChildren();
+  for(const k of ids){
+    const c=db.credits[k],a=document.createElement('a'),d=document.createElement('div');
+    a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.author||c.title||c.image||k;
+    d.append(k+' · ',a,c.license===4?' · CC BY 2.0':' · CC BY-SA 2.0');node.append(d);
+  }
+  return Object.fromEntries(ids.map(k=>[k,db.credits[k]]));
+}
+let edits={};
+const sliders=Array.from({length:5},(_,i)=>{
+  const label=document.createElement('label'),el=document.createElement('input'),value=document.createElement('output');
+  el.type='range';el.min=-2.2;el.max=2.2;el.step=.01;el.id='z'+i;
+  el.oninput=()=>{edits[i]=+el.value;value.textContent=el.value;paint()};
+  label.append('Direction '+(i+1)+' · ',value,el);$('controls').append(label);
+  return {el,value}
+});
+function reset(){for(const id of ['part','slot','tint'])$(id).value='';$('variation').value='.19';$('motion').value='';edits={};$('view').value='';$('show').checked=false}
+async function paint(){
+  const token=++serial,text=$('text').value,seed=Number($('seed').value)>>>0,mode=$('mode').value;
+  $('png').disabled=$('json').disabled=true;$('error').textContent='';
+  try{
+    const plan=runner.run(text,seed,mode,{part:$('part').value||undefined,slot:$('slot').value===''?undefined:+$('slot').value,tint:$('tint').value||undefined,variation:+$('variation').value,motion:$('motion').value===''?undefined:+$('motion').value,view:$('view').value===''?undefined:+$('view').value,z:edits});
+    const canvas=await runner.draw(plan);
+    if(token!==serial)return;
+    previewInputs(plan,token).catch(e=>{if(token===serial)$('viewinfo').textContent=e.message});
+    const op=plan.interaction,sel=$('motion'),keep=sel.value;
+    sel.replaceChildren(new Option('Automatic',''));sel.disabled=!op.active;
+    if(op.active){
+      for(const r of op.ranks)sel.add(new Option('Pattern '+(r.id+1)+' · '+r.n+' examples',String(r.id)));
+      sel.value=keep;
+      const cues=op.ranks[op.id].terms.map(([w,v])=>w+' '+(v>0?'+':'')+v).join(', ');
+      $('contact').textContent='Pattern '+(op.id+1)+' · '+op.name+' · '+op.part+' · contact pass gap '+op.registration.before.toFixed(1)+' → '+op.registration.after.toFixed(1)+' px. '+(cues?'Word weights '+cues:'No word adjustment.');
+      if(op.visibility)$('contact').textContent+=' Visibility pass ×'+op.visibility.factor.toFixed(2)+(op.visibility.swap?' · depth swapped.':' · depth unchanged.');
+    }else $('contact').textContent=op.reason;
+    image=canvas;$('result').getContext('2d').drawImage(canvas,0,0);
+    $('objects').textContent='Foreground · '+(plan.objects.map(o=>o.label).join(', ')||'No recognized subject');
+    const first=plan.objects.find(o=>o.form),f=first?.form;
+    $('view').disabled=!f;
+    if($('show').checked){
+      const ctx=$('result').getContext('2d');ctx.save();ctx.lineWidth=4;ctx.font='bold 22px sans-serif';
+      for(const o of plan.objects){
+        if(o.before){ctx.setLineDash([12,9]);ctx.strokeStyle='#e46c31';ctx.strokeRect(...o.before)}
+        ctx.setLineDash([]);ctx.strokeStyle='#086151';ctx.strokeRect(...o.box);
+        const [x,y]=o.box;ctx.fillStyle='#086151';ctx.fillRect(x,y,ctx.measureText(o.name).width+14,30);
+        ctx.fillStyle='white';ctx.fillText(o.name,x+7,y+22);
+      }
+      if(op.active){
+        const points=plan.objects[op.person].pose.joints;
+        ctx.strokeStyle='white';ctx.lineWidth=3;
+        for(const [i,j] of [[1,2],[1,3],[2,4],[3,5],[4,6],[1,7],[2,8],[7,8],[7,9],[8,10],[9,11],[10,12]]){
+          ctx.beginPath();ctx.moveTo(...points[i]);ctx.lineTo(...points[j]);ctx.stroke()
+        }
+        for(const [i,pt] of points.entries()){
+          ctx.beginPath();ctx.arc(...pt,i===op.anchor?13:6,0,Math.PI*2);
+          ctx.fillStyle=i===op.anchor?'#fc5728':'#086151';ctx.fill();ctx.stroke()
+        }
+      }
+      ctx.restore()
+    }
+    $('terms').textContent='Placement · '+plan.reflow;
+    const ev=plan.evidence;
+    $('tokens').textContent=ev?'Inferred · '+(ev.added.join(', ')||'none')+'   /   Filtered · '+(ev.removed.map(o=>o.term).join(', ')||'none'):'No learned caption evidence used';
+    $('shares').replaceChildren();
+    if(ev)for(const r of ev.ranking){
+      const d=document.createElement('div');
+      d.style.cssText='padding:6px 10px;background:white;margin-top:6px;border-left:4px solid '+(plan.objects.some(o=>o.name===r.name)?'#086151':'#bbb');
+      const head=document.createElement('strong'),terms=document.createElement('small');
+      head.textContent=r.name+'   '+(r.score/100).toFixed(2);
+      terms.style.display='block';
+      terms.textContent='Base '+(r.bias/100).toFixed(2)+' · '+r.terms.slice().sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,3).map(x=>x.term+' '+(x.delta>0?'+':'')+(x.delta/100).toFixed(2)).join(' · ');
+      d.append(head,terms);$('shares').append(d)
+    }
+    sliders.forEach(({el,value},i)=>{
+      el.disabled=!f;
+      el.value=f?.z[i]??0;value.textContent=(+el.value).toFixed(2)
+    });
+    $('program').textContent=JSON.stringify(plan,null,2);
+    record={text,mode,plan,sources:credits($('refs'),plan.objects),license:'COCO photo adaptations CC BY-SA 4.0. Sources 4 = CC BY 2.0, 5 = CC BY-SA 2.0.'};
+    $('png').disabled=$('json').disabled=false;
+  }catch(e){$('error').textContent=e.message}
+}
+function download(blob,ext){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='scene-'+record.plan.seed+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+$('png').onclick=()=>image.toBlob(b=>download(b,'png'));
+$('json').onclick=()=>download(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}),'json');
+$('form').onsubmit=e=>{e.preventDefault();reset();paint()};
+$('vary').onclick=()=>{$('seed').value=(+$('seed').value+1)>>>0;paint()};
+$('show').onchange=$('view').onchange=$('mode').onchange=paint;$('reset').onclick=()=>{reset();paint()};
+function loadCase(i,j){const p=db.prompts[i];$('text').value=p.text;$('seed').value=p.seeds[j];reset();$('mode').value='predicted';paint()}
+for(const [name,i] of [['Street',0],['Dog',5],['Bottle',8],['Chair',13],['Desk',16]]){
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>loadCase(i,0);$('examples').append(b)
+}
+const demo=document.createElement('button');demo.textContent='Swap colors';let blue=false;
+demo.onclick=()=>{blue=!blue;reset();$('mode').value='predicted';$('seed').value='80650391';$('text').value=blue?'A bicycle with blue wheels and a red saddle.':'A bicycle with red wheels and a blue saddle.';paint()};$('examples').append(demo);
+for(const p of db.prompts)$('jump').add(new Option((p.index+1)+' · '+p.text,p.index));
+if(db.pairs){
+  for(let i=0;i<24;i++){
+    const p=db.colorPrompts[i-i%2];
+    $('pair').add(new Option(p.name+' · seed '+p.seeds[i%2],String(i)));
+  }
+  $('pair').onchange=()=>{
+    const i=+$('pair').value,objects=[];
+    $('pairRows').replaceChildren();
+    for(const ix of [i-i%2,i-i%2+1]){
+      const p=db.colorPrompts[ix],key=String(ix).padStart(2,'0')+'-'+i%2;
+      const panel=document.createElement('div'),d=document.createElement('img'),button=document.createElement('button');
+      button.textContent=p.text+' ↗';button.onclick=()=>{tab(false);reset();$('mode').value='predicted';$('text').value=p.text;$('seed').value=p.seeds[i%2];paint()};
+      d.style.cssText='display:block;width:100%;max-width:768px;margin:10px 0';d.src='data:image/webp;base64,'+db.pairs[key];
+      d.alt=p.text;panel.append(button,d);$('pairRows').append(panel);
+      objects.push(...db.colorRecords.filter(r=>r.key===key).flatMap(r=>r.program.objects));
+    }
+    credits($('pairSources'),objects);
+  };
+  $('pair').onchange();
+}
+function show(){
+  const p=db.prompts[index],key=String(index).padStart(2,'0')+'-'+which;
+  $('jump').value=index;$('title').textContent=p.text;$('info').textContent=(index+1)+' / 64 · '+p.group+' · seed '+p.seeds[which];
+  $('a').setAttribute('aria-pressed',which===0);$('b').setAttribute('aria-pressed',which===1);
+  $('gallery').replaceChildren();
+  for(const [i,m] of ['native','whole','blind','annotated','predicted','reference'].entries()){
+    const f=document.createElement('figure'),t=document.createElement('figcaption'),d=document.createElement('div'),n=document.createElement('small');
+    t.textContent=['Original views','Whole','Unregistered parts','Annotated parts','Predicted parts','SANA-Sprint'][i];
+    d.className='image';d.style.backgroundImage='url(data:image/webp;base64,'+db.strips[key]+')';d.style.backgroundPosition=(100*i/5)+'% 0';
+    n.textContent='Rank '+db.scores.find(r=>r.method===m&&r.key===key).rank+' / 64';
+    if(p.expected){
+      const det=db.detections[m+'/'+key],ok=p.expected.filter(k=>det[k]?.[0]>=.5);
+      n.textContent+=' · '+ok.length+'/'+p.expected.length+' detected';
+      if(ok.length===2){const a=det[ok[0]],b=det[ok[1]],j=['above','below'].includes(p.relation)?2:1;
+        n.textContent+=(a[j]+a[j+2]-b[j]-b[j+2])*(['left','above'].includes(p.relation)?-1:1)>0?' · ordered':' · reversed'}
+    }
+    f.append(t,d,n);$('gallery').append(f)
+  }
+  const rows=db.records.filter(r=>r.key===key);
+  credits($('sources'),rows.flatMap(r=>r.program.objects));$('trace').textContent=JSON.stringify(rows,null,2);
+}
+function tab(study){
+  $('compare').hidden=!study;$('live').hidden=study;
+  $('create').setAttribute('aria-pressed',!study);$('study').setAttribute('aria-pressed',study);if(study)show()
+}
+$('create').onclick=()=>tab(false);$('study').onclick=()=>tab(true);
+$('jump').onchange=()=>{index=+$('jump').value;show()};
+$('a').onclick=()=>{which=0;show()};$('b').onclick=()=>{which=1;show()};
+$('prev').onclick=()=>{index=(index+63)%64;show()};$('next').onclick=()=>{index=(index+1)%64;show()};
+$('edit').onclick=()=>{tab(false);loadCase(index,which)};
+paint();
+</script></html>
