@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whole-image latents · 08</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#192f37;font:16px/1.5 system-ui,sans-serif}main{max-width:1130px;margin:32px auto 72px;padding:0 24px}header{border-top:4px solid #116853;padding:18px 0}small{letter-spacing:.13em;font-size:13px;font-weight:750;color:#076653}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:14px 0}p{max-width:83ch;color:#41565c;margin:10px 0 18px}h2{font-size:22px;margin:0 0 8px}button,select{font:inherit;color:#193b36;background:white;font-weight:600;cursor:pointer;max-width:100%;padding:9px 14px;border:1px solid #bfd0ca;border-radius:6px}button[aria-pressed=true]{background:#116853;color:white;border-color:#116853}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}section{border-top:1px solid #bdcec8;padding:20px 0}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}figure{margin:0;min-width:0}img{width:100%;display:block;background:#d9e3df;height:auto}b{color:#076653}figcaption{font-size:14px;margin:7px 0 12px}#info{font-size:16px;margin:14px 0 22px}.note{font-size:14px}a{color:#096c5e}@media(max-width:700px){#grid{grid-template-columns:repeat(2,1fr)}main{padding:0 14px;margin-top:18px}button,select{font-size:14px}.bar{gap:6px}#grid{gap:8px}}
+</style>
+<main><header><small>HEURISTIC LEARNING &nbsp; / &nbsp; EXPERIMENT 08</small>
+<h1>How much can one code represent?</h1>
+<p>One shared model fits 2,048 whole photographs. No category prompt, object boxes or manual alignment. Compare what survives encoding with what the model can predict and what it draws without a photograph.</p>
+<div class="bar"><button id="recon">Reconstruct</button><button id="predict">Predict missing detail</button><button id="generate">Draw from scratch</button></div></header>
+<section><div class="bar" id="settings"><select id="method" aria-label="Representation"><option value="tree_indexed">Local PCA · sparse</option><option value="tree">Local PCA · dense</option><option value="cos_indexed">Cosine · sparse</option><option value="cos">Cosine · dense</option><option value="full">Whole-image PCA</option></select><select id="budget" aria-label="Byte budget"></select><button id="orig">Show originals</button></div>
+<div class="bar" id="predictSettings"><select id="predictType" aria-label="Completion method"><option value="predicted">Calibrated prediction</option><option value="simple">Training average</option><option value="raw">Uncalibrated prediction</option><option value="original">Original</option></select></div>
+<div class="bar" id="genSettings"><select id="genType" aria-label="Sampling method"><option value="conditional">Coarse-to-fine model</option><option value="independent">Independent coefficients</option></select></div>
+<div id="info"></div><div id="grid"></div></section>
+<section><h2>How to read the comparison</h2><p>Reconstruction measures how well the model preserves an input. Each dense value uses four bytes. A sparse value costs six bytes because the decoder also needs its position. The numbers exclude the shared model and file headers. An uncompressed 128 × 128 RGB frame costs 49,152 bytes.</p>
+<p>Prediction keeps only the 256 coarsest coordinates, a fixed 1,024-byte input. This set differs from the highest-variance or largest-magnitude values in reconstruction. The prediction uses no new noise. The final tab starts with random numbers and receives no image.</p>
+<p class="note">The galleries are saved outputs. Each reconstruction and prediction gallery follows the first 12 held-out frames in shuffled order. Metrics are averages over all 256 test photos. Higher PSNR and SSIM mean closer pixel and structural agreement. Neither measures semantic understanding. Sources are from the <a href="https://cocodataset.org/#download">COCO unlabeled 2017 split</a>. See the archive for source URLs and license metadata.</p></section></main>
+<script>
+const {data,score,ids}=DATA_HERE
+const $=id=>document.getElementById(id),modes=['recon','predict','generate']
+let tab='recon',original=false
+const budgets=[6,64,256,1024,4096,16384]
+function setOptions(){
+ const current=+$('budget').value||1024
+ let ks=$('method').value==='full'?budgets.slice(0,4):budgets
+ $('budget').innerHTML=ks.map(k=>'<option value="'+k+'">'+(4*k).toLocaleString('en-US')+' bytes</option>').join('')
+ $('budget').value=String(Math.min(current,ks[ks.length-1]))
+}
+function show(){
+ let k=+$('budget').value,n=$('method').value,key,caption
+ for(let i=0;i<3;i++){
+   $(modes[i]).setAttribute('aria-pressed',tab===modes[i])
+   $(['settings','predictSettings','genSettings'][i]).style.display=tab===modes[i]?'flex':'none'
+ }
+ $('orig').textContent=original?'Show reconstructions':'Show originals'
+ if(tab==='recon'){
+   key=original?'original':n+'_'+k
+   let sparse=n.endsWith('_indexed'),count=sparse?Math.floor(k*4/6):k
+   caption=count.toLocaleString('en-US')+(sparse?' value and position pairs':' values')+' · '+(count*(sparse?6:4)).toLocaleString('en-US')+' bytes'
+ }else if(tab==='predict'){
+   key=$('predictType').value
+   caption='256 coarse values · 1,024 bytes'
+ }else{
+   key=$('genType').value
+   caption='No source photograph · first 12 random draws · seed 8077'
+ }
+ if(key==='original')caption='Original photographs after resizing'
+ if(score[key])caption+=' &nbsp; / &nbsp; <b>'+score[key].psnr.toFixed(2)+' dB PSNR &nbsp; · &nbsp; '+score[key].ssim.toFixed(3)+' SSIM</b>'
+ $('info').innerHTML=caption
+ $('grid').innerHTML=data[key].map((uri,i)=>{let tag=tab==='generate'?'Draw '+(i+1):'COCO '+ids[i];return '<figure><img width="128" height="128" alt="'+tag+'" src="'+uri+'"><figcaption>'+tag+'</figcaption></figure>'}).join('')
+}
+for(let name of modes)$(name).onclick=()=>{tab=name;original=false;show()}
+$('orig').onclick=()=>{original=!original;show()}
+$('method').onchange=()=>{original=false;setOptions();show()}
+$('budget').onchange=$('genType').onchange=$('predictType').onchange=()=>{original=false;show()}
+setOptions();show()
+</script></html>

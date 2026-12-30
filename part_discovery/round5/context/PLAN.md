@@ -1,0 +1,3 @@
+# Anonymous local parts
+
+Use all 40 × 40 pixels symmetrically. Form overlapping spatial histograms of unsigned gradient directions and add relative cell brightness. Learn a partially whitened subspace from the train windows and cluster unit directions. Refine candidate detectors using sharp exemplars, at most one per photograph per cluster, and subtract the mean of confusing competitors. Use the same detector bank at inference. The only box information available to the fit is an opaque photo index. No positions, scales, categories, annotations, templates or labels participate. Use K=320 and freeze the bank before assigning any non-training windows.

@@ -1,0 +1,10 @@
+# Comparison fixed before scoring test predictions
+
+All inputs are uncropped photos resized to the same four views. Each method reports one location across 4,100 candidate sites. No explicit geometry, coordinate, category, vehicle location, other detector or test mask is supplied. All new methods use the same frozen L0 and L1 IDs. The earlier L1 result is a historical reference.
+
+- Learn the offset tables on 320 PACO training images without passing labels to the estimator. These images exclude those with a car-wheel annotation. Test prediction of the center embedding on a separate 80.
+- Learn 512 anonymous parents each for center only, pooled and directed representations. Select one ID per arm on the 58 full-frame validation car masks, then freeze it. A separate, richer readout uses those same 58 masks to fit ridge regression. Compare center only, pooled and directed for each. Preserve all scores even if model selection fails.
+- Run a distinct supervised diagnostic using 900 PACO training cars. Learn the rate of wheel mask hits at each displacement from a feature. Compare center only, tied and directed votes with the same normalization. This supplies explicit wheel labels.
+- Score the 186 car and 257 bicycle test frames from the original run. The fresh check uses the last 300 shuffled training car images, disjoint from every fitting subset. Here any annotated car wheel in the frame is eligible. The previous benchmark targets only the selected vehicle. Report separate rates. The primary criterion is one point on a wheel mask. The control is the same readout with offsets tied within each radius. Also compare with no neighbors. Reassign predicted locations within a split to measure position bias. Treat all comparisons as exploratory.
+
+Before inspecting test metrics, add one secondary check across scales. Within each view standardize the scores, interpolate all four maps onto each candidate and average, counting missing support as zero. Keep all 4,100 candidate sites. Compare all arms without selecting a weight or bandwidth on test scores.

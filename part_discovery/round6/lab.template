@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vehicle lab · Part discovery 06</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#192f37;background:#f6f6f0}main{max-width:1110px;margin:auto;padding:34px 24px 80px}header{border-top:4px solid #126455;padding:18px 0 12px}b,.eye{color:#096c5e}.eye{font-size:13px;letter-spacing:2px;font-weight:bold}h1{font-size:clamp(32px,4vw,51px);letter-spacing:-.045em;line-height:1.1;margin:15px 0 12px}p{margin:8px 0 16px;max-width:78ch;color:#41565b}h2{margin:0 0 12px;font-size:23px;letter-spacing:-.03em}section{border-top:1px solid #bdd0cb;padding:22px 0}.flex{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}select,button{font:inherit;font-weight:600;color:#153e3a;border:1px solid #b2c2bc;background:white;border-radius:6px;padding:9px 14px;cursor:pointer;max-width:100%}button:first-child{color:white;background:#126455;border-color:#126455}button:hover,select:hover{box-shadow:0 0 0 2px #71b1a0}canvas,img{display:block;width:100%;height:auto}canvas{background:#ddd}input{accent-color:#126455}input[type=range]{width:100%;margin:0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#sliders label{display:grid;grid-template-columns:66px 1fr 55px;gap:8px;align-items:center;padding:9px 0}output{font:14px monospace;text-align:right}aside{padding:16px 22px;background:white;border:1px solid #d7e1db;border-radius:8px}.small{font-size:14px;color:#48635d;margin-top:10px}#gallery{max-width:880px}#mask{max-width:880px;margin:12px 0 20px}table{width:100%;border-collapse:collapse;max-width:880px;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0}td,th{padding:10px;border-bottom:1px solid #cfdcd5}a{color:#096c5e}summary{font-weight:bold;cursor:pointer}#tip{min-height:3em;margin:14px 0}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:20px 15px}aside{padding:14px}td,th{padding:8px 4px;font-size:14px}}
+</style>
+<main><header><div class="eye">HEURISTIC LEARNING &nbsp; / &nbsp; EXPERIMENT 06</div><h1>From recurring parts to car profiles</h1><p>Explore what the model learned around pairs of similar patches. Each draw uses six random numbers and one fitted model. All computation runs locally in this page.</p></header>
+<section><div class="flex"><select id="method" aria-label="Pair selection"><option value="recur0">Wheel-like subtypes + geometry</option><option value="relations0">Feature IDs + geometry</option><option value="reciprocal0">Dense appearance + geometry</option><option value="appearance0">Wheel-like subtypes alone</option><option value="consensus0">Combined ranking</option></select><label><input type="checkbox" id="ctrl"> Randomize direction before fitting</label></div><p id="tip"></p>
+<div class="grid"><div><canvas width="176" height="112" id="preview" aria-label="Live generated grayscale sample"></canvas><div class="small" id="status"></div></div>
+<aside><h2>Six learned variations</h2><div class="flex"><button id="draw">New draw</button><button id="mean">Mean</button><button id="reset">First draw</button></div><div id="sliders"></div><div class="small">Values are in training standard deviations. Draws use 0.55× scale. Each factor can affect shape, texture and background together.</div></aside></div></section>
+<section><h2>First 16 draws in order</h2><p>The gallery stays fixed while you adjust the live sample. Switch methods above to compare the same random input across fits. Each fit uses 16 distinct training photos.</p><img id="gallery" alt="16 original model draws">
+<details style="margin-top:18px"><summary>Hide the two sites in the first four draws</summary><p>Each 34 × 34 region was filled from its neighbors after generation. The filled areas can reveal the positions of the sites.</p><img id="mask" alt="First four outputs with two sites obscured"></details></section>
+<section><h2>Did both patches hit the same vehicle?</h2><p>Top 25 returned photos per method, or every returned photo when fewer were available. A hit requires two different wheel components on the same annotated vehicle, each with at least 0.20 intersection over union.</p>
+<table><thead><tr><th>Selection rule</th><th>Cars</th><th>Bicycles</th></tr></thead><tbody>
+<tr><td>Feature IDs + geometry</td><td>8 / 16</td><td>0 / 13</td></tr><tr><td>Dense appearance + geometry</td><td>8 / 25</td><td>1 / 25</td></tr><tr><td>Dense appearance alone</td><td>5 / 25</td><td>2 / 25</td></tr><tr><td>Wheel-like subtypes + geometry</td><td>6 / 25</td><td>2 / 25</td></tr><tr><td>Wheel-like subtypes alone</td><td>6 / 25</td><td>2 / 25</td></tr></tbody></table>
+<p class="small">186 car photos and 257 bicycle photos in the held-out pools. These fractions describe the returned sets. The combined ranking is an exploratory training fit only.</p></section>
+<section><h2>How to read these results</h2><p>Earlier annotation-based selection identified cluster 104 as wheel-like. The relationship search learned direction and spacing around that anchor. The training images were rich in vehicles. We centered, rotated and scaled the pairs, selected visually consistent views and learned joint variation in grayscale appearance and displacement. That alignment favors a common side view.</p>
+<p>In a blind review of just the upper strips of draws 5–8, one AI reviewer identified cars in all five paired models, including the subtype baseline, and none of their five direction controls. The controls keep the original photos and distances. They change the framing and sometimes include border padding. This is a qualitative check.</p>
+<p>The full model generates one continuous 176 × 112 view. It has no separately controllable roof, window or wheel variables. The browser uses quantized fields and bilinear interpolation. The archive includes the original fitted coefficients and exact Python sampling code.</p></section></main>
+<script>
+const $=s=>document.getElementById(s),W=176,H=112,N=W*H,ctx=$('preview').getContext('2d'),out=ctx.createImageData(W,H),fields=new Float32Array(3*N)
+const info={recur0:'Score all non-overlapping pairs using two previously named wheel-like subtypes and the distribution of relative position and scale.',relations0:'Learn a neighboring feature ID, direction, distance and relative size from four dictionaries. The top relationship pairs ID 104 with another 104.',reciprocal0:'Search multiple scales around a strong 104 patch for a visual match, then score using the learned distribution of pair geometry.',appearance0:'Use the same two wheel-like subtypes and visual similarity. Omit the learned spatial score. The winning pairs are still aligned before fitting.',consensus0:'Combine the rankings of the three spatial methods by photo. Take the best-ranked source pair for each photo. This exploratory fit uses training photos only.'}
+let data=DATA_HERE,model,base,scale,z=[],tag='First draw'
+const sliders=[]
+for(let i=0;i<6;i++){let l=document.createElement('label');l.innerHTML='Axis '+(i+1)+'<input type="range" min="-3" max="3" step=".001"><output></output>';let s=l.querySelector('input');s.oninput=()=>{z[i]=+s.value;tag='Custom';render()};$('sliders').appendChild(l);sliders.push(s)}
+function reflect(x,n){let q=(2*n-2);x=Math.abs(x)%q;return x>=n?q-x:x}
+function render(){
+ for(let i=0;i<6;i++){let a=sliders[i];a.value=z[i];a.nextElementSibling.textContent=z[i].toFixed(2)}
+ fields.fill(0)
+ for(let k=0;k<7;k++)for(let c=0;c<3;c++){
+ let off=(k*3+c)*N,sc=scale[k*3+c]*(k?z[k-1]:1),dst=c*N
+ for(let i=0;i<N;i++)fields[dst+i]+=sc*base[off+i]
+ }
+ for(let i=0;i<N;i++){
+ let x=Math.round((i%W-fields[N+i])*32)/32,y=Math.round((Math.floor(i/W)-fields[2*N+i])*32)/32,a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b
+ let p=reflect(a,W),q=reflect(a+1,W),r=reflect(b,H)*W,s=reflect(b+1,H)*W
+ let val=(1-v)*((1-u)*fields[r+p]+u*fields[r+q])+v*((1-u)*fields[s+p]+u*fields[s+q])
+ out.data[4*i]=out.data[4*i+1]=out.data[4*i+2]=val;out.data[4*i+3]=255
+ }
+ ctx.putImageData(out,0,0);$('status').textContent=tag+'   ·   176 × 112 px   ·   '+($('ctrl').checked?'Direction control':'Matched pairs')
+}
+function change(){
+ let k=$('method').value,ctrl=$('ctrl').checked
+ model=data[k+Number(ctrl)]
+ $('tip').textContent=ctrl?'Control fit for the selected method. Keep the first patch and pair distance in each selected training photo. Choose the second direction at random, then repeat alignment and fitting.':info[k]
+ base=new Int16Array(Uint8Array.from(atob(model.basis[0]),s=>s.charCodeAt(0)).buffer);scale=model.basis[1]
+ $('gallery').src=model.photos;$('mask').src=model.masked
+ if(tag==='First draw')z=model.start.slice()
+ render()
+}
+$('method').onchange=$('ctrl').onchange=change
+$('draw').onclick=()=>{tag='New draw';z=Array.from({length:6},()=>.55*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(Math.random()*Math.PI*2));render()}
+$('mean').onclick=()=>{tag='Mean';z=Array(6).fill(0);render()}
+$('reset').onclick=()=>{tag='First draw';z=model.start.slice();render()}
+change()
+</script></html>

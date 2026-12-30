@@ -1,0 +1,5 @@
+# Raster autoregression
+
+Use the standardized 12-channel continuous feature grid as supplied. Fit one multivariate regression for each causal boundary pattern by restricting a shared empirical covariance to observed parent coordinates. Each interior site has three neighboring rows of seven sites and three immediate left neighbors in its own row. Residuals are standardized by a 12 × 12 triangular transform, ordering luminance and its nine coefficients before two chroma components.
+
+The simple control is a Gaussian at every site with that fitted covariance. The main readout gives whitened luminance residuals a mixture of zero-mean Gaussians conditional on recent innovation energies. Chroma residuals receive another mixture conditioned on both recent chroma innovations and current luminance energy. Sample in raster order and use the same conditional distributions for density evaluation. Include all determinant terms, mixture probabilities and Gaussian normalizers. Hold model choices fixed before validation and exclude all confirmation inputs from development.

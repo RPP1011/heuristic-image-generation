@@ -1,0 +1,77 @@
+{
+  "cars": {
+    "without_sites": 25,
+    "all": 186,
+    "median_area": 0.001984806510632422,
+    "under_0.5pct": {
+      "n": 146,
+      "hits": {
+        "former": 0,
+        "ridge_center": 3,
+        "ridge_pooled": 0,
+        "ridge_ordered": 2,
+        "hough_ordered": 13
+      }
+    },
+    "at_least_0.5pct": {
+      "n": 40,
+      "hits": {
+        "former": 3,
+        "ridge_center": 4,
+        "ridge_pooled": 3,
+        "ridge_ordered": 8,
+        "hough_ordered": 9
+      }
+    }
+  },
+  "reserve": {
+    "without_sites": 57,
+    "all": 300,
+    "median_area": 0.001619783963067545,
+    "under_0.5pct": {
+      "n": 227,
+      "hits": {
+        "former": 1,
+        "ridge_center": 1,
+        "ridge_pooled": 0,
+        "ridge_ordered": 2,
+        "hough_ordered": 7
+      }
+    },
+    "at_least_0.5pct": {
+      "n": 73,
+      "hits": {
+        "former": 6,
+        "ridge_center": 4,
+        "ridge_pooled": 6,
+        "ridge_ordered": 11,
+        "hough_ordered": 15
+      }
+    }
+  },
+  "bikes": {
+    "without_sites": 4,
+    "all": 257,
+    "median_area": 0.018541666666666668,
+    "under_0.5pct": {
+      "n": 40,
+      "hits": {
+        "former": 0,
+        "ridge_center": 0,
+        "ridge_pooled": 0,
+        "ridge_ordered": 0,
+        "hough_ordered": 0
+      }
+    },
+    "at_least_0.5pct": {
+      "n": 217,
+      "hits": {
+        "former": 17,
+        "ridge_center": 8,
+        "ridge_pooled": 12,
+        "ridge_ordered": 15,
+        "hough_ordered": 16
+      }
+    }
+  }
+}

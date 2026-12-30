@@ -1,0 +1,38 @@
+{
+  "cars": {
+    "reps": 4096,
+    "seed": 6914,
+    "observed_any": [
+      16,
+      8
+    ],
+    "selected_correct": 8,
+    "null_mean": [
+      24.107666015625,
+      1.06689453125
+    ],
+    "null_max": [
+      35,
+      5
+    ],
+    "null_ge_selected": 0
+  },
+  "bikes": {
+    "reps": 4096,
+    "seed": 6915,
+    "observed_any": [
+      13,
+      0
+    ],
+    "selected_correct": 0,
+    "null_mean": [
+      18.705810546875,
+      0.05078125
+    ],
+    "null_max": [
+      29,
+      2
+    ],
+    "null_ge_selected": 4096
+  }
+}

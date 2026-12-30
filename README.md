@@ -38,3 +38,7 @@ The repository contains learned parameters, generated examples and measurements.
 ## Image classification
 
 [ImageNet-1K without neural networks](imagenet/README.md) includes the training and inference code, fitted statistical models, and reproducible validation comparisons.
+
+## General image representation and part discovery
+
+[Experiments 05–08](part_discovery/README.md) cover part discovery, controls and a shared whole-image latent space. The [capacity study](part_discovery/round8/README.md) compares real-image reconstruction, prediction from coarse inputs and unconditional sampling on 2,304 unlabeled photos.

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampling a discovered part</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:auto;max-width:1060px;color:#142e39;background:#f6f6f0;padding:34px 4vw 64px}header{font-size:13px;font-weight:750;letter-spacing:.11em;color:#076658}h1{font-size:clamp(34px,4.2vw,48px);line-height:1.1;letter-spacing:-.04em;margin:.34em 0}h2{line-height:1.25;margin:1.4em 0 .45em;letter-spacing:-.02em}p{max-width:84ch;margin:.5em 0}b,summary{color:#076658}nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}button,select{border:1px solid #a3bdb0;border-radius:5px;font:inherit;background:white;color:inherit;padding:7px 11px;max-width:100%;cursor:pointer}button{background:#096b5e;color:white;border-color:#096b5e}button.alt{background:transparent;color:#096b5e}.sampler{display:grid;grid-template-columns:minmax(240px,1fr) 1.8fr;gap:26px;background:#e4ede7;padding:20px;border-radius:10px}.sampler canvas{display:block;width:100%;margin:0 auto;max-width:310px;height:auto}.ctrl{display:grid;grid-template-columns:52px 1fr 49px;gap:9px;padding:3px 0;font-size:14px;font-variant-numeric:tabular-nums}.ctrl input{width:100%;accent-color:#0a675c}figure{margin:0}figcaption,small{display:block;font-size:14px;color:#405960;margin:6px 0}#groups{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}img{width:100%;display:block}#pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid #baccc2;text-align:right;padding:6px}td:first-child,th:first-child{text-align:left}th{background:#e4ede7}section{border-top:1px solid #b7cdc0;margin:24px 0 0}
+@media(max-width:680px){body{padding:22px 4vw}.sampler{grid-template-columns:1fr;gap:8px;padding:12px}.sampler canvas{max-width:230px}#groups{grid-template-columns:repeat(4,minmax(0,1fr))}table{font-size:.8rem}td,th{padding:4px}select,button{font-size:.9rem}}
+</style>
+<header>HEURISTIC LEARNING &nbsp; / &nbsp; EXPERIMENT 05</header>
+<h1>Sampling a discovered part</h1>
+<p>Four methods grouped recurring patterns in 1,600 photos. One group of small patches looked like a wheel to two AI reviewers who were given no target label. Doubling the field of view revealed two groups resembling car wheels and one resembling a light.</p>
+<nav><select id="arm" aria-label="Discovery method"><option value="context">Edge layouts · 104</option><option value="hierarchy">Word hierarchy · 229</option><option value="graph">Cross-photo matches · 53</option><option value="repeat">Within-photo repeats · 76</option></select>
+<select id="mode" aria-label="Field of view"><option value="0">Original 40 × 40 patch</option><option value="1">Wide group 1</option><option value="2" selected>Wide group 2</option><option value="3">Wide group 3</option></select></nav>
+<div class="sampler"><figure><canvas id="view" aria-label="Current generated sample"></canvas><figcaption id="size"></figcaption></figure>
+<div><b>Generate a new sample</b><p>Adjust one learned direction at a time. The six numbers are measured in standard deviations. Each direction can change several visual details at once.</p>
+<div id="knobs"></div><nav><button id="draw">New sample</button><button class="alt" id="mean">Show mean</button><button class="alt" id="save">Save PNG</button></nav></div></div>
+<small>The generator adds six weighted variation maps to a fitted mean. It needs no input photo and draws no geometric shapes. The sliders run locally using the fitted weights.</small>
+<h2>The first 16 draws</h2><p id="review"></p><div id="groups"></div>
+<small>Click a draw to compare it with the closest training window in the search pool. These 16 were stored in order with a fixed random seed.</small>
+<nav><label>Draw <select id="pick"></select></label></nav>
+<div id="pair"><figure><img id="sample" alt="Archived generated sample"><figcaption>Generated</figcaption></figure><figure><img id="neighbor" alt="Nearest match in the comparison pool"><figcaption>Closest in search pool</figcaption></figure></div>
+<p class="note" id="pool"></p>
+<section><h2>How did a group get its name?</h2>
+<p>Generic contrast features and stable intensity regions produced 285,815 windows. The four methods learned 1,407 usable groups. Each generator used up to 32 strong matches from different photos. All 22,512 original draws were saved before inspecting wheel masks to select a group.</p>
+<p>On 358 separate photos, the group with the highest mean overlap across its 25 strongest distinct-photo matches was selected in each method. The wider experiment then took the top 128 training matches per selected group, doubled the field of view and clustered their surroundings into three subgroups. No shape template or mask was passed into these fits. Wider groups are numbered by size within each method.</p>
+<h2>Matches in held-out photographs</h2>
+<table><thead><tr><th>Selected group</th><th>Cars</th><th>Bicycles</th><th>Original blind labels</th></tr></thead><tbody>
+<tr><td>Edge layouts</td><td>11 / 25</td><td>3 / 25</td><td>Wheel, wheel</td></tr>
+<tr><td>Word hierarchy</td><td>4 / 25</td><td>6 / 25</td><td>Wheel, bolt head</td></tr>
+<tr><td>Cross-photo matches</td><td>4 / 25</td><td>1 / 25</td><td>Headlight, button</td></tr>
+<tr><td>Within-photo repeats</td><td>8 / 25</td><td>2 / 25</td><td>Headlight, coin</td></tr>
+</tbody></table><small>A hit requires intersection over union of at least 0.20 between a real proposed square and an annotated wheel component. The denominator is the 25 highest scoring matches from separate photos in each test group, drawn from 186 car scenes or 257 bicycle scenes. The test measures localization of real patches, not the fraction of generated samples that are wheels.</small>
+<details><summary>What the experiment does and does not establish</summary><p>The archive was already rich in vehicle images because of previous work. Two fresh AI reviewers saw different four-draw sets among randomly selected distractors. A third saw the wider groups. All were asked for open-ended labels. These are qualitative AI judgments from the same model family. No human recognition rate was measured.</p>
+<p>The original 40-pixel output varies little. Sampling uses 65% of the fitted standard deviation along each principal axis. The result is a local appearance model of a recurring part. It has no explicit tire, rim, axle, 3D pose, physical constraints or whole-vehicle representation. The wider outputs are exploratory follow-ups to the named groups.</p></details>
+<script>
+const bank=__BANK__;
+const labels={context:['Wheel · both reviewers, high confidence','Light · medium confidence','Car wheel · high confidence','Car wheel · high confidence'],graph:['Headlight and button','Light · medium confidence','Car wheel · medium confidence','Car wheel · medium confidence'],hierarchy:['Wheel and bolt head','Unclear','Car wheel · medium confidence','Unclear'],repeat:['Headlight and coin','Light · medium confidence','Car wheel · high confidence','Car wheel · medium confidence']};
+const $=k=>document.getElementById(k);
+let v,axes,coeff=[.5,-.3,.55,-.4,.25,.3];
+for(let i=0;i<6;i++)$('knobs').insertAdjacentHTML('beforeend','<label class="ctrl">Axis '+(i+1)+'<input id="axis'+i+'" type="range" min="-3" max="3" step=".001"><span id="val'+i+'"></span></label>');
+for(let i=0;i<16;i++)$('pick').add(new Option(i+1,i));
+function pixels(m,w){
+ const n=m.n*m.n,out=new Uint8ClampedArray(n);
+ for(let j=0;j<n;j++){
+  let s=axes[j];for(let k=0;k<6;k++)s+=w[k]*axes[(k+1)*n+j];out[j]=126+54*s;
+ }return out
+}
+function paint(){
+ const ctx=$('view').getContext('2d'),im=ctx.createImageData(v.n,v.n),p=pixels(v,coeff);
+ for(let j=0;j<p.length;j++){im.data.set([p[j],p[j],p[j],255],4*j)}
+ ctx.putImageData(im,0,0);
+ for(let i=0;i<6;i++){$('axis'+i).value=coeff[i];$('val'+i).textContent=coeff[i].toFixed(2)}
+}
+function compare(){const i=+$('pick').value;$('sample').src=v.images[i];$('neighbor').src=v.nearest[i]}
+function init(){
+ const k=$('arm').value,m=+$('mode').value;v=bank[k][m];axes=new Float32Array(Uint8Array.from(atob(v.axes),c=>c.charCodeAt(0)).buffer);
+ $('view').width=$('view').height=v.n;$('size').textContent=v.n+' × '+v.n+' pixels · '+(v.count||32)+' source photos';
+ $('review').textContent='Blind AI label · '+labels[k][m];
+ $('pool').textContent='Similarity uses correlation after normalizing brightness and contrast. The comparison pool contains '+(m?'the 128 aligned wider windows for this candidate, across all three groups.':'all 285,815 original training windows.');
+ $('groups').innerHTML=v.images.map((src,i)=>'<button style="padding:0;border:0" data-i="'+i+'" aria-label="Compare draw '+(i+1)+'"><img alt="Draw '+(i+1)+'" src="'+src+'"></button>').join('');
+ $('groups').querySelectorAll('button').forEach(el=>el.onclick=()=>{$('pick').value=el.dataset.i;compare()});
+ paint();compare();
+}
+for(let i=0;i<6;i++)$('axis'+i).oninput=()=>{coeff[i]=Number($('axis'+i).value);paint()};
+$('arm').onchange=$('mode').onchange=init;$('pick').onchange=compare;
+$('mean').onclick=()=>{coeff.fill(0);paint()};
+$('draw').onclick=()=>{coeff=coeff.map(()=>.65*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()));paint()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=$('view').toDataURL();a.download='part_'+$('arm').value+'_'+$('mode').value+'.png';a.click()};
+init();
+</script></html>
