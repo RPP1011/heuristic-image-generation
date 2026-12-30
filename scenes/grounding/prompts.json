@@ -1,0 +1,834 @@
+[
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A cat to the left of a dog on a grassy lawn.",
+    "seeds": [
+      957867265,
+      1477177430
+    ],
+    "expected": [
+      "cat",
+      "dog"
+    ],
+    "relation": "left",
+    "index": 0
+  },
+  {
+    "group": "direction",
+    "pair": 0,
+    "text": "A cat to the right of a dog on a grassy lawn.",
+    "seeds": [
+      957867265,
+      1477177430
+    ],
+    "expected": [
+      "cat",
+      "dog"
+    ],
+    "relation": "right",
+    "index": 1
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A car to the left of a bus on a city street.",
+    "seeds": [
+      1343056784,
+      814796141
+    ],
+    "expected": [
+      "car",
+      "bus"
+    ],
+    "relation": "left",
+    "index": 2
+  },
+  {
+    "group": "direction",
+    "pair": 1,
+    "text": "A car to the right of a bus on a city street.",
+    "seeds": [
+      1343056784,
+      814796141
+    ],
+    "expected": [
+      "car",
+      "bus"
+    ],
+    "relation": "right",
+    "index": 3
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A horse to the left of a cow in a field.",
+    "seeds": [
+      268119987,
+      318658201
+    ],
+    "expected": [
+      "horse",
+      "cow"
+    ],
+    "relation": "left",
+    "index": 4
+  },
+  {
+    "group": "direction",
+    "pair": 2,
+    "text": "A horse to the right of a cow in a field.",
+    "seeds": [
+      268119987,
+      318658201
+    ],
+    "expected": [
+      "horse",
+      "cow"
+    ],
+    "relation": "right",
+    "index": 5
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A motorcycle to the left of a bicycle near a stone wall.",
+    "seeds": [
+      1234476326,
+      534864055
+    ],
+    "expected": [
+      "motorcycle",
+      "bicycle"
+    ],
+    "relation": "left",
+    "index": 6
+  },
+  {
+    "group": "direction",
+    "pair": 3,
+    "text": "A motorcycle to the right of a bicycle near a stone wall.",
+    "seeds": [
+      1234476326,
+      534864055
+    ],
+    "expected": [
+      "motorcycle",
+      "bicycle"
+    ],
+    "relation": "right",
+    "index": 7
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A cup to the left of a bottle on a kitchen counter.",
+    "seeds": [
+      224456075,
+      1018278914
+    ],
+    "expected": [
+      "cup",
+      "bottle"
+    ],
+    "relation": "left",
+    "index": 8
+  },
+  {
+    "group": "direction",
+    "pair": 4,
+    "text": "A cup to the right of a bottle on a kitchen counter.",
+    "seeds": [
+      224456075,
+      1018278914
+    ],
+    "expected": [
+      "cup",
+      "bottle"
+    ],
+    "relation": "right",
+    "index": 9
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A teddy bear to the left of a backpack in a bedroom.",
+    "seeds": [
+      1380730046,
+      1542698533
+    ],
+    "expected": [
+      "teddy bear",
+      "backpack"
+    ],
+    "relation": "left",
+    "index": 10
+  },
+  {
+    "group": "direction",
+    "pair": 5,
+    "text": "A teddy bear to the right of a backpack in a bedroom.",
+    "seeds": [
+      1380730046,
+      1542698533
+    ],
+    "expected": [
+      "teddy bear",
+      "backpack"
+    ],
+    "relation": "right",
+    "index": 11
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A zebra to the left of a giraffe by a watering hole.",
+    "seeds": [
+      2088840397,
+      1247351921
+    ],
+    "expected": [
+      "zebra",
+      "giraffe"
+    ],
+    "relation": "left",
+    "index": 12
+  },
+  {
+    "group": "direction",
+    "pair": 6,
+    "text": "A zebra to the right of a giraffe by a watering hole.",
+    "seeds": [
+      2088840397,
+      1247351921
+    ],
+    "expected": [
+      "zebra",
+      "giraffe"
+    ],
+    "relation": "right",
+    "index": 13
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A suitcase to the left of a chair in a hallway.",
+    "seeds": [
+      1091474509,
+      1281374672
+    ],
+    "expected": [
+      "suitcase",
+      "chair"
+    ],
+    "relation": "left",
+    "index": 14
+  },
+  {
+    "group": "direction",
+    "pair": 7,
+    "text": "A suitcase to the right of a chair in a hallway.",
+    "seeds": [
+      1091474509,
+      1281374672
+    ],
+    "expected": [
+      "suitcase",
+      "chair"
+    ],
+    "relation": "right",
+    "index": 15
+  },
+  {
+    "group": "direction",
+    "pair": 8,
+    "text": "A clock above a tv against a white wall.",
+    "seeds": [
+      396897917,
+      2123711089
+    ],
+    "expected": [
+      "clock",
+      "tv"
+    ],
+    "relation": "above",
+    "index": 16
+  },
+  {
+    "group": "direction",
+    "pair": 8,
+    "text": "A clock below a tv against a white wall.",
+    "seeds": [
+      396897917,
+      2123711089
+    ],
+    "expected": [
+      "clock",
+      "tv"
+    ],
+    "relation": "below",
+    "index": 17
+  },
+  {
+    "group": "direction",
+    "pair": 9,
+    "text": "An apple above a banana on a pale background.",
+    "seeds": [
+      1808757207,
+      402697318
+    ],
+    "expected": [
+      "apple",
+      "banana"
+    ],
+    "relation": "above",
+    "index": 18
+  },
+  {
+    "group": "direction",
+    "pair": 9,
+    "text": "An apple below a banana on a pale background.",
+    "seeds": [
+      1808757207,
+      402697318
+    ],
+    "expected": [
+      "apple",
+      "banana"
+    ],
+    "relation": "below",
+    "index": 19
+  },
+  {
+    "group": "direction",
+    "pair": 10,
+    "text": "An airplane above a boat near the coast.",
+    "seeds": [
+      783367441,
+      180885697
+    ],
+    "expected": [
+      "airplane",
+      "boat"
+    ],
+    "relation": "above",
+    "index": 20
+  },
+  {
+    "group": "direction",
+    "pair": 10,
+    "text": "An airplane below a boat near the coast.",
+    "seeds": [
+      783367441,
+      180885697
+    ],
+    "expected": [
+      "airplane",
+      "boat"
+    ],
+    "relation": "below",
+    "index": 21
+  },
+  {
+    "group": "direction",
+    "pair": 11,
+    "text": "A book above a cell phone on a wooden desk.",
+    "seeds": [
+      1214420783,
+      1149742089
+    ],
+    "expected": [
+      "book",
+      "cell phone"
+    ],
+    "relation": "above",
+    "index": 22
+  },
+  {
+    "group": "direction",
+    "pair": 11,
+    "text": "A book below a cell phone on a wooden desk.",
+    "seeds": [
+      1214420783,
+      1149742089
+    ],
+    "expected": [
+      "book",
+      "cell phone"
+    ],
+    "relation": "below",
+    "index": 23
+  },
+  {
+    "group": "direction",
+    "pair": 12,
+    "text": "A kite above an umbrella on a sunny beach.",
+    "seeds": [
+      344854273,
+      2007239843
+    ],
+    "expected": [
+      "kite",
+      "umbrella"
+    ],
+    "relation": "above",
+    "index": 24
+  },
+  {
+    "group": "direction",
+    "pair": 12,
+    "text": "A kite below an umbrella on a sunny beach.",
+    "seeds": [
+      344854273,
+      2007239843
+    ],
+    "expected": [
+      "kite",
+      "umbrella"
+    ],
+    "relation": "below",
+    "index": 25
+  },
+  {
+    "group": "direction",
+    "pair": 13,
+    "text": "A bird above a bench in a garden.",
+    "seeds": [
+      167931247,
+      524991366
+    ],
+    "expected": [
+      "bird",
+      "bench"
+    ],
+    "relation": "above",
+    "index": 26
+  },
+  {
+    "group": "direction",
+    "pair": 13,
+    "text": "A bird below a bench in a garden.",
+    "seeds": [
+      167931247,
+      524991366
+    ],
+    "expected": [
+      "bird",
+      "bench"
+    ],
+    "relation": "below",
+    "index": 27
+  },
+  {
+    "group": "direction",
+    "pair": 14,
+    "text": "A pizza above a cake in an overhead photograph.",
+    "seeds": [
+      1716343562,
+      1609930556
+    ],
+    "expected": [
+      "pizza",
+      "cake"
+    ],
+    "relation": "above",
+    "index": 28
+  },
+  {
+    "group": "direction",
+    "pair": 14,
+    "text": "A pizza below a cake in an overhead photograph.",
+    "seeds": [
+      1716343562,
+      1609930556
+    ],
+    "expected": [
+      "pizza",
+      "cake"
+    ],
+    "relation": "below",
+    "index": 29
+  },
+  {
+    "group": "direction",
+    "pair": 15,
+    "text": "A carrot above a broccoli on a cutting board.",
+    "seeds": [
+      735385007,
+      973336608
+    ],
+    "expected": [
+      "carrot",
+      "broccoli"
+    ],
+    "relation": "above",
+    "index": 30
+  },
+  {
+    "group": "direction",
+    "pair": 15,
+    "text": "A carrot below a broccoli on a cutting board.",
+    "seeds": [
+      735385007,
+      973336608
+    ],
+    "expected": [
+      "carrot",
+      "broccoli"
+    ],
+    "relation": "below",
+    "index": 31
+  },
+  {
+    "group": "natural",
+    "image": 323202,
+    "caption_id": 415472,
+    "text": "View of a white toilet with sea shells on the tank cover.",
+    "seeds": [
+      1512206368,
+      1687593755
+    ],
+    "index": 32
+  },
+  {
+    "group": "natural",
+    "image": 148707,
+    "caption_id": 584912,
+    "text": "A tree with lots of leaves and two lemons in it.",
+    "seeds": [
+      1154776366,
+      759720279
+    ],
+    "index": 33
+  },
+  {
+    "group": "natural",
+    "image": 33104,
+    "caption_id": 33234,
+    "text": "A group of skiers greeting each other on the slope.",
+    "seeds": [
+      1175872104,
+      591550106
+    ],
+    "index": 34
+  },
+  {
+    "group": "natural",
+    "image": 48564,
+    "caption_id": 226604,
+    "text": "A young man talks on his cell phone.",
+    "seeds": [
+      892403674,
+      65625216
+    ],
+    "index": 35
+  },
+  {
+    "group": "natural",
+    "image": 136600,
+    "caption_id": 334859,
+    "text": "A desk with a laptop and jars and candles.",
+    "seeds": [
+      801719839,
+      596451183
+    ],
+    "index": 36
+  },
+  {
+    "group": "natural",
+    "image": 228771,
+    "caption_id": 32168,
+    "text": "Street signs with two street names showing Little Italy district.",
+    "seeds": [
+      27818207,
+      1222702015
+    ],
+    "index": 37
+  },
+  {
+    "group": "natural",
+    "image": 96549,
+    "caption_id": 25793,
+    "text": "A commercial plane on the strip to take off.",
+    "seeds": [
+      1736352856,
+      273218600
+    ],
+    "index": 38
+  },
+  {
+    "group": "natural",
+    "image": 290771,
+    "caption_id": 177771,
+    "text": "A living room set is displayed next to a large window with a view of a wooded area.",
+    "seeds": [
+      669980430,
+      1160303902
+    ],
+    "index": 39
+  },
+  {
+    "group": "natural",
+    "image": 255965,
+    "caption_id": 16437,
+    "text": "A cat sitting on a street corner looking at the camera.",
+    "seeds": [
+      1843059249,
+      1845846271
+    ],
+    "index": 40
+  },
+  {
+    "group": "natural",
+    "image": 297084,
+    "caption_id": 354455,
+    "text": "A young woman licks her lips while eating breakfast.",
+    "seeds": [
+      1921784149,
+      1889970194
+    ],
+    "index": 41
+  },
+  {
+    "group": "natural",
+    "image": 116068,
+    "caption_id": 472557,
+    "text": "A couple of people that are standing in the sand with a kite.",
+    "seeds": [
+      359885745,
+      290580259
+    ],
+    "index": 42
+  },
+  {
+    "group": "natural",
+    "image": 569700,
+    "caption_id": 623976,
+    "text": "A vase with roses and carnations in it by a mirror.",
+    "seeds": [
+      1211149913,
+      142604879
+    ],
+    "index": 43
+  },
+  {
+    "group": "natural",
+    "image": 577539,
+    "caption_id": 384400,
+    "text": "A bowl full of marshmallows, chocolate, and other delicious treats.",
+    "seeds": [
+      69552012,
+      1000992497
+    ],
+    "index": 44
+  },
+  {
+    "group": "natural",
+    "image": 566923,
+    "caption_id": 783510,
+    "text": "A bleeding man leaning against a fire hydrant.",
+    "seeds": [
+      1182991416,
+      90432542
+    ],
+    "index": 45
+  },
+  {
+    "group": "natural",
+    "image": 146358,
+    "caption_id": 144119,
+    "text": "A couple stands next to a wedding cake.",
+    "seeds": [
+      571087686,
+      148640503
+    ],
+    "index": 46
+  },
+  {
+    "group": "natural",
+    "image": 558421,
+    "caption_id": 32373,
+    "text": "Several train tracks with a train on the far tracks.",
+    "seeds": [
+      1719444643,
+      97843298
+    ],
+    "index": 47
+  },
+  {
+    "group": "natural",
+    "image": 64523,
+    "caption_id": 69134,
+    "text": "A team of girl tennis players gather together at the net for a group picture.",
+    "seeds": [
+      184738874,
+      758497742
+    ],
+    "index": 48
+  },
+  {
+    "group": "natural",
+    "image": 104612,
+    "caption_id": 241919,
+    "text": "A broccoli and pasta salad with oil and vinegar dressing.",
+    "seeds": [
+      701367276,
+      763238115
+    ],
+    "index": 49
+  },
+  {
+    "group": "natural",
+    "image": 143572,
+    "caption_id": 716814,
+    "text": "a man swinging his tennis racket to he can hit a ball",
+    "seeds": [
+      272075209,
+      2027224897
+    ],
+    "index": 50
+  },
+  {
+    "group": "natural",
+    "image": 383443,
+    "caption_id": 255502,
+    "text": "A bathroom with a white tub and white cabinets has a black pattern on the floor.",
+    "seeds": [
+      42476436,
+      1555002029
+    ],
+    "index": 51
+  },
+  {
+    "group": "natural",
+    "image": 325838,
+    "caption_id": 694092,
+    "text": "A woman works at a computer workstation in an office.",
+    "seeds": [
+      366620462,
+      949747328
+    ],
+    "index": 52
+  },
+  {
+    "group": "natural",
+    "image": 263425,
+    "caption_id": 371174,
+    "text": "Two men look into an enormous roaster at a pig inside.",
+    "seeds": [
+      198839827,
+      150595919
+    ],
+    "index": 53
+  },
+  {
+    "group": "natural",
+    "image": 142238,
+    "caption_id": 217013,
+    "text": "Men playing Aussie Rules football on a green field",
+    "seeds": [
+      1492605859,
+      43706013
+    ],
+    "index": 54
+  },
+  {
+    "group": "natural",
+    "image": 100510,
+    "caption_id": 61231,
+    "text": "A person on a horse jumping over a obstacle.",
+    "seeds": [
+      321096139,
+      1938313586
+    ],
+    "index": 55
+  },
+  {
+    "group": "natural",
+    "image": 310072,
+    "caption_id": 599372,
+    "text": "A park bench has a persons hat sitting on it.",
+    "seeds": [
+      236474174,
+      1675532841
+    ],
+    "index": 56
+  },
+  {
+    "group": "natural",
+    "image": 194506,
+    "caption_id": 95544,
+    "text": "Two bears are playing together in the water",
+    "seeds": [
+      1762107695,
+      2061354526
+    ],
+    "index": 57
+  },
+  {
+    "group": "natural",
+    "image": 171757,
+    "caption_id": 807641,
+    "text": "A group of people standing inside of a living room.",
+    "seeds": [
+      263288238,
+      1145081321
+    ],
+    "index": 58
+  },
+  {
+    "group": "natural",
+    "image": 163640,
+    "caption_id": 310149,
+    "text": "Two men getting food at an outside restaurant.",
+    "seeds": [
+      38485408,
+      703634157
+    ],
+    "index": 59
+  },
+  {
+    "group": "natural",
+    "image": 308545,
+    "caption_id": 223492,
+    "text": "A little child riding on top of a white horse.",
+    "seeds": [
+      410912400,
+      1867226690
+    ],
+    "index": 60
+  },
+  {
+    "group": "natural",
+    "image": 104669,
+    "caption_id": 397367,
+    "text": "The plate is full of broccoli, potatoes, and meat.",
+    "seeds": [
+      783176727,
+      1192905716
+    ],
+    "index": 61
+  },
+  {
+    "group": "natural",
+    "image": 5586,
+    "caption_id": 786525,
+    "text": "a man playing tennis hits a ball across the court",
+    "seeds": [
+      424675548,
+      2091567691
+    ],
+    "index": 62
+  },
+  {
+    "group": "natural",
+    "image": 465179,
+    "caption_id": 129069,
+    "text": "A woman is brushing her teeth and posing for a picture.",
+    "seeds": [
+      2108195536,
+      689524505
+    ],
+    "index": 63
+  }
+]

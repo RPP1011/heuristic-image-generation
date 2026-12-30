@@ -8,7 +8,7 @@ function planner(model,engine){
   const has=(a,k)=>Object.hasOwn(a,k);
   const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
   // Greedy noun spans plus explicit modifiers. Avoid turning verbs into extra people.
-  function parse(text){
+  function parse(text,options={}){
     const words=text.toLowerCase().match(/[a-z]+|[0-9]+/g)||[];
     const items=[],links=[],used=new Set(),mentions=[];
     const mark=(i,j)=>{for(let k=i;k<j;k++)used.add(k)};
@@ -44,7 +44,11 @@ function planner(model,engine){
       let hit=null;
       for(let a=prev.j;a<m.i;a++){
         const match=span(a,connectors,m.i-a);
-        if(match&&(!hit||match.j-match.i>hit.j-hit.i))hit=match;
+        if(!match)continue;
+        // Resolve nested phrases by their right edge, then their length.
+        const longer=!hit||match.j-match.i>hit.j-hit.i;
+        if(!hit||(options.nearestRelation?
+          match.j>hit.j||(match.j===hit.j&&longer):longer))hit=match;
       }
       let s=prev.ids.at(-1),t=m.ids[0],r=hit?.value||'beside';
       if(hit)mark(hit.i,hit.j);

@@ -1,0 +1,45 @@
+{
+  "images": 4998,
+  "metrics": {
+    "original": {
+      "hits": 6225,
+      "actual": 14627,
+      "proposed": 6811,
+      "precision": 0.9139627073851123,
+      "recall": 0.4255828262801668,
+      "microF1": 0.5807444724321299,
+      "empty": 533,
+      "exact": 1442
+    },
+    "linear": {
+      "hits": 8421,
+      "actual": 14627,
+      "proposed": 10120,
+      "precision": 0.8321146245059289,
+      "recall": 0.575716141382375,
+      "microF1": 0.6805673414959389,
+      "empty": 150,
+      "exact": 1694
+    },
+    "combined": {
+      "hits": 8002,
+      "actual": 14627,
+      "proposed": 9457,
+      "precision": 0.8461457121708787,
+      "recall": 0.5470704860873726,
+      "microF1": 0.6645075568842385,
+      "empty": 141,
+      "exact": 1682
+    },
+    "selective": {
+      "hits": 6931,
+      "actual": 14627,
+      "proposed": 7661,
+      "precision": 0.9047121785667668,
+      "recall": 0.47384972995145963,
+      "microF1": 0.6219490308686288,
+      "empty": 141,
+      "exact": 1627
+    }
+  }
+}

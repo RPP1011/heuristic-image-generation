@@ -1,0 +1,80 @@
+{
+  "replay_ms": {
+    "selective": {
+      "median": 137.6859220326878,
+      "p95": 172.46563864755444
+    },
+    "reference": {
+      "median": 928.7250024499372,
+      "p95": 941.6165196627844
+    }
+  },
+  "validation_delta_F1_95": {
+    "original": [
+      0.0,
+      0.0
+    ],
+    "linear": [
+      0.0937502961852033,
+      0.10607403796931046
+    ],
+    "combined": [
+      0.07856066528706675,
+      0.0890767363532353
+    ],
+    "selective": [
+      0.037786668743228204,
+      0.04468317532192776
+    ]
+  },
+  "natural_visibility": {
+    "original": {
+      "actual": 188,
+      "reported": 91,
+      "correct": 60,
+      "agreement_f1": 0.43010752688172044,
+      "proposed": 80,
+      "visible": 63
+    },
+    "words": {
+      "actual": 188,
+      "reported": 123,
+      "correct": 79,
+      "agreement_f1": 0.5080385852090032,
+      "proposed": 128,
+      "visible": 86
+    },
+    "layout": {
+      "actual": 188,
+      "reported": 103,
+      "correct": 63,
+      "agreement_f1": 0.4329896907216495,
+      "proposed": 80,
+      "visible": 67
+    },
+    "combined": {
+      "actual": 188,
+      "reported": 154,
+      "correct": 87,
+      "agreement_f1": 0.5087719298245614,
+      "proposed": 128,
+      "visible": 99
+    },
+    "selective": {
+      "actual": 188,
+      "reported": 107,
+      "correct": 67,
+      "agreement_f1": 0.4542372881355932,
+      "proposed": 92,
+      "visible": 71
+    },
+    "reference": {
+      "actual": 188,
+      "reported": 199,
+      "correct": 109,
+      "agreement_f1": 0.5633074935400517,
+      "proposed": 0,
+      "visible": 0
+    }
+  }
+}

@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Eighteen experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Nineteen experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try the scene planner](scenes/grounding/README.md). Inspect word scores and object boxes, compare 4,998 caption predictions and test whether reversing a relation changes the rendered image.
 
 [Try the texture assembly studio](scenes/quilt/README.md). Fill an outline from three other photos, inspect the sources behind each region and compare nine methods on 64 new prompts.
 
