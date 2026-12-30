@@ -1,5 +1,5 @@
 // Bilinear inverse maps in normalized texture coordinates.
-function formModel(bank,colors){
+function formModel(bank,colors,raster=null){
   function unit(key,salt){
     let x=(key^Math.imul(salt,0x9e3779b9))>>>0;
     x=Math.imul(x^(x>>>16),0x7feb352d);
@@ -55,10 +55,14 @@ function formModel(bank,colors){
   async function layer(plan,index){
     const o=plan.objects[index],{mode,view,z,flip}=o.form;
     const src=bank[o.name][view],{grid}=field(src,z);
-    const img=new Image();img.src='data:image/webp;base64,'+src.texture;await img.decode();
+
     const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(img,0,0);
+    if(raster)await raster(ctx,plan,index,src);
+    else{
+      const img=new Image();img.src='data:image/webp;base64,'+src.texture;await img.decode();
+      ctx.drawImage(img,0,0);
+    }
     const original=ctx.getImageData(0,0,256,256).data;
     const out=ctx.createImageData(256,256),pixels=out.data;
     const color=colors[o.color],ink=[27,42,55];
@@ -103,7 +107,7 @@ function formModel(bank,colors){
       }
     }
     o.form.source_iou=intersection/Math.max(1,union);
-    o.form.source_rmse=Math.sqrt(mse/Math.max(1,common));
+    if(!raster)o.form.source_rmse=Math.sqrt(mse/Math.max(1,common));
     o.form.coverage=mass/(255*256*256);
     ctx.putImageData(out,0,0);
     if(flip){
