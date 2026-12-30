@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Thirty-seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Thirty-eight experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try the clay and pose studios](scenes/clay/README.md). Compare hollow and solid parts, rotate the light and inspect an articulated human pose selected from captioned training examples.
 
 [Try the assembly studio](scenes/assembly/README.md). Transfer parts between drawings and inspect their placement, color and source strokes.
 
