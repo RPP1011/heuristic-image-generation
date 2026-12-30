@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setting lab · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3eb;color:#173b38;font:15px/1.52 system-ui,sans-serif;margin:0}
+main{max-width:1170px;margin:0 auto;padding:22px 26px}
+.bar,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.bar{justify-content:space-between}header{border-bottom:1px solid #c8cfc7;padding-bottom:15px}
+h1,h2{font:normal 36px Georgia,serif;letter-spacing:-1px;margin:0}h2{font-size:26px;margin-top:16px}
+i{color:#b24e24}small,footer{color:#486761;font-size:13px;display:block}a{color:#12504a}
+button,input,select{font:inherit;color:inherit;min-width:0;padding:8px 11px;border:1px solid #bcc6bf;border-radius:7px;background:white;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{background:#e2ece5}
+button[aria-pressed=true],button.primary{background:#165853;color:white;border-color:#165853}
+form{display:grid;grid-template-columns:1fr 125px auto;gap:10px;margin-top:16px;align-items:end}
+form input,aside input,aside select{display:block;width:100%;margin-top:5px}
+.row{margin:13px 0}.row button{padding:6px 10px;font-size:14px}
+#layout{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+canvas{width:100%;border-radius:12px}aside{min-width:0}
+details{margin:12px 0}summary{font-weight:600}pre{padding:10px;background:white;max-height:375px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#terms{font-size:18px;margin:9px 0}#error{color:#ab4724}
+#bands{display:grid;grid-template-columns:100px repeat(6,1fr);gap:4px;margin:12px 0;font-size:12px;align-items:center}
+#bands span{text-align:center;padding:3px 0;border-radius:3px}
+#jump{flex:1}#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:13px 0}
+figure{margin:0}figcaption{font-weight:650;margin-bottom:6px}.image{aspect-ratio:1;background-size:500% 100%;border-radius:8px}
+footer{border-top:1px solid #c3cabe;margin-top:24px;padding-top:17px}
+@media(max-width:760px){main{padding:15px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}#layout{display:block}aside{margin-top:10px}#gallery{grid-template-columns:1fr 1fr}#jump{flex:1 0 100%;order:-1}h1{font-size:32px}nav button{padding:6px 9px}}
+[hidden]{display:none!important}
+</style>
+<main>
+<header class="bar"><h1>Setting <i>lab</i></h1><nav><button id="create" aria-pressed="true">Generate</button><button id="study" aria-pressed="false">Compare 64 prompts</button></nav></header>
+<section id="live">
+<form id="form"><label>Scene description<input id="text" required maxlength="350" value="A woman walking on a sandy beach."></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" required value="320378123"></label><button class="primary">Generate</button></form>
+<div class="row" id="examples"><button id="vary">Vary seed</button></div>
+<div id="error" role="alert"></div>
+<div id="layout"><div><canvas id="result" width="1024" height="1024"></canvas>
+<div class="bar"><small>1024 × 1024 · Local generation</small><div class="row"><button id="png">Export PNG</button><button id="json">Program JSON</button></div></div></div>
+<aside><label>Background<select id="mode"><option value="scene">Learned scene</option><option value="flat">Ignore vertical position</option><option value="palette">Colors only</option><option value="paper">Neutral</option></select></label>
+<p><label>Change the setting only<input id="place" placeholder="Use scene description" maxlength="300"></label></p>
+<div class="row"><button id="apply">Apply</button><button id="reset">Reset</button></div>
+<small>Try “a forest in the snow” or “an urban road”. This edit keeps foreground objects, pose and seed fixed.</small>
+<h2>Material predictions</h2><div id="terms"></div>
+<div id="bands"></div>
+<small>Estimated percentage of each horizontal band, from top to bottom. Scores are clipped and unnormalized. The drawing rules choose among these predictions.</small>
+<p id="tokens"></p><p id="objects"></p>
+<details><summary>Program and source credits</summary><div id="refs"></div><pre id="program"></pre></details>
+</aside></div>
+<details><summary>Limits of the experiment</summary><p>A linear model learns the vertical distribution of 18 material groups from caption words. The renderer uses a small set of hand-written marks and fixed colors. It ignores many words, cannot place arbitrary buildings or terrain, and may show only scenery if it does not recognize a foreground noun. Props use recombined photographic fragments. The person model draws a stylized figure.</p></details>
+</section>
+<section id="compare" hidden>
+<div class="row"><button id="prev" aria-label="Previous">←</button><select id="jump" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></div>
+<div class="bar"><small id="info"></small><button id="edit">Open in generator</button></div><h2 id="title"></h2>
+<div id="gallery"></div>
+<small>All methods rendered at 1024 px. Previews are 256 px. Rank uses OpenCLIP to compare an image to all 64 texts. The first four columns share the same foreground program. SANA-Sprint 1.6B ran separately at one step.</small>
+<details><summary>Recorded programs and credits</summary><div id="sources"></div><pre id="trace"></pre></details></section>
+<footer>Offline study · COCO panoptic annotations and captions · Visual Genome relations · Foreground photo adaptations under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Keep the program JSON with exported images for attribution.</footer>
+</main><script>
+/*LIB*/
+const db=/*DATA*/;
+const $=id=>document.getElementById(id);
+const engine=createEngine(db.parts),painter=surfaceRenderer(engine,db.parts,db.textures),solver=planner(db.model,engine);
+const rig=poseControl(db.atlas,solver),land=environment(db.world),draw=compositor(painter,figure,land.paint);
+let serial=0,record,image,index=0,which=0;
+function credits(node,objects){
+  const ids=[...new Set(objects.flatMap(o=>o.ids))];
+  node.replaceChildren();
+  for(const k of ids){
+    const c=db.credits[k],a=document.createElement('a'),d=document.createElement('div');
+    a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=c.author||c.title||c.image||k;
+    d.append(k+' · ',a,c.license===4?' · CC BY 2.0':' · CC BY-SA 2.0');node.append(d);
+  }
+  return Object.fromEntries(ids.map(k=>[k,db.credits[k]]));
+}
+async function paint(){
+  const token=++serial,text=$('text').value,seed=Number($('seed').value)>>>0,mode=$('mode').value,place=$('place').value.trim()||text;
+  $('png').disabled=$('json').disabled=true;$('error').textContent='';
+  try{
+    let graph;
+    try{graph=solver.parse(text)}catch(e){if(!e.message.startsWith('No recognized'))throw e}
+    const plan=graph?rig.compose(graph,text,seed,'contact'):{objects:[],links:[],seed,ignored:[text]};
+    const setting=land.infer(place,seed,mode);
+    if(mode!=='paper')plan.setting=setting;
+    const canvas=await draw(plan);
+    if(token!==serial)return;
+    image=canvas;$('result').getContext('2d').drawImage(canvas,0,0);
+    $('objects').textContent='Foreground · '+(plan.objects.map(o=>o.label).join(', ')||'No recognized subject');
+    $('terms').textContent=mode==='paper'?'Neutral backdrop':(setting.inside?'Interior':'Outdoors')+' · '+setting.ground;
+    $('tokens').textContent='Matched words · '+(setting.words.map(w=>w.w).join(', ')||'None');
+    $('bands').replaceChildren();
+    for(const layer of setting.layers.slice(0,7)){
+      const a=document.createElement('div');a.textContent=layer.name;$('bands').append(a);
+      for(const n of layer.column){
+        const b=document.createElement('span');b.textContent=Math.round(n/10);
+        b.style.background='rgba(21,101,91,'+Math.min(.96,.04+n/620)+')';b.style.color=n>300?'white':'#163f37';$('bands').append(b);
+      }
+    }
+    $('program').textContent=JSON.stringify(plan,null,2);
+    record={text,place,mode,plan,sources:credits($('refs'),plan.objects),license:'COCO photo adaptations CC BY-SA 4.0. Sources 4 = CC BY 2.0, 5 = CC BY-SA 2.0.'};
+    $('png').disabled=$('json').disabled=false;
+  }catch(e){$('error').textContent=e.message}
+}
+function download(blob,ext){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='setting-'+record.plan.seed+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+$('png').onclick=()=>image.toBlob(b=>download(b,'png'));
+$('json').onclick=()=>download(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}),'json');
+$('form').onsubmit=e=>{e.preventDefault();$('place').value='';paint()};
+$('vary').onclick=()=>{$('seed').value=(+$('seed').value+1)>>>0;paint()};
+$('apply').onclick=$('mode').onchange=paint;$('reset').onclick=()=>{$('place').value='';paint()};
+function loadCase(i,j){const p=db.prompts[i];$('text').value=p.text;$('seed').value=p.seeds[j];$('place').value='';$('mode').value='scene';paint()}
+for(const [name,i] of [['Beach',0],['Street',1],['Woods',4],['Kitchen',10],['Snow',33]]){
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>loadCase(i,0);$('examples').append(b)
+}
+for(const p of db.prompts)$('jump').add(new Option((p.index+1)+' · '+p.text,p.index));
+function show(){
+  const p=db.prompts[index],key=String(index).padStart(2,'0')+'-'+which;
+  $('jump').value=index;$('title').textContent=p.text;$('info').textContent=(index+1)+' / 64 · '+p.group+' · seed '+p.seeds[which];
+  $('a').setAttribute('aria-pressed',which===0);$('b').setAttribute('aria-pressed',which===1);
+  $('gallery').replaceChildren();
+  for(const [i,m] of ['paper','palette','flat','scene','reference'].entries()){
+    const f=document.createElement('figure'),t=document.createElement('figcaption'),d=document.createElement('div'),n=document.createElement('small');
+    t.textContent=['Neutral','Colors only','No vertical position','Learned scene','SANA-Sprint'][i];
+    d.className='image';d.style.backgroundImage='url(data:image/webp;base64,'+db.strips[key]+')';d.style.backgroundPosition=(25*i)+'% 0';
+    n.textContent='Rank '+db.scores.find(r=>r.method===m&&r.key===key).rank+' / 64';
+    f.append(t,d,n);$('gallery').append(f)
+  }
+  const rows=db.records.filter(r=>r.key===key);
+  credits($('sources'),rows[0].program.objects);$('trace').textContent=JSON.stringify(rows,null,2);
+}
+function tab(study){
+  $('compare').hidden=!study;$('live').hidden=study;
+  $('create').setAttribute('aria-pressed',!study);$('study').setAttribute('aria-pressed',study);if(study)show()
+}
+$('create').onclick=()=>tab(false);$('study').onclick=()=>tab(true);
+$('jump').onchange=()=>{index=+$('jump').value;show()};
+$('a').onclick=()=>{which=0;show()};$('b').onclick=()=>{which=1;show()};
+$('prev').onclick=()=>{index=(index+63)%64;show()};$('next').onclick=()=>{index=(index+1)%64;show()};
+$('edit').onclick=()=>{tab(false);loadCase(index,which)};
+paint();
+</script></html>

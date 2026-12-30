@@ -1,4 +1,4 @@
-function compositor(painter,rig=null){
+function compositor(painter,rig=null,scenery=null){
   function paper(){
     const c=document.createElement('canvas');c.width=c.height=1024;
     return c;
@@ -8,6 +8,7 @@ function compositor(painter,rig=null){
     const gradient=ctx.createLinearGradient(0,0,154,1024);
     gradient.addColorStop(0,'#fcfbf1');gradient.addColorStop(.64,'#f2f1e8');gradient.addColorStop(1,'#cfd1cc');
     ctx.fillStyle=gradient;ctx.fillRect(0,0,1024,1024);
+    if(scenery&&program.setting)scenery(ctx,program.setting);
     const layers=await Promise.all(program.objects.map(async (o,i)=>{
       if(rig&&o.pose)return rig(program,i);
       const {canvas,a}=await painter.object(o.label,o.key);

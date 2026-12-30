@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Fourteen experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Fifteen experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Explore the setting lab](scenes/settings/README.md). Change the background while preserving the subject, inspect predicted materials and compare 64 prompts with one-step SANA-Sprint.
 
 [Try the articulated figure studio](scenes/articulation/README.md). Change the action while keeping the character fixed. Inspect 13 joint positions and compare all 56 prompts with one-step SANA-Sprint.
 
