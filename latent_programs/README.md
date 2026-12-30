@@ -1,5 +1,7 @@
 # Visual programs for photographs
 
+**[Fourth experiment · Revising the vocabulary](EVOLUTION.md)** shows the learned tiles at four scales and separates the contributions of allocation, hierarchy and residual correction. Open `evolution.html` after building.
+
 Can a small vocabulary of reusable patterns explain a photo, support explicit edits and generate new images? This first experiment tests those questions separately. It learns visual patterns from RGB patches without labels. Words, pointer traces and edit instructions enter later as supervision for specific tasks.
 
 **[Third experiment · Programs that generate rules](GENERATORS.md)** tests whether simpler rules can be combined to fill in missing entries. Run `python build.py` and open `rule_explorer.html` to change the inputs and trace every vote.

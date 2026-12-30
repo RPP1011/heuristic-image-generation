@@ -24,3 +24,7 @@ if __name__ == "__main__":
             if not rules.exists() or rules.stat().st_size < 100000:
                 raise RuntimeError(f"Missing or incomplete demo at {rules}")
             print(rules)
+            evolution = folder / "evolution.html"
+            if not evolution.exists() or evolution.stat().st_size < 100000:
+                raise RuntimeError(f"Missing or incomplete demo at {evolution}")
+            print(evolution)

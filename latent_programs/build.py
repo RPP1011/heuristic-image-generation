@@ -5,6 +5,7 @@ import json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from build_evolution import build as build_evolution
 from build_rules import build as build_rules
 from program import ROOT, Model
 
@@ -62,6 +63,7 @@ def build(samples=False):
     )
     (ROOT / "inspector.html").write_text(page)
     build_rules()
+    build_evolution()
 
 
 if __name__ == "__main__":
