@@ -1,0 +1,992 @@
+{
+ "metrics": {
+  "legacy": {
+   "rendered": 126,
+   "rank1": 46,
+   "top1_open": 19,
+   "aesthetic": 4.4518670692282205,
+   "cosine": 0.24510595593917167,
+   "seed_distance": 0.16114294023837072,
+   "median_p95_ms": [
+    38.10000038146973,
+    44.82000026702881
+   ],
+   "peak_rss": 892809216,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 18,
+     "passed": 13,
+     "paired_passes": 6,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 14,
+     "passed": 7,
+     "paired_passes": 0,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 10,
+     "passed": 5,
+     "paired_passes": 0,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 42,
+     "passed": 25,
+     "paired_passes": 6,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 25,
+    "0.3": 25,
+    "0.5": 25
+   },
+   "pair_win": 36,
+   "assignment": {
+    "win": 9,
+    "loss": 5,
+    "tie": 22,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.16571101546287537
+  },
+  "flat": {
+   "rendered": 118,
+   "rank1": 45,
+   "top1_open": 17,
+   "aesthetic": 4.451578293816518,
+   "cosine": 0.24660467116509455,
+   "seed_distance": 0.15252438440161237,
+   "median_p95_ms": [
+    71.30000019073486,
+    84.89999999999999
+   ],
+   "peak_rss": 861622272,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 18,
+     "passed": 4,
+     "paired_passes": 0,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 16,
+     "passed": 8,
+     "paired_passes": 0,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 16,
+     "passed": 8,
+     "paired_passes": 0,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 50,
+     "passed": 20,
+     "paired_passes": 0,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 20,
+    "0.3": 20,
+    "0.5": 19
+   },
+   "pair_win": 36,
+   "assignment": {
+    "win": 1,
+    "loss": 3,
+    "tie": 32,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.04563713073730469
+  },
+  "learned": {
+   "rendered": 118,
+   "rank1": 53,
+   "top1_open": 19,
+   "aesthetic": 4.600631574452934,
+   "cosine": 0.25094271356524045,
+   "seed_distance": 0.16129138004981866,
+   "median_p95_ms": [
+    70.60000038146973,
+    81.8200002670288
+   ],
+   "peak_rss": 881618944,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 19,
+     "passed": 18,
+     "paired_passes": 8,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 13,
+     "passed": 5,
+     "paired_passes": 1,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 14,
+     "passed": 7,
+     "paired_passes": 1,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 46,
+     "passed": 30,
+     "paired_passes": 10,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 32,
+    "0.3": 30,
+    "0.5": 30
+   },
+   "pair_win": 41,
+   "assignment": {
+    "win": 20,
+    "loss": 16,
+    "tie": 0,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.007523447275161743
+  },
+  "rules": {
+   "rendered": 118,
+   "rank1": 57,
+   "top1_open": 19,
+   "aesthetic": 4.543967782440832,
+   "cosine": 0.2493153918471377,
+   "seed_distance": 0.1621210767050921,
+   "median_p95_ms": [
+    69.70000076293945,
+    82.26000061035154
+   ],
+   "peak_rss": 861294592,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 18,
+     "passed": 18,
+     "paired_passes": 9,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 14,
+     "passed": 12,
+     "paired_passes": 4,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 15,
+     "passed": 15,
+     "paired_passes": 7,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 47,
+     "passed": 45,
+     "paired_passes": 20,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 47,
+    "0.3": 45,
+    "0.5": 40
+   },
+   "pair_win": 49,
+   "assignment": {
+    "win": 28,
+    "loss": 8,
+    "tie": 0,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.04220178723335266
+  },
+  "plan": {
+   "rendered": 118,
+   "rank1": 56,
+   "top1_open": 19,
+   "aesthetic": 4.552510940422446,
+   "cosine": 0.25147440657019615,
+   "seed_distance": 0.1585727455252308,
+   "median_p95_ms": [
+    70.89999961853027,
+    84.57999973297115
+   ],
+   "peak_rss": 1085349888,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 21,
+     "passed": 21,
+     "paired_passes": 10,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 15,
+     "passed": 15,
+     "paired_passes": 6,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 15,
+     "passed": 14,
+     "paired_passes": 6,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 51,
+     "passed": 50,
+     "paired_passes": 22,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 51,
+    "0.3": 50,
+    "0.5": 47
+   },
+   "pair_win": 45,
+   "assignment": {
+    "win": 25,
+    "loss": 11,
+    "tie": 0,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.01736043393611908
+  },
+  "reference": {
+   "rendered": 128,
+   "rank1": 98,
+   "top1_open": 48,
+   "aesthetic": 6.740625551191427,
+   "cosine": 0.32933339804916056,
+   "seed_distance": 0.07027635533930891,
+   "median_p95_ms": [
+    374.65857062488794,
+    384.77707374840975
+   ],
+   "peak_rss": 6415151104,
+   "by_task": {
+    "side": {
+     "n": 24,
+     "both": 22,
+     "passed": 13,
+     "paired_passes": 4,
+     "paired_n": 12
+    },
+    "contact": {
+     "n": 24,
+     "both": 24,
+     "passed": 7,
+     "paired_passes": 0,
+     "paired_n": 12
+    },
+    "action": {
+     "n": 16,
+     "both": 16,
+     "passed": 9,
+     "paired_passes": 1,
+     "paired_n": 8
+    },
+    "all": {
+     "n": 64,
+     "both": 62,
+     "passed": 29,
+     "paired_passes": 5,
+     "paired_n": 32
+    }
+   },
+   "by_threshold": {
+    "0.2": 29,
+    "0.3": 29,
+    "0.5": 29
+   },
+   "pair_win": 46,
+   "assignment": {
+    "win": 24,
+    "loss": 12,
+    "tie": 0,
+    "missing": 0
+   },
+   "paraphrase_distance": 0.2079474776983261
+  }
+ },
+ "matched": 118,
+ "geometric_delta": {
+  "legacy": {
+   "delta": 0.390625,
+   "gain": 27,
+   "loss": 2,
+   "interval": [
+    0.234375,
+    0.546875
+   ]
+  },
+  "flat": {
+   "delta": 0.46875,
+   "gain": 31,
+   "loss": 1,
+   "interval": [
+    0.34375,
+    0.59375
+   ]
+  },
+  "rules": {
+   "delta": 0.078125,
+   "gain": 8,
+   "loss": 3,
+   "interval": [
+    -0.03125,
+    0.203125
+   ]
+  },
+  "learned": {
+   "delta": 0.3125,
+   "gain": 21,
+   "loss": 1,
+   "interval": [
+    0.171875,
+    0.453125
+   ]
+  },
+  "reference": {
+   "delta": 0.328125,
+   "gain": 27,
+   "loss": 6,
+   "interval": [
+    0.171875,
+    0.484375
+   ]
+  }
+ },
+ "gpu_bytes": 10919767040,
+ "parse": {
+  "00-0": {
+   "expected": [
+    "bottle",
+    "left",
+    "vase"
+   ],
+   "triples": [
+    [
+     "bottle",
+     "left",
+     "vase"
+    ]
+   ],
+   "exact": true
+  },
+  "01-0": {
+   "expected": [
+    "bottle",
+    "right",
+    "vase"
+   ],
+   "triples": [
+    [
+     "bottle",
+     "right",
+     "vase"
+    ]
+   ],
+   "exact": true
+  },
+  "02-0": {
+   "expected": [
+    "cat",
+    "right",
+    "dog"
+   ],
+   "triples": [
+    [
+     "cat",
+     "right",
+     "dog"
+    ]
+   ],
+   "exact": true
+  },
+  "03-0": {
+   "expected": [
+    "cat",
+    "left",
+    "dog"
+   ],
+   "triples": [
+    [
+     "cat",
+     "left",
+     "dog"
+    ]
+   ],
+   "exact": true
+  },
+  "04-0": {
+   "expected": [
+    "bird",
+    "above",
+    "bench"
+   ],
+   "triples": [
+    [
+     "bird",
+     "above",
+     "bench"
+    ]
+   ],
+   "exact": true
+  },
+  "05-0": {
+   "expected": [
+    "bird",
+    "below",
+    "bench"
+   ],
+   "triples": [
+    [
+     "bird",
+     "below",
+     "bench"
+    ]
+   ],
+   "exact": true
+  },
+  "06-0": {
+   "expected": [
+    "fork",
+    "below",
+    "spoon"
+   ],
+   "triples": [
+    [
+     "fork",
+     "below",
+     "spoon"
+    ]
+   ],
+   "exact": true
+  },
+  "07-0": {
+   "expected": [
+    "fork",
+    "above",
+    "spoon"
+   ],
+   "triples": [
+    [
+     "fork",
+     "above",
+     "spoon"
+    ]
+   ],
+   "exact": true
+  },
+  "08-0": {
+   "expected": [
+    "bicycle",
+    "left",
+    "truck"
+   ],
+   "triples": [
+    [
+     "bicycle",
+     "left",
+     "truck"
+    ]
+   ],
+   "exact": true
+  },
+  "09-0": {
+   "expected": [
+    "bicycle",
+    "right",
+    "truck"
+   ],
+   "triples": [
+    [
+     "bicycle",
+     "right",
+     "truck"
+    ]
+   ],
+   "exact": true
+  },
+  "10-0": {
+   "expected": [
+    "airplane",
+    "above",
+    "boat"
+   ],
+   "triples": [
+    [
+     "airplane",
+     "above",
+     "boat"
+    ]
+   ],
+   "exact": false
+  },
+  "11-0": {
+   "expected": [
+    "airplane",
+    "below",
+    "boat"
+   ],
+   "triples": [
+    [
+     "airplane",
+     "below",
+     "boat"
+    ]
+   ],
+   "exact": false
+  },
+  "12-0": {
+   "expected": [
+    "apple",
+    "inside",
+    "bowl"
+   ],
+   "triples": [
+    [
+     "apple",
+     "inside",
+     "bowl"
+    ]
+   ],
+   "exact": true
+  },
+  "13-0": {
+   "expected": [
+    "apple",
+    "beside",
+    "bowl"
+   ],
+   "triples": [
+    [
+     "apple",
+     "beside",
+     "bowl"
+    ]
+   ],
+   "exact": true
+  },
+  "14-0": {
+   "expected": [
+    "cat",
+    "beside",
+    "suitcase"
+   ],
+   "triples": [
+    [
+     "cat",
+     "beside",
+     "suitcase"
+    ]
+   ],
+   "exact": true
+  },
+  "15-0": {
+   "expected": [
+    "cat",
+    "inside",
+    "suitcase"
+   ],
+   "triples": [
+    [
+     "cat",
+     "inside",
+     "suitcase"
+    ]
+   ],
+   "exact": true
+  },
+  "16-0": {
+   "expected": [
+    "cup",
+    "on",
+    "book"
+   ],
+   "triples": [
+    [
+     "cup",
+     "on",
+     "book"
+    ]
+   ],
+   "exact": true
+  },
+  "17-0": {
+   "expected": [
+    "cup",
+    "beside",
+    "book"
+   ],
+   "triples": [
+    [
+     "cup",
+     "beside",
+     "book"
+    ]
+   ],
+   "exact": true
+  },
+  "18-0": {
+   "expected": [
+    "dog",
+    "beside",
+    "couch"
+   ],
+   "triples": [
+    [
+     "dog",
+     "beside",
+     "couch"
+    ]
+   ],
+   "exact": true
+  },
+  "19-0": {
+   "expected": [
+    "dog",
+    "on",
+    "couch"
+   ],
+   "triples": [
+    [
+     "dog",
+     "on",
+     "couch"
+    ]
+   ],
+   "exact": true
+  },
+  "20-0": {
+   "expected": [
+    "bird",
+    "on",
+    "chair"
+   ],
+   "triples": [
+    [
+     "bird",
+     "on",
+     "chair"
+    ]
+   ],
+   "exact": true
+  },
+  "21-0": {
+   "expected": [
+    "bird",
+    "beside",
+    "chair"
+   ],
+   "triples": [
+    [
+     "bird",
+     "beside",
+     "chair"
+    ]
+   ],
+   "exact": true
+  },
+  "22-0": {
+   "expected": [
+    "teddy bear",
+    "inside",
+    "backpack"
+   ],
+   "triples": [
+    [
+     "teddy bear",
+     "inside",
+     "backpack"
+    ]
+   ],
+   "exact": true
+  },
+  "23-0": {
+   "expected": [
+    "teddy bear",
+    "beside",
+    "backpack"
+   ],
+   "triples": [
+    [
+     "teddy bear",
+     "beside",
+     "backpack"
+    ]
+   ],
+   "exact": true
+  },
+  "24-0": {
+   "expected": [
+    "person",
+    "ride",
+    "horse"
+   ],
+   "triples": [
+    [
+     "person",
+     "ride",
+     "horse"
+    ]
+   ],
+   "exact": true
+  },
+  "25-0": {
+   "expected": [
+    "person",
+    "beside",
+    "horse"
+   ],
+   "triples": [
+    [
+     "person",
+     "beside",
+     "horse"
+    ]
+   ],
+   "exact": true
+  },
+  "26-0": {
+   "expected": [
+    "person",
+    "beside",
+    "bicycle"
+   ],
+   "triples": [
+    [
+     "person",
+     "beside",
+     "bicycle"
+    ]
+   ],
+   "exact": true
+  },
+  "27-0": {
+   "expected": [
+    "person",
+    "ride",
+    "bicycle"
+   ],
+   "triples": [
+    [
+     "person",
+     "ride",
+     "bicycle"
+    ]
+   ],
+   "exact": true
+  },
+  "28-0": {
+   "expected": [
+    "person",
+    "hold",
+    "umbrella"
+   ],
+   "triples": [
+    [
+     "person",
+     "hold",
+     "umbrella"
+    ]
+   ],
+   "exact": true
+  },
+  "29-0": {
+   "expected": [
+    "person",
+    "beside",
+    "umbrella"
+   ],
+   "triples": [
+    [
+     "person",
+     "beside",
+     "umbrella"
+    ]
+   ],
+   "exact": true
+  },
+  "30-0": {
+   "expected": [
+    "person",
+    "beside",
+    "handbag"
+   ],
+   "triples": [
+    [
+     "person",
+     "beside",
+     "handbag"
+    ]
+   ],
+   "exact": true
+  },
+  "31-0": {
+   "expected": [
+    "person",
+    "hold",
+    "handbag"
+   ],
+   "triples": [
+    [
+     "person",
+     "hold",
+     "handbag"
+    ]
+   ],
+   "exact": true
+  },
+  "32-0": {
+   "expected": [
+    "dog",
+    "chase",
+    "cat"
+   ],
+   "triples": [
+    [
+     "dog",
+     "chase",
+     "cat"
+    ]
+   ],
+   "exact": true
+  },
+  "33-0": {
+   "expected": [
+    "cat",
+    "chase",
+    "dog"
+   ],
+   "triples": [
+    [
+     "cat",
+     "chase",
+     "dog"
+    ]
+   ],
+   "exact": true
+  },
+  "34-0": {
+   "expected": [
+    "horse",
+    "pull",
+    "person"
+   ],
+   "triples": [
+    [
+     "horse",
+     "pull",
+     "person"
+    ]
+   ],
+   "exact": true
+  },
+  "35-0": {
+   "expected": [
+    "person",
+    "pull",
+    "horse"
+   ],
+   "triples": [
+    [
+     "person",
+     "pull",
+     "horse"
+    ]
+   ],
+   "exact": true
+  },
+  "36-0": {
+   "expected": [
+    "person",
+    "hold",
+    "dog"
+   ],
+   "triples": [
+    [
+     "person",
+     "hold",
+     "dog"
+    ]
+   ],
+   "exact": true
+  },
+  "37-0": {
+   "expected": [
+    "person",
+    "hold",
+    "dog"
+   ],
+   "triples": [
+    [
+     "person",
+     "hold",
+     "dog"
+    ]
+   ],
+   "exact": true
+  },
+  "38-0": {
+   "expected": [
+    "person",
+    "ride",
+    "motorcycle"
+   ],
+   "triples": [
+    [
+     "person",
+     "on",
+     "motorcycle"
+    ]
+   ],
+   "exact": false
+  },
+  "39-0": {
+   "expected": [
+    "person",
+    "ride",
+    "motorcycle"
+   ],
+   "triples": [
+    [
+     "person",
+     "ride",
+     "motorcycle"
+    ]
+   ],
+   "exact": true
+  }
+ },
+ "exact": 37
+}

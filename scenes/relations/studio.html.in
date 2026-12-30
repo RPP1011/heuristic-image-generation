@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene relations · Offline lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#1b3936;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:23px 30px}
+header,nav,.bar,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{border-bottom:1px solid #c8cec5;padding-bottom:15px}
+h1,h2,h3{font:normal 38px Georgia,serif;letter-spacing:-.9px;margin:0}
+h2{font-size:27px}h3{font-size:24px}
+button,select,input{min-width:0;border-radius:7px;background:white;padding:9px 12px;border:1px solid #bbc6bc;font:inherit;color:inherit;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{background:#e1ece6}button:disabled{opacity:.55;cursor:progress}
+button[aria-pressed=true],.primary,.primary:hover{background:#165853;color:white;border-color:#165853}
+.row{margin:13px 0}.row button,nav button{padding:6px 11px;font-size:14px}
+input[type=checkbox]{accent-color:#165853}
+form{display:grid;grid-template-columns:minmax(0,1fr) 113px auto;align-items:end;gap:10px;margin:19px 0 0}
+form input{margin-top:5px;display:block;width:100%}
+#live{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(305px,1fr);gap:28px;margin-top:16px}
+#output{display:block;width:100%;border-radius:10px;background:#eeeae1}
+#exports{margin-top:11px}
+.eyebrow{font:bold 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:#24635a}
+small,.small,footer{font-size:13px;color:#50615e}
+small{display:block;margin:7px 0}
+p{margin:8px 0 14px}a{color:#165853}summary{font-weight:600}details{margin:12px 0}
+aside{min-width:0}#mode,#relation{width:100%;margin:6px 0}
+aside hr{border:0;border-top:1px solid #cbd2c9;margin:18px 0}
+#terms{font-size:18px;margin:3px 0 15px}#missing,#error{color:#944920}
+#links{display:grid;gap:9px;margin:12px 0}#links div{border-left:3px solid #c77e4c;padding-left:11px}
+#links strong{color:#165853}#links select{padding:5px 7px;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:white;border-radius:8px;padding:13px;max-height:410px;overflow:auto}
+#jump{flex:1}#case{margin:20px 0 12px}#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:12px 0}
+figure{margin:0}figcaption{font-weight:650;margin-bottom:6px}.pic{aspect-ratio:1;background-size:600% 100%;border-radius:8px}
+#vocab button{font-size:13px;padding:4px 8px;margin:2px}
+footer{border-top:1px solid #c8cec5;padding-top:16px;margin-top:21px}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:15px}h1{font-size:33px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}#live{display:block}aside{margin-top:15px}#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#jump{flex:1 0 100%;order:-1}#nav{gap:5px}#nav button{padding:6px 9px}figcaption{font-size:13px}small{font-size:12px}}
+</style>
+<main>
+<header><h1>Scene <i style="color:#af582c">relations</i></h1>
+<nav><button id="studioTab" aria-pressed="true">Generate</button><button id="studyTab" aria-pressed="false">Compare 64 prompts</button></nav>
+</header>
+<section id="studio">
+<form id="form"><label>Scene description<input id="text" required maxlength="320" value="A red apple inside a ceramic bowl."></label><label>Seed<input type="number" id="seed" required min="0" max="4294967295" value="618249"></label><button class="primary" id="go">Generate</button></form>
+<div class="row" id="examples"><button id="vary">Vary seed</button></div>
+<p id="error" role="alert"></p>
+<div id="live"><div><canvas id="output" height="1024" width="1024"></canvas>
+<div id="exports" class="bar"><label><input type="checkbox" id="boxes"> Show boxes</label><div class="row"><button id="png">Export PNG</button><button id="json">JSON</button></div></div>
+</div>
+<aside><div class="eyebrow">Object program</div><div id="terms"></div>
+<label>Layout method<select id="mode"><option value="plan">Learned + rules</option><option value="rules">Rules only</option><option value="learned">Learned positions</option><option value="flat">Flat layout</option></select></label>
+<small id="hint"></small><hr>
+<h2>Edit relations</h2><div id="links"></div>
+<div class="row"><button id="restore">Reset relations</button></div>
+<p id="missing"></p>
+<details><summary>Program and sources</summary><div class="small" id="credits"></div><pre id="code"></pre></details>
+</aside></div>
+<details><summary>Vocabulary and limitations</summary><p>The parser recognizes up to four objects in order. It links consecutive mentions and assumes “beside” when a relation is missing. A position can suggest an action, but the renderer cannot articulate a hand, alter a pose or construct a new setting. Select a noun below to try it.</p><div id="vocab"></div></details>
+</section>
+<section id="study" hidden>
+<div class="row" id="nav"><button id="prev" aria-label="Previous">←</button><select id="jump" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></div>
+<div class="bar"><span class="eyebrow" id="caseInfo"></span><button id="edit">Edit in generator</button></div>
+<h2 id="case"></h2><div id="gallery"></div>
+<p class="small">The previews show 1024 px outputs at 256 px. Rank measures how the original prompt scored against all 64 captions using OpenCLIP. Box tests only check relative geometry for the first 32 prompts. They can pass despite a broken pose or fail on believable perspective. The relaxed check was added after inspecting the errors.</p>
+<details><summary>How the methods differ</summary><p>The earlier system simplifies the text and uses fixed grid layouts. Flat uses a new parser with the objects in text order. Learned positions use annotated box statistics. Rules impose screen-space constraints. The combined model applies those constraints to the learned estimates. All four new variants share the exact same source choices. SANA-Sprint 1.6B rendered the original prompt at one step, on a separate GPU pipeline.</p></details>
+<details><summary>Program and photography credits</summary><div id="studycredits" class="small"></div><pre id="studytrace"></pre></details>
+</section>
+<footer>Offline experiment · The generator combines partial COCO traces and source-specific color patterns with layout statistics from <a href="https://visualgenome.org/">Visual Genome</a>. The reference images are used only for comparison. Adaptations of COCO photographs are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Keep the program JSON with exported images.</footer>
+</main>
+<script>
+/*LIB*/
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const engine=createEngine(data.parts),painter=surfaceRenderer(engine,data.parts,data.texture),solver=planner(data.geometry,engine),draw=compositor(painter);
+let graph,seed,prompt,canvas,program,seq=0,idx=0,j=0;
+const methods=['legacy','flat','learned','rules','plan','reference'];
+const titles=['Earlier system','Flat layout','Learned positions','Rules only','Learned + rules','SANA-Sprint'];
+function credits(id,objects){
+  el(id).replaceChildren();
+  for(const o of objects)for(const k of o.ids){
+    const c=data.credits[k],link=document.createElement('a'),p=document.createElement('div');
+    link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent=c.author||'Flickr '+c.url.split('/').at(-2);link.title=c.title||c.image;
+    p.append(o.name+' · '+k+' · ',link,c.license===4?' · CC BY 2.0':' · CC BY-SA 2.0');el(id).append(p);
+  }
+}
+function display(){
+  if(!canvas)return;
+  const ctx=el('output').getContext('2d');ctx.drawImage(canvas,0,0);
+  if(el('boxes').checked)for(const [i,o] of program.objects.entries()){
+    const [x,y,w,h]=o.box;ctx.lineWidth=4;ctx.font='23px system-ui';
+    ctx.strokeStyle=ctx.fillStyle=['#006b61','#ad4219','#4c40a0','#68561b'][i];
+    ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y-34,ctx.measureText(o.name).width+20,34);
+    ctx.fillStyle='white';ctx.fillText(o.name,x+10,y-9);
+  }
+}
+function updatePanel(){
+  const mode=el('mode').value;
+  el('hint').textContent={plan:'Use learned offsets and sizes with constraints for separation, contact and depth.',rules:'Apply the same constraints to neutral starting values.',learned:'Use observed relative boxes, with minimal size and direction limits.',flat:'Keep subjects side by side in mention order.'}[mode];
+  el('terms').textContent=program.objects.map(o=>o.label).join('  ·  ');
+  el('links').replaceChildren();
+  for(const [i,e] of program.links.entries()){
+    const div=document.createElement('div'),a=document.createElement('strong'),s=document.createElement('select'),swap=document.createElement('button'),info=document.createElement('small');
+    a.textContent=graph.items[e.s].name+' → '+graph.items[e.t].name;
+    for(const r of new Set(Object.values(data.geometry.relations)))s.add(new Option(r,r));
+    s.setAttribute('aria-label','Relation '+(i+1));s.value=e.r;
+    s.onchange=()=>{graph.links[i].r=s.value;graph.links[i].term='manual';paint()};
+    swap.textContent='Swap roles';swap.onclick=()=>{const x=graph.links[i];[x.s,x.t]=[x.t,x.s];x.term='manual';paint()};
+    info.textContent=e.term+' · '+e.examples+' matching triples retained · '+e.predicateExamples+' examples of “'+e.r+'”';
+    div.append(a,document.createElement('br'),s,' ',swap,info);el('links').append(div);
+  }
+  if(!program.links.length)el('links').textContent='Add a second object to edit a relationship.';
+  el('missing').textContent=program.ignored.length?'Unused words · '+program.ignored.join(' '):'';
+  el('code').textContent=JSON.stringify(program,null,2);credits('credits',program.objects);
+}
+async function paint(){
+  const token=++seq;
+  el('error').textContent='';el('png').disabled=el('json').disabled=true;
+  try{
+    const next=solver.compose(graph,seed,el('mode').value),image=await draw(next);
+    if(token!==seq)return;
+    program=next;canvas=image;display();updatePanel();el('png').disabled=el('json').disabled=false;
+  }catch(e){if(token===seq)el('error').textContent=e.message}
+}
+function generate(){
+  try{graph=solver.parse(el('text').value)}
+  catch(e){el('error').textContent=e.message+' Previous result retained.';return}
+  prompt=el('text').value;seed=+el('seed').value;paint();
+}
+function choose(t,n){el('text').value=t;el('seed').value=n;generate()}
+el('form').onsubmit=e=>{e.preventDefault();generate()};
+el('restore').onclick=()=>choose(prompt,seed);
+el('vary').onclick=()=>{seed=(seed+1)>>>0;el('seed').value=seed;paint()};
+el('mode').onchange=paint;el('boxes').onchange=display;
+for(const [n,label] of [[0,'Bottle & vase'],[12,'Apple in bowl'],[16,'Cup on book'],[24,'Rider']]){
+  const b=document.createElement('button');b.textContent=label;b.onclick=()=>choose(data.prompts[n].text,data.prompts[n].seeds[0]);el('examples').append(b);
+}
+for(const word of engine.names){
+  const b=document.createElement('button');b.textContent=word;b.onclick=()=>{choose(word,seed);scrollTo(0,0)};el('vocab').append(b)
+}
+function save(blob,ext,n){
+  const a=document.createElement('a');a.download='scene-'+n+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+el('png').onclick=()=>{const n=program.seed;canvas.toBlob(b=>save(b,'png',n))};
+el('json').onclick=()=>{
+  const ids=program.objects.flatMap(o=>o.ids);
+  const description={prompt,program,sources:Object.fromEntries(ids.map(k=>[k,data.credits[k]])),license:'COCO adaptations CC BY-SA 4.0. Originals 4 = CC BY 2.0 and 5 = CC BY-SA 2.0'};
+  save(new Blob([JSON.stringify(description,null,2)],{type:'application/json'}),'json',program.seed);
+};
+data.prompts.forEach((p,i)=>el('jump').add(new Option((i+1)+' · '+p.text,i)));
+function show(){
+  const p=data.prompts[idx],key=String(idx).padStart(2,'0')+'-'+j;
+  el('case').textContent=p.text;el('jump').value=idx;
+  el('caseInfo').textContent=(idx+1)+' / 64 · '+p.group+' · seed '+p.seeds[j];
+  el('a').setAttribute('aria-pressed',String(j===0));el('b').setAttribute('aria-pressed',String(j===1));
+  el('gallery').replaceChildren();
+  for(const [i,m] of methods.entries()){
+    const f=document.createElement('figure'),t=document.createElement('figcaption'),box=document.createElement('div'),info=document.createElement('small');
+    t.textContent=titles[i];box.className='pic';box.style.backgroundImage='url(data:image/webp;base64,'+data.sheets[key]+')';
+    box.style.backgroundPosition=(i*20)+'% 0';
+    const metric=data.scores.find(r=>r.key===key&&r.method===m),test=data.diagnostic[m].cases.find(r=>r.key===key);
+    info.textContent=metric?'Rank '+metric.rank+'/64':'No image';
+    if(test)info.textContent+=' · '+(!test.both?'Missing detection':test.passed?'Box pass':test.loose?'Relaxed pass only':'Box miss');
+    f.append(t,box,info);el('gallery').append(f);
+  }
+  const rows=data.traces.filter(r=>r.key===key);
+  el('studytrace').textContent=JSON.stringify(rows,null,2);
+  const refs=new Map();
+  for(const r of rows)for(const o of r.program?.objects||[])refs.set(o.ids.join(','),o);
+  credits('studycredits',[...refs.values()]);
+}
+function tab(study){
+  el('study').hidden=!study;el('studio').hidden=study;
+  el('studioTab').setAttribute('aria-pressed',String(!study));el('studyTab').setAttribute('aria-pressed',String(study));if(study)show()
+}
+el('studioTab').onclick=()=>tab(false);el('studyTab').onclick=()=>tab(true);
+el('jump').onchange=()=>{idx=+el('jump').value;show()};
+el('next').onclick=()=>{idx=(idx+1)%64;show()};el('prev').onclick=()=>{idx=(idx+63)%64;show()};
+el('a').onclick=()=>{j=0;show()};el('b').onclick=()=>{j=1;show()};
+el('edit').onclick=()=>{tab(false);el('mode').value='plan';choose(data.prompts[idx].text,data.prompts[idx].seeds[j])};
+generate();
+</script></html>

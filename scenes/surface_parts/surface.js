@@ -111,6 +111,15 @@ function surfaceRenderer(engine, bank, model) {
     }
     return {canvas,program};
   }
-  return {render,decode};
+  // Transparent canonical sprite for the relation planner. No background or shadow.
+  async function object(label,seed){
+    const spec=engine.compose(label,seed,{blind:true,clear:true});
+    if(spec.program.length!==1)throw Error('Expected one subject');
+    const a=spec.program[0],canvas=await layer(spec.svg),c=canvas.getContext('2d');
+    const cut=c.getImageData(0,0,1024,1024);
+    paint(cut,0,0,a,'coded');c.putImageData(cut,0,0);
+    return {canvas,a};
+  }
+  return {render,decode,object};
 }
 if(typeof module!=='undefined')module.exports=surfaceRenderer;

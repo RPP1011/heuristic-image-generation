@@ -1,0 +1,3678 @@
+{
+ "legacy": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 25,
+    "loose": 27,
+    "both": 42
+   },
+   "side": {
+    "n": 24,
+    "strict": 13,
+    "loose": 15,
+    "both": 18
+   },
+   "contact": {
+    "n": 24,
+    "strict": 7,
+    "loose": 7,
+    "both": 14
+   },
+   "action": {
+    "n": 16,
+    "strict": 5,
+    "loose": 5,
+    "both": 10
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.7206896551724138,
+    "dy": 0.007929515418502203,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.5955414012738853,
+    "dy": 0.01926444833625219,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.589171974522293,
+    "dy": 0.018437225636523266,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.2075702075702075,
+    "dy": 0.3601190476190476,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.2244143033292232,
+    "dy": 0.19642857142857142,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.231990231990232,
+    "dy": 0.3560830860534125,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.2447466007416563,
+    "dy": 0.19490445859872613,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.024734982332155476,
+    "dy": -1.321148825065274,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.012322274881516588,
+    "dy": -1.3294117647058823,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.027090694935217905,
+    "dy": 1.3372549019607842,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.013307984790874524,
+    "dy": 1.3333333333333333,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "06-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.2230392156862746,
+    "dy": -0.3333333333333333,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "08-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1912832929782082,
+    "dy": -0.0033444816053511705,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "08-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.229746070133011,
+    "dy": -0.0033333333333333335,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "09-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.241169305724726,
+    "dy": 0.17339667458432304,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.208232445520581,
+    "dy": 0.18461538461538463,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.241169305724726,
+    "dy": 0.17339667458432304,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.208232445520581,
+    "dy": 0.18461538461538463,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "12-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.24899598393574296,
+    "dy": -0.5024630541871922,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "12-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1840193704600483,
+    "dy": -0.043235704323570434,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "13-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.24899598393574296,
+    "dy": -0.5024630541871922,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": false
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1840193704600483,
+    "dy": -0.043235704323570434,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.2354399008674102,
+    "dy": 0.09915014164305949,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "15-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.2354399008674102,
+    "dy": 0.09915014164305949,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "16-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.8273716951788492,
+    "dy": 0.0,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "16-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.8273716951788492,
+    "dy": 0.0,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "17-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.2200488997555012,
+    "dy": -0.09193776520509193,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.222766217870257,
+    "dy": -0.19664268585131894,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.2200488997555012,
+    "dy": -0.09193776520509193,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "19-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.222766217870257,
+    "dy": -0.19664268585131894,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "20-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.367911479944675,
+    "dy": -0.2676991150442478,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "21-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.367911479944675,
+    "dy": -0.2676991150442478,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "22-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "22-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.2088452088452089,
+    "dy": -0.232662192393736,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.4396551724137931,
+    "dy": 0.06066176470588235,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.2088452088452089,
+    "dy": -0.232662192393736,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.4396551724137931,
+    "dy": 0.06066176470588235,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.2168087697929355,
+    "dy": -0.35647530040053405,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.2168087697929355,
+    "dy": -0.35647530040053405,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "27-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.219753086419753,
+    "dy": -0.13533834586466165,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.2315270935960592,
+    "dy": -0.09920182440136831,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.219753086419753,
+    "dy": -0.13533834586466165,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.2315270935960592,
+    "dy": -0.09920182440136831,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "30-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "31-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "31-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   }
+  ]
+ },
+ "flat": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 20,
+    "loose": 22,
+    "both": 50
+   },
+   "side": {
+    "n": 24,
+    "strict": 4,
+    "loose": 6,
+    "both": 18
+   },
+   "contact": {
+    "n": 24,
+    "strict": 8,
+    "loose": 8,
+    "both": 16
+   },
+   "action": {
+    "n": 16,
+    "strict": 8,
+    "loose": 8,
+    "both": 16
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1613924050632911,
+    "dy": -0.20817562452687358,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.13151364764268,
+    "dy": -0.23138510808646917,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1613924050632911,
+    "dy": -0.20817562452687358,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.13151364764268,
+    "dy": -0.23138510808646917,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1527093596059113,
+    "dy": 0.19483870967741934,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1786163522012578,
+    "dy": 0.14072229140722292,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1527093596059113,
+    "dy": 0.19483870967741934,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1786163522012578,
+    "dy": 0.14072229140722292,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1312272174969624,
+    "dy": -0.2138728323699422,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.141089108910891,
+    "dy": -0.07509881422924901,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1312272174969624,
+    "dy": -0.2138728323699422,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.141089108910891,
+    "dy": -0.07509881422924901,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "06-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1359703337453646,
+    "dy": -0.13445378151260504,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1359703337453646,
+    "dy": -0.13445378151260504,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "08-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "08-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.131621187800963,
+    "dy": 0.109717868338558,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.141914191419142,
+    "dy": 0.09848484848484848,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.131621187800963,
+    "dy": 0.109717868338558,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.141914191419142,
+    "dy": 0.09848484848484848,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "12-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1604938271604939,
+    "dy": -0.023255813953488372,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "12-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1305418719211822,
+    "dy": -0.015341701534170154,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "13-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1604938271604939,
+    "dy": -0.023255813953488372,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1305418719211822,
+    "dy": -0.015341701534170154,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1312272174969624,
+    "dy": 0.030978934324659233,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1343283582089552,
+    "dy": 0.06222865412445731,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "15-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1312272174969624,
+    "dy": 0.030978934324659233,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1343283582089552,
+    "dy": 0.06222865412445731,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "16-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "16-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1393643031784841,
+    "dy": -0.1717902350813743,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1307028360049323,
+    "dy": -0.16102841677943167,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1393643031784841,
+    "dy": -0.1717902350813743,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "19-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1307028360049323,
+    "dy": -0.16102841677943167,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "20-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1414392059553349,
+    "dy": 0.08241758241758242,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.150375939849624,
+    "dy": -0.19708029197080293,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "21-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1414392059553349,
+    "dy": 0.08241758241758242,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.150375939849624,
+    "dy": -0.19708029197080293,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "22-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "22-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1521197007481296,
+    "dy": -0.03822937625754527,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.3328748280605227,
+    "dy": -0.13451776649746192,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1521197007481296,
+    "dy": -0.03822937625754527,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.3328748280605227,
+    "dy": -0.13451776649746192,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1323345817727841,
+    "dy": -0.09818181818181818,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1116625310173698,
+    "dy": -0.14285714285714285,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1323345817727841,
+    "dy": -0.09818181818181818,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "27-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1116625310173698,
+    "dy": -0.14285714285714285,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1401752190237797,
+    "dy": -0.040690505548705305,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1941747572815533,
+    "dy": -0.18028534370946822,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1401752190237797,
+    "dy": -0.040690505548705305,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1941747572815533,
+    "dy": -0.18028534370946822,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1215880893300247,
+    "dy": -0.12407211028632026,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1425,
+    "dy": -0.08731082654249127,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "31-0",
+    "both": true,
+    "passed": false,
+    "dx": -1.1215880893300247,
+    "dy": -0.12407211028632026,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "31-1",
+    "both": true,
+    "passed": false,
+    "dx": -1.1425,
+    "dy": -0.08731082654249127,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   }
+  ]
+ },
+ "learned": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 30,
+    "loose": 43,
+    "both": 46
+   },
+   "side": {
+    "n": 24,
+    "strict": 18,
+    "loose": 19,
+    "both": 19
+   },
+   "contact": {
+    "n": 24,
+    "strict": 5,
+    "loose": 11,
+    "both": 13
+   },
+   "action": {
+    "n": 16,
+    "strict": 7,
+    "loose": 13,
+    "both": 14
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.9812080536912752,
+    "dy": -0.006044325050369375,
+    "cover": 0.024120654396728017,
+    "touch": 0.024120654396728017,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.9389140271493213,
+    "dy": -0.0007733952049497294,
+    "cover": 0.07883470974010201,
+    "touch": 0.07883470974010201,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.0,
+    "dy": 0.010155721056194989,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.030480656506448,
+    "dy": 0.014446227929373997,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.9930475086906141,
+    "dy": -0.02547065337763012,
+    "cover": 0.006787330316742082,
+    "touch": 0.006787330316742082,
+    "loose": true
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.0118343195266273,
+    "dy": 0.046538024971623154,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.9421579532814238,
+    "dy": -0.043478260869565216,
+    "cover": 0.05664488017429194,
+    "touch": 0.05664488017429194,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.9570135746606335,
+    "dy": 0.03056768558951965,
+    "cover": 0.04834605597964377,
+    "touch": 0.04834605597964377,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.19679430097951914,
+    "dy": -0.9270440251572327,
+    "cover": 0.09090909090909091,
+    "touch": 0.09090909090909091,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.21338912133891214,
+    "dy": -0.947075208913649,
+    "cover": 0.08189655172413793,
+    "touch": 0.08189655172413793,
+    "loose": true
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.19047619047619047,
+    "dy": 0.5867549668874172,
+    "cover": 0.5531914893617021,
+    "touch": 0.5531914893617021,
+    "loose": true
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.2048401037165082,
+    "dy": 0.5720524017467249,
+    "cover": 0.7277227722772277,
+    "touch": 0.7277227722772277,
+    "loose": true
+   },
+   {
+    "key": "06-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.3364126250962279,
+    "dy": 0.640625,
+    "cover": 0.2950502515055609,
+    "touch": 0.2950502515055609,
+    "loose": true
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "08-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.9148936170212766,
+    "dy": -0.008588957055214725,
+    "cover": 0.09693877551020408,
+    "touch": 0.09693877551020408,
+    "loose": true
+   },
+   {
+    "key": "08-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.0303383897316218,
+    "dy": 0.0038510911424903724,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "09-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.20470262793914246,
+    "dy": -0.9379217273954116,
+    "cover": 0.06117672092775827,
+    "touch": 0.06117672092775827,
+    "loose": true
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.23109843081312412,
+    "dy": -0.9540983606557377,
+    "cover": 0.04541405873856524,
+    "touch": 0.04541405873856524,
+    "loose": true
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.20470262793914246,
+    "dy": 0.750354609929078,
+    "cover": 0.23174228060051477,
+    "touch": 0.23174228060051477,
+    "loose": true
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.08176100628930817,
+    "dy": 0.2023529411764706,
+    "cover": 0.5631229235880398,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "12-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "12-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.2176706827309237,
+    "dy": -0.24055299539170508,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "13-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.8277310924369747,
+    "dy": 0.026467203682393557,
+    "cover": 0.2404692082111437,
+    "touch": 0.2404692082111437,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.7467597208374875,
+    "dy": 0.024096385542168676,
+    "cover": 0.3060240963855422,
+    "touch": 0.3060240963855422,
+    "loose": true
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.7484662576687117,
+    "dy": 0.02422145328719723,
+    "cover": 0.28738317757009346,
+    "touch": 0.28738317757009346,
+    "loose": true
+   },
+   {
+    "key": "15-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.15084621044885946,
+    "dy": -0.2149377593360996,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "16-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "16-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.288,
+    "dy": 0.02845100105374078,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "17-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.490295358649789,
+    "dy": 0.04732824427480916,
+    "cover": 0.9901639344262295,
+    "touch": 0.9901639344262295,
+    "loose": false
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.4653130287648054,
+    "dy": 0.034013605442176874,
+    "cover": 0.9968454258675079,
+    "touch": 0.9968454258675079,
+    "loose": false
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.15402658326817825,
+    "dy": -0.07028360049321825,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "19-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "20-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.32172131147540983,
+    "dy": -0.6656282450674974,
+    "cover": 0.7318181818181818,
+    "touch": 0.7318181818181818,
+    "loose": true
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.30736842105263157,
+    "dy": -0.6624737945492662,
+    "cover": 0.47774480712166173,
+    "touch": 0.47774480712166173,
+    "loose": true
+   },
+   {
+    "key": "21-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.2740447957839263,
+    "dy": 0.0021645021645021645,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.7941787941787942,
+    "dy": 0.025390625,
+    "cover": 0.41422594142259417,
+    "touch": 0.41422594142259417,
+    "loose": true
+   },
+   {
+    "key": "22-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "22-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.19495412844036697,
+    "dy": -0.49056603773584906,
+    "cover": 0.5675903910306703,
+    "touch": 0.5675903910306703,
+    "loose": true
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.8067415730337079,
+    "dy": -0.40734265734265734,
+    "cover": 0.1051769544355857,
+    "touch": 0.12937897735845708,
+    "loose": false
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.7612244897959184,
+    "dy": 0.05793450881612091,
+    "cover": 0.3342857142857143,
+    "touch": 0.3342857142857143,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.8502202643171806,
+    "dy": 0.041666666666666664,
+    "cover": 0.21518987341772153,
+    "touch": 0.21518987341772153,
+    "loose": true
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.9515570934256056,
+    "dy": -0.25412541254125415,
+    "cover": 0.034539599366846786,
+    "touch": 0.03802244814574471,
+    "loose": true
+   },
+   {
+    "key": "26-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.9375,
+    "dy": -0.019184652278177457,
+    "cover": 0.0308462312651307,
+    "touch": 0.05567010309278351,
+    "loose": true
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.10440034512510785,
+    "dy": -0.3968804159445407,
+    "cover": 0.5147958340221525,
+    "touch": 0.5858870928501221,
+    "loose": true
+   },
+   {
+    "key": "27-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.1835372636262514,
+    "dy": 0.7755555555555556,
+    "cover": 0.14863959899749374,
+    "touch": 0.233125786163522,
+    "loose": true
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.18564356435643564,
+    "dy": 0.7634660421545667,
+    "cover": 0.15868445055705982,
+    "touch": 0.2388633700660614,
+    "loose": true
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.8074074074074075,
+    "dy": 0.17953861584754263,
+    "cover": 0.1840920781893004,
+    "touch": 0.1840920781893004,
+    "loose": true
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.7484787018255578,
+    "dy": 0.17328519855595667,
+    "cover": 0.2455721599557216,
+    "touch": 0.2455721599557216,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.8033898305084746,
+    "dy": 0.04415584415584416,
+    "cover": 0.07510943579766537,
+    "touch": 0.23450134770889489,
+    "loose": true
+   },
+   {
+    "key": "30-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.7492291880781089,
+    "dy": 0.03529411764705882,
+    "cover": 0.1044081086249761,
+    "touch": 0.29539951573849876,
+    "loose": true
+   },
+   {
+    "key": "31-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.5247813411078717,
+    "dy": 0.0547945205479452,
+    "cover": 0.10729508583843012,
+    "touch": 0.6221374045801527,
+    "loose": true
+   },
+   {
+    "key": "31-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   }
+  ]
+ },
+ "rules": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 45,
+    "loose": 47,
+    "both": 47
+   },
+   "side": {
+    "n": 24,
+    "strict": 18,
+    "loose": 18,
+    "both": 18
+   },
+   "contact": {
+    "n": 24,
+    "strict": 12,
+    "loose": 14,
+    "both": 14
+   },
+   "action": {
+    "n": 16,
+    "strict": 15,
+    "loose": 15,
+    "both": 15
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1613924050632911,
+    "dy": 0.009077155824508321,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.13151364764268,
+    "dy": 0.0136327185244587,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.126782884310618,
+    "dy": 0.008314436885865457,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.1540372670807453,
+    "dy": 0.014446227929373997,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.115621156211562,
+    "dy": -0.02199223803363519,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.1328320802005012,
+    "dy": 0.0440251572327044,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.155363748458693,
+    "dy": -0.02199223803363519,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.181360201511335,
+    "dy": 0.04,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.0069124423963133645,
+    "dy": -1.1414965986394559,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.0017006802721088435,
+    "dy": -1.1775956284153006,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.01598173515981735,
+    "dy": 1.151761517615176,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.0017006802721088435,
+    "dy": 1.1329715061058345,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "06-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.0,
+    "dy": 1.1145374449339207,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.0,
+    "dy": -1.1714285714285715,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "08-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "08-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.010040160642570281,
+    "dy": -1.1507936507936507,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.0050968399592252805,
+    "dy": -1.1261682242990654,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.00906344410876133,
+    "dy": 1.1716566866267466,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.004081632653061225,
+    "dy": 1.2009345794392523,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "12-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "12-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "13-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1604938271604939,
+    "dy": -0.023255813953488372,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1305418719211822,
+    "dy": -0.015341701534170154,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1312272174969624,
+    "dy": 0.030978934324659233,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1343283582089552,
+    "dy": 0.06222865412445731,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "15-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.0055248618784530384,
+    "dy": -0.14779602420051857,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.01717699775952203,
+    "dy": -0.061396131202691336,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "16-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.013993541442411194,
+    "dy": -0.6967741935483871,
+    "cover": 0.29497907949790797,
+    "touch": 0.29497907949790797,
+    "loose": true
+   },
+   {
+    "key": "16-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1393643031784841,
+    "dy": -0.1717902350813743,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1307028360049323,
+    "dy": -0.16102841677943167,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.013215859030837005,
+    "dy": -0.7564245810055866,
+    "cover": 0.2471655328798186,
+    "touch": 0.2471655328798186,
+    "loose": true
+   },
+   {
+    "key": "19-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "20-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.22871046228710462,
+    "dy": -0.9924433249370277,
+    "cover": 0.0052101595371669,
+    "touch": 0.006847835479132464,
+    "loose": true
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.0012300123001230013,
+    "dy": -0.6977491961414791,
+    "cover": 0.27920792079207923,
+    "touch": 0.27920792079207923,
+    "loose": true
+   },
+   {
+    "key": "21-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1414392059553349,
+    "dy": 0.08241758241758242,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.150375939849624,
+    "dy": -0.19708029197080293,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "22-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "22-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.04871794871794872,
+    "dy": -0.5033175355450237,
+    "cover": 0.2335609174068673,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.14953271028037382,
+    "dy": -0.24496124031007752,
+    "cover": 0.5485490069872941,
+    "touch": 0.7959803146777785,
+    "loose": true
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1521197007481296,
+    "dy": -0.03822937625754527,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.3328748280605227,
+    "dy": -0.13451776649746192,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1323345817727841,
+    "dy": -0.09818181818181818,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1116625310173698,
+    "dy": -0.14285714285714285,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.003590664272890485,
+    "dy": -0.4400715563506261,
+    "cover": 0.4815384615384615,
+    "touch": 0.5854844743733633,
+    "loose": true
+   },
+   {
+    "key": "27-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.4472103004291845,
+    "dy": 0.022040816326530613,
+    "cover": 0.252636723774245,
+    "touch": 0.6666666666666666,
+    "loose": true
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.6770721205597416,
+    "dy": 0.012126111560226353,
+    "cover": 0.16813755325623858,
+    "touch": 0.3464203233256351,
+    "loose": true
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1401752190237797,
+    "dy": -0.040690505548705305,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1941747572815533,
+    "dy": -0.18028534370946822,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1215880893300247,
+    "dy": -0.12407211028632026,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1425,
+    "dy": -0.08731082654249127,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "31-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.44396551724137934,
+    "dy": 0.02772963604852686,
+    "cover": 0.222978515625,
+    "touch": 0.6201923076923077,
+    "loose": true
+   },
+   {
+    "key": "31-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.26333059885151766,
+    "dy": 0.010770505385252692,
+    "cover": 0.2895051898125123,
+    "touch": 0.9846491228070176,
+    "loose": true
+   }
+  ]
+ },
+ "plan": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 50,
+    "loose": 50,
+    "both": 51
+   },
+   "side": {
+    "n": 24,
+    "strict": 21,
+    "loose": 21,
+    "both": 21
+   },
+   "contact": {
+    "n": 24,
+    "strict": 15,
+    "loose": 15,
+    "both": 15
+   },
+   "action": {
+    "n": 16,
+    "strict": 14,
+    "loose": 14,
+    "both": 15
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.166446499339498,
+    "dy": -0.005376344086021506,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1341614906832298,
+    "dy": 0.0,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.131543624161074,
+    "dy": 0.009472259810554804,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.1567164179104477,
+    "dy": 0.013675213675213675,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.123456790123457,
+    "dy": -0.02237926972909305,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.1383647798742138,
+    "dy": 0.05339805825242718,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1479654747225647,
+    "dy": -0.04009433962264151,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1704260651629073,
+    "dy": 0.030229746070133012,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.1946564885496183,
+    "dy": -1.1409214092140922,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.21303258145363407,
+    "dy": -1.1741573033707866,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.18511627906976744,
+    "dy": 1.1486486486486487,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.20379965457685664,
+    "dy": 1.1691394658753709,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "06-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.21304347826086956,
+    "dy": 1.1125319693094629,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.2131837307152875,
+    "dy": -1.1650485436893203,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "08-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1267080745341616,
+    "dy": -0.009549795361527967,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "08-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.1561338289962826,
+    "dy": 0.00546448087431694,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "09-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.1279799247176914,
+    "dy": 0.022106631989596878,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.20893371757925072,
+    "dy": -1.1484593837535013,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.21951219512195122,
+    "dy": -1.1235772357723577,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.20545977011494254,
+    "dy": 1.1502086230876216,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.22038765254845658,
+    "dy": 1.1948051948051948,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "12-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "12-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.15,
+    "dy": -0.24055299539170508,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "13-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1403940886699508,
+    "dy": 0.28450704225352114,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1265206812652069,
+    "dy": 0.2176039119804401,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1344956413449565,
+    "dy": 0.2507042253521127,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "15-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.15246636771300448,
+    "dy": -0.21585160202360876,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "16-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.23700623700623702,
+    "dy": -0.8181818181818182,
+    "cover": 0.19315403422982885,
+    "touch": 0.19315403422982885,
+    "loose": true
+   },
+   {
+    "key": "16-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "17-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1360874848116647,
+    "dy": 0.11877394636015326,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1305418719211822,
+    "dy": 0.13428571428571429,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.1554160125588697,
+    "dy": -0.7395577395577395,
+    "cover": 0.31176470588235294,
+    "touch": 0.31176470588235294,
+    "loose": true
+   },
+   {
+    "key": "19-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.17580340264650285,
+    "dy": -0.7458926615553122,
+    "cover": 0.30606860158311344,
+    "touch": 0.30606860158311344,
+    "loose": true
+   },
+   {
+    "key": "20-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.28108672936259144,
+    "dy": -0.7051961823966065,
+    "cover": 0.6205357142857143,
+    "touch": 0.6205357142857143,
+    "loose": true
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.2687704026115343,
+    "dy": -0.7017167381974249,
+    "cover": 0.41002949852507375,
+    "touch": 0.41002949852507375,
+    "loose": true
+   },
+   {
+    "key": "21-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1387856257744733,
+    "dy": 0.41656050955414015,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1681304893350062,
+    "dy": 0.1718377088305489,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "22-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "22-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1135802469135803,
+    "dy": 0.13893967093235832,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.19677790563866512,
+    "dy": -0.4962121212121212,
+    "cover": 0.5583563390531868,
+    "touch": 0.5583563390531868,
+    "loose": true
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.8105975197294251,
+    "dy": -0.4098073555166375,
+    "cover": 0.10271072425065945,
+    "touch": 0.1261733479528254,
+    "loose": false
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.14713216957606,
+    "dy": 0.21443298969072164,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1095890410958904,
+    "dy": 0.12280701754385964,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1270236612702367,
+    "dy": 0.034739454094292806,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "26-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1081081081081081,
+    "dy": -0.10526315789473684,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.10830324909747292,
+    "dy": -0.4627949183303085,
+    "cover": 0.4589060871966758,
+    "touch": 0.5169446585260657,
+    "loose": true
+   },
+   {
+    "key": "27-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.4412532637075718,
+    "dy": 0.33499170812603646,
+    "cover": 0.24333904245545182,
+    "touch": 0.6438625450180072,
+    "loose": true
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.41800947867298577,
+    "dy": 0.32719665271966525,
+    "cover": 0.25108642578125,
+    "touch": 0.6964476171665585,
+    "loose": true
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.14,
+    "dy": 0.06132665832290363,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1552393272962485,
+    "dy": 0.08597285067873303,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.1262376237623761,
+    "dy": -0.35636722606120436,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "30-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.1484276729559748,
+    "dy": -0.3237569060773481,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "31-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.6281112737920937,
+    "dy": 0.05582761998041136,
+    "cover": 0.084499940327008,
+    "touch": 0.4828897338403042,
+    "loose": true
+   },
+   {
+    "key": "31-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.4179431072210066,
+    "dy": 0.03864278982092366,
+    "cover": 0.1328927440451604,
+    "touch": 0.9366197183098591,
+    "loose": true
+   }
+  ]
+ },
+ "reference": {
+  "summary": {
+   "all": {
+    "n": 64,
+    "strict": 29,
+    "loose": 45,
+    "both": 62
+   },
+   "side": {
+    "n": 24,
+    "strict": 13,
+    "loose": 17,
+    "both": 22
+   },
+   "contact": {
+    "n": 24,
+    "strict": 7,
+    "loose": 17,
+    "both": 24
+   },
+   "action": {
+    "n": 16,
+    "strict": 9,
+    "loose": 11,
+    "both": 16
+   }
+  },
+  "cases": [
+   {
+    "key": "00-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.693069306930693,
+    "dy": -0.3366093366093366,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "00-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.3376146788990826,
+    "dy": -0.30486008836524303,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.61981981981982,
+    "dy": -0.17529518619436876,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "01-1",
+    "both": true,
+    "passed": true,
+    "dx": 1.176678445229682,
+    "dy": -0.23271375464684016,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.1289566236811255,
+    "dy": -0.02702702702702703,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "02-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.8306451612903226,
+    "dy": -0.08602890571231935,
+    "cover": 0.18075949367088606,
+    "touch": 0.18075949367088606,
+    "loose": true
+   },
+   {
+    "key": "03-0",
+    "both": true,
+    "passed": true,
+    "dx": -1.139689578713969,
+    "dy": -0.12382578992314261,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "03-1",
+    "both": true,
+    "passed": true,
+    "dx": -1.153047989623865,
+    "dy": 0.011046133853151396,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.3333333333333333,
+    "dy": -2.337278106508876,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "04-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.15428571428571428,
+    "dy": -1.9743589743589745,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "05-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.3062200956937799,
+    "dy": 0.45308310991957107,
+    "cover": 0.8571428571428571,
+    "touch": 0.8571428571428571,
+    "loose": true
+   },
+   {
+    "key": "05-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.08680142687277051,
+    "dy": -0.64,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": false
+   },
+   {
+    "key": "06-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.26912691269126915,
+    "dy": 0.435313262815297,
+    "cover": 0.6166377785948142,
+    "touch": 0.6166377785948142,
+    "loose": true
+   },
+   {
+    "key": "06-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.6053921568627451,
+    "dy": 0.875609756097561,
+    "cover": 0.02523247309581026,
+    "touch": 0.13424124513618677,
+    "loose": true
+   },
+   {
+    "key": "07-0",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "07-1",
+    "both": false,
+    "passed": false,
+    "loose": false
+   },
+   {
+    "key": "08-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.27570399476096924,
+    "dy": 0.34442595673876875,
+    "cover": 0.9856862372537842,
+    "touch": 0.9856862372537842,
+    "loose": true
+   },
+   {
+    "key": "08-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.0031446540880503146,
+    "dy": 0.4292604501607717,
+    "cover": 0.6800766283524904,
+    "touch": 0.6800766283524904,
+    "loose": false
+   },
+   {
+    "key": "09-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.23833865814696487,
+    "dy": 0.3950910530482977,
+    "cover": 0.4928285386496959,
+    "touch": 0.4928285386496959,
+    "loose": true
+   },
+   {
+    "key": "09-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.04569055036344756,
+    "dy": 0.31305637982195844,
+    "cover": 0.8604503493392383,
+    "touch": 0.8604503493392383,
+    "loose": false
+   },
+   {
+    "key": "10-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.0226628895184136,
+    "dy": -0.9906103286384976,
+    "cover": 0.009038752976834813,
+    "touch": 0.009038752976834813,
+    "loose": true
+   },
+   {
+    "key": "10-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.06007067137809187,
+    "dy": -2.5088757396449703,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "11-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.07166337935568705,
+    "dy": -1.3529411764705883,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "11-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.20855614973262032,
+    "dy": -1.7184035476718404,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": false
+   },
+   {
+    "key": "12-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.0,
+    "dy": -0.5257531584062196,
+    "cover": 0.5520361990950227,
+    "touch": 0.5520361990950227,
+    "loose": true
+   },
+   {
+    "key": "12-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.0,
+    "dy": -0.42258440046565776,
+    "cover": 0.6543535620052771,
+    "touch": 0.6543535620052771,
+    "loose": true
+   },
+   {
+    "key": "13-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.8340163934426229,
+    "dy": -0.2823649337410805,
+    "cover": 0.09653827401267674,
+    "touch": 0.15292855610384037,
+    "loose": true
+   },
+   {
+    "key": "13-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.7248104008667389,
+    "dy": -0.47919143876337694,
+    "cover": 0.09997627571927706,
+    "touch": 0.2413170795193267,
+    "loose": true
+   },
+   {
+    "key": "14-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.6892010535557507,
+    "dy": -0.12032085561497326,
+    "cover": 0.18628636082314715,
+    "touch": 0.4392059553349876,
+    "loose": true
+   },
+   {
+    "key": "14-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.08868501529051988,
+    "dy": 0.16358658453114305,
+    "cover": 0.8358413132694938,
+    "touch": 0.8358413132694938,
+    "loose": false
+   },
+   {
+    "key": "15-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.007441327990841442,
+    "dy": 0.03356419818859883,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "15-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.020719738276990186,
+    "dy": -0.020785219399538105,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "16-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.08870453095086152,
+    "dy": -0.27702089009990916,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": true
+   },
+   {
+    "key": "16-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.07476038338658147,
+    "dy": -0.44031311154598823,
+    "cover": 0.7352185089974294,
+    "touch": 0.7352185089974294,
+    "loose": true
+   },
+   {
+    "key": "17-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.22504892367906065,
+    "dy": -0.42679127725856697,
+    "cover": 0.7263157894736842,
+    "touch": 0.7263157894736842,
+    "loose": false
+   },
+   {
+    "key": "17-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.3164035689773507,
+    "dy": -0.5885714285714285,
+    "cover": 0.46875,
+    "touch": 0.46875,
+    "loose": true
+   },
+   {
+    "key": "18-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.050031665611146296,
+    "dy": 0.02268760907504363,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": false
+   },
+   {
+    "key": "18-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.04279686558167571,
+    "dy": 0.12102874432677761,
+    "cover": 0.8206214689265536,
+    "touch": 0.8206214689265536,
+    "loose": false
+   },
+   {
+    "key": "19-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.04114097641250686,
+    "dy": 0.019653179190751446,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": false
+   },
+   {
+    "key": "19-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.009721322099805573,
+    "dy": -0.13059472716125076,
+    "cover": 0.7948430493273543,
+    "touch": 0.7948430493273543,
+    "loose": true
+   },
+   {
+    "key": "20-0",
+    "both": true,
+    "passed": false,
+    "dx": -0.18035087719298246,
+    "dy": -0.08985132514544279,
+    "cover": 0.7739977597258959,
+    "touch": 0.7739977597258959,
+    "loose": true
+   },
+   {
+    "key": "20-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.1111111111111111,
+    "dy": -0.12320200125078173,
+    "cover": 0.8044149510414543,
+    "touch": 0.8044149510414543,
+    "loose": true
+   },
+   {
+    "key": "21-0",
+    "both": true,
+    "passed": true,
+    "dx": 1.2159244264507423,
+    "dy": -0.11166253101736973,
+    "cover": 0.0,
+    "touch": 0.0,
+    "loose": true
+   },
+   {
+    "key": "21-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.05530973451327434,
+    "dy": 0.056896551724137934,
+    "cover": 1.0,
+    "touch": 1.0,
+    "loose": false
+   },
+   {
+    "key": "22-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.009110021023125438,
+    "dy": 0.026568682871678916,
+    "cover": 0.9919354838709677,
+    "touch": 0.9919354838709677,
+    "loose": true
+   },
+   {
+    "key": "22-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.17488789237668162,
+    "dy": 0.03479236812570146,
+    "cover": 0.88505243532976,
+    "touch": 0.88505243532976,
+    "loose": true
+   },
+   {
+    "key": "23-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.13249835201054713,
+    "dy": -0.11612021857923498,
+    "cover": 0.6105492589363557,
+    "touch": 0.8468468468468469,
+    "loose": false
+   },
+   {
+    "key": "23-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.38839285714285715,
+    "dy": -0.15211640211640212,
+    "cover": 0.5097240204429302,
+    "touch": 0.5429326287978864,
+    "loose": true
+   },
+   {
+    "key": "24-0",
+    "both": true,
+    "passed": true,
+    "dx": -0.035752979414951244,
+    "dy": -0.23224261771747806,
+    "cover": 0.8513274336283185,
+    "touch": 0.8513274336283185,
+    "loose": true
+   },
+   {
+    "key": "24-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.017085427135678392,
+    "dy": -0.32712215320910976,
+    "cover": 0.7286995515695067,
+    "touch": 0.7286995515695067,
+    "loose": true
+   },
+   {
+    "key": "25-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.7748538011695907,
+    "dy": 0.06983050847457627,
+    "cover": 0.27355588469864417,
+    "touch": 0.27355588469864417,
+    "loose": true
+   },
+   {
+    "key": "25-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.5160550458715596,
+    "dy": 0.18745545260156807,
+    "cover": 0.945273631840796,
+    "touch": 0.945273631840796,
+    "loose": false
+   },
+   {
+    "key": "26-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.2683937823834197,
+    "dy": -0.7980049875311721,
+    "cover": 0.23011363636363635,
+    "touch": 0.23011363636363635,
+    "loose": false
+   },
+   {
+    "key": "26-1",
+    "both": true,
+    "passed": false,
+    "dx": -0.07802874743326489,
+    "dy": -0.26371681415929205,
+    "cover": 0.5884016973125884,
+    "touch": 0.5884016973125884,
+    "loose": false
+   },
+   {
+    "key": "27-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.011363636363636364,
+    "dy": -0.4437869822485207,
+    "cover": 0.4286476728671219,
+    "touch": 0.6606425702811245,
+    "loose": true
+   },
+   {
+    "key": "27-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.01718213058419244,
+    "dy": -0.39152542372881355,
+    "cover": 0.5180375180375181,
+    "touch": 0.5788790768571824,
+    "loose": true
+   },
+   {
+    "key": "28-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.05475141598489616,
+    "dy": 0.37681159420289856,
+    "cover": 0.5505761843790012,
+    "touch": 0.5505761843790012,
+    "loose": true
+   },
+   {
+    "key": "28-1",
+    "both": true,
+    "passed": true,
+    "dx": -0.006211180124223602,
+    "dy": 0.6596958174904943,
+    "cover": 0.24930362116991645,
+    "touch": 0.3525843050740624,
+    "loose": true
+   },
+   {
+    "key": "29-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.18958611481975968,
+    "dy": 0.46048632218844987,
+    "cover": 0.5035460992907801,
+    "touch": 0.5035460992907801,
+    "loose": false
+   },
+   {
+    "key": "29-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.8909512761020881,
+    "dy": -0.05099394987035436,
+    "cover": 0.09122783746739178,
+    "touch": 0.09122783746739178,
+    "loose": true
+   },
+   {
+    "key": "30-0",
+    "both": true,
+    "passed": false,
+    "dx": 0.3253012048192771,
+    "dy": -0.36812008577555394,
+    "cover": 0.2687185332953358,
+    "touch": 0.8028673835125448,
+    "loose": false
+   },
+   {
+    "key": "30-1",
+    "both": true,
+    "passed": false,
+    "dx": 0.7044228694714132,
+    "dy": -0.23932729624838292,
+    "cover": 0.1822954468476315,
+    "touch": 0.267578125,
+    "loose": true
+   },
+   {
+    "key": "31-0",
+    "both": true,
+    "passed": true,
+    "dx": 0.5622489959839357,
+    "dy": -0.26672613737734163,
+    "cover": 0.08920171931602755,
+    "touch": 0.5369458128078818,
+    "loose": true
+   },
+   {
+    "key": "31-1",
+    "both": true,
+    "passed": true,
+    "dx": 0.21475054229934923,
+    "dy": 0.09735849056603774,
+    "cover": 0.2033124795339779,
+    "touch": 1.0,
+    "loose": true
+   }
+  ]
+ }
+}

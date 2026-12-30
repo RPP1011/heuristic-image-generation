@@ -1,0 +1,834 @@
+[
+  {
+    "group": "side",
+    "pair": 0,
+    "index": 0,
+    "text": "A brown bottle sits to the left of a green vase.",
+    "expected": [
+      "bottle",
+      "left",
+      "vase"
+    ],
+    "seeds": [
+      618237,
+      618238
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 0,
+    "index": 1,
+    "text": "A brown bottle sits to the right of a green vase.",
+    "expected": [
+      "bottle",
+      "right",
+      "vase"
+    ],
+    "seeds": [
+      618237,
+      618238
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 1,
+    "index": 2,
+    "text": "A black cat to the right of a white dog on a lawn.",
+    "expected": [
+      "cat",
+      "right",
+      "dog"
+    ],
+    "seeds": [
+      618239,
+      618240
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 1,
+    "index": 3,
+    "text": "A black cat to the left of a white dog on a lawn.",
+    "expected": [
+      "cat",
+      "left",
+      "dog"
+    ],
+    "seeds": [
+      618239,
+      618240
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 2,
+    "index": 4,
+    "text": "A small bird above a park bench.",
+    "expected": [
+      "bird",
+      "above",
+      "bench"
+    ],
+    "seeds": [
+      618241,
+      618242
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 2,
+    "index": 5,
+    "text": "A small bird below a park bench.",
+    "expected": [
+      "bird",
+      "below",
+      "bench"
+    ],
+    "seeds": [
+      618241,
+      618242
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 3,
+    "index": 6,
+    "text": "A silver fork underneath a wooden spoon.",
+    "expected": [
+      "fork",
+      "below",
+      "spoon"
+    ],
+    "seeds": [
+      618243,
+      618244
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 3,
+    "index": 7,
+    "text": "A silver fork above a wooden spoon.",
+    "expected": [
+      "fork",
+      "above",
+      "spoon"
+    ],
+    "seeds": [
+      618243,
+      618244
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 4,
+    "index": 8,
+    "text": "A yellow bicycle parked to the left of a blue truck.",
+    "expected": [
+      "bicycle",
+      "left",
+      "truck"
+    ],
+    "seeds": [
+      618245,
+      618246
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 4,
+    "index": 9,
+    "text": "A yellow bicycle parked to the right of a blue truck.",
+    "expected": [
+      "bicycle",
+      "right",
+      "truck"
+    ],
+    "seeds": [
+      618245,
+      618246
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 5,
+    "index": 10,
+    "text": "A passenger airplane higher than a white boat in a surreal painting.",
+    "expected": [
+      "airplane",
+      "above",
+      "boat"
+    ],
+    "seeds": [
+      618247,
+      618248
+    ]
+  },
+  {
+    "group": "side",
+    "pair": 5,
+    "index": 11,
+    "text": "A passenger airplane lower than a white boat in a surreal painting.",
+    "expected": [
+      "airplane",
+      "below",
+      "boat"
+    ],
+    "seeds": [
+      618247,
+      618248
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 6,
+    "index": 12,
+    "text": "A red apple inside a ceramic bowl.",
+    "expected": [
+      "apple",
+      "inside",
+      "bowl"
+    ],
+    "seeds": [
+      618249,
+      618250
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 6,
+    "index": 13,
+    "text": "A red apple beside a ceramic bowl.",
+    "expected": [
+      "apple",
+      "beside",
+      "bowl"
+    ],
+    "seeds": [
+      618249,
+      618250
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 7,
+    "index": 14,
+    "text": "A cat curled up next to a suitcase.",
+    "expected": [
+      "cat",
+      "beside",
+      "suitcase"
+    ],
+    "seeds": [
+      618251,
+      618252
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 7,
+    "index": 15,
+    "text": "A cat curled up inside a suitcase.",
+    "expected": [
+      "cat",
+      "inside",
+      "suitcase"
+    ],
+    "seeds": [
+      618251,
+      618252
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 8,
+    "index": 16,
+    "text": "A coffee cup resting on top of a closed book.",
+    "expected": [
+      "cup",
+      "on",
+      "book"
+    ],
+    "seeds": [
+      618253,
+      618254
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 8,
+    "index": 17,
+    "text": "A coffee cup next to a closed book.",
+    "expected": [
+      "cup",
+      "beside",
+      "book"
+    ],
+    "seeds": [
+      618253,
+      618254
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 9,
+    "index": 18,
+    "text": "A dog sitting next to a brown couch.",
+    "expected": [
+      "dog",
+      "beside",
+      "couch"
+    ],
+    "seeds": [
+      618255,
+      618256
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 9,
+    "index": 19,
+    "text": "A dog sitting on a brown couch.",
+    "expected": [
+      "dog",
+      "on",
+      "couch"
+    ],
+    "seeds": [
+      618255,
+      618256
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 10,
+    "index": 20,
+    "text": "A blue bird perched on a chair.",
+    "expected": [
+      "bird",
+      "on",
+      "chair"
+    ],
+    "seeds": [
+      618257,
+      618258
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 10,
+    "index": 21,
+    "text": "A blue bird beside a chair.",
+    "expected": [
+      "bird",
+      "beside",
+      "chair"
+    ],
+    "seeds": [
+      618257,
+      618258
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 11,
+    "index": 22,
+    "text": "A teddy bear inside a red backpack.",
+    "expected": [
+      "teddy bear",
+      "inside",
+      "backpack"
+    ],
+    "seeds": [
+      618259,
+      618260
+    ]
+  },
+  {
+    "group": "contact",
+    "pair": 11,
+    "index": 23,
+    "text": "A teddy bear alongside a red backpack.",
+    "expected": [
+      "teddy bear",
+      "beside",
+      "backpack"
+    ],
+    "seeds": [
+      618259,
+      618260
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 12,
+    "index": 24,
+    "text": "A woman riding a horse across a meadow.",
+    "expected": [
+      "person",
+      "ride",
+      "horse"
+    ],
+    "seeds": [
+      618261,
+      618262
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 12,
+    "index": 25,
+    "text": "A woman standing next to a horse in a meadow.",
+    "expected": [
+      "person",
+      "beside",
+      "horse"
+    ],
+    "seeds": [
+      618261,
+      618262
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 13,
+    "index": 26,
+    "text": "A child standing next to a bicycle in the street.",
+    "expected": [
+      "person",
+      "beside",
+      "bicycle"
+    ],
+    "seeds": [
+      618263,
+      618264
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 13,
+    "index": 27,
+    "text": "A child riding a bicycle in the street.",
+    "expected": [
+      "person",
+      "ride",
+      "bicycle"
+    ],
+    "seeds": [
+      618263,
+      618264
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 14,
+    "index": 28,
+    "text": "A man holding a purple umbrella in the rain.",
+    "expected": [
+      "person",
+      "hold",
+      "umbrella"
+    ],
+    "seeds": [
+      618265,
+      618266
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 14,
+    "index": 29,
+    "text": "A man next to a purple umbrella in the rain.",
+    "expected": [
+      "person",
+      "beside",
+      "umbrella"
+    ],
+    "seeds": [
+      618265,
+      618266
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 15,
+    "index": 30,
+    "text": "A woman beside a black handbag on a platform.",
+    "expected": [
+      "person",
+      "beside",
+      "handbag"
+    ],
+    "seeds": [
+      618267,
+      618268
+    ]
+  },
+  {
+    "group": "action",
+    "pair": 15,
+    "index": 31,
+    "text": "A woman carrying a black handbag on a platform.",
+    "expected": [
+      "person",
+      "hold",
+      "handbag"
+    ],
+    "seeds": [
+      618267,
+      618268
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 16,
+    "index": 32,
+    "text": "A dog chasing a cat through fallen leaves.",
+    "expected": [
+      "dog",
+      "chase",
+      "cat"
+    ],
+    "seeds": [
+      618269,
+      618270
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 16,
+    "index": 33,
+    "text": "A cat chasing a dog through fallen leaves.",
+    "expected": [
+      "cat",
+      "chase",
+      "dog"
+    ],
+    "seeds": [
+      618269,
+      618270
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 17,
+    "index": 34,
+    "text": "A horse pulling a man along a path.",
+    "expected": [
+      "horse",
+      "pull",
+      "person"
+    ],
+    "seeds": [
+      618271,
+      618272
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 17,
+    "index": 35,
+    "text": "A man pulling a horse along a path.",
+    "expected": [
+      "person",
+      "pull",
+      "horse"
+    ],
+    "seeds": [
+      618271,
+      618272
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 18,
+    "index": 36,
+    "text": "A man holding a dog in his arms.",
+    "expected": [
+      "person",
+      "hold",
+      "dog"
+    ],
+    "seeds": [
+      618273,
+      618274
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 18,
+    "index": 37,
+    "text": "A dog being held by a man.",
+    "expected": [
+      "person",
+      "hold",
+      "dog"
+    ],
+    "seeds": [
+      618273,
+      618274
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 19,
+    "index": 38,
+    "text": "A rider on a motorcycle.",
+    "expected": [
+      "person",
+      "ride",
+      "motorcycle"
+    ],
+    "seeds": [
+      618275,
+      618276
+    ]
+  },
+  {
+    "group": "roles",
+    "pair": 19,
+    "index": 39,
+    "text": "A motorcycle ridden by a rider.",
+    "expected": [
+      "person",
+      "ride",
+      "motorcycle"
+    ],
+    "seeds": [
+      618275,
+      618276
+    ]
+  },
+  {
+    "group": "open",
+    "index": 40,
+    "text": "At sunrise a sailboat passes under a stone arch in calm water.",
+    "seeds": [
+      618317,
+      618318
+    ]
+  },
+  {
+    "group": "open",
+    "index": 41,
+    "text": "A yellow banana on a plate to the left of a glass of water.",
+    "seeds": [
+      618319,
+      618320
+    ]
+  },
+  {
+    "group": "open",
+    "index": 42,
+    "text": "A brass key hangs inside a transparent cube on a marble pedestal.",
+    "seeds": [
+      618321,
+      618322
+    ]
+  },
+  {
+    "group": "open",
+    "index": 43,
+    "text": "A giraffe looking over a fence while a zebra drinks from a pool.",
+    "seeds": [
+      618323,
+      618324
+    ]
+  },
+  {
+    "group": "open",
+    "index": 44,
+    "text": "An orange tabby sleeps underneath a bench next to a fountain.",
+    "seeds": [
+      618325,
+      618326
+    ]
+  },
+  {
+    "group": "open",
+    "index": 45,
+    "text": "A stack of old maps under a compass, lit by a single candle.",
+    "seeds": [
+      618327,
+      618328
+    ]
+  },
+  {
+    "group": "open",
+    "index": 46,
+    "text": "A violinist on a rooftop plays to a flock of paper cranes at dusk.",
+    "seeds": [
+      618329,
+      618330
+    ]
+  },
+  {
+    "group": "open",
+    "index": 47,
+    "text": "A bicycle leans against a tree behind a blue bus on a hillside.",
+    "seeds": [
+      618331,
+      618332
+    ]
+  },
+  {
+    "group": "val",
+    "index": 48,
+    "text": "A man in red jacket on skis with trees in background.",
+    "id": 295580,
+    "seeds": [
+      618333,
+      618334
+    ]
+  },
+  {
+    "group": "val",
+    "index": 49,
+    "text": "A man plays with his family on the beach",
+    "id": 192624,
+    "seeds": [
+      618335,
+      618336
+    ]
+  },
+  {
+    "group": "val",
+    "index": 50,
+    "text": "The remains of a piece of white cake sits on a red plate.",
+    "id": 236192,
+    "seeds": [
+      618337,
+      618338
+    ]
+  },
+  {
+    "group": "val",
+    "index": 51,
+    "text": "a man standing in the grass holding a tennis rackett",
+    "id": 600418,
+    "seeds": [
+      618339,
+      618340
+    ]
+  },
+  {
+    "group": "val",
+    "index": 52,
+    "text": "The dial clock of a cellphone displayed in hand",
+    "id": 46179,
+    "seeds": [
+      618341,
+      618342
+    ]
+  },
+  {
+    "group": "val",
+    "index": 53,
+    "text": "A group of seven people having a light meal and discussion at a single large table.",
+    "id": 34203,
+    "seeds": [
+      618343,
+      618344
+    ]
+  },
+  {
+    "group": "val",
+    "index": 54,
+    "text": "Orange fire hydrant on the sidewalk in a commercial area",
+    "id": 101203,
+    "seeds": [
+      618345,
+      618346
+    ]
+  },
+  {
+    "group": "val",
+    "index": 55,
+    "text": "a close up of a giraffes head with a wooden wall in the background",
+    "id": 84911,
+    "seeds": [
+      618347,
+      618348
+    ]
+  },
+  {
+    "group": "val",
+    "index": 56,
+    "text": "This is an image of several zebra in a zoo.",
+    "id": 63894,
+    "seeds": [
+      618349,
+      618350
+    ]
+  },
+  {
+    "group": "val",
+    "index": 57,
+    "text": "close up of a person holding a cupcake with sprinkles",
+    "id": 35395,
+    "seeds": [
+      618351,
+      618352
+    ]
+  },
+  {
+    "group": "val",
+    "index": 58,
+    "text": "a close up of a cat on a window sill looking out the window",
+    "id": 759430,
+    "seeds": [
+      618353,
+      618354
+    ]
+  },
+  {
+    "group": "val",
+    "index": 59,
+    "text": "a laptop with a mouse connected to it",
+    "id": 735118,
+    "seeds": [
+      618355,
+      618356
+    ]
+  },
+  {
+    "group": "val",
+    "index": 60,
+    "text": "A cloudy sky is shown behind a Hollywood street sign.",
+    "id": 350463,
+    "seeds": [
+      618357,
+      618358
+    ]
+  },
+  {
+    "group": "val",
+    "index": 61,
+    "text": "A cardboard box with a teddy bear in the street.",
+    "id": 507432,
+    "seeds": [
+      618359,
+      618360
+    ]
+  },
+  {
+    "group": "val",
+    "index": 62,
+    "text": "White pastries sitting on top of a white plate with silverware.",
+    "id": 149972,
+    "seeds": [
+      618361,
+      618362
+    ]
+  },
+  {
+    "group": "val",
+    "index": 63,
+    "text": "Several people are surfing or swimming at the ocean.",
+    "id": 715851,
+    "seeds": [
+      618363,
+      618364
+    ]
+  }
+]
