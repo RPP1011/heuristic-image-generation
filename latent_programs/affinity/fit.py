@@ -156,11 +156,11 @@ def fit_term(item):
     return word, [pool(group) for group in neighborhoods(records, propose)]
 
 
-def fit(phase, name):
+def fit(phase, name, out=OUT, learner=fit_term):
     data = episodes(phase)
     words, params, contexts, bindings, audit = [], [], [], [], {}
     with ProcessPoolExecutor(max_workers=3) as workers:
-        for word, batches in workers.map(fit_term, sorted(data.items())):
+        for word, batches in workers.map(learner, sorted(data.items())):
             audit[word] = []
             for state, ctx, ids, row in batches:
                 words.append(word)
@@ -171,13 +171,13 @@ def fit(phase, name):
             if len(audit) % 8 == 0:
                 print(name, len(audit), flush=True)
     np.savez_compressed(
-        OUT / (name + ".npz"),
+        out / (name + ".npz"),
         words=words,
         params=params,
         contexts=contexts,
         bindings=bindings,
     )
-    (OUT / (name + "-sources.json")).write_text(json.dumps(audit, indent=1) + "\n")
+    (out / (name + "-sources.json")).write_text(json.dumps(audit, indent=1) + "\n")
 
 
 def hashes():

@@ -16,11 +16,11 @@ from quality.generate import main, place
 ROOT = Path("run/affinity")
 
 
-@lru_cache(maxsize=2)
-def vocabulary(lessons=True):
+@lru_cache(maxsize=8)
+def read_vocabulary(root, lessons):
     vocab = defaultdict(list)
     for phase in ["base", "lessons"] if lessons else ["base"]:
-        with np.load(ROOT / (phase + ".npz")) as f:
+        with np.load(root / (phase + ".npz")) as f:
             if set(f["words"]) & vocab.keys():
                 raise ValueError("Duplicate vocabulary")
             for name, state, context, ids in zip(
@@ -28,6 +28,10 @@ def vocabulary(lessons=True):
             ):
                 vocab[str(name)].append((state, context, ids))
     return dict(vocab)
+
+
+def vocabulary(lessons=True):
+    return read_vocabulary(ROOT, lessons)
 
 
 def subject(mode, rng, pair, exposure, tint):
@@ -52,8 +56,7 @@ def subject(mode, rng, pair, exposure, tint):
     return group, extent, context
 
 
-def plan(prompt, seed=23, lessons=True, *, corrected=False):
-    vocab = vocabulary(lessons)
+def compose(prompt, seed, vocab, corrected):
     words, relation = parse(prompt, vocab)
     rng = np.random.default_rng(seed)
     exposure = rng.uniform(0.95, 1.06)
@@ -73,6 +76,10 @@ def plan(prompt, seed=23, lessons=True, *, corrected=False):
     if corrected:
         z["readout"] = "phase5"
     return z
+
+
+def plan(prompt, seed=23, lessons=True, *, corrected=False):
+    return compose(prompt, seed, vocabulary(lessons), corrected)
 
 
 def translate(z, group, index, dx, dy):

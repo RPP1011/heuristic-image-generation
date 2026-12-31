@@ -41,9 +41,12 @@ if __name__ == "__main__":
     data = orjson.loads((CACHE / "test.json").read_bytes())
     with ProcessPoolExecutor(max_workers=3) as pool:
         batches = pool.map(proposals, data.keys(), data.values(), chunksize=6)
-        ids, names, fields, scores = zip(
-            *(row for batch in batches for row in batch), strict=True
-        )
+        rows = []
+        for i, batch in enumerate(batches):
+            rows.extend(batch)
+            if (i + 1) % 250 == 0:
+                print(i + 1, len(rows), flush=True)
+        ids, names, fields, scores = zip(*rows, strict=True)
     np.savez_compressed(
         OUT / "proposals.npz",
         ids=ids,
