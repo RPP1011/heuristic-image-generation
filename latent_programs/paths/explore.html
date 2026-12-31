@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside a fitted pose</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#132f35;background:#f6f5ef;font:16px/1.45 system-ui,sans-serif;--ink:#123f40;--accent:#11695c;--line:#d8d9ce}
+body{max-width:1130px;margin:0 auto;padding:24px 28px 56px}
+header,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 16px}
+strong,small{font-size:12px;text-transform:uppercase;letter-spacing:1.35px;font-weight:700;color:var(--accent)}
+nav{display:flex;background:#e6e9df;border-radius:7px;padding:4px}
+button,select,input{color:inherit;font:inherit;font-weight:550;font-size:15px;border-radius:5px;background:white;padding:8px 12px;border:1px solid #bccac5;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#d6ded2}
+nav button{border:none;background:none}button[aria-pressed=true]{background:var(--ink);color:white}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.13;letter-spacing:-1.6px;margin:24px 0 10px}
+p{max-width:84ch;margin:8px 0 18px;color:#486267}
+.controls{background:#e6e9df;padding:14px;border-radius:9px;margin:16px 0 20px}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:650;gap:5px}
+.controls{align-items:flex-end}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;min-width:0}figcaption{font-size:15px;font-weight:650;margin-bottom:9px}
+canvas{display:block;width:100%;background:#e9eae3;cursor:crosshair;border-radius:8px;image-rendering:pixelated}
+.foot{font-size:13px;color:#456166;margin:9px 0 5px}
+.key{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;margin:10px 0}
+.key i{font-style:normal;display:flex;align-items:center;gap:5px}
+.key i:before{display:inline-block;content:'';height:12px;width:12px;background:var(--c);border-radius:50%}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 14px}
+.stats div{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.stats b{display:block;color:var(--ink);font-size:27px;line-height:1.4;font-variant-numeric:tabular-nums}
+h2{font-size:18px;letter-spacing:-.4px;margin:2px 0 6px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px}
+td:first-child,th:first-child{text-align:left}
+table tr.active{background:#deebe3}
+.scroll{overflow-x:auto}
+#scope{color:#456166;font-size:13px}
+#motion canvas{image-rendering:auto}
+@media(max-width:710px){
+body{padding:14px}.stats{grid-template-columns:1fr 1fr;gap:8px}.grid{gap:14px;grid-template-columns:1fr 1fr}
+.grid figure:last-child{grid-column:1/-1;max-width:360px}p{font-size:15px}
+.controls{gap:12px}figcaption{font-size:13px}nav button{padding:8px}
+}
+</style>
+<header><strong>Heuristic Learning &nbsp; / &nbsp; Field notes</strong>
+<nav><button id="surfaceTab" aria-pressed="true">Mixing weights</button><button id="motionTab" aria-pressed="false">Missing regions</button></nav></header>
+<section id="surface">
+<h1>Where does the subject come from?</h1>
+<p>Each pose combines three observations. Select a point inside the shape to see which observations supply the color and detail there. Category masks enter only after fitting.</p>
+<div class="flex controls">
+<label>Word<select id="word"></select></label>
+<label>Pose<select id="pose"></select></label>
+<label>Alignment<select id="alignment"><option value="previous">Previous</option><option value="paths">Path matching</option></select></label>
+<label>Frequency band<select id="band"><option>Low</option><option>Middle</option><option selected>Fine</option></select></label>
+<label>Weight assignment<select id="assign"><option>As fitted</option><option>Per-pose mean</option><option>Equal</option><option>Swap A and B</option><option>Swap A and C</option><option>Swap B and C</option><option>B / C / A</option><option>C / A / B</option></select></label>
+</div>
+<div class="grid">
+<figure><figcaption>Stored appearance</figcaption><canvas id="paint" width="384" height="384"></canvas><div class="foot">Occupied tiles before placement and final rendering. This panel stays fixed.</div></figure>
+<figure><figcaption>Observations on category</figcaption><canvas id="hits" width="384" height="384"></canvas>
+<div class="key"><i style="--c:#ae422d">0</i><i style="--c:#e4a337">1</i><i style="--c:#80c6b1">2</i><i style="--c:#106457">3</i><i style="--c:#99a3a7">No masks</i></div></figure>
+<figure><figcaption>Weight on category</figcaption><canvas id="mass" width="384" height="384"></canvas>
+<div class="key"><i style="--c:#772b33">0%</i><i style="--c:#f6cb83">50%</i><i style="--c:#096356">100%</i></div></figure>
+</div>
+<div class="stats" id="stats"></div>
+<div class="flex"><h2 id="loc">Site</h2><span id="scope"></span></div>
+<div class="scroll"><table><thead><tr><th>Input</th><th>On category</th><th>Low</th><th>Middle</th><th>Fine</th><th>Assigned</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p class="foot">The first three percentages in each row are the actual coefficients, in steps of 1/4096. The last column is a diagnostic reassignment at this site. The map uses only the selected band. Missing masks earn zero credit. A hit can be on another instance or the wrong part. These values measure coefficient mass, not output energy or recognition.</p>
+</section>
+<section id="motion" hidden>
+<h1>How far should the hidden rows move?</h1>
+<p>One horizontal quarter of the source image was erased. Each line goes from a patch center to the position predicted in a second image. Click a patch to compare the three estimates. All fields were saved before scoring.</p>
+<div class="flex controls">
+<label>Development set<select id="set"><option value="spair">SPair-71k · different photos</option><option value="clips">OVIS · frames of a clip</option></select></label>
+<label>Trial<input type="number" id="trial" min="1" value="1" style="width:105px"></label>
+<button id="prev">Previous</button><button id="next">Next</button>
+<label>Middle panel<select id="control"><option>Local average</option><option>Exchanged neighbors</option><option>Zero prior</option></select></label>
+</div>
+<div class="flex"><h2 id="summary"></h2></div>
+<div class="grid" id="arrows"></div>
+<div class="key"><i style="--c:#b04731">Erased rows</i><i style="--c:#0b7668">Visible rows</i><i style="--c:#142933">Selected patch</i></div>
+<div class="stats" id="shifts"></div>
+<p class="foot">Displacements in pixels at 128 × 128. All three panels use the original image coordinates, including any reflection. An endpoint can land outside the frame. The alternative fills change low-texture sites only. These vectors show predictions, not verified part tracks.</p>
+</section>
+<script>
+const data=PAYLOAD_HERE;
+const $=id=>document.getElementById(id), pct=v=>(100*v).toFixed(2)+'%', size=192;
+let tag=0, row, flags, rgb, weights, pos, lookup, index, flows, selected=24, revision=0;
+const names=Object.keys(data.terms).sort(), cards=(box,pairs)=>$(box).innerHTML=pairs.map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+async function unpack(str){
+  const source=new Blob([Uint8Array.from(atob(str),v=>v.charCodeAt(0))]).stream();
+  return new Response(source.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+}
+function reset(){
+  const n=data.terms[$('word').value].previous.length;
+  $('pose').replaceChildren(...Array.from({length:n},(_,i)=>new Option((i+1)+' of '+n,i)));
+  load();
+}
+async function load(){
+  const version=++tag, entry=data.terms[$('word').value][$('alignment').value][+$('pose').value];
+  const raw=await unpack(entry.blob);if(version!==tag)return;
+  row=entry; flags=new Uint8Array(raw,0,size*size);rgb=new Uint8Array(raw,flags.length,3*row.n);
+  weights=new Uint16Array(raw,flags.length+rgb.length);
+  pos=[];lookup=new Int32Array(flags.length).fill(-1);
+  let best=Infinity;
+  for(let p=0;p<flags.length;p++)if(flags[p]){
+    lookup[p]=pos.length;pos.push(p);
+    const d=(p%size-96)**2+(Math.floor(p/size)-96)**2;
+    if(d<best){index=lookup[p];best=d}
+  }
+  draw();$('surface').dataset.ready=version;
+}
+function actual(i,b){
+  if(!b)return row.low;
+  const j=(b-1)*2*row.n+i,a=weights[j],c=weights[j+row.n];return [a,c,4096-a-c];
+}
+function assign(i){
+  const b=$('band').selectedIndex,k=$('assign').selectedIndex,x=actual(i,b);
+  if(k===1)return row.means[b];
+  if(k===2)return Array(3).fill(4096/3);
+  return [...['012','','','102','210','021','120','201'][k]].map(j=>x[j]);
+}
+function fraction(p,x){return x.reduce((s,v,k)=>s+((flags[p]>>k)&1)*v/4096,0)}
+function color(v){
+ const [a,b]=v<.5?[[119,43,51],[246,203,131]]:[[246,203,131],[9,99,86]],t=v<.5?v*2:(v-.5)*2;
+ return a.map((x,i)=>Math.round(x+t*(b[i]-x)));
+}
+function draw(){
+  if(!row)return;
+  const canvases=['paint','hits','mass'].map(id=>$(id).getContext('2d'));
+  const maps=canvases.map(ctx=>ctx.createImageData(384,384)),known=row.known.filter(Boolean).length;
+  const palette=[[174,66,45],[228,163,55],[128,198,177],[16,100,87],[153,163,167]];
+  let sum=0,base=0,none=0;
+  pos.forEach((p,i)=>{
+    const x=p%size,y=Math.floor(p/size),f=flags[p],count=(f&1)+((f>>1)&1)+((f>>2)&1);
+    const v=fraction(p,assign(i));
+    sum+=v;base+=fraction(p,actual(i,$('band').selectedIndex));none+=!count;
+    const fills=[rgb.subarray(i*3,i*3+3),palette[known?count:4],known?color(v):palette[4]];
+    for(let k=0;k<3;k++)for(const step of [0,1,384,385]){
+      const off=(2*x+768*y+step)*4;maps[k].data.set(fills[k],off);maps[k].data[off+3]=255;
+    }
+  });
+  const p=pos[index],x=p%size,y=Math.floor(p/size);
+  canvases.forEach((c,i)=>{
+    c.putImageData(maps[i],0,0);
+    for(const [w,col] of [[5,'white'],[2,'#132a30']]){
+      c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.arc(x*2+1,y*2+1,8,0,Math.PI*2);c.stroke();
+    }
+  });
+  cards('stats',[['Fitted target share',pct(base/row.n)],['Assigned share',pct(sum/row.n)],['No verified support',pct(none/row.n)],['Known masks',known+' / 3']]);
+  $('loc').textContent='Site ('+x+', '+y+')  ·  '+(flags[p]&8?'Interior':'Rim');
+  $('scope').textContent=row.n.toLocaleString('en')+' occupied sites  /  '+names.length+' words';
+  $('detail').innerHTML=row.ids.map((uid,k)=>{
+    const hit=(flags[p]>>k)&1,yes=row.known[k]?(hit?'Yes':'No'):'Unknown';
+    const values=[0,1,2].map(b=>actual(index,b)[k]).concat([assign(index)[k]]);
+    return '<tr class="'+(hit?'active':'')+'"><td>'+'ABC'[k]+' · '+uid+'</td><td>'+yes+'</td>'+values.map(v=>'<td title="'+v+' / 4096">'+pct(v/4096)+'</td>').join('')+'</tr>'
+  }).join('');
+}
+function pick(canvas,event,n){
+ const r=canvas.getBoundingClientRect();
+ return Math.floor(n*(event.clientY-r.top)/r.height)*n+Math.floor(n*(event.clientX-r.left)/r.width)
+}
+for(const id of ['paint','hits','mass'])$(id).onclick=e=>{
+ if(!lookup)return;
+ const p=pick($(id),e,size);let best=Infinity;
+ pos.forEach((v,k)=>{const d=(p%size-v%size)**2+(Math.floor(p/size)-Math.floor(v/size))**2;if(d<best){index=k;best=d}});
+ draw();
+};
+for(const name of names)$('word').add(new Option(name,name));
+$('word').onchange=reset;$('pose').onchange=$('alignment').onchange=load;$('band').onchange=$('assign').onchange=draw;
+reset();
+async function trial(step=0){
+  const key=$('set').value,items=data.moves[key],n=items.length,v=++revision;
+  $('trial').max=n;
+  const i=Math.min(n-1,Math.max(0,Math.round(Number($('trial').value)||1)-1+step));
+  $('trial').value=i+1;$('prev').disabled=i===0;$('next').disabled=i===n-1;
+  const raw=await unpack(items[i].blob); if(v!==revision)return;
+  flows=new Int16Array(raw);selected=(4*(i%4)+1)*16+8;
+  $('summary').textContent='Trial '+(i+1)+' of '+n+'  ·  '+(items[i].flip?'Reflected match':'Direct match');
+  vectors();$('motion').dataset.ready=v;
+}
+function vectors(){
+ if(!flows)return;
+ const k=(+$('trial').value-1)%4;
+ const choice=$('control').selectedIndex+1;
+ const methods=[0,choice,4],titles=['Path match',$('control').selectedOptions[0].text,'Free interpolation'];
+ $('arrows').replaceChildren();
+ const shifts=[['Patch center',(selected%16*8+3.5)+', '+(Math.floor(selected/16)*8+3.5)]];
+ for(let j=0;j<3;j++){
+   const fig=document.createElement('figure'),can=document.createElement('canvas'),caption=document.createElement('figcaption');
+   can.width=can.height=512;caption.textContent=titles[j];fig.append(caption,can);$('arrows').append(fig);
+   const c=can.getContext('2d');
+   c.fillStyle='#f3d8c4';c.fillRect(0,k*128,512,128);
+   const coords=i=>{
+    const p=methods[j]*512+2*i;
+    return [(i%16+.5)*32,(Math.floor(i/16)+.5)*32,flows[p]/64,flows[p+1]/64];
+   };
+   function line(i,active){
+    const [x,y,dx,dy]=coords(i),u=x+dx*4,v=y+dy*4;
+    c.strokeStyle=c.fillStyle=active?'#142933':Math.floor(i/64)===k?'#b04731':'#0b7668';
+    c.lineWidth=active?5:1.6;c.globalAlpha=active?1:.57;
+    c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+    c.beginPath();c.arc(u,v,active?7:2.6,0,Math.PI*2);c.fill();
+    if(active){c.fillStyle='#fff';c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.fill();c.stroke()}
+   }
+   for(let i=0;i<256;i++)if(i!==selected)line(i,false);
+   line(selected,true);
+   const [x,y,dx,dy]=coords(selected),show=f=>(f>0?'+':'')+f.toFixed(2);
+   shifts.push([titles[j]+' · Δx, Δy',show(dx)+', '+show(dy)]);
+   const foot=document.createElement('div');foot.className='foot';foot.textContent='Predicted point ('+(x/4-.5+dx).toFixed(2)+', '+(y/4-.5+dy).toFixed(2)+')';fig.append(foot);
+   can.onclick=e=>{const i=pick(can,e,16);if(i>=0&&i<256){selected=i;vectors()}};
+ }
+ cards('shifts',shifts);
+}
+$('set').onchange=()=>{$('trial').value=1;trial()};$('trial').onchange=()=>trial();
+$('control').onchange=vectors;$('prev').onclick=()=>trial(-1);$('next').onclick=()=>trial(1);
+for(const page of ['surface','motion'])$(page+'Tab').onclick=()=>{
+  for(const p of ['surface','motion']){$(p).hidden=p!==page;$(p+'Tab').setAttribute('aria-pressed',p===page)}
+  if(page==='motion'&&!flows)trial()
+};
+</script></html>
