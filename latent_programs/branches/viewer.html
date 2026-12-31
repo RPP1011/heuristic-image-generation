@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Region editor · 4 × 4 cells</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#1a302f; --muted:#526967; --rule:#d4dfda; --paper:#fff;
+  --accent:#006e5e; --light:#e0f3ec; --canvas:#f1f4f0;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink); background:var(--canvas);
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,figure,pre { margin:0 }
+body { min-height:100vh }
+button,input { font:inherit; color:inherit }
+button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 13px;
+  border:1px solid var(--rule); border-radius:9px; background:var(--paper); font-weight:600;
+  font-size:13px; cursor:pointer; transition:background .12s,border-color .12s; white-space:nowrap }
+button:not(:disabled):hover { border-color:var(--accent); background:var(--light) }
+button:disabled { opacity:.43; cursor:default }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent) }
+button.primary:not(:disabled):hover { background:#005747 }
+button.small { padding:5px 9px; font-size:12px }
+button.icon { width:36px; height:36px; flex:none; padding:0 }
+svg { display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+:focus-visible { outline:3px solid #bf7b18; outline-offset:3px }
+main { max-width:1280px; margin:auto; padding:24px clamp(12px,3.3vw,44px) 32px }
+.row { display:flex; align-items:center; gap:10px }
+.between { justify-content:space-between }
+h1 { font-size:clamp(23px,2.3vw,31px); letter-spacing:-.04em; font-weight:660 }
+h2 { font-size:16px; font-weight:660; letter-spacing:-.02em }
+h3 { font-size:13px; font-weight:650 }
+.mark { color:var(--accent); width:32px; height:32px; stroke-width:2.25 }
+.muted { color:var(--muted); font-size:13px }
+.mono,output,code { font:13px/1.4 var(--mono); font-variant-numeric:tabular-nums }
+nav { margin:20px 0 15px; gap:12px }
+#examples { min-width:0; display:flex; gap:8px; padding:4px 3px; overflow-x:auto; scrollbar-width:thin }
+#examples button { border-radius:8px; padding:2px; flex:none; background:white }
+#examples button[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) }
+#examples canvas { width:45px; height:45px; border-radius:5px }
+#imageId { margin-left:auto; white-space:nowrap }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) 316px; gap:16px; align-items:start }
+.card { background:var(--paper); border:1px solid var(--rule); border-radius:17px;
+  box-shadow:0 2px 3px #162f2b04; min-width:0 }
+.stage { padding:clamp(12px,1.5vw,20px) }
+.pictures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,1.35vw,19px) }
+figcaption { display:flex; justify-content:space-between; align-items:center; height:30px; margin-bottom:9px; gap:4px }
+.figure-extra { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:4px }
+input[type=checkbox] { accent-color:var(--accent); margin:0 2px 0 0; width:15px; height:15px }
+.frame { position:relative; background:#e5ebe8; border-radius:9px; aspect-ratio:1 }
+.frame canvas { width:100%; height:100%; image-rendering:pixelated; display:block; border-radius:inherit }
+#photo { cursor:crosshair; touch-action:none }
+#selection { position:absolute; pointer-events:none; inset:0; image-rendering:auto }
+#selection[hidden] { display:none }
+#hint { margin-top:12px; font-size:13px }
+.tree { border-top:1px solid var(--rule); padding-top:15px; margin-top:16px }
+#node { font:600 15px var(--mono); letter-spacing:-.02em }
+#area { color:var(--muted); font:13px var(--mono); text-align:right }
+.branch { margin-top:10px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px }
+input[type=range] { width:100%; min-width:0; margin:0; cursor:pointer; height:28px; accent-color:var(--accent) }
+#pins { flex-wrap:wrap; margin-top:12px; gap:6px }
+#pins span { font-size:12px; color:var(--muted) }
+#pins button[data-pin] { color:var(--accent); background:var(--light) }
+#levelText { text-align:center; font-size:12px; color:var(--muted); margin-top:2px }
+.tools { display:grid; gap:16px; min-width:0 }
+section.panel { padding:17px 18px }
+.panel>p.muted { margin:6px 0 12px }
+.slider { display:grid; grid-template-columns:46px 1fr 34px; gap:9px; align-items:center; margin-top:9px;
+  font-size:13px; font-weight:560 }
+.slider input[type=range] { accent-color:var(--track) }
+.slider output { font-weight:600; text-align:right }
+#swatch,#resultSwatch { width:16px; height:16px; border-radius:5px; border:1px solid #0002; flex:none }
+.swatches { margin-top:15px; padding-top:14px; border-top:1px solid var(--rule); gap:6px; justify-content:space-between }
+.swatches .row { gap:6px }
+.swatches code { font-size:12px }
+.inspect { margin-top:14px; display:grid; grid-template-columns:55px 1fr; gap:14px; align-items:center }
+#tile { width:55px; height:55px; image-rendering:pixelated; border-radius:6px }
+.inspect .mono { font-size:12px; line-height:1.8 }
+details { margin-top:14px; border-top:1px solid var(--rule); padding-top:12px }
+summary { cursor:pointer; font-size:13px; font-weight:600 }
+#patterns { display:flex; flex-wrap:wrap; gap:5px; max-height:112px; overflow:auto; margin-top:9px }
+#patterns span { background:var(--canvas); padding:3px 6px; border-radius:5px; font:12px var(--mono) }
+#patterns span.active { background:var(--light); color:var(--accent); font-weight:650 }
+pre { font:12px/1.55 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; user-select:all }
+#program { background:#f1f5f3; padding:11px 13px; margin-top:12px; border-radius:9px }
+#status { display:block; color:var(--accent); font-size:12px; margin-top:5px }
+#status:empty { display:none }
+.help { margin-top:20px; font-size:13px; color:var(--muted); max-width:85ch }
+@media(max-width:980px) {
+  main { max-width:850px }
+  .workspace { grid-template-columns:1fr }
+  .tools { grid-template-columns:1fr 1fr; align-items:start }
+  .tools .panel:last-child { grid-column:1/-1 }
+}
+@media(max-width:610px) {
+  main { padding-top:16px }
+  nav { margin:12px 0; flex-wrap:wrap; gap:6px!important }
+  #examples { flex:1 }
+  #examples canvas { width:35px; height:35px }
+  #imageId { width:100%; font-size:12px }
+  header .muted { text-align:right; font-size:11px; max-width:97px }
+  .workspace,.tools { gap:12px }
+  .tools { grid-template-columns:1fr }
+  .branch { gap:8px }
+  .branch button { padding:8px 10px }
+  .branch svg,.figure-extra.mono { display:none }
+  figcaption h2 { font-size:14px }
+  .figure-extra { font-size:11px }
+  .tree { margin-top:12px }
+  #node { font-size:13px }
+  #area { font-size:11px }
+  #hint { font-size:12px }
+  .frame { border-radius:5px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="row between">
+    <div class="row">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="5"/><path d="M3 18h11V3M14 12h15M22 12v17M14 18v11"/><rect x="7" y="7" width="3" height="7" rx="1" fill="currentColor" stroke="none"/></svg>
+      <h1>Region editor</h1>
+    </div>
+    <p class="muted">128 × 128 pixels · 32 × 32 cells</p>
+  </header>
+  <nav class="row" aria-label="Choose a source image">
+    <button class="icon" id="previous" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button>
+    <div id="examples"></div>
+    <button class="icon" id="next" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button>
+    <span id="imageId" class="mono"></span>
+  </nav>
+  <div class="workspace">
+    <section class="card stage" aria-label="Image comparison">
+      <div class="pictures">
+        <figure>
+          <figcaption><h2>Decoded</h2><label class="figure-extra"><input type="checkbox" id="showMask" checked>Outline</label></figcaption>
+          <div class="frame">
+            <canvas id="photo" width="128" height="128" tabindex="0" aria-label="Select a source cell by clicking or using arrow keys" aria-describedby="hint"></canvas>
+            <canvas id="selection" width="1024" height="1024" aria-hidden="true"></canvas>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><h2>Edited preview</h2><span id="changed" class="figure-extra mono"></span></figcaption>
+          <div class="frame"><canvas id="preview" width="128" height="128" aria-label="Decoded image with the selected color adjustment"></canvas></div>
+        </figure>
+      </div>
+      <p id="hint" class="muted">Select a 4 × 4 cell in the source. Grow to include its parent region, or shrink along the same path.</p>
+      <div class="tree">
+        <div class="row between" aria-live="polite">
+          <span id="node"></span><span id="area"></span>
+        </div>
+        <div class="branch">
+          <button id="shrink"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10"/></svg>Shrink</button>
+          <input type="range" id="level" min="0" step="1" aria-label="Steps from the selected cell to the whole image">
+          <button id="grow" class="primary"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg>Grow</button>
+        </div>
+        <p id="levelText"></p>
+        <div class="row" id="pins">
+          <button class="small" id="pin">Keep region</button>
+          <span id="pinHint">Keep this region, then select another to edit both.</span>
+        </div>
+      </div>
+    </section>
+    <aside class="tools" aria-label="Region controls">
+      <section class="card panel">
+        <div class="row between"><h2>Color adjustment</h2><button class="small" id="reset">Reset</button></div>
+        <p class="muted">Add to each cell’s 5-bit RGB values. Each channel stays between 0 and 31.</p>
+        <label class="slider" style="--track:#ba463b">Red<input id="red" type="range" min="-31" max="31" value="0"><output for="red"></output></label>
+        <label class="slider" style="--track:#137653">Green<input id="green" type="range" min="-31" max="31" value="0"><output for="green"></output></label>
+        <label class="slider" style="--track:#3268bd">Blue<input id="blue" type="range" min="-31" max="31" value="0"><output for="blue"></output></label>
+        <div class="row swatches" title="Selected cell's base RGB values before and after adjustment">
+          <div class="row"><span id="swatch"></span><code id="originalCode"></code></div>
+          <span aria-hidden="true">→</span>
+          <div class="row"><span id="resultSwatch"></span><code id="resultCode"></code></div>
+        </div>
+      </section>
+      <section class="card panel">
+        <div class="row between"><h2 id="cell"></h2><span class="muted" id="coordinates"></span></div>
+        <div class="inspect">
+          <canvas id="tile" width="4" height="4" aria-label="Selected 4 by 4 cell with its detail pattern"></canvas>
+          <div class="mono" id="detail"></div>
+        </div>
+        <details open>
+          <summary id="patternTitle">Pattern IDs</summary>
+          <div id="patterns" aria-label="Pattern IDs and number of cells using each one"></div>
+        </details>
+      </section>
+      <section class="card panel">
+        <div class="row between"><h2>Edit program</h2>
+          <button id="copy" class="small">
+            <svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M11 3V2H3a1 1 0 0 0-1 1v8h1"/></svg>Copy JSON
+          </button>
+        </div>
+        <pre id="program" tabindex="0"></pre>
+        <span id="status" role="status"></span>
+      </section>
+    </aside>
+  </div>
+  <p class="help">Each step joins two regions from this image. The edit includes the current selection and all kept regions. Overlaps count once. The gold square marks the starting cell. Color edits keep every cell’s pattern and gain fixed. Use the arrow keys on the source to move by one cell.</p>
+</main>
+<script>
+"use strict";
+const examples = /*DATA*/null;
+const book = /*BOOK*/null;
+const gains = [0,1,2,3,5,7,10,14,19,25,32,42,54,69,88,113];
+// Match the codec's float32 arithmetic before Uint8ClampedArray rounds to bytes.
+const levels = Float32Array.from({length:32}, (_,i)=>i*Math.fround(255/31));
+const $ = id => document.getElementById(id);
+const controls = ["red", "green", "blue"].map($);
+const clamp = value => Math.min(31, Math.max(0, value));
+const col = id => id % 32;
+const row = id => Math.floor(id / 32);
+const ctx = id => $(id).getContext("2d");
+let kept=[], nodes=[], index, example, parentOf, path, level, anchor, members, source;
+
+function pixels(rgb) {
+  const result = new ImageData(128,128);
+  for (let i=0, p=0; i<rgb.length; i+=3, p+=4) {
+    result.data[p] = rgb[i];
+    result.data[p+1] = rgb[i+1];
+    result.data[p+2] = rgb[i+2];
+    result.data[p+3] = 255;
+  }
+  return result;
+}
+
+function leaves(node) {
+  const queue = [node], cells = [];
+  while (queue.length) {
+    const id = queue.pop();
+    if (id < 1024) cells.push(id);
+    else queue.push(...example.children[id-1024]);
+  }
+  return cells;
+}
+
+function select(cell, initial=cell) {
+  anchor = cell;
+  path = [cell];
+  while (parentOf[path[path.length-1]] !== -1) path.push(parentOf[path[path.length-1]]);
+  $("level").max = path.length-1;
+  setLevel(path.indexOf(initial));
+}
+
+function choose(i) {
+  index = (i + examples.length) % examples.length;
+  kept=[];
+  example = examples[index];
+  parentOf = new Int32Array(2047).fill(-1);
+  example.children.forEach(([a,b], t) => {
+    parentOf[a] = parentOf[b] = 1024+t;
+  });
+  source = pixels(example.rgb);
+  ctx("photo").putImageData(source,0,0);
+  $("imageId").textContent = "COCO " + example.id + "   ·   " + (index+1) + " / " + examples.length;
+  const buttons = $("examples").children;
+  for (let k=0; k<buttons.length; ++k) buttons[k].setAttribute("aria-pressed",k===index);
+  buttons[index].scrollIntoView({block:"nearest",inline:"nearest"});
+  // The starting branch follows the leaf closest to this region's centroid.
+  const cells = leaves(example.start);
+  const cx = cells.reduce((s,c)=>s+col(c),0)/cells.length;
+  const cy = cells.reduce((s,c)=>s+row(c),0)/cells.length;
+  const distance = c => (col(c)-cx)**2 + (row(c)-cy)**2;
+  const nearest = cells.reduce((a,b)=>distance(a)<distance(b)?a:b);
+  controls.forEach(c => c.value = 0);
+  select(nearest, example.start);
+}
+
+function outline() {
+  const g = ctx("selection"), present = new Set(members);
+  g.clearRect(0,0,1024,1024);
+  g.fillStyle = "rgba(6,23,27,.25)";
+  g.fillRect(0,0,1024,1024);
+  g.beginPath();
+  for (const cell of members) {
+    const x=col(cell)*32, y=row(cell)*32;
+    g.clearRect(x,y,32,32);
+    if (!present.has(cell-32)) { g.moveTo(x,y); g.lineTo(x+32,y); }
+    if (!present.has(cell+32)) { g.moveTo(x,y+32); g.lineTo(x+32,y+32); }
+    if (!x || !present.has(cell-1)) { g.moveTo(x,y); g.lineTo(x,y+32); }
+    if (x===992 || !present.has(cell+1)) { g.moveTo(x+32,y); g.lineTo(x+32,y+32); }
+  }
+  g.lineCap = "square";
+  g.strokeStyle = "#153330"; g.lineWidth=9; g.stroke();
+  g.strokeStyle = "#eafff6"; g.lineWidth=5; g.stroke();
+  g.strokeStyle = "#ffca4b"; g.lineWidth=6;
+  g.strokeRect(col(anchor)*32+4,row(anchor)*32+4,24,24);
+}
+
+function setLevel(next) {
+  level = Math.max(0, Math.min(next,path.length-1));
+  // Emit a disjoint union. Nested selections must receive the delta only once.
+  const selected = new Set([...kept,path[level]]);
+  nodes = Array.from(selected).filter(id=>{
+    for (let a=parentOf[id];a!==-1;a=parentOf[a]) if (selected.has(a)) return false;
+    return true;
+  });
+  members = nodes.flatMap(leaves);
+  $("pin").disabled=kept.includes(path[level]);
+  $("pinHint").textContent=kept.length ? "Remove" : "Keep this region, then select another to edit both.";
+  $("pins").querySelectorAll("[data-pin]").forEach(el=>el.remove());
+  kept.forEach(id=>{
+    const b=document.createElement("button");
+    b.className="small"; b.dataset.pin=id; b.textContent=id+" ×";
+    b.setAttribute("aria-label","Remove saved region "+id);
+    b.onclick=()=>{kept=kept.filter(k=>k!==id);setLevel(level)};
+    $("pins").append(b);
+  });
+  $("level").value = level;
+  $("shrink").disabled = level===0;
+  $("grow").disabled = level===path.length-1;
+  $("levelText").textContent = "Step " + level + " of " + (path.length-1) + " to the full image";
+  $("node").textContent = "Node " + path[level];
+  $("area").textContent = members.length + (members.length===1?" cell":" cells") + " · " +
+    (members.length*16).toLocaleString("en-US") + " px · " + +(members.length/10.24).toFixed(1) + "%";
+  $("cell").textContent = "Cell " + anchor;
+  $("coordinates").textContent = "x " + col(anchor) + " · y " + row(anchor);
+  const {grid} = example;
+  const pattern = grid[5*anchor+3], gain = grid[5*anchor+4];
+  $("detail").innerHTML = "Pattern " + pattern + "<br>Gain " + gain + " → " + gains[gain];
+  const counts = new Map();
+  members.forEach(c => {
+    const id=grid[5*c+3];
+    counts.set(id,(counts.get(id)||0)+1);
+  });
+  $("patternTitle").textContent = "Pattern IDs · " + counts.size + " distinct";
+  $("patterns").replaceChildren();
+  for (const [id, count] of [...counts].sort((a,b)=>b[1]-a[1] || a[0]-b[0])) {
+    const chip=document.createElement("span");
+    chip.textContent = id + " × " + count;
+    chip.title = "Pattern " + id + " in " + count + (count===1?" cell":" cells");
+    if (id===pattern) chip.className="active";
+    $("patterns").append(chip);
+  }
+  $("patterns").scrollTop=0;
+  outline();
+  edit();
+}
+
+function edit() {
+  const delta = controls.map(c=>Number(c.value));
+  controls.forEach((c,k) => c.nextElementSibling.textContent=(delta[k]>0?"+":"")+delta[k]);
+  const rgb = example.grid.slice(5*anchor,5*anchor+3);
+  const adjusted = rgb.map((v,k)=>clamp(v+delta[k]));
+  $("originalCode").textContent = "[" + rgb.join(", ") + "]";
+  $("resultCode").textContent = "[" + adjusted.join(", ") + "]";
+  const tint = values => "rgb(" + values.map(v=>v*255/31).join(",") + ")";
+  $("swatch").style.background=tint(rgb);
+  $("resultSwatch").style.background=tint(adjusted);
+  const output = new ImageData(new Uint8ClampedArray(source.data),128,128);
+  const {grid} = example;
+  let changed=0;
+  for (const cell of members) {
+    const offset=5*cell;
+    const base = delta.map((d,k)=>clamp(grid[offset+k]+d));
+    if (base.every((v,k)=>v===grid[offset+k])) continue;
+    changed++;
+    const atom=book[grid[offset+3]], amplitude=gains[grid[offset+4]];
+    for (let t=0; t<16; ++t) {
+      const detail=Math.fround(Math.fround(atom[t])*amplitude);
+      const pixel=4*((row(cell)*4+(t>>2))*128+col(cell)*4+(t%4));
+      for (let k=0;k<3;k++) output.data[pixel+k] = Math.fround(levels[base[k]]+detail);
+    }
+  }
+  ctx("preview").putImageData(output,0,0);
+  ctx("tile").putImageData(output,-4*col(anchor),-4*row(anchor));
+  $("changed").textContent = changed ? changed + " edited" : "Unchanged";
+  $("program").textContent = '{\n  "image": '+example.id+',\n  "source": "'+example.source+'",\n  "nodes": ['+nodes.join(", ")+'],\n  "delta": ['+delta.join(", ")+']\n}';
+  $("status").textContent = "";
+}
+
+async function copyProgram() {
+  const text=$("program").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("status").textContent="Copied";
+  } catch {
+    const range=document.createRange(), selection=window.getSelection();
+    range.selectNodeContents($("program"));
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let copied=false;
+    try { copied=document.execCommand("copy"); } catch {}
+    $("status").textContent=copied?"Copied":"JSON selected. Use your device’s Copy command.";
+  }
+}
+
+function pick(e) {
+  const rect=$("photo").getBoundingClientRect();
+  const x=clamp(Math.floor((e.clientX-rect.left)*32/rect.width));
+  const y=clamp(Math.floor((e.clientY-rect.top)*32/rect.height));
+  if (anchor!==32*y+x || level>0) select(32*y+x);
+}
+$("photo").addEventListener("pointerdown",e=>{
+  if (!e.isPrimary || e.button!==0) return;
+  $("photo").setPointerCapture(e.pointerId);
+  pick(e);
+});
+$("photo").addEventListener("pointermove",e=>{
+  if ($("photo").hasPointerCapture(e.pointerId)) pick(e);
+});
+$("photo").addEventListener("keydown",e=>{
+  const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if (!direction) return;
+  e.preventDefault();
+  select(32*clamp(row(anchor)+direction[1])+clamp(col(anchor)+direction[0]));
+});
+$("pin").onclick=()=>{kept.push(path[level]);setLevel(level)};
+$("previous").onclick=()=>choose(index-1);
+$("next").onclick=()=>choose(index+1);
+$("showMask").onchange=e=>$("selection").hidden=!e.target.checked;
+$("level").oninput=e=>setLevel(Number(e.target.value));
+$("grow").onclick=()=>setLevel(level+1);
+$("shrink").onclick=()=>setLevel(level-1);
+$("reset").onclick=()=>{controls.forEach(c=>c.value=0);edit();};
+$("copy").onclick=copyProgram;
+controls.forEach(c=>c.oninput=edit);
+if (examples && examples.length && book) {
+  examples.forEach((example,i)=>{
+    const button=document.createElement("button");
+    button.dataset.index=i;
+    button.setAttribute("aria-label","Open image "+example.id);
+    button.onclick=()=>choose(i);
+    const thumb=document.createElement("canvas");
+    thumb.width=thumb.height=128;
+    thumb.getContext("2d").putImageData(pixels(example.rgb),0,0);
+    button.append(thumb);
+    $("examples").append(button);
+  });
+  choose(0);
+} else {
+  $("hint").textContent="This template requires embedded image and pattern data.";
+}
+</script>
+</body>
+</html>

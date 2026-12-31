@@ -26,6 +26,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Learning spatial relationships](latent_programs/relations/README.md) tests a separate model with 94 object pairs withheld from relation fitting. It learns 24 geometric templates using human boxes, then predicts their mixture from text. The viewer compares 195 automatic layouts with their predecessors and allows direct edits to one relationship.
 
+[Latent space and region editing](latent_programs/branches/README.md) separates decoder fidelity, region selection and edit stability on 1,942 held-out photos. Try a signed color edit on your own image, save its region tree and undo it. The optional second detail pattern improves reconstruction at a higher storage cost.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
