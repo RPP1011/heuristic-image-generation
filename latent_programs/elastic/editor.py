@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def attach(path):
+def attach(path, *, manual=None):
     page = path.read_text()
 
     def replace(a, b):
@@ -11,16 +11,36 @@ def attach(path):
         assert page.count(a) == 1, a
         page = page.replace(a, b)
 
-    replace("Explore the learned shapes", "Bend a learned shape")
+    if manual is None:
+        replace("Explore the learned shapes", "Bend a learned shape")
+    else:
+        replace(
+            "Move a region and compare materials", "Bend a shape and compare materials"
+        )
     replace(
         "Choose Move region and drag a subject detail. The highlighted cells share a motion-based binding.",
         "Choose a subject and use the triangle below its image to change its shape. Move region edits linked cells together.",
     )
 
-    replace("(scene.groups.length-1)/3", "(scene.groups.length-1)/2")
-    replace("1+n*Number($('fit').value)", "1+n*Math.min(1,Number($('fit').value))")
+    script = Path("elastic/bend.js").read_text()
+    if manual is None:
+        replace("(scene.groups.length-1)/3", "(scene.groups.length-1)/2")
+        replace("1+n*Number($('fit').value)", "1+n*Math.min(1,Number($('fit').value))")
+        expansion = "expandBends(scene);"
+    else:
+        # These scenes share the same ordered cells across all three materials.
+        # Begin unbent and edit only on request.
+        import json
+
+        script = (
+            "const motions="
+            + json.dumps(manual, separators=(",", ":"))
+            + ";\n"
+            + script
+        )
+        expansion = "expandBends(scene, motions[index]);"
     replace(
-        "    cases.current=scene;", "    expandBends(scene);\n    cases.current=scene;"
+        "    cases.current=scene;", "    " + expansion + "\n    cases.current=scene;"
     )
     replace("function draw(){", "function draw(){\n refreshBend();")
     replace(
@@ -42,7 +62,7 @@ def attach(path):
     )
     replace(
         "const list=$('trial');",
-        Path("elastic/bend.js").read_text() + "\nconst list=$('trial');",
+        script + "\nconst list=$('trial');",
     )
     path.write_text(page)
     return path

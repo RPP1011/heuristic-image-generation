@@ -27,14 +27,14 @@ function deform(g, data, mix) {
   }
 }
 let bendSources=[],panelSource;
-function expandBends(scene) {
+function expandBends(scene, manual=null) {
   bendSources=[];
   for(const [i,g] of scene.groups.entries()) {
-    const m=g.motion;
+    const m=manual ? manual[i-1] : g.motion;
     delete g.motion;
-    if(m && $('fit').value==='2') {
-      bendSources[i]={m,fixed:structuredClone(g)};
-      deform(g,m,m[3]);
+    if(m && (manual || $('fit').value==='2')) {
+      bendSources[i]={m,fixed:structuredClone(g),manual:!!manual};
+      if(!manual) deform(g,m,m[3]);
     }
   }
 }
@@ -67,7 +67,7 @@ function refreshBend(){
   $('bend').hidden=!source;
   if(source && source!==panelSource) {
     const s=source.m[3];
-    $('sourceMix').textContent='Seeded weights   '+s.map((x,i)=>'ABC'[i]+' '+Math.round(100*x)+'%').join('   ·   ');
+    $('sourceMix').textContent=source.manual?'Starts unbent. A, B and C follow the three observation fields.':'Seeded weights   '+s.map((x,i)=>'ABC'[i]+' '+Math.round(100*x)+'%').join('   ·   ');
     propose(s);
   }
   panelSource=source;

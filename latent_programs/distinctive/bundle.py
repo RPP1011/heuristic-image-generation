@@ -32,6 +32,16 @@ UPDATED += (
 )
 
 
+UPDATED += [
+    "elastic/bend.js",
+    "elastic/editor.py",
+    "elastic/mesh.py",
+    "distinctive/surface/shape.py",
+    "run/distinctive/surface/base-mesh.npz",
+    "run/distinctive/surface/lessons-mesh.npz",
+]
+
+
 def pack(path):
     write(
         path,

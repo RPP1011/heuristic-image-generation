@@ -25,6 +25,10 @@ def write(rows, folder, custom=False):
         assert page.count(a) == 1
         page = page.replace(a, b)
     path.write_text(page)
+    if custom:
+        from .shape import add_mesh
+
+        return add_mesh(path, rows)
     return path
 
 

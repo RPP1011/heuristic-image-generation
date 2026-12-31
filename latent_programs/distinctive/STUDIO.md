@@ -57,3 +57,27 @@ Open **color-study/scenes.html**. The first fit shows the region mixture
 before local reweighting. The other two fits compare contributions from
 likely foreground positions with and without evidence specific to the
 spoken term.
+
+## Bend a subject and compare its material
+
+In **color-study/scenes.html**, select a subject group. Choose a point
+in the triangle or set A, B and C. Click **Apply shape**. A through C
+refer to the displacements from the three observations in order.
+The initial shape is unbent. Equal weights are the initial proposal.
+Applying another bend replaces the selected subject's cell coordinates
+and corners, including earlier hand movements of those cells. It keeps
+the other subjects, materials and group transforms. You can change
+materials after bending. **Undo** reverses one action at a time. Save
+the actual coordinates as JSON to replay outside the editor.
+
+To do the same from Python, use nonnegative weights adding to one,
+a subject index starting at 1, and material 0 for Region mixture, 1
+for Foreground or 2 for Local evidence.
+
+```bash
+python3 -m distinctive.surface.shape 'cup above pizza' --seed 319 --mix 0.2 0.65 0.15 --subject 2 --material 2 --out bent
+python3 -m discovery.editor --state bent/state.json --png replay-bent.png
+```
+
+Manual changes can introduce overlap or clipping. No shape edits are
+active in the frozen generation results.
