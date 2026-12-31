@@ -69,7 +69,7 @@ def export(prompts=(), seed=1049):
     )
 
 
-def handler(html):
+def handler(html, *, planner=row):
     class Editor(BaseHTTPRequestHandler):
         def send(self, status, body, content="application/json"):
             data = body.encode()
@@ -99,7 +99,7 @@ def handler(html):
                 if not 0 < n <= 4096:
                     raise ValueError("Prompt too long.")
                 request = json.loads(self.rfile.read(n))
-                result = row(request["prompt"], request["seed"], request["mode"])
+                result = planner(request["prompt"], request["seed"], request["mode"])
             except (KeyError, ValueError, TypeError) as exc:
                 self.send(400, json.dumps({"error": str(exc)}))
             else:
@@ -108,8 +108,8 @@ def handler(html):
     return Editor
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, builder=export, planner=row, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("prompts", nargs="*")
     parser.add_argument("--seed", type=int, default=1049)
     parser.add_argument("--out", type=Path, default=Path("studio.html"))
@@ -117,11 +117,13 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     opts = parser.parse_args()
     try:
-        page = export(opts.prompts, opts.seed)
+        page = builder(opts.prompts, opts.seed)
     except ValueError as exc:
         parser.error(str(exc))
     if opts.serve:
-        with HTTPServer(("127.0.0.1", opts.port), handler(page)) as server:
+        with HTTPServer(
+            ("127.0.0.1", opts.port), handler(page, planner=planner)
+        ) as server:
             print(
                 f"Open http://127.0.0.1:{server.server_port}/ locally. Ctrl-C stops the planner.",
                 flush=True,
