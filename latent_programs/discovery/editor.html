@@ -31,7 +31,7 @@ pre{font-size:12px;overflow:auto;max-height:250px;padding:12px;background:#eaf0e
 <div class="row"><label for="case">Start from</label><select id="case"></select><button id="reset">Reset</button></div>
 <div class="row"><label for="gi">Group</label><select id="gi"></select><label for="ni">Part</label><select id="ni"></select><span class="badge" id="identity"></span></div>
 <h2>Apply changes to</h2>
-<div class="row" id="scope"><button data-mode="one">One part</button><button data-mode="parent">Parent group</button><button data-mode="type">Shared type</button></div>
+<div class="row" id="scope"><button data-mode="one">One part</button><button id="region" hidden data-mode="region">Move region</button><button data-mode="parent">Parent group</button><button data-mode="type">Shared type</button></div>
 <small id="help"></small>
 <div id="values"></div>
 <output id="err" role="alert"></output>
@@ -44,8 +44,12 @@ const {cases,bank,book,language}=__PAYLOAD__;
 const $=id=>document.getElementById(id),alloc=n=>new Float64Array(n),clamp=(n,l,h)=>Math.min(h,Math.max(l,n)),round=x=>x-Math.floor(x)===.5?Math.floor(x)+(Math.floor(x)&1):Math.round(x);
 let z,mode='one',undoStack=[],before,uri;
 const group=()=>z.groups[+$('gi').value],part=()=>group().parts[+$('ni').value];
+function linked(){
+ const g=group(),i=+$('ni').value,id=g.regions?.[i];
+ return g.parts.filter((p,j)=>id>0 && g.regions[j]===id);
+}
 function active(){
- if(mode==='one')return part();if(mode==='parent')return group();
+ if(mode==='one'||mode==='region')return part();if(mode==='parent')return group();
  return z.shared[part().type]??={x:0,y:0,angle:0,width:100,height:100};
 }
 const unit=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
@@ -108,10 +112,16 @@ __CODEC__
 function handles(){
  const c=$('handles'),ctx=c.getContext('2d'),d=z.side;
  ctx.clearRect(0,0,d,d);if(!$('outline').checked)return;
+ const region=mode==='region'?new Set(linked()):null;
  for(let g of z.groups)for(let n of g.parts){
-  if(mode==='type'?n.type!==part().type:mode==='parent'?g!==group():n!==part())continue;
+  if(region?!region.has(n):mode==='type'?n.type!==part().type:mode==='parent'?g!==group():n!==part())continue;
   if(mode==='parent'&&g.parts.length>12)continue;
   let t=z.shared[n.type]||{},q=quad(g,n,t);
+  if(region){
+   ctx.fillStyle='#ffc34875';ctx.strokeStyle='#78411290';ctx.lineWidth=.28;
+   ctx.beginPath();ctx.moveTo(...q[0]);for(let p of q.slice(1))ctx.lineTo(...p);
+   ctx.closePath();ctx.fill();ctx.stroke();continue;
+  }
   ctx.lineWidth=.7;ctx.strokeStyle='#08413f';ctx.fillStyle='#faf4de';
   ctx.beginPath();ctx.moveTo(...q[0]);for(let p of q.slice(1))ctx.lineTo(...p);
   ctx.closePath();ctx.stroke();
@@ -142,7 +152,7 @@ function draw(){
  $('download').href=uri=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));
  const dest=active();
  $('coords').textContent=JSON.stringify(mode==='parent'?{...dest,parts:dest.parts.length}:dest,null,2);
- $('identity').textContent='Type '+part().type;
+ $('identity').textContent=mode==='region'?'Region '+group().regions[+$('ni').value]+' · '+linked().length+' cells':'Type '+part().type;
  $('err').textContent='';
 }
 function historyStep(){
@@ -150,14 +160,25 @@ function historyStep(){
 }
 function change(fn){
  const last=structuredClone(z);
- try{fn();draw()}catch(e){z=last;$('err').textContent=e.message}
+ try{
+  const x=part().x,y=part().y;
+  fn();
+  if(mode==='region'){
+   const dx=part().x-x,dy=part().y-y;
+   for(const p of linked())if(p!==part()){p.x+=dx;p.y+=dy}
+  }
+  draw()
+ }catch(e){z=last;$('err').textContent=e.message}
 }
 function ui(){
+ $('region').hidden=!(group().regions?.length===group().parts.length&&group().regions[+$('ni').value]>0);
+ if(mode==='region'&&$('region').hidden)mode='one';
  for(let b of $('scope').children)b.classList.toggle('on',b.dataset.mode===mode);
- $('help').textContent={one:'Move or reshape this occurrence. In a dense group, click elsewhere to select a nearby part.',type:'Every occurrence of this type uses these offsets and scale percentages.',parent:'Transform all parts relative to their common center.'}[mode];
- $('clear').disabled=mode==='parent';$('values').replaceChildren();
+ $('help').textContent={region:'Click a cell to select its linked region. Drag the center or set X and Y to move its members together.',one:'Move or reshape this occurrence. In a dense group, click elsewhere to select a nearby part.',type:'Every occurrence of this type uses these offsets and scale percentages.',parent:'Transform all parts relative to their common center.'}[mode];
+ $('clear').disabled=mode==='parent'||mode==='region';$('values').replaceChildren();
  const f=active();
  for(let [name,lo,hi] of [['x',-z.side,z.side],['y',-z.side,z.side],['angle',-180,180],['width',1,400],['height',1,400]]){
+  if(mode==='region'&&name!=='x'&&name!=='y')continue;
   let lab=document.createElement('label'),r=document.createElement('input'),v=document.createElement('input');
   lab.textContent=name[0].toUpperCase()+name.slice(1);
   r.type='range';v.type='number';v.id='num-'+name;
@@ -188,15 +209,15 @@ $('handles').onpointerdown=e=>{
  let p=coords(e),g=group(),n=part(),t=z.shared[n.type]||{};
  const q=quad(g,n,t),centerDistance=Math.hypot(...minus(point([0,0],g,n,t),p));
  let hit=-1,best=Math.min(5,centerDistance);
- if(mode!=='parent')q.forEach((pt,i)=>{const d=Math.hypot(...minus(pt,p));if(d<best){hit=i;best=d}});
- if(mode==='one'&&hit===-1&&g.parts.length>12&&centerDistance>8){
+ if(mode!=='parent'&&mode!=='region')q.forEach((pt,i)=>{const d=Math.hypot(...minus(pt,p));if(d<best){hit=i;best=d}});
+ if((mode==='one'&&hit===-1&&g.parts.length>12&&centerDistance>8)||(mode==='region'&&centerDistance>3)){
   let nearest=Infinity,which=0;
   g.parts.forEach((node,i)=>{let distance=Math.hypot(...minus(point([0,0],g,node,z.shared[node.type]||{}),p));if(distance<nearest){nearest=distance;which=i}});
-  $('ni').value=which;ui();return;
+  $('ni').value=which;ui();if(mode!=='region')return;n=part();
  }
  historyStep();
  const src=structuredClone(active());
- const map=hit!==-1?x=>point(x,g,n,t):mode==='one'?x=>affine(x,g):mode==='parent'?x=>x:x=>affine(affine(x,n,1),g);
+ const map=hit!==-1?x=>point(x,g,n,t):(mode==='one'||mode==='region')?x=>affine(x,g):mode==='parent'?x=>x:x=>affine(affine(x,n,1),g);
  const o=map([0,0]),u=minus(map([1,0]),o),v=minus(map([0,1]),o);
  drag={p,hit,src,u,v};$('handles').setPointerCapture(e.pointerId);
 };
