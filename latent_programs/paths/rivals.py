@@ -34,14 +34,17 @@ def lookup(maps, word):
     return [TARGET, *rest, OTHER], y / y.sum(0)
 
 
-def classify(traces, labels):
+def classify(traces, labels, *, evaluation=None, folders=None):
     @lru_cache(maxsize=64)
     def units(uid, w):
         return lookup(labels[uid], w)
 
-    evaluation = json.loads((ROOT / "evaluation.json").read_bytes())
+    if evaluation is None:
+        evaluation = json.loads((ROOT / "evaluation.json").read_bytes())
+    if folders is None:
+        folders = [("previous", EARLIER), ("paths", CACHE)]
     results = {}
-    for key, folder in [("previous", EARLIER), ("paths", CACHE)]:
+    for key, folder in folders:
         entries = results[key] = {}
         for w in evaluation:
             poses = entries[w] = []
