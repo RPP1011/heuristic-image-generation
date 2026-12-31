@@ -32,6 +32,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Hierarchical planning and the split inspector](latent_programs/planning/README.md) trace a generated pixel from caption and layout through two color decisions and a texture code. Inspect how parent, neighboring patterns and words affect each choice. A fixed-layout test exposes a failure to bind attributes and relations to subjects.
 
+[Motion and edit transfer](latent_programs/motion/README.md) tests which parts of a motion forecast need training. A fixed two-frame tracker beat the original forecast on 14 of 16 fresh clips. A two-byte motion code routed 56.7% of visible edits to the correct next cell.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
