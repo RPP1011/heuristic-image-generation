@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutwork • comparison notebook</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f1e9;color:#192f30;margin:auto;padding:22px;max-width:1120px;font:16px/1.5 system-ui}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #babcad;padding-bottom:12px}
+small,b{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+h1{font:clamp(20px,3.3vw,34px)/1.13 Georgia,serif;min-height:2.3em;margin:24px 0 14px}
+button,select{padding:10px 13px;background:#fffdf8;border:1px solid #bdc2b7;border-radius:6px;font:inherit;color:inherit;max-width:100%}
+button{cursor:pointer}button:hover,select:hover{border-color:#12544e}nav{display:flex;gap:7px;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:16px;margin:20px 0}
+figure{margin:0;grid-column:span 2;min-width:0}figure:nth-child(-n+2){grid-column:span 5}
+figcaption{display:flex;justify-content:space-between;font-size:14px;gap:3px}
+img{width:100%;display:block;border-radius:4px;margin-bottom:6px}span{color:#54716a}
+details{border-top:1px solid #bdc2b7;padding:12px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:670px){body{padding:12px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}figure,figure:nth-child(-n+2){grid-column:span 1}figcaption{font-size:12px;display:block}span{display:block}header{flex-wrap:wrap}}
+</style><header><b>Cutwork &nbsp; / &nbsp; 87</b><small id="meta"></small></header>
+<h1></h1><nav><select id="pick" aria-label="Prompt"></select><button id="prev">←</button><button id="next">→</button><button id="seed">Seed A</button><button id="flip">Swap depth</button></nav>
+<main id="grid"></main><p>Rank shows where the requested caption fell among all captions in this set. Smaller is better. Previews are scaled from 1024 × 1024 PNGs.</p>
+<details><summary>Cutwork program</summary><pre id="info"></pre></details>
+<details><summary>Image credits</summary><p>COCO annotations CC BY 4.0 · Photo adaptations CC BY-SA 2.0 · Reference by SANA-Sprint</p><pre id="credit"></pre></details>
+<script>
+const data=PAYLOAD,$=s=>document.querySelector(s);let i=0,b=0;
+data.rows.forEach((r,j)=>$('#pick').add(new Option('Prompt '+String(j+1).padStart(2,'0'),j)))
+function show(){
+ const row=data.rows[i],s=row.draws[b];$('#pick').value=i;$('#seed').textContent='Seed '+(b?'B':'A');$('#flip').hidden=data.group!=='focus';
+ $('h1').textContent=row.title;$('#meta').textContent=data.group+'   /   '+(i+1)+' of '+data.rows.length+'   /   '+s.seed
+ $('#grid').replaceChildren()
+ for(const [name,rank,src] of s.images){
+ let f=document.createElement('figure'),im=new Image(),cap=document.createElement('figcaption'),z=document.createElement('span')
+ im.src='data:image/webp;base64,'+src;im.alt=name;cap.textContent=name+' ';z.textContent='Rank '+rank;cap.append(z);f.append(im,cap);$('#grid').append(f)}
+ $('#info').textContent=JSON.stringify(s.plan,null,2);$('#credit').textContent=s.ids.map(k=>{let q=data.credits[k];return [q.image+' · '+q.author,q.url,q.license].join('\n')}).join('\n\n')
+}
+$('#prev').onclick=()=>{i=(i+data.rows.length-1)%data.rows.length;show()};$('#next').onclick=()=>{i=(i+1)%data.rows.length;show()}
+$('#seed').onclick=()=>{b^=1;show()};$('#flip').onclick=()=>{i^=1;show()};$('#pick').onchange=e=>{i=+e.target.value;show()};show()
+</script></html>

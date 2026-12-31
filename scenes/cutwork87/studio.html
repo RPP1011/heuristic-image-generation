@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutwork · Layer studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f1eee5;color:#1b3535;font:15px/1.48 system-ui;max-width:1112px;padding:24px}
+header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c6c5b6;padding-bottom:14px}b,small{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,32%);gap:26px}
+h1{font:normal clamp(24px,3.6vw,38px)/1.16 Georgia,serif;margin:24px 0;max-width:970px}
+canvas{width:100%;height:auto;touch-action:none;cursor:move;display:block;border-radius:4px}aside{min-width:0}
+button,select{font:inherit;padding:9px 11px;background:#fffdf7;border:1px solid #c2c5b8;border-radius:6px;color:inherit;max-width:100%;cursor:pointer}
+button:hover{border-color:#114945}#save{background:#13514b;color:white;border:none}#layer{width:100%;margin:8px 0 12px}
+label{display:block;margin:6px 0}input[type=range]{width:100%;accent-color:#16544f;margin:10px 0}
+output{float:right;font-variant-numeric:tabular-nums}p{margin:12px 0;color:#435a56}
+section{padding-bottom:14px;border-bottom:1px solid #c6c5b6;margin-bottom:14px}pre{white-space:pre-wrap;font:13px/1.5 monospace;overflow-wrap:anywhere}
+#detail{background:#e3e7dd;border-radius:6px;padding:12px}summary{cursor:pointer}#view{color:#a6492f}header select{min-width:154px}
+@media(max-width:760px){body{padding:14px}main{display:block}h1{margin:16px 0}header{gap:12px}.bar{gap:6px}}
+</style>
+<header><b>Cutwork / Layer studio</b><div class="bar"><select id="scene" aria-label="Example"></select><button id="next">Next →</button></div></header>
+<h1></h1>
+<main><div><canvas width="680" height="680" aria-label="Editable preview"></canvas>
+<p><small id="view"></small> · Drag a visible subject, or select a layer to edit. The live draft approximates lighting and edges. Render the saved edit with Python for the full print.</p></div>
+<aside><section><small>Layer</small><select id="layer" aria-label="Active subject"></select>
+<div id="controls"></div><div class="bar"><button id="top">Bring forward</button><button id="hide">Hide</button></div></section>
+<section><div class="bar"><button id="reset">Reset</button><button id="save">Save edit</button></div>
+<p id="hint"></p></section>
+<pre id="detail"></pre>
+<details><summary>Provenance</summary><pre id="source"></pre></details></aside></main>
+<script>
+const rows=PAYLOAD,$=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d'),N=cv.width,cache=new Map();
+function image(s){if(!cache.has(s)){const im=new Image();im.src=s;im.onload=()=>paint();cache.set(s,im)}return cache.get(s)}
+let n=0,i=0,r,v,edited=false,drag=null
+rows.forEach((o,j)=>$('#scene').add(new Option(o.name,j)))
+for(const [k,label] of [['x','Horizontal'],['y','Vertical'],['extent','Size']]){
+ let box=document.createElement('label');box.innerHTML=label+'<output id="'+k+'Out"></output><input type="range" id="'+k+'" max="1" min="'+(k==='extent'?.025:0)+'" step=".001">';$('#controls').append(box)
+ $('#'+k).oninput=e=>{v[i][k]=Number(e.target.value);change()}
+}
+function box(j){const a=v[j],p=r.layers[j],w=a.extent*p.w,h=a.extent*p.h;return [a.x-w/2,a.y-h/2,w,h]}
+function order(){return v.map((a,j)=>j).filter(j=>!v[j].hidden).sort((a,b)=>v[a].depth-v[b].depth||a-b)}
+function paint(){
+ if(!r)return
+ const draw=(s,rect)=>{let im=image(s);if(im.naturalWidth)ctx.drawImage(im,...rect.map(x=>x*N))}
+ ctx.clearRect(0,0,N,N);draw(edited?r.back:r.finished,[0,0,1,1])
+ if(edited){for(let j of order())draw(r.layers[j].img,box(j))
+ if(!v[i].hidden){ctx.strokeStyle='#ffcb61';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.strokeRect(...box(i).map(x=>N*x));ctx.setLineDash([])}}
+ $('#view').textContent=edited?'Live draft':'Original print'
+}
+function controls(){
+ $('#layer').value=i;let a=v[i],q=r.layers[i]
+ for(let k of ['x','y','extent']){$('#'+k).value=a[k];$('#'+k+'Out').textContent=a[k].toFixed(3)}
+ $('#hide').textContent=a.hidden?'Show':'Hide'
+ $('#detail').textContent='Training photo '+q.source+'\nMask '+q.annotation+'\nGroup '+q.group+' · depth '+a.depth.toFixed(2)+'\nMatched words · '+(q.matched.join(', ')||'none')+'\nScenery · '+r.bg.join(' + ')
+ paint()
+}
+function change(){
+ const a=v[i],p=r.layers[i]
+ for(let [k,d] of [['x',p.w],['y',p.h]]){const margin=d*a.extent/2;a[k]=Math.min(1-margin,Math.max(margin,a[k]))}
+ edited=true;controls()
+}
+function load(j){n=j;i=0;r=rows[n];v=r.layers.map(l=>({...l.start,hidden:false}));edited=false;drag=null
+ $('#scene').value=j;$('h1').textContent=r.title;$('#layer').replaceChildren()
+ r.layers.forEach((q,k)=>$('#layer').add(new Option((k+1)+' · '+q.kind,k)))
+ $('#hint').textContent='Use '+r.name+'.json in the portable kit.';$('#source').textContent=r.credit;controls()
+}
+$('#layer').onchange=e=>{i=+e.target.value;controls()};$('#scene').onchange=e=>load(+e.target.value)
+$('#next').onclick=()=>load((n+1)%rows.length);$('#reset').onclick=()=>load(n)
+$('#top').onclick=()=>{v[i].depth=Math.max(...v.map(q=>q.depth))+.1;change()}
+$('#hide').onclick=()=>{v[i].hidden=!v[i].hidden;change()}
+$('#save').onclick=()=>{let a=document.createElement('a');a.download=r.name+'-edit.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({source:r.sha,layers:v},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function at(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.x)/r.width,(e.clientY-r.y)/r.height]}
+cv.onpointerdown=e=>{let [x,y]=at(e);for(let j of order().reverse()){let [u,w,a,b]=box(j);if(x>=u&&x<=u+a&&y>=w&&y<=w+b){i=j;drag=[x-v[i].x,y-v[i].y];cv.setPointerCapture(e.pointerId);controls();break}}}
+cv.onpointermove=e=>{if(!drag)return;let [x,y]=at(e);v[i].x=x-drag[0];v[i].y=y-drag[1];change()}
+cv.onpointercancel=cv.onpointerup=()=>drag=null;load(0)
+</script></html>
