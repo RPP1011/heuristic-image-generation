@@ -36,7 +36,9 @@ def hashkey(row):
 
 def evaluate(s, second=False, development=False):
     tracker = consensus if second else drift
-    if development:
+    if development == "paths":
+        from . import paths as tracker
+    elif development:
         from . import parallax as tracker
     cv2.setNumThreads(1)
     d = probes(s, 96)
