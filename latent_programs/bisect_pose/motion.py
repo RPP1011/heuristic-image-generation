@@ -84,7 +84,7 @@ def estimate(estimate_z, selection):
     return z
 
 
-def score(pair):
+def score(pair, *, save=True):
     cv2.setNumThreads(1)
     word, row = pair
     z = planted(word)
@@ -110,9 +110,9 @@ def score(pair):
             **movement(z, u, k),
             "effect_mae": float(np.abs(diff)[area].mean()),
         }
-        if word == PRIMARY and name in ["static", "motion", "oracle"]:
+        if save and word == PRIMARY and name in ["static", "motion", "oracle"]:
             record("test-" + name, changed)
-    if word == PRIMARY:
+    if save and word == PRIMARY:
         record("test-target", reference)
     return word, rows, images
 

@@ -1,0 +1,33 @@
+<style>
+#study{border-block:1px solid #a7bbb1;padding:12px 0;margin-top:18px}
+#study .row{margin:5px 0}
+#study select{max-width:355px}
+#toggles label,.checkrow{padding:7px 10px;background:#e1ebe1;border-radius:5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+input[type=checkbox]{accent-color:#164d41;width:17px;height:17px}
+#report{font-weight:600;color:#134d41;margin-top:9px;font-variant-numeric:tabular-nums}
+#desc{max-width:850px;margin:10px 0}
+#tools{display:flex;gap:8px;flex-wrap:wrap}
+#tools [hidden],#study [hidden]{display:none}
+#identity{white-space:normal}
+@media(max-width:760px){#study select{min-width:190px}#toggles label{font-size:14px}main>section{min-width:0}}
+</style>
+<h1>Find the missing level</h1>
+<small>Switch one field at a time, then drag a part or its parent. Changing the experiment resets hand edits. Save JSON to keep them.</small>
+<div id="study">
+<div class="row"><label for="route">Experiment</label><select id="route">
+<option value="zebra">01 · Zebra outline and texture</option>
+<option value="zebraBands">02 · Lower zebra weights</option>
+<option value="bird">03 · Bird counterexample</option>
+<option value="birdBands">04 · Lower bird weights</option>
+<option value="forward">05 · Prompt to airplanes</option>
+<option value="inverse">06 · Render back to cells</option>
+<option value="twins">07 · Identical pixels, different edits</option>
+<option value="laptop">08 · Laptop color failure</option>
+<option value="frisbee">09 · Frisbee color failure</option>
+</select><button id="restart">Reset geometry</button></div>
+<small id="desc"></small>
+<div id="toggles" class="row"></div>
+<div id="tools"><button id="off">Clear switches</button><button id="all">Set all</button><label id="moveBox" class="checkrow"><input type="checkbox" id="move">Apply the same move</label></div>
+<output id="report">Loading decoder and programs…</output>
+<small>Numbers describe the preset before hand edits. The browser recomputes the picture locally. Python reference values may differ slightly from browser rounding.</small>
+</div>

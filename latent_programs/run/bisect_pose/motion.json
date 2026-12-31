@@ -1,0 +1,2511 @@
+{
+ "rows": {
+  "airplane": {
+   "static": {
+    "moves": 404,
+    "selection_iou": 0.8875598086124402,
+    "effect_mae": 30.977916267178013
+   },
+   "all": {
+    "moves": 418,
+    "selection_iou": 0.9210526315789473,
+    "effect_mae": 30.415787791626716
+   },
+   "opposite": {
+    "moves": 122,
+    "selection_iou": 0.3168831168831169,
+    "effect_mae": 78.17267497603068
+   },
+   "motion": {
+    "moves": 382,
+    "selection_iou": 0.9870466321243523,
+    "effect_mae": 17.329658037711727
+   },
+   "oracle": {
+    "moves": 385,
+    "selection_iou": 1.0,
+    "effect_mae": 15.26350271652285
+   }
+  },
+  "apple": {
+   "static": {
+    "moves": 47,
+    "selection_iou": 0.03298245614035088,
+    "effect_mae": 33.100683654443756
+   },
+   "all": {
+    "moves": 1480,
+    "selection_iou": 0.9628378378378378,
+    "effect_mae": 9.60211311373524
+   },
+   "opposite": {
+    "moves": 498,
+    "selection_iou": 0.3494736842105263,
+    "effect_mae": 43.85510669152683
+   },
+   "motion": {
+    "moves": 1422,
+    "selection_iou": 0.9923023093072079,
+    "effect_mae": 9.347627926248187
+   },
+   "oracle": {
+    "moves": 1425,
+    "selection_iou": 1.0,
+    "effect_mae": 8.69160969546302
+   }
+  },
+  "backpack": {
+   "static": {
+    "moves": 593,
+    "selection_iou": 0.5388888888888889,
+    "effect_mae": 40.38194348087507
+   },
+   "all": {
+    "moves": 1342,
+    "selection_iou": 0.7965722801788375,
+    "effect_mae": 28.579621664122843
+   },
+   "opposite": {
+    "moves": 252,
+    "selection_iou": 0.1933152664859982,
+    "effect_mae": 44.441838952869894
+   },
+   "motion": {
+    "moves": 910,
+    "selection_iou": 0.8122710622710623,
+    "effect_mae": 31.312381480967577
+   },
+   "oracle": {
+    "moves": 1069,
+    "selection_iou": 1.0,
+    "effect_mae": 6.272050321446741
+   }
+  },
+  "banana": {
+   "static": {
+    "moves": 442,
+    "selection_iou": 0.6557971014492754,
+    "effect_mae": 26.324514688197905
+   },
+   "all": {
+    "moves": 869,
+    "selection_iou": 0.5431530494821634,
+    "effect_mae": 33.72977151692149
+   },
+   "opposite": {
+    "moves": 208,
+    "selection_iou": 0.37373737373737376,
+    "effect_mae": 47.87104163087671
+   },
+   "motion": {
+    "moves": 392,
+    "selection_iou": 0.7489878542510121,
+    "effect_mae": 39.44465441218576
+   },
+   "oracle": {
+    "moves": 472,
+    "selection_iou": 1.0,
+    "effect_mae": 4.751073698677203
+   }
+  },
+  "bear": {
+   "static": {
+    "moves": 375,
+    "selection_iou": 0.4469606674612634,
+    "effect_mae": 48.174096214062054
+   },
+   "all": {
+    "moves": 904,
+    "selection_iou": 0.9280973451327433,
+    "effect_mae": 14.567862226017649
+   },
+   "opposite": {
+    "moves": 261,
+    "selection_iou": 0.3079667063020214,
+    "effect_mae": 54.5065755764304
+   },
+   "motion": {
+    "moves": 838,
+    "selection_iou": 0.9706227967097533,
+    "effect_mae": 12.637460859664104
+   },
+   "oracle": {
+    "moves": 839,
+    "selection_iou": 1.0,
+    "effect_mae": 10.684173071448905
+   }
+  },
+  "bed": {
+   "static": {
+    "moves": 511,
+    "selection_iou": 0.69558599695586,
+    "effect_mae": 41.0180104122696
+   },
+   "all": {
+    "moves": 887,
+    "selection_iou": 0.6798196166854565,
+    "effect_mae": 28.846301768209745
+   },
+   "opposite": {
+    "moves": 210,
+    "selection_iou": 0.2783018867924528,
+    "effect_mae": 43.157825617935366
+   },
+   "motion": {
+    "moves": 565,
+    "selection_iou": 0.8335949764521193,
+    "effect_mae": 21.97298438159561
+   },
+   "oracle": {
+    "moves": 603,
+    "selection_iou": 1.0,
+    "effect_mae": 5.32010693682285
+   }
+  },
+  "bench": {
+   "static": {
+    "moves": 73,
+    "selection_iou": 0.17422434367541767,
+    "effect_mae": 72.47620553359684
+   },
+   "all": {
+    "moves": 581,
+    "selection_iou": 0.7211703958691911,
+    "effect_mae": 27.36943346508564
+   },
+   "opposite": {
+    "moves": 125,
+    "selection_iou": 0.2830188679245283,
+    "effect_mae": 68.74058849363198
+   },
+   "motion": {
+    "moves": 420,
+    "selection_iou": 0.9741176470588235,
+    "effect_mae": 9.484005270092227
+   },
+   "oracle": {
+    "moves": 419,
+    "selection_iou": 1.0,
+    "effect_mae": 8.747369345630215
+   }
+  },
+  "bicycle": {
+   "static": {
+    "moves": 616,
+    "selection_iou": 0.7594752186588921,
+    "effect_mae": 31.9693213611816
+   },
+   "all": {
+    "moves": 746,
+    "selection_iou": 0.792225201072386,
+    "effect_mae": 23.880701411933114
+   },
+   "opposite": {
+    "moves": 241,
+    "selection_iou": 0.3684210526315789,
+    "effect_mae": 61.55862450387143
+   },
+   "motion": {
+    "moves": 583,
+    "selection_iou": 0.9372937293729373,
+    "effect_mae": 16.28254928752684
+   },
+   "oracle": {
+    "moves": 591,
+    "selection_iou": 1.0,
+    "effect_mae": 11.498893877285445
+   }
+  },
+  "bird": {
+   "static": {
+    "moves": 490,
+    "selection_iou": 0.3099885189437428,
+    "effect_mae": 37.57137352050647
+   },
+   "all": {
+    "moves": 1235,
+    "selection_iou": 0.5271255060728745,
+    "effect_mae": 20.172969997247453
+   },
+   "opposite": {
+    "moves": 299,
+    "selection_iou": 0.30674002751031637,
+    "effect_mae": 32.796807046518026
+   },
+   "motion": {
+    "moves": 688,
+    "selection_iou": 0.8859154929577465,
+    "effect_mae": 14.592292870905588
+   },
+   "oracle": {
+    "moves": 651,
+    "selection_iou": 1.0,
+    "effect_mae": 6.470079823837049
+   }
+  },
+  "boat": {
+   "static": {
+    "moves": 225,
+    "selection_iou": 0.5362318840579711,
+    "effect_mae": 37.712497516391814
+   },
+   "all": {
+    "moves": 345,
+    "selection_iou": 0.8840579710144928,
+    "effect_mae": 20.734816875289756
+   },
+   "opposite": {
+    "moves": 48,
+    "selection_iou": 0.1461038961038961,
+    "effect_mae": 79.45519570832505
+   },
+   "motion": {
+    "moves": 315,
+    "selection_iou": 0.9076923076923077,
+    "effect_mae": 20.1442810782171
+   },
+   "oracle": {
+    "moves": 305,
+    "selection_iou": 1.0,
+    "effect_mae": 12.514140009272138
+   }
+  },
+  "book": {
+   "static": {
+    "moves": 492,
+    "selection_iou": 0.5300146412884333,
+    "effect_mae": 37.73282935969503
+   },
+   "all": {
+    "moves": 839,
+    "selection_iou": 0.6591179976162098,
+    "effect_mae": 37.569651741293534
+   },
+   "opposite": {
+    "moves": 151,
+    "selection_iou": 0.22010398613518198,
+    "effect_mae": 49.41752277573173
+   },
+   "motion": {
+    "moves": 536,
+    "selection_iou": 0.8711340206185567,
+    "effect_mae": 24.29821670866447
+   },
+   "oracle": {
+    "moves": 553,
+    "selection_iou": 1.0,
+    "effect_mae": 7.083995606383666
+   }
+  },
+  "bottle": {
+   "static": {
+    "moves": 349,
+    "selection_iou": 0.5583756345177665,
+    "effect_mae": 38.362251243781095
+   },
+   "all": {
+    "moves": 442,
+    "selection_iou": 0.5995475113122172,
+    "effect_mae": 33.45786691542288
+   },
+   "opposite": {
+    "moves": 81,
+    "selection_iou": 0.2226148409893993,
+    "effect_mae": 45.42863805970149
+   },
+   "motion": {
+    "moves": 291,
+    "selection_iou": 0.8471760797342193,
+    "effect_mae": 18.00995024875622
+   },
+   "oracle": {
+    "moves": 265,
+    "selection_iou": 1.0,
+    "effect_mae": 9.962375621890548
+   }
+  },
+  "bowl": {
+   "static": {
+    "moves": 481,
+    "selection_iou": 0.436397400185701,
+    "effect_mae": 43.402671886805415
+   },
+   "all": {
+    "moves": 1106,
+    "selection_iou": 0.9638336347197106,
+    "effect_mae": 11.43670581770726
+   },
+   "opposite": {
+    "moves": 268,
+    "selection_iou": 0.24556489262371614,
+    "effect_mae": 54.89968404423381
+   },
+   "motion": {
+    "moves": 1035,
+    "selection_iou": 0.9690721649484536,
+    "effect_mae": 12.893433614946082
+   },
+   "oracle": {
+    "moves": 1066,
+    "selection_iou": 1.0,
+    "effect_mae": 9.426918057558899
+   }
+  },
+  "broccoli": {
+   "static": {
+    "moves": 554,
+    "selection_iou": 0.7103538663171691,
+    "effect_mae": 34.02454654067557
+   },
+   "all": {
+    "moves": 788,
+    "selection_iou": 0.9530456852791879,
+    "effect_mae": 14.836075811882264
+   },
+   "opposite": {
+    "moves": 253,
+    "selection_iou": 0.3333333333333333,
+    "effect_mae": 62.262191810578905
+   },
+   "motion": {
+    "moves": 754,
+    "selection_iou": 0.9933774834437086,
+    "effect_mae": 12.214374932116868
+   },
+   "oracle": {
+    "moves": 751,
+    "selection_iou": 1.0,
+    "effect_mae": 11.957206473335505
+   }
+  },
+  "bus": {
+   "static": {
+    "moves": 414,
+    "selection_iou": 0.44,
+    "effect_mae": 57.41249027967715
+   },
+   "all": {
+    "moves": 675,
+    "selection_iou": 0.6133333333333333,
+    "effect_mae": 46.02279248116268
+   },
+   "opposite": {
+    "moves": 92,
+    "selection_iou": 0.20476190476190476,
+    "effect_mae": 48.73995119727563
+   },
+   "motion": {
+    "moves": 393,
+    "selection_iou": 0.9123222748815166,
+    "effect_mae": 17.919690022256187
+   },
+   "oracle": {
+    "moves": 414,
+    "selection_iou": 1.0,
+    "effect_mae": 7.359129059072748
+   }
+  },
+  "cake": {
+   "static": {
+    "moves": 169,
+    "selection_iou": 0.16934487021013597,
+    "effect_mae": 54.691956629167755
+   },
+   "all": {
+    "moves": 1038,
+    "selection_iou": 0.7485549132947977,
+    "effect_mae": 35.066974797244264
+   },
+   "opposite": {
+    "moves": 212,
+    "selection_iou": 0.24873737373737373,
+    "effect_mae": 48.740966832359526
+   },
+   "motion": {
+    "moves": 781,
+    "selection_iou": 0.9258343634116193,
+    "effect_mae": 19.1960989506119
+   },
+   "oracle": {
+    "moves": 777,
+    "selection_iou": 1.0,
+    "effect_mae": 9.628964274294352
+   }
+  },
+  "car": {
+   "static": {
+    "moves": 386,
+    "selection_iou": 0.6847014925373134,
+    "effect_mae": 20.61421377242121
+   },
+   "all": {
+    "moves": 1207,
+    "selection_iou": 0.4283347141673571,
+    "effect_mae": 22.698410003960845
+   },
+   "opposite": {
+    "moves": 235,
+    "selection_iou": 0.30103806228373703,
+    "effect_mae": 25.378883041928365
+   },
+   "motion": {
+    "moves": 435,
+    "selection_iou": 0.8133333333333334,
+    "effect_mae": 15.888134442369717
+   },
+   "oracle": {
+    "moves": 517,
+    "selection_iou": 1.0,
+    "effect_mae": 3.1621116958071633
+   }
+  },
+  "carrot": {
+   "static": {
+    "moves": 666,
+    "selection_iou": 0.6700302724520686,
+    "effect_mae": 39.72048656690295
+   },
+   "all": {
+    "moves": 1064,
+    "selection_iou": 0.9295112781954887,
+    "effect_mae": 12.262011026516147
+   },
+   "opposite": {
+    "moves": 405,
+    "selection_iou": 0.40524193548387094,
+    "effect_mae": 50.63656252734751
+   },
+   "motion": {
+    "moves": 991,
+    "selection_iou": 0.98,
+    "effect_mae": 10.832458213004289
+   },
+   "oracle": {
+    "moves": 989,
+    "selection_iou": 1.0,
+    "effect_mae": 10.165791546337621
+   }
+  },
+  "cat": {
+   "static": {
+    "moves": 915,
+    "selection_iou": 0.6186594202898551,
+    "effect_mae": 36.74619219052894
+   },
+   "all": {
+    "moves": 1378,
+    "selection_iou": 0.6328011611030478,
+    "effect_mae": 34.38747346072187
+   },
+   "opposite": {
+    "moves": 425,
+    "selection_iou": 0.36239495798319327,
+    "effect_mae": 44.59960306470968
+   },
+   "motion": {
+    "moves": 810,
+    "selection_iou": 0.8544652701212789,
+    "effect_mae": 21.117742084371827
+   },
+   "oracle": {
+    "moves": 872,
+    "selection_iou": 1.0,
+    "effect_mae": 6.99483061017262
+   }
+  },
+  "chair": {
+   "static": {
+    "moves": 549,
+    "selection_iou": 0.49581239530988275,
+    "effect_mae": 60.85799708158863
+   },
+   "all": {
+    "moves": 692,
+    "selection_iou": 0.49710982658959535,
+    "effect_mae": 60.65856173074483
+   },
+   "opposite": {
+    "moves": 44,
+    "selection_iou": 0.1246376811594203,
+    "effect_mae": 55.30058051008755
+   },
+   "motion": {
+    "moves": 344,
+    "selection_iou": 0.8901098901098901,
+    "effect_mae": 20.20501839868037
+   },
+   "oracle": {
+    "moves": 344,
+    "selection_iou": 1.0,
+    "effect_mae": 7.770952290318488
+   }
+  },
+  "clock": {
+   "static": {
+    "moves": 690,
+    "selection_iou": 0.44921875,
+    "effect_mae": 51.03751054852321
+   },
+   "all": {
+    "moves": 1312,
+    "selection_iou": 0.8879573170731707,
+    "effect_mae": 22.520084388185655
+   },
+   "opposite": {
+    "moves": 390,
+    "selection_iou": 0.29260182876142976,
+    "effect_mae": 54.55451476793249
+   },
+   "motion": {
+    "moves": 1099,
+    "selection_iou": 0.931740614334471,
+    "effect_mae": 20.512025316455695
+   },
+   "oracle": {
+    "moves": 1165,
+    "selection_iou": 1.0,
+    "effect_mae": 13.045654008438818
+   }
+  },
+  "couch": {
+   "static": {
+    "moves": 495,
+    "selection_iou": 0.573051948051948,
+    "effect_mae": 38.369566333076726
+   },
+   "all": {
+    "moves": 967,
+    "selection_iou": 0.4901758014477766,
+    "effect_mae": 36.409289196818065
+   },
+   "opposite": {
+    "moves": 193,
+    "selection_iou": 0.3104125736738703,
+    "effect_mae": 37.34341801385681
+   },
+   "motion": {
+    "moves": 453,
+    "selection_iou": 0.8689516129032258,
+    "effect_mae": 18.334308442391585
+   },
+   "oracle": {
+    "moves": 474,
+    "selection_iou": 1.0,
+    "effect_mae": 3.742827816268925
+   }
+  },
+  "cow": {
+   "static": {
+    "moves": 418,
+    "selection_iou": 0.6796747967479675,
+    "effect_mae": 33.82683807675722
+   },
+   "all": {
+    "moves": 635,
+    "selection_iou": 0.968503937007874,
+    "effect_mae": 11.299644243208279
+   },
+   "opposite": {
+    "moves": 101,
+    "selection_iou": 0.16233766233766234,
+    "effect_mae": 63.09955799913756
+   },
+   "motion": {
+    "moves": 635,
+    "selection_iou": 0.968503937007874,
+    "effect_mae": 11.299644243208279
+   },
+   "oracle": {
+    "moves": 615,
+    "selection_iou": 1.0,
+    "effect_mae": 11.30010241483398
+   }
+  },
+  "cup": {
+   "static": {
+    "moves": 96,
+    "selection_iou": 0.15973377703826955,
+    "effect_mae": 58.83322864321608
+   },
+   "all": {
+    "moves": 680,
+    "selection_iou": 0.8838235294117647,
+    "effect_mae": 31.118739530988275
+   },
+   "opposite": {
+    "moves": 191,
+    "selection_iou": 0.2733118971061093,
+    "effect_mae": 60.98193048576214
+   },
+   "motion": {
+    "moves": 537,
+    "selection_iou": 0.8935108153078203,
+    "effect_mae": 27.022696817420435
+   },
+   "oracle": {
+    "moves": 601,
+    "selection_iou": 1.0,
+    "effect_mae": 10.074183417085427
+   }
+  },
+  "dog": {
+   "static": {
+    "moves": 309,
+    "selection_iou": 0.3754556500607533,
+    "effect_mae": 55.99250639858572
+   },
+   "all": {
+    "moves": 845,
+    "selection_iou": 0.9739644970414201,
+    "effect_mae": 13.180717169318452
+   },
+   "opposite": {
+    "moves": 238,
+    "selection_iou": 0.2845036319612591,
+    "effect_mae": 54.286630254096416
+   },
+   "motion": {
+    "moves": 826,
+    "selection_iou": 0.9843561973525873,
+    "effect_mae": 12.64455526531043
+   },
+   "oracle": {
+    "moves": 823,
+    "selection_iou": 1.0,
+    "effect_mae": 10.68466186442914
+   }
+  },
+  "elephant": {
+   "static": {
+    "moves": 835,
+    "selection_iou": 0.6888111888111889,
+    "effect_mae": 34.91673282173414
+   },
+   "all": {
+    "moves": 1175,
+    "selection_iou": 0.9336170212765957,
+    "effect_mae": 16.305768721884096
+   },
+   "opposite": {
+    "moves": 348,
+    "selection_iou": 0.2971274685816876,
+    "effect_mae": 49.72250154361824
+   },
+   "motion": {
+    "moves": 1057,
+    "selection_iou": 0.9528558476881233,
+    "effect_mae": 17.03806121548911
+   },
+   "oracle": {
+    "moves": 1097,
+    "selection_iou": 1.0,
+    "effect_mae": 10.592572991091117
+   }
+  },
+  "fork": {
+   "static": {
+    "moves": 274,
+    "selection_iou": 0.4107946026986507,
+    "effect_mae": 50.97929430451554
+   },
+   "all": {
+    "moves": 722,
+    "selection_iou": 0.9238227146814404,
+    "effect_mae": 12.819888813251644
+   },
+   "opposite": {
+    "moves": 167,
+    "selection_iou": 0.23190546528803546,
+    "effect_mae": 50.993362831858406
+   },
+   "motion": {
+    "moves": 668,
+    "selection_iou": 0.9719350073855244,
+    "effect_mae": 13.476060812343999
+   },
+   "oracle": {
+    "moves": 667,
+    "selection_iou": 1.0,
+    "effect_mae": 11.846097118221012
+   }
+  },
+  "frisbee": {
+   "static": {
+    "moves": 460,
+    "selection_iou": 0.17647058823529413,
+    "effect_mae": 39.8547604401613
+   },
+   "all": {
+    "moves": 974,
+    "selection_iou": 0.43121149897330596,
+    "effect_mae": 21.352949217415077
+   },
+   "opposite": {
+    "moves": 205,
+    "selection_iou": 0.3130252100840336,
+    "effect_mae": 34.25527988517531
+   },
+   "motion": {
+    "moves": 426,
+    "selection_iou": 0.9583333333333334,
+    "effect_mae": 8.212425671519377
+   },
+   "oracle": {
+    "moves": 420,
+    "selection_iou": 1.0,
+    "effect_mae": 5.893240380015037
+   }
+  },
+  "giraffe": {
+   "static": {
+    "moves": 619,
+    "selection_iou": 0.3651050080775444,
+    "effect_mae": 43.05523520485584
+   },
+   "all": {
+    "moves": 721,
+    "selection_iou": 0.31345353675450766,
+    "effect_mae": 49.19433485078402
+   },
+   "opposite": {
+    "moves": 83,
+    "selection_iou": 0.29831932773109243,
+    "effect_mae": 26.259585230146687
+   },
+   "motion": {
+    "moves": 237,
+    "selection_iou": 0.8228346456692913,
+    "effect_mae": 13.64562468386444
+   },
+   "oracle": {
+    "moves": 226,
+    "selection_iou": 1.0,
+    "effect_mae": 5.263429438543247
+   }
+  },
+  "handbag": {
+   "static": {
+    "moves": 671,
+    "selection_iou": 0.3638525564803805,
+    "effect_mae": 42.00378527185134
+   },
+   "all": {
+    "moves": 1129,
+    "selection_iou": 0.4216120460584588,
+    "effect_mae": 34.64280798348245
+   },
+   "opposite": {
+    "moves": 187,
+    "selection_iou": 0.3313253012048193,
+    "effect_mae": 31.859868471361935
+   },
+   "motion": {
+    "moves": 531,
+    "selection_iou": 0.8014311270125224,
+    "effect_mae": 25.282442456220846
+   },
+   "oracle": {
+    "moves": 476,
+    "selection_iou": 1.0,
+    "effect_mae": 5.363730213351686
+   }
+  },
+  "horse": {
+   "static": {
+    "moves": 446,
+    "selection_iou": 0.27636363636363637,
+    "effect_mae": 48.85579103777274
+   },
+   "all": {
+    "moves": 670,
+    "selection_iou": 0.382089552238806,
+    "effect_mae": 40.15030890748417
+   },
+   "opposite": {
+    "moves": 46,
+    "selection_iou": 0.17509727626459143,
+    "effect_mae": 32.729751570605565
+   },
+   "motion": {
+    "moves": 252,
+    "selection_iou": 0.946360153256705,
+    "effect_mae": 9.986991997080368
+   },
+   "oracle": {
+    "moves": 256,
+    "selection_iou": 1.0,
+    "effect_mae": 5.338937983889888
+   }
+  },
+  "keyboard": {
+   "static": {
+    "moves": 139,
+    "selection_iou": 0.4395973154362416,
+    "effect_mae": 43.484939986412016
+   },
+   "all": {
+    "moves": 462,
+    "selection_iou": 0.6277056277056277,
+    "effect_mae": 40.684180065926874
+   },
+   "opposite": {
+    "moves": 42,
+    "selection_iou": 0.140893470790378,
+    "effect_mae": 49.52034422888201
+   },
+   "motion": {
+    "moves": 283,
+    "selection_iou": 0.91,
+    "effect_mae": 18.67751188948441
+   },
+   "oracle": {
+    "moves": 290,
+    "selection_iou": 1.0,
+    "effect_mae": 8.490727460305479
+   }
+  },
+  "kite": {
+   "static": {
+    "moves": 177,
+    "selection_iou": 0.00796812749003984,
+    "effect_mae": 34.71826692793381
+   },
+   "all": {
+    "moves": 1303,
+    "selection_iou": 0.6408288564850345,
+    "effect_mae": 21.89070324406706
+   },
+   "opposite": {
+    "moves": 306,
+    "selection_iou": 0.26496674057649666,
+    "effect_mae": 41.03238623993033
+   },
+   "motion": {
+    "moves": 686,
+    "selection_iou": 0.7936320754716981,
+    "effect_mae": 27.22615937295885
+   },
+   "oracle": {
+    "moves": 835,
+    "selection_iou": 1.0,
+    "effect_mae": 5.312214239059438
+   }
+  },
+  "knife": {
+   "static": {
+    "moves": 265,
+    "selection_iou": 0.360054347826087,
+    "effect_mae": 52.4833460949464
+   },
+   "all": {
+    "moves": 914,
+    "selection_iou": 0.8052516411378556,
+    "effect_mae": 32.81246809596733
+   },
+   "opposite": {
+    "moves": 155,
+    "selection_iou": 0.18013245033112582,
+    "effect_mae": 60.74097115875447
+   },
+   "motion": {
+    "moves": 707,
+    "selection_iou": 0.9011857707509882,
+    "effect_mae": 23.170558958652375
+   },
+   "oracle": {
+    "moves": 736,
+    "selection_iou": 1.0,
+    "effect_mae": 10.472020163348647
+   }
+  },
+  "laptop": {
+   "static": {
+    "moves": 327,
+    "selection_iou": 0.599624060150376,
+    "effect_mae": 31.07431165498865
+   },
+   "all": {
+    "moves": 789,
+    "selection_iou": 0.6641318124207858,
+    "effect_mae": 26.596861738872988
+   },
+   "opposite": {
+    "moves": 118,
+    "selection_iou": 0.21361058601134217,
+    "effect_mae": 45.64962663245502
+   },
+   "motion": {
+    "moves": 532,
+    "selection_iou": 0.9340659340659341,
+    "effect_mae": 13.880456593966906
+   },
+   "oracle": {
+    "moves": 524,
+    "selection_iou": 1.0,
+    "effect_mae": 8.461067798282839
+   }
+  },
+  "microwave": {
+   "static": {
+    "moves": 411,
+    "selection_iou": 0.31135531135531136,
+    "effect_mae": 49.627295918367345
+   },
+   "all": {
+    "moves": 1423,
+    "selection_iou": 0.7174982431482783,
+    "effect_mae": 35.88373015873016
+   },
+   "opposite": {
+    "moves": 494,
+    "selection_iou": 0.4119291705498602,
+    "effect_mae": 48.386026077097505
+   },
+   "motion": {
+    "moves": 939,
+    "selection_iou": 0.8992248062015504,
+    "effect_mae": 21.964824263038548
+   },
+   "oracle": {
+    "moves": 1021,
+    "selection_iou": 1.0,
+    "effect_mae": 10.1453231292517
+   }
+  },
+  "motorcycle": {
+   "static": {
+    "moves": 818,
+    "selection_iou": 0.7598343685300207,
+    "effect_mae": 32.246882531698624
+   },
+   "all": {
+    "moves": 1007,
+    "selection_iou": 0.8758689175769613,
+    "effect_mae": 19.436602745467884
+   },
+   "opposite": {
+    "moves": 307,
+    "selection_iou": 0.32405345211581293,
+    "effect_mae": 56.73236927590904
+   },
+   "motion": {
+    "moves": 858,
+    "selection_iou": 0.9463087248322147,
+    "effect_mae": 17.8037304830766
+   },
+   "oracle": {
+    "moves": 882,
+    "selection_iou": 1.0,
+    "effect_mae": 12.45515037200042
+   }
+  },
+  "mouse": {
+   "static": {
+    "moves": 619,
+    "selection_iou": 0.4908108108108108,
+    "effect_mae": 46.17532267977873
+   },
+   "all": {
+    "moves": 1244,
+    "selection_iou": 0.6109324758842444,
+    "effect_mae": 29.626562179881173
+   },
+   "opposite": {
+    "moves": 219,
+    "selection_iou": 0.24081115335868186,
+    "effect_mae": 42.98376357303831
+   },
+   "motion": {
+    "moves": 766,
+    "selection_iou": 0.919496855345912,
+    "effect_mae": 17.804087277197297
+   },
+   "oracle": {
+    "moves": 760,
+    "selection_iou": 1.0,
+    "effect_mae": 8.973519770538823
+   }
+  },
+  "orange": {
+   "static": {
+    "moves": 56,
+    "selection_iou": 0.050359712230215826,
+    "effect_mae": 36.17966903073286
+   },
+   "all": {
+    "moves": 1295,
+    "selection_iou": 0.8586872586872587,
+    "effect_mae": 19.775969962453065
+   },
+   "opposite": {
+    "moves": 60,
+    "selection_iou": 0.05017921146953405,
+    "effect_mae": 33.22546701895888
+   },
+   "motion": {
+    "moves": 1024,
+    "selection_iou": 0.8655021834061135,
+    "effect_mae": 22.92263477495017
+   },
+   "oracle": {
+    "moves": 1112,
+    "selection_iou": 1.0,
+    "effect_mae": 5.4135725212070644
+   }
+  },
+  "oven": {
+   "static": {
+    "moves": 174,
+    "selection_iou": 0.30656934306569344,
+    "effect_mae": 11.729323308270677
+   },
+   "all": {
+    "moves": 1478,
+    "selection_iou": 0.2456021650879567,
+    "effect_mae": 40.61213517665131
+   },
+   "opposite": {
+    "moves": 181,
+    "selection_iou": 0.3634085213032581,
+    "effect_mae": 21.392311423720592
+   },
+   "motion": {
+    "moves": 359,
+    "selection_iou": 0.9050131926121372,
+    "effect_mae": 6.764047214811222
+   },
+   "oracle": {
+    "moves": 363,
+    "selection_iou": 1.0,
+    "effect_mae": 1.5104697226938313
+   }
+  },
+  "person": {
+   "static": {
+    "moves": 702,
+    "selection_iou": 0.8333333333333334,
+    "effect_mae": 24.087246376811596
+   },
+   "all": {
+    "moves": 818,
+    "selection_iou": 0.9572127139364304,
+    "effect_mae": 16.046202898550725
+   },
+   "opposite": {
+    "moves": 159,
+    "selection_iou": 0.19240506329113924,
+    "effect_mae": 55.14208695652174
+   },
+   "motion": {
+    "moves": 764,
+    "selection_iou": 0.9757343550446999,
+    "effect_mae": 14.101159420289855
+   },
+   "oracle": {
+    "moves": 783,
+    "selection_iou": 1.0,
+    "effect_mae": 12.043420289855073
+   }
+  },
+  "pizza": {
+   "static": {
+    "moves": 905,
+    "selection_iou": 0.7948490230905861,
+    "effect_mae": 26.481530426027312
+   },
+   "all": {
+    "moves": 1141,
+    "selection_iou": 0.9780893952673094,
+    "effect_mae": 12.649644452834938
+   },
+   "opposite": {
+    "moves": 345,
+    "selection_iou": 0.30913978494623656,
+    "effect_mae": 55.44393052671323
+   },
+   "motion": {
+    "moves": 1112,
+    "selection_iou": 0.996415770609319,
+    "effect_mae": 12.239160531118243
+   },
+   "oracle": {
+    "moves": 1116,
+    "selection_iou": 1.0,
+    "effect_mae": 11.912560568875463
+   }
+  },
+  "refrigerator": {
+   "static": {
+    "moves": 224,
+    "selection_iou": 0.49025069637883006,
+    "effect_mae": 21.17939369387617
+   },
+   "all": {
+    "moves": 969,
+    "selection_iou": 0.32094943240454077,
+    "effect_mae": 21.4069948011613
+   },
+   "opposite": {
+    "moves": 108,
+    "selection_iou": 0.2359882005899705,
+    "effect_mae": 26.06805752481264
+   },
+   "motion": {
+    "moves": 305,
+    "selection_iou": 0.9807073954983923,
+    "effect_mae": 5.88474782256431
+   },
+   "oracle": {
+    "moves": 311,
+    "selection_iou": 1.0,
+    "effect_mae": 4.644926068462629
+   }
+  },
+  "remote": {
+   "static": {
+    "moves": 486,
+    "selection_iou": 0.5082706766917293,
+    "effect_mae": 40.35295572594608
+   },
+   "all": {
+    "moves": 933,
+    "selection_iou": 0.5541264737406216,
+    "effect_mae": 46.37529887047572
+   },
+   "opposite": {
+    "moves": 133,
+    "selection_iou": 0.21722846441947566,
+    "effect_mae": 43.48829252205458
+   },
+   "motion": {
+    "moves": 500,
+    "selection_iou": 0.9080675422138836,
+    "effect_mae": 15.762758677549675
+   },
+   "oracle": {
+    "moves": 517,
+    "selection_iou": 1.0,
+    "effect_mae": 7.159163987138264
+   }
+  },
+  "sandwich": {
+   "static": {
+    "moves": 485,
+    "selection_iou": 0.8303249097472925,
+    "effect_mae": 25.085591022889844
+   },
+   "all": {
+    "moves": 560,
+    "selection_iou": 0.9446428571428571,
+    "effect_mae": 18.864270386266096
+   },
+   "opposite": {
+    "moves": 137,
+    "selection_iou": 0.25660377358490566,
+    "effect_mae": 69.35255722460658
+   },
+   "motion": {
+    "moves": 529,
+    "selection_iou": 0.9887218045112782,
+    "effect_mae": 15.519536838340487
+   },
+   "oracle": {
+    "moves": 529,
+    "selection_iou": 1.0,
+    "effect_mae": 15.081053290414879
+   }
+  },
+  "scissors": {
+   "static": {
+    "moves": 728,
+    "selection_iou": 0.5935960591133005,
+    "effect_mae": 43.61748956030459
+   },
+   "all": {
+    "moves": 1226,
+    "selection_iou": 0.9893964110929854,
+    "effect_mae": 13.198034880864652
+   },
+   "opposite": {
+    "moves": 370,
+    "selection_iou": 0.30502885408079145,
+    "effect_mae": 52.92675018422992
+   },
+   "motion": {
+    "moves": 1211,
+    "selection_iou": 0.998351195383347,
+    "effect_mae": 12.792876443134364
+   },
+   "oracle": {
+    "moves": 1213,
+    "selection_iou": 1.0,
+    "effect_mae": 12.646229427659051
+   }
+  },
+  "sheep": {
+   "static": {
+    "moves": 299,
+    "selection_iou": 0.7046632124352331,
+    "effect_mae": 35.52724149424403
+   },
+   "all": {
+    "moves": 434,
+    "selection_iou": 0.8271889400921659,
+    "effect_mae": 30.29407994256852
+   },
+   "opposite": {
+    "moves": 86,
+    "selection_iou": 0.20923913043478262,
+    "effect_mae": 63.51434505038074
+   },
+   "motion": {
+    "moves": 367,
+    "selection_iou": 0.9463806970509383,
+    "effect_mae": 17.09345434966541
+   },
+   "oracle": {
+    "moves": 359,
+    "selection_iou": 1.0,
+    "effect_mae": 12.851011460656872
+   }
+  },
+  "sink": {
+   "static": {
+    "moves": 379,
+    "selection_iou": 0.5207956600361664,
+    "effect_mae": 53.331095148865295
+   },
+   "all": {
+    "moves": 740,
+    "selection_iou": 0.6243243243243243,
+    "effect_mae": 44.542083073079326
+   },
+   "opposite": {
+    "moves": 65,
+    "selection_iou": 0.11416490486257928,
+    "effect_mae": 57.949016239850096
+   },
+   "motion": {
+    "moves": 442,
+    "selection_iou": 0.8991596638655462,
+    "effect_mae": 18.656881115969185
+   },
+   "oracle": {
+    "moves": 462,
+    "selection_iou": 1.0,
+    "effect_mae": 5.4114095357068495
+   }
+  },
+  "skateboard": {
+   "static": {
+    "moves": 553,
+    "selection_iou": 0.6717948717948717,
+    "effect_mae": 37.64819439489436
+   },
+   "all": {
+    "moves": 797,
+    "selection_iou": 0.9422835633626098,
+    "effect_mae": 15.490387283466127
+   },
+   "opposite": {
+    "moves": 245,
+    "selection_iou": 0.3088042049934297,
+    "effect_mae": 54.29420858603877
+   },
+   "motion": {
+    "moves": 751,
+    "selection_iou": 0.9711286089238845,
+    "effect_mae": 13.553058231260158
+   },
+   "oracle": {
+    "moves": 751,
+    "selection_iou": 1.0,
+    "effect_mae": 11.665556744757602
+   }
+  },
+  "skis": {
+   "static": {
+    "moves": 230,
+    "selection_iou": 0.39649122807017545,
+    "effect_mae": 39.39470300848547
+   },
+   "all": {
+    "moves": 826,
+    "selection_iou": 0.6852300242130751,
+    "effect_mae": 38.05008428330619
+   },
+   "opposite": {
+    "moves": 192,
+    "selection_iou": 0.31369150779896016,
+    "effect_mae": 41.58866889517442
+   },
+   "motion": {
+    "moves": 538,
+    "selection_iou": 0.9300699300699301,
+    "effect_mae": 18.782920487986058
+   },
+   "oracle": {
+    "moves": 566,
+    "selection_iou": 1.0,
+    "effect_mae": 8.498185766120969
+   }
+  },
+  "snowboard": {
+   "static": {
+    "moves": 401,
+    "selection_iou": 0.8824884792626728,
+    "effect_mae": 14.61155097281041
+   },
+   "all": {
+    "moves": 739,
+    "selection_iou": 0.5629228687415426,
+    "effect_mae": 40.29920824894126
+   },
+   "opposite": {
+    "moves": 109,
+    "selection_iou": 0.2529832935560859,
+    "effect_mae": 54.448658933284236
+   },
+   "motion": {
+    "moves": 341,
+    "selection_iou": 0.6637362637362637,
+    "effect_mae": 44.2191125023016
+   },
+   "oracle": {
+    "moves": 416,
+    "selection_iou": 1.0,
+    "effect_mae": 3.776100165715338
+   }
+  },
+  "spoon": {
+   "static": {
+    "moves": 307,
+    "selection_iou": 0.399734395750332,
+    "effect_mae": 61.281722580840686
+   },
+   "all": {
+    "moves": 821,
+    "selection_iou": 0.9098660170523751,
+    "effect_mae": 22.162984513743673
+   },
+   "opposite": {
+    "moves": 250,
+    "selection_iou": 0.3293333333333333,
+    "effect_mae": 60.09543291814408
+   },
+   "motion": {
+    "moves": 740,
+    "selection_iou": 0.9488859764089121,
+    "effect_mae": 17.75046216322696
+   },
+   "oracle": {
+    "moves": 747,
+    "selection_iou": 1.0,
+    "effect_mae": 14.517228838985362
+   }
+  },
+  "suitcase": {
+   "static": {
+    "moves": 568,
+    "selection_iou": 0.5506958250497018,
+    "effect_mae": 31.061268329130474
+   },
+   "all": {
+    "moves": 1389,
+    "selection_iou": 0.7141828653707704,
+    "effect_mae": 22.48617726720837
+   },
+   "opposite": {
+    "moves": 348,
+    "selection_iou": 0.3150147203140334,
+    "effect_mae": 37.274493322125714
+   },
+   "motion": {
+    "moves": 880,
+    "selection_iou": 0.8334965719882468,
+    "effect_mae": 23.699262164938826
+   },
+   "oracle": {
+    "moves": 992,
+    "selection_iou": 1.0,
+    "effect_mae": 4.713972167740731
+   }
+  },
+  "surfboard": {
+   "static": {
+    "moves": 323,
+    "selection_iou": 0.2689075630252101,
+    "effect_mae": 68.36349910351987
+   },
+   "all": {
+    "moves": 658,
+    "selection_iou": 0.6565349544072948,
+    "effect_mae": 42.56692145575792
+   },
+   "opposite": {
+    "moves": 66,
+    "selection_iou": 0.14220183486238533,
+    "effect_mae": 58.53049605234186
+   },
+   "motion": {
+    "moves": 454,
+    "selection_iou": 0.9177489177489178,
+    "effect_mae": 21.251203170708692
+   },
+   "oracle": {
+    "moves": 432,
+    "selection_iou": 1.0,
+    "effect_mae": 9.055707590198484
+   }
+  },
+  "tie": {
+   "static": {
+    "moves": 212,
+    "selection_iou": 0.3501742160278746,
+    "effect_mae": 52.11881806820211
+   },
+   "all": {
+    "moves": 681,
+    "selection_iou": 0.8267254038179148,
+    "effect_mae": 32.25772183538654
+   },
+   "opposite": {
+    "moves": 138,
+    "selection_iou": 0.23633156966490299,
+    "effect_mae": 50.5868594893769
+   },
+   "motion": {
+    "moves": 508,
+    "selection_iou": 0.9023090586145648,
+    "effect_mae": 22.260667737903947
+   },
+   "oracle": {
+    "moves": 563,
+    "selection_iou": 1.0,
+    "effect_mae": 12.525174076057846
+   }
+  },
+  "toaster": {
+   "static": {
+    "moves": 418,
+    "selection_iou": 0.5864978902953587,
+    "effect_mae": 42.00375422350144
+   },
+   "all": {
+    "moves": 743,
+    "selection_iou": 0.955585464333782,
+    "effect_mae": 16.098193801359862
+   },
+   "opposite": {
+    "moves": 237,
+    "selection_iou": 0.3226256983240223,
+    "effect_mae": 49.936136486881075
+   },
+   "motion": {
+    "moves": 701,
+    "selection_iou": 0.9789621318373072,
+    "effect_mae": 15.95486589079381
+   },
+   "oracle": {
+    "moves": 710,
+    "selection_iou": 1.0,
+    "effect_mae": 13.451257664872982
+   }
+  },
+  "toilet": {
+   "static": {
+    "moves": 277,
+    "selection_iou": 0.21296296296296297,
+    "effect_mae": 36.49173013308716
+   },
+   "all": {
+    "moves": 945,
+    "selection_iou": 0.5386243386243387,
+    "effect_mae": 28.54988845295792
+   },
+   "opposite": {
+    "moves": 124,
+    "selection_iou": 0.192090395480226,
+    "effect_mae": 34.7729056081237
+   },
+   "motion": {
+    "moves": 435,
+    "selection_iou": 0.8188824662813102,
+    "effect_mae": 21.354181090853142
+   },
+   "oracle": {
+    "moves": 509,
+    "selection_iou": 1.0,
+    "effect_mae": 3.964228017539811
+   }
+  },
+  "toothbrush": {
+   "static": {
+    "moves": 414,
+    "selection_iou": 0.46630727762803237,
+    "effect_mae": 55.699401099351874
+   },
+   "all": {
+    "moves": 745,
+    "selection_iou": 0.9046979865771813,
+    "effect_mae": 26.455328574944623
+   },
+   "opposite": {
+    "moves": 228,
+    "selection_iou": 0.2849002849002849,
+    "effect_mae": 58.767987529739926
+   },
+   "motion": {
+    "moves": 629,
+    "selection_iou": 0.9275147928994083,
+    "effect_mae": 22.217983427680696
+   },
+   "oracle": {
+    "moves": 674,
+    "selection_iou": 1.0,
+    "effect_mae": 13.53269341209287
+   }
+  },
+  "train": {
+   "static": {
+    "moves": 410,
+    "selection_iou": 0.4627151051625239,
+    "effect_mae": 34.610758537322454
+   },
+   "all": {
+    "moves": 637,
+    "selection_iou": 0.5572998430141287,
+    "effect_mae": 16.872801450589304
+   },
+   "opposite": {
+    "moves": 177,
+    "selection_iou": 0.36061381074168797,
+    "effect_mae": 42.41390148080991
+   },
+   "motion": {
+    "moves": 353,
+    "selection_iou": 0.945054945054945,
+    "effect_mae": 9.511755817467513
+   },
+   "oracle": {
+    "moves": 355,
+    "selection_iou": 1.0,
+    "effect_mae": 7.730160169235418
+   }
+  },
+  "truck": {
+   "static": {
+    "moves": 384,
+    "selection_iou": 0.7006507592190889,
+    "effect_mae": 28.66924192419242
+   },
+   "all": {
+    "moves": 478,
+    "selection_iou": 0.8368200836820083,
+    "effect_mae": 16.206895689568956
+   },
+   "opposite": {
+    "moves": 145,
+    "selection_iou": 0.33906633906633904,
+    "effect_mae": 54.23624862486248
+   },
+   "motion": {
+    "moves": 400,
+    "selection_iou": 1.0,
+    "effect_mae": 12.796204620462046
+   },
+   "oracle": {
+    "moves": 400,
+    "selection_iou": 1.0,
+    "effect_mae": 12.796204620462046
+   }
+  },
+  "tv": {
+   "static": {
+    "moves": 191,
+    "selection_iou": 0.35697940503432496,
+    "effect_mae": 32.34131373788453
+   },
+   "all": {
+    "moves": 934,
+    "selection_iou": 0.430406852248394,
+    "effect_mae": 25.166930046354825
+   },
+   "opposite": {
+    "moves": 260,
+    "selection_iou": 0.5253456221198156,
+    "effect_mae": 31.061657184997895
+   },
+   "motion": {
+    "moves": 400,
+    "selection_iou": 0.9753694581280788,
+    "effect_mae": 9.467182890855458
+   },
+   "oracle": {
+    "moves": 402,
+    "selection_iou": 1.0,
+    "effect_mae": 8.611251580278129
+   }
+  },
+  "umbrella": {
+   "static": {
+    "moves": 649,
+    "selection_iou": 0.5420906567992599,
+    "effect_mae": 38.92316858356647
+   },
+   "all": {
+    "moves": 1157,
+    "selection_iou": 0.8798617113223854,
+    "effect_mae": 20.835561081753188
+   },
+   "opposite": {
+    "moves": 224,
+    "selection_iou": 0.19193857965451055,
+    "effect_mae": 52.25256450108797
+   },
+   "motion": {
+    "moves": 968,
+    "selection_iou": 0.8950381679389313,
+    "effect_mae": 22.817324629572067
+   },
+   "oracle": {
+    "moves": 1018,
+    "selection_iou": 1.0,
+    "effect_mae": 9.293959175215004
+   }
+  },
+  "vase": {
+   "static": {
+    "moves": 301,
+    "selection_iou": 0.4564796905222437,
+    "effect_mae": 28.052227123950477
+   },
+   "all": {
+    "moves": 1092,
+    "selection_iou": 0.4139194139194139,
+    "effect_mae": 29.01427826004459
+   },
+   "opposite": {
+    "moves": 183,
+    "selection_iou": 0.2624254473161034,
+    "effect_mae": 33.66856410986196
+   },
+   "motion": {
+    "moves": 409,
+    "selection_iou": 0.7752577319587629,
+    "effect_mae": 18.995493572411174
+   },
+   "oracle": {
+    "moves": 452,
+    "selection_iou": 1.0,
+    "effect_mae": 3.4643517859684074
+   }
+  },
+  "zebra": {
+   "static": {
+    "moves": 398,
+    "selection_iou": 0.7128712871287128,
+    "effect_mae": 21.619992567818656
+   },
+   "all": {
+    "moves": 852,
+    "selection_iou": 0.34507042253521125,
+    "effect_mae": 37.652211073950205
+   },
+   "opposite": {
+    "moves": 144,
+    "selection_iou": 0.38170347003154576,
+    "effect_mae": 35.26127833519138
+   },
+   "motion": {
+    "moves": 306,
+    "selection_iou": 0.8927444794952681,
+    "effect_mae": 11.723448532144184
+   },
+   "oracle": {
+    "moves": 294,
+    "selection_iou": 1.0,
+    "effect_mae": 7.769528056484578
+   }
+  },
+  "bridge": {
+   "static": {
+    "moves": 590,
+    "selection_iou": 0.5762962962962963,
+    "effect_mae": 42.69712351945854
+   },
+   "all": {
+    "moves": 780,
+    "selection_iou": 0.6076923076923076,
+    "effect_mae": 35.397410431839916
+   },
+   "opposite": {
+    "moves": 110,
+    "selection_iou": 0.226890756302521,
+    "effect_mae": 39.22261458103436
+   },
+   "motion": {
+    "moves": 467,
+    "selection_iou": 0.9522821576763485,
+    "effect_mae": 15.19554182299713
+   },
+   "oracle": {
+    "moves": 474,
+    "selection_iou": 1.0,
+    "effect_mae": 9.374310306775547
+   }
+  },
+  "camera": {
+   "static": {
+    "moves": 191,
+    "selection_iou": 0.15598885793871867,
+    "effect_mae": 44.77766942954656
+   },
+   "all": {
+    "moves": 648,
+    "selection_iou": 0.345679012345679,
+    "effect_mae": 40.948399154883795
+   },
+   "opposite": {
+    "moves": 95,
+    "selection_iou": 0.31275720164609055,
+    "effect_mae": 35.25800422558102
+   },
+   "motion": {
+    "moves": 254,
+    "selection_iou": 0.8037735849056604,
+    "effect_mae": 17.879977246871444
+   },
+   "oracle": {
+    "moves": 224,
+    "selection_iou": 1.0,
+    "effect_mae": 6.354948805460751
+   }
+  },
+  "fence": {
+   "static": {
+    "moves": 541,
+    "selection_iou": 0.6183908045977011,
+    "effect_mae": 35.475998553195886
+   },
+   "all": {
+    "moves": 938,
+    "selection_iou": 0.9243070362473348,
+    "effect_mae": 15.026817547667028
+   },
+   "opposite": {
+    "moves": 313,
+    "selection_iou": 0.3532110091743119,
+    "effect_mae": 47.549372190358085
+   },
+   "motion": {
+    "moves": 858,
+    "selection_iou": 0.9714285714285714,
+    "effect_mae": 15.416679584560534
+   },
+   "oracle": {
+    "moves": 867,
+    "selection_iou": 1.0,
+    "effect_mae": 12.331266470314679
+   }
+  },
+  "flower": {
+   "static": {
+    "moves": 106,
+    "selection_iou": 0.05929203539823009,
+    "effect_mae": 49.70151934372118
+   },
+   "all": {
+    "moves": 1258,
+    "selection_iou": 0.8672496025437202,
+    "effect_mae": 17.538663171690693
+   },
+   "opposite": {
+    "moves": 396,
+    "selection_iou": 0.34327009936766034,
+    "effect_mae": 48.44017280714528
+   },
+   "motion": {
+    "moves": 1117,
+    "selection_iou": 0.9436619718309859,
+    "effect_mae": 14.375709916994321
+   },
+   "oracle": {
+    "moves": 1091,
+    "selection_iou": 1.0,
+    "effect_mae": 11.330906266686084
+   }
+  },
+  "guitar": {
+   "static": {
+    "moves": 516,
+    "selection_iou": 0.6206896551724138,
+    "effect_mae": 36.09477124183007
+   },
+   "all": {
+    "moves": 899,
+    "selection_iou": 0.8375973303670745,
+    "effect_mae": 15.44160272804774
+   },
+   "opposite": {
+    "moves": 302,
+    "selection_iou": 0.3736979166666667,
+    "effect_mae": 44.45552713839159
+   },
+   "motion": {
+    "moves": 733,
+    "selection_iou": 0.9578392621870883,
+    "effect_mae": 13.537155441886899
+   },
+   "oracle": {
+    "moves": 753,
+    "selection_iou": 1.0,
+    "effect_mae": 9.514350667803352
+   }
+  },
+  "hat": {
+   "static": {
+    "moves": 199,
+    "selection_iou": 0.22942643391521197,
+    "effect_mae": 59.995348504365246
+   },
+   "all": {
+    "moves": 803,
+    "selection_iou": 0.9800747198007472,
+    "effect_mae": 15.915521683125805
+   },
+   "opposite": {
+    "moves": 178,
+    "selection_iou": 0.22306717363751585,
+    "effect_mae": 62.52479604980678
+   },
+   "motion": {
+    "moves": 770,
+    "selection_iou": 0.9783989834815756,
+    "effect_mae": 16.226885644768856
+   },
+   "oracle": {
+    "moves": 787,
+    "selection_iou": 1.0,
+    "effect_mae": 13.620724202089596
+   }
+  },
+  "helmet": {
+   "static": {
+    "moves": 495,
+    "selection_iou": 0.8140900195694716,
+    "effect_mae": 15.81538094100788
+   },
+   "all": {
+    "moves": 898,
+    "selection_iou": 0.48106904231625836,
+    "effect_mae": 24.334607117267733
+   },
+   "opposite": {
+    "moves": 203,
+    "selection_iou": 0.35394456289978676,
+    "effect_mae": 30.427832178966643
+   },
+   "motion": {
+    "moves": 422,
+    "selection_iou": 0.927765237020316,
+    "effect_mae": 9.020062096966802
+   },
+   "oracle": {
+    "moves": 432,
+    "selection_iou": 1.0,
+    "effect_mae": 9.021415492397102
+   }
+  },
+  "lamp": {
+   "static": {
+    "moves": 276,
+    "selection_iou": 0.36386138613861385,
+    "effect_mae": 30.042036811240784
+   },
+   "all": {
+    "moves": 943,
+    "selection_iou": 0.2916224814422057,
+    "effect_mae": 34.39725947860419
+   },
+   "opposite": {
+    "moves": 138,
+    "selection_iou": 0.39057239057239057,
+    "effect_mae": 21.915955408465425
+   },
+   "motion": {
+    "moves": 303,
+    "selection_iou": 0.8525641025641025,
+    "effect_mae": 10.926842013586484
+   },
+   "oracle": {
+    "moves": 275,
+    "selection_iou": 1.0,
+    "effect_mae": 3.783254949776462
+   }
+  },
+  "mountain": {
+   "static": {
+    "moves": 275,
+    "selection_iou": 0.55,
+    "effect_mae": 44.28218959827017
+   },
+   "all": {
+    "moves": 705,
+    "selection_iou": 0.7092198581560284,
+    "effect_mae": 25.937657903721405
+   },
+   "opposite": {
+    "moves": 63,
+    "selection_iou": 0.12151394422310757,
+    "effect_mae": 51.76089677933311
+   },
+   "motion": {
+    "moves": 496,
+    "selection_iou": 0.8757062146892656,
+    "effect_mae": 19.759849778081257
+   },
+   "oracle": {
+    "moves": 500,
+    "selection_iou": 1.0,
+    "effect_mae": 7.589825879139638
+   }
+  },
+  "phone": {
+   "static": {
+    "moves": 585,
+    "selection_iou": 0.6953316953316954,
+    "effect_mae": 33.352989152597665
+   },
+   "all": {
+    "moves": 841,
+    "selection_iou": 0.9453032104637337,
+    "effect_mae": 17.664464562433732
+   },
+   "opposite": {
+    "moves": 246,
+    "selection_iou": 0.30125,
+    "effect_mae": 42.89519615039556
+   },
+   "motion": {
+    "moves": 788,
+    "selection_iou": 0.986198243412798,
+    "effect_mae": 12.147540983606557
+   },
+   "oracle": {
+    "moves": 795,
+    "selection_iou": 1.0,
+    "effect_mae": 10.640322975287496
+   }
+  },
+  "plate": {
+   "static": {
+    "moves": 898,
+    "selection_iou": 0.8047337278106509,
+    "effect_mae": 28.55052806329695
+   },
+   "all": {
+    "moves": 1078,
+    "selection_iou": 0.8645640074211502,
+    "effect_mae": 22.835788209529866
+   },
+   "opposite": {
+    "moves": 332,
+    "selection_iou": 0.3207941483803553,
+    "effect_mae": 58.58199992935608
+   },
+   "motion": {
+    "moves": 903,
+    "selection_iou": 0.9015544041450777,
+    "effect_mae": 21.809614637420083
+   },
+   "oracle": {
+    "moves": 932,
+    "selection_iou": 1.0,
+    "effect_mae": 11.344636360425277
+   }
+  },
+  "racket": {
+   "static": {
+    "moves": 147,
+    "selection_iou": 0.40443213296398894,
+    "effect_mae": 43.0471424427038
+   },
+   "all": {
+    "moves": 488,
+    "selection_iou": 0.7377049180327869,
+    "effect_mae": 24.56005221932115
+   },
+   "opposite": {
+    "moves": 88,
+    "selection_iou": 0.19148936170212766,
+    "effect_mae": 43.37670438062083
+   },
+   "motion": {
+    "moves": 341,
+    "selection_iou": 0.9205479452054794,
+    "effect_mae": 18.562953292718305
+   },
+   "oracle": {
+    "moves": 360,
+    "selection_iou": 1.0,
+    "effect_mae": 11.999709892660285
+   }
+  },
+  "river": {
+   "static": {
+    "moves": 421,
+    "selection_iou": 0.7098540145985401,
+    "effect_mae": 33.26772003299702
+   },
+   "all": {
+    "moves": 573,
+    "selection_iou": 0.900523560209424,
+    "effect_mae": 20.407026672589208
+   },
+   "opposite": {
+    "moves": 124,
+    "selection_iou": 0.2237093690248566,
+    "effect_mae": 71.65228335131248
+   },
+   "motion": {
+    "moves": 499,
+    "selection_iou": 0.9632495164410058,
+    "effect_mae": 17.3534699748292
+   },
+   "oracle": {
+    "moves": 516,
+    "selection_iou": 1.0,
+    "effect_mae": 12.842819975886794
+   }
+  },
+  "shoe": {
+   "static": {
+    "moves": 560,
+    "selection_iou": 0.7253613666228647,
+    "effect_mae": 28.7134690520255
+   },
+   "all": {
+    "moves": 998,
+    "selection_iou": 0.7545090180360722,
+    "effect_mae": 25.93933785728974
+   },
+   "opposite": {
+    "moves": 147,
+    "selection_iou": 0.18421052631578946,
+    "effect_mae": 53.54563026938104
+   },
+   "motion": {
+    "moves": 670,
+    "selection_iou": 0.8408796895213454,
+    "effect_mae": 27.020193296319146
+   },
+   "oracle": {
+    "moves": 753,
+    "selection_iou": 1.0,
+    "effect_mae": 4.592885050380423
+   }
+  },
+  "tower": {
+   "static": {
+    "moves": 318,
+    "selection_iou": 0.4691151919866444,
+    "effect_mae": 44.13268442622951
+   },
+   "all": {
+    "moves": 671,
+    "selection_iou": 0.8375558867362146,
+    "effect_mae": 15.416097449908925
+   },
+   "opposite": {
+    "moves": 122,
+    "selection_iou": 0.21708185053380782,
+    "effect_mae": 45.00438296903461
+   },
+   "motion": {
+    "moves": 561,
+    "selection_iou": 0.998220640569395,
+    "effect_mae": 11.401923952641166
+   },
+   "oracle": {
+    "moves": 562,
+    "selection_iou": 1.0,
+    "effect_mae": 11.401923952641166
+   }
+  },
+  "tree": {
+   "static": {
+    "moves": 782,
+    "selection_iou": 0.5853658536585366,
+    "effect_mae": 43.298309354260525
+   },
+   "all": {
+    "moves": 1306,
+    "selection_iou": 0.844563552833078,
+    "effect_mae": 23.109625538923606
+   },
+   "opposite": {
+    "moves": 406,
+    "selection_iou": 0.30875975715524717,
+    "effect_mae": 52.8550598265756
+   },
+   "motion": {
+    "moves": 1064,
+    "selection_iou": 0.9279359430604982,
+    "effect_mae": 19.617739669621663
+   },
+   "oracle": {
+    "moves": 1103,
+    "selection_iou": 1.0,
+    "effect_mae": 11.38894540522211
+   }
+  }
+ },
+ "summary": {
+  "all": {
+   "n": 80,
+   "methods": [
+    "static",
+    "all",
+    "opposite",
+    "motion",
+    "oracle"
+   ],
+   "columns": [
+    "selection_iou",
+    "effect_mae"
+   ],
+   "means": [
+    [
+     [
+      0.49840306792465305,
+      0.4502748230486789,
+      0.5445950316461498
+     ],
+     [
+      39.556444671479966,
+      36.97183077688452,
+      42.11798859218573
+     ]
+    ],
+    [
+     [
+      0.7215404780812809,
+      0.6749760025308661,
+      0.764758468994388
+     ],
+     [
+      26.387777054495793,
+      24.05340553822858,
+      28.73871474977369
+     ]
+    ],
+    [
+     [
+      0.27246789503179764,
+      0.253851513149842,
+      0.2898136453615723
+     ],
+     [
+      48.22815070334048,
+      45.44864239822771,
+      50.875240037590004
+     ]
+    ],
+    [
+     [
+      0.9144207114517447,
+      0.8994938798965691,
+      0.9282070198819934
+     ],
+     [
+      17.39312128066751,
+      16.049439854092448,
+      18.877399440126702
+     ]
+    ],
+    [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      9.029404483348449,
+      8.317297060858046,
+      9.73474039981925
+     ]
+    ]
+   ],
+   "motion_minus_controls": [
+    [
+     [
+      0.41601764352709153,
+      0.36883322123048085,
+      0.46266934736118104
+     ],
+     [
+      -22.163323390812447,
+      -25.022414896837873,
+      -19.17782098120247
+     ]
+    ],
+    [
+     [
+      0.19288023337046373,
+      0.15509765583330212,
+      0.23336068112646569
+     ],
+     [
+      -8.994655773828281,
+      -11.407908525397554,
+      -6.7321907423243035
+     ]
+    ],
+    [
+     [
+      0.6419528164199473,
+      0.6195813657291488,
+      0.6630061850981593
+     ],
+     [
+      -30.83502942267297,
+      -33.644343493541605,
+      -27.9620239442394
+     ]
+    ]
+   ],
+   "passes": true
+  },
+  "original": {
+   "n": 64,
+   "methods": [
+    "static",
+    "all",
+    "opposite",
+    "motion",
+    "oracle"
+   ],
+   "columns": [
+    "selection_iou",
+    "effect_mae"
+   ],
+   "means": [
+    [
+     [
+      0.4920314994058229,
+      0.4413144352568718,
+      0.5430080209581375
+     ],
+     [
+      39.86360458205702,
+      36.95352254695759,
+      42.76451072330659
+     ]
+    ],
+    [
+     [
+      0.7155312922165414,
+      0.6662664545569936,
+      0.7663420480051785
+     ],
+     [
+      27.127372384887796,
+      24.601223584748304,
+      29.82078604128384
+     ]
+    ],
+    [
+     [
+      0.271112680233462,
+      0.25125954224547514,
+      0.2912120007730557
+     ],
+     [
+      48.574775437991875,
+      45.585083121559514,
+      51.586651190311095
+     ]
+    ],
+    [
+     [
+      0.9117445382500009,
+      0.8944643779871115,
+      0.9285929281605853
+     ],
+     [
+      17.674961923430175,
+      16.12359826498634,
+      19.435540259942886
+     ]
+    ],
+    [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      8.83156425023327,
+      8.018572075616458,
+      9.629999516338325
+     ]
+    ]
+   ],
+   "motion_minus_controls": [
+    [
+     [
+      0.419713038844178,
+      0.3666407943758618,
+      0.47140452012626866
+     ],
+     [
+      -22.188642658626843,
+      -25.42642119499698,
+      -18.75544914493164
+     ]
+    ],
+    [
+     [
+      0.19621324603345935,
+      0.15350003467597545,
+      0.2401030787864411
+     ],
+     [
+      -9.452410461457621,
+      -12.0282934372347,
+      -6.964316160804121
+     ]
+    ],
+    [
+     [
+      0.6406318580165392,
+      0.6159736947885159,
+      0.6639777737339733
+     ],
+     [
+      -30.8998135145617,
+      -34.184173835027345,
+      -27.65797633145491
+     ]
+    ]
+   ],
+   "passes": true
+  },
+  "lessons": {
+   "n": 16,
+   "methods": [
+    "static",
+    "all",
+    "opposite",
+    "motion",
+    "oracle"
+   ],
+   "columns": [
+    "selection_iou",
+    "effect_mae"
+   ],
+   "means": [
+    [
+     [
+      0.5238893419999737,
+      0.4116393497415773,
+      0.6272895612290591
+     ],
+     [
+      38.32780502917171,
+      33.42564852840568,
+      43.42901115755398
+     ]
+    ],
+    [
+     [
+      0.7455772215402385,
+      0.639703107133396,
+      0.8384672692560783
+     ],
+     [
+      23.42939573292778,
+      19.958423745761674,
+      27.2627449538995
+     ]
+    ],
+    [
+     [
+      0.2778887542251397,
+      0.23895848349446205,
+      0.31460455356344913
+     ],
+     [
+      46.841651764734905,
+      40.9845621476342,
+      52.57399536392533
+     ]
+    ],
+    [
+     [
+      0.9251254042587195,
+      0.897160795706405,
+      0.9505720839756733
+     ],
+     [
+      16.265758709616865,
+      14.205152853911132,
+      18.535231688157413
+     ]
+    ],
+    [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      9.820765415809174,
+      8.397913946219537,
+      11.104419882679995
+     ]
+    ]
+   ],
+   "motion_minus_controls": [
+    [
+     [
+      0.401236062258746,
+      0.29621384231727466,
+      0.5135565131039272
+     ],
+     [
+      -22.062046319554835,
+      -27.392837270877223,
+      -16.986536606030185
+     ]
+    ],
+    [
+     [
+      0.1795481827184811,
+      0.10141635504576332,
+      0.26781944778633726
+     ],
+     [
+      -7.163637023310918,
+      -11.257659814788532,
+      -3.3954322097553433
+     ]
+    ],
+    [
+     [
+      0.64723665003358,
+      0.6000674666506505,
+      0.6910405191742991
+     ],
+     [
+      -30.57589305511804,
+      -35.51210269094188,
+      -25.795861741230222
+     ]
+    ]
+   ],
+   "passes": true
+  }
+ }
+}

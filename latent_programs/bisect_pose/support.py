@@ -7,43 +7,20 @@ from itertools import product
 from zipfile import ZipFile
 
 import cv2
-import numpy as np
 
 from affinity.edits import png
-from affinity.generate import subject
 from claims import generate
 from claims.paint import plan
 from contours.generate import draw
 from discovery.geometry import decode
-from pigments.generate import apply
 
 from .inverse import record
 from .motion import WORDS
-from .scene import PARENTS, ROOT, SEED, prompt, uncolored
+from .scene import ROOT, SEED, prompt, uncolored
+from .write import swap
 
 CASES = ("zebra", "bird")
 CODES = ["".join(t) for t in product("01", repeat=2)]
-
-
-def combination(modes, index, code):
-    shape, _, ids = modes[0 if code[0] == "1" else index]
-    material, ctx, _ = modes[0 if code[1] == "1" else index]
-    state = material.copy()
-    state[..., 7] = shape[..., 7]
-    return state, ctx, ids
-
-
-def swap(word, base, code, roles=(0, 1)):
-    modes = generate.vocabulary()[word]
-    rng = np.random.default_rng(SEED)
-    exposure, tint = rng.uniform(0.95, 1.06), rng.normal(0, 0.43, 3)
-    z = deepcopy(base)
-    for i in roles:
-        idx, local = draw(word, SEED, i, modes)
-        g, _, _ = subject(combination(modes, idx, code), local, True, exposure, tint)
-        g.update({key: z["groups"][i + 1][key] for key in PARENTS})
-        z["groups"][i + 1] = g
-    return apply(z, [(word, "red"), (word, "blue")])
 
 
 def solid(z):
