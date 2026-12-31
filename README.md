@@ -8,6 +8,12 @@ A person should be able to inspect an embedding, understand what its values mean
 
 **Current status.** We can program individual visual primitives, rotate selected parts of a shape and control the pose of a calibrated robot. We cannot yet write a general object such as a giraffe as a set of meaningful, reusable controls and reliably render it. The experiments below use separate representations.
 
+[Run Postcard Studio locally or on GitHub Pages](latent_programs/postcard/WEB.md).
+The JavaScript app generates editable coastal images in the browser.
+[Prompt lab](latent_programs/promptcraft/README.md) uses caption counts to
+suggest details for a broader range of subjects. [Try two-object prompts](latent_programs/promptcraft/EXAMPLES.md)
+and inspect the evidence for each proposed relationship.
+
 [Generate a coastal poster from a sentence](latent_programs/postcard/README.md) and inspect the explicit constraints, defaults and sampled geometry. [Compare two seeds and a second prompt](latent_programs/run/postcard/preview.jpg). This small procedural vocabulary covers lighthouses, cottages, sailboats and gulls.
 
 Start with the [scene format guide](latent_programs/SCENE_FORMAT.md) to write a JSON scene, rotate an attached part, [edit text on a sign](latent_programs/SCENE_FORMAT.md#editable-text), inspect the decoder tokens or render at 1024 × 1024. The [sleeping cat](latent_programs/tabby/README.md), [grazing zebra](latent_programs/stripes/README.md) and [five other scenes](latent_programs/folio/README.md) use one procedural renderer with individually supplied layouts and fitted appearance. These examples demonstrate editing and replay. Producing a new layout from a prompt remains open.

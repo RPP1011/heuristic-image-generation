@@ -12,6 +12,8 @@ lookup table, gradient descent or trained model for the direct render.
 The optional compression path uses the existing shared codebook.
 This experiment ran on a local CPU with zero Runpod spend.
 
+[Run the browser version](WEB.md), edit scene JSON or download a PNG entirely on device. The [prompt lab](../promptcraft/README.md) also suggests descriptions for subjects outside this illustration vocabulary.
+
 ## Run
 
 Use Python 3.10 or newer with NumPy, Pillow with FreeType, SciPy and

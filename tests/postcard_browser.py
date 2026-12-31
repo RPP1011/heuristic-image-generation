@@ -1,0 +1,133 @@
+"""Run with Python Playwright and Chromium. No public server or network required."""
+
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1] / "docs"
+
+
+class Project(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.server.standalone and self.path == "/Heuristic-Learning/":
+            body = self.server.standalone.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type","text/html; charset=utf-8")
+            self.send_header("Content-Length",str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.server.standalone or not self.path.startswith("/Heuristic-Learning/"):
+            return self.send_error(404)
+        self.path = self.path.removeprefix("/Heuristic-Learning")
+        return super().do_GET()
+
+    def log_message(self, *_):
+        pass
+
+
+def check(url, capture, standalone):
+    with sync_playwright() as api:
+        browser = api.chromium.launch(executable_path=which("chromium"))
+        page = browser.new_page(viewport={"width": 1360, "height": 880})
+        errors, external = [], []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("request", lambda request: external.append(request.url[:100]) if not
+                request.url.startswith(("data:", "file:", "http://127.0.0.1:")) else None)
+        page.on("console", lambda m: print(m.text[:200]) if m.type == "error" else None)
+        page.goto(url)
+        if standalone:
+            page.context.set_offline(True)
+        page.wait_for_function("!document.querySelector('#save').disabled || !document.querySelector('#error').hidden")
+        assert not errors, errors
+        assert page.locator("#error").is_hidden(), page.inner_text("#error")
+        if capture:
+            capture.mkdir(exist_ok=True, parents=True)
+            page.screenshot(path=capture/"desktop.png",full_page=True)
+        with page.expect_download() as download:
+            page.click("#save")
+        assert download.value.suggested_filename.endswith("-2-1024.png")
+        if capture:
+            download.value.save_as(capture/"lumen.png")
+        page.set_viewport_size({"width":390, "height":844})
+        if capture:
+            page.screenshot(path=capture/"mobile.png",full_page=True)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.select_option("#size","256")
+        page.check("#codec")
+        page.get_by_text("Starling Bay",exact=True).click()
+        page.wait_for_function("document.querySelector('#caption').textContent.includes('Codec')")
+        assert page.eval_on_selector("#image","c=>c.width===256")
+        page.click("#inspect")
+        page.select_option("#source","tokens")
+        assert page.eval_on_selector("#json","t=>JSON.parse(t.value).tokens.length===64")
+        page.select_option("#source","scene")
+        assert '"STARLING BAY"' in page.input_value("#json")
+        page.fill("#json","bad")
+        page.click("#apply")
+        page.locator("#editError").wait_for(state="visible")
+        page.select_option("#source","plan")
+        assert "moonlit" in page.input_value("#json")
+        page.keyboard.press("Escape")
+        page.uncheck("#codec")
+        page.fill("#prompt","A cottage on the left and a boat on the left")
+        page.click("#make")
+        page.locator("#error").wait_for(state="visible")
+        page.fill("#prompt","A sunny poster titled 'Norway' with a cottage and two gulls")
+        page.click("#make")
+        page.locator("#inspect:enabled").wait_for()
+        page.click("#inspect")
+        text = page.input_value("#json")
+        assert "NORWAY" in text
+        page.eval_on_selector("#json", """t => {
+            t.focus();
+            const i = t.value.indexOf('NORWAY');
+            t.setSelectionRange(i, i+6);
+        }""")
+        page.keyboard.insert_text("SWEDEN")
+        assert "SWEDEN" in page.input_value("#json")
+        page.click("#apply")
+        page.locator("#editor").wait_for(state="hidden")
+        assert "Edited" in page.inner_text("#caption")
+        page.click("#inspect")
+        assert "SWEDEN" in page.input_value("#json")
+        page.keyboard.press("Escape")
+        page.click("#prompts")
+        page.get_by_role("button",name="A red bicycle",exact=True).wait_for()
+        page.locator("#candidates button").first.wait_for()
+        if capture:
+            page.set_viewport_size({"width":1360,"height":880})
+            page.screenshot(path=capture/"lab.png",full_page=True)
+        page.fill("#idea","Two zebras")
+        page.click("#make")
+        assert "Two zebras" in page.inner_text("#completion")
+        page.click("#candidates button:last-child")
+        assert page.locator("#candidates button:last-child").get_attribute("aria-pressed")=="true"
+        with page.expect_download() as download:
+            page.click("#save")
+        assert "Two zebras" in download.value.path().read_text()
+        page.get_by_role("button", name="Two cats and a sofa").click()
+        assert "Two cats on a sofa" in page.inner_text("#completion")
+        page.click("#posters")
+        assert "Edited" in page.inner_text("#caption")
+        assert not errors, errors
+        assert not external, external
+        browser.close()
+    print("Browser checks passed. No third-party requests.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture", type=Path)
+    parser.add_argument("--standalone", type=Path)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1",0),partial(Project,directory=str(ROOT))) as server:
+        server.standalone = args.standalone
+        Thread(target=server.serve_forever,daemon=True).start()
+        check(f"http://127.0.0.1:{server.server_port}/Heuristic-Learning/",args.capture,args.standalone)
+        server.shutdown()
