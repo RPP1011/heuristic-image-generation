@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weave · Patch inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2ef;color:#152c29;font:16px/1.5 system-ui;margin:0}main{max-width:1270px;padding:3vw;margin:auto}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font: clamp(24px,3.6vw,50px)/1.13 Georgia,serif;margin:18px 0 28px;max-width:35ch}h2{margin:.1em 0 .6em;font-size:20px}
+section{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:28px}
+#pic{width:100%;display:block;touch-action:none;cursor:crosshair}canvas{border-radius:6px}
+.mark{position:relative;align-self:start}#cursor{width:19px;height:19px;border:2px white solid;box-shadow:0 0 0 1px #000;position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+a{color:#18584f}button,select{background:#17594f;color:white;border:none;border-radius:6px;padding:9px 12px;font:inherit;cursor:pointer}
+label{display:block}input{width:100%;accent-color:#17594f}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.grid canvas{width:100%}.grid div{min-width:0}small,summary{font-size:14px}#patches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#patches canvas{width:100%;image-rendering:pixelated}figure{margin:0}figcaption{font-size:12px}aside{min-width:0}#credits{overflow-wrap:anywhere}p{margin:.6em 0}
+hr{border:0;border-top:1px solid #b1c7bf;margin:18px 0}details{margin:20px 0}summary{cursor:pointer}
+@media(max-width:790px){section{grid-template-columns:1fr;gap:14px}main{padding:5vw}}
+</style><main>
+<header><b>WEAVE &nbsp; / &nbsp; PATCH INSPECTOR</b><button id="save">Save PNG</button></header><h1 id="title"></h1>
+<section><div class="mark"><canvas id="pic" width="1024" height="1024" aria-label="Generated scene"></canvas><div id="cursor"></div></div>
+<aside><div class="line"><b>Detail mix</b><output id="amount"></output></div>
+<label><input type="range" id="mix" value="100" min="0" max="150" aria-label="Detail mix"></label>
+<small>Zero shows the enlarged, recolored guide. 100% restores the exact rendered pixels. Values above 100% exaggerate the difference.</small>
+<hr><h2>Source roles</h2><div id="inputs" class="grid"></div><p id="match"></p>
+<hr><div class="line"><b>Inspect a band</b><select id="band" aria-label="Pyramid size"></select></div>
+<p>Move over the scene or tap it. Each point receives four overlapping patches per band. The outlines locate them in texture images A and B.</p>
+<div id="patches"></div><p><small id="position"></small></p><small>The tiles show the source regions. Only their high-frequency luminance enters this band.</small></aside></section>
+<details><summary>Program and photo credits</summary><p id="info"></p><div id="credits"></div></details></main>
+<script>
+const d=/*DATA*/null, p=d.plan, $=id=>document.getElementById(id), ctx=$('pic').getContext('2d');
+function load(url){let img=new Image;img.src=url;return img.decode().then(()=>img)}
+function canvas(size){let e=document.createElement('canvas');e.width=e.height=size;return e}
+Promise.all([...d.photos,d.flat,d.render].map(load)).then(images=>{
+const labels=['Guide','Texture A','Texture B'], views=[];
+$('title').textContent=p.text;
+$('match').textContent='Guide matches · '+(p.sources[0].matches.join('  /  ')||'No matched terms');
+$('info').textContent='Seed '+p.seed+' · '+p.policy+' ranking · '+p.resolution+' px guide. '+p.changes+' '+p.license;
+for(let i=0;i<3;i++){
+ let z=document.createElement('div'), v=canvas(360);views.push(v);z.append(v,document.createTextNode(labels[i]));$('inputs').append(z);
+ let source=p.credits.find(x=>x.image===p.sources[i].image),r=document.createElement('p');r.textContent=labels[i]+' · '+source.image+' · '+source.title+' — '+source.author+' · '+source.url+' · '+source.license;$('credits').append(r);
+}
+for(let b of p.levels)$('band').add(new Option(b.size+' px',b.size));
+$('band').selectedIndex=0;
+const read=i=>{ctx.drawImage(images[i],0,0);return ctx.getImageData(0,0,1024,1024).data}, f=read(3), y=read(4), blend=ctx.createImageData(1024,1024);
+function paint(){let k=+$('mix').value/100;$('amount').textContent=$('mix').value+'%';
+for(let i=0;i<y.length;i++)blend.data[i]=f[i]+k*(y[i]-f[i]);ctx.putImageData(blend,0,0)}
+let x=.5,y0=.5;
+function show(){
+ let b=p.levels[$('band').selectedIndex],n=b.size,N=n/8+1,u=Math.floor(n*x),v=Math.floor(n*y0);
+ $('cursor').style.left=100*x+'%';$('cursor').style.top=100*y0+'%';
+ $('position').textContent='Band coordinate ('+u+', '+v+') · '+b.distinct.toLocaleString()+' unique patches';
+ views.forEach((c,i)=>c.getContext('2d').drawImage(images[i],0,0,360,360));$('patches').replaceChildren();
+ for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+   let key=b.map[(Math.floor(v/8)+j)*N+Math.floor(u/8)+i],h=key<N*N?1:2;
+   let a=(key%N)*8-8,c=(Math.floor(key/N)%N)*8-8;
+   let ink=views[h].getContext('2d');ink.strokeStyle='#ffdd55';ink.lineWidth=4;ink.strokeRect(a*360/n,c*360/n,16*360/n,16*360/n);
+   let fig=document.createElement('figure'),z=canvas(48),t=document.createElement('figcaption'),img=images[h],s=img.width/n;
+   z.getContext('2d').drawImage(img,a*s,c*s,16*s,16*s,0,0,48,48);t.textContent=(h===1?'A':'B')+' · '+(a+8)+', '+(c+8);fig.append(z,t);$('patches').append(fig);
+ }
+}
+function move(e){let r=$('pic').getBoundingClientRect();x=Math.min(.999999,Math.max(0,(e.clientX-r.left)/r.width));y0=Math.min(.999999,Math.max(0,(e.clientY-r.top)/r.height));show()}
+$('pic').onpointermove=move;$('pic').onpointerdown=move;$('band').onchange=show;$('mix').oninput=paint;
+$('save').onclick=()=>{let a=document.createElement('a');a.href=$('pic').toDataURL();a.download='weave-'+p.seed+'.png';a.click()};
+paint();show();document.body.dataset.ready='yes'
+});
+</script></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut · Boundary viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:3vw;font:16px/1.5 system-ui;color:#102f31;background:#f5f3ed}
+main{max-width:1150px;margin:auto}section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}figure{background:white;margin:0;padding:10px;min-width:0}
+h1{font:clamp(22px,3vw,38px)/1.15 Georgia,serif;min-height:2.2em}figcaption{margin-bottom:7px;font-weight:600}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select{max-width:100%;background:white;color:inherit;cursor:pointer;border:1px solid #b5c4bd;padding:.55em .8em;font:inherit;border-radius:6px}button[aria-pressed=true]{color:white;background:#14534a}select{width:min(100%,28em)}
+img{width:100%;display:block}small{font-size:14px}.show{position:relative}svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#credit{overflow-wrap:anywhere}#notes{border-left:3px solid #126154;padding-left:12px}
+@media(max-width:650px){section{grid-template-columns:1fr 1fr}figure{padding:6px}figcaption{font-size:14px}#result{grid-column:span 2;grid-row:1}}
+</style><main><header><b>CUT / BOUNDARIES</b><select id="row" aria-label="Prompt"></select><button id="back">←</button><button id="next">→</button><button id="seed">Seed A</button><button id="line" aria-pressed="true">Seam</button></header>
+<h1 id="prompt"></h1><section id="grid"></section><p id="notes"></p><small>Cut uses both layouts. Solo keeps only the higher-ranked one with the same texture sources. The first two panels show the guides after quantization and warping. Switch off the seam to inspect the blended image. These are reduced previews.</small>
+<details><summary>Photo credits</summary><div id="credit"></div></details></main>
+<script>
+const data=PAYLOAD,el=id=>document.getElementById(id);
+let i=0,j=0,visible=true;
+data.rows.forEach((p,k)=>el('row').add(new Option((k+1)+' · '+p.text,k)));
+function show(){
+ const p=data.rows[i],s=p.pics[j],m=s.info;
+ el('grid').replaceChildren();el('prompt').textContent=p.text;el('row').value=i;el('seed').textContent='Seed '+(j?'B':'A');
+ el('line').setAttribute('aria-pressed',visible);
+ let ids=[s.ids[m.left],s.ids[m.right]];
+ const names=['A · '+ids[0],'B · '+ids[1],'Cut','Solo','Weave','SANA-Sprint'];
+ for(let k=0;k<6;k++){
+  let f=document.createElement('figure'),caption=document.createElement('figcaption'),d=document.createElement('div'),im=new Image;
+  if(k===2)f.id='result';
+  d.className='show';caption.textContent=names[k];im.alt=names[k];im.src='data:image/webp;base64,'+s.images[k];d.append(im);f.append(caption,d);el('grid').append(f);
+  if(k<3&&visible){
+   let ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('viewBox','0 0 64 64');
+   let line=m.seam.map((x,t)=>m.vertical?[x,t+.5]:[t+.5,x]);
+   for(let [color,width] of [['#1b393a',.85],['#fcdf59',.45]]){
+    let path=document.createElementNS(ns,'polyline');path.setAttribute('points',line.map(p=>p.join(',')).join(' '));path.setAttribute('stroke',color);path.setAttribute('stroke-width',width);path.setAttribute('fill','none');svg.append(path)
+   }d.append(svg)
+  }
+ }
+ el('notes').textContent='A contributes '+(m.area*100).toFixed(1)+'% of the hard layout mask on the '+(m.vertical?'left':'top')+'. Solo uses '+(m.left<m.right?'A':'B')+'. Texture sources · '+m.textures.map(k=>s.ids[k]).join(', ')+'.';
+ el('credit').textContent='CC BY-SA 2.0 derivatives · cropped, warped, mixed and retextured. COCO CC BY 4.0. '+s.ids.map(id=>{let c=data.credits[id];return id+' · '+c.title+' · '+c.author+' '+c.url+' '+c.license}).join(' / ')
+}
+el('row').onchange=e=>{i=+e.target.value;show()};el('back').onclick=()=>{i=(i+95)%96;show()};el('next').onclick=()=>{i=(i+1)%96;show()};el('seed').onclick=()=>{j=1-j;show()};el('line').onclick=()=>{visible=!visible;show()};show()
+</script></html>
