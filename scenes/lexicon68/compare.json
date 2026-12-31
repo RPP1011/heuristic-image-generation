@@ -1,0 +1,88 @@
+{
+  "rate_usd_hour": 0.25,
+  "host": "RTX A4000 16 GiB, Xeon Gold 6133, 6.8 CPU quota, 37 GB host RAM quota",
+  "timing": {
+    "vista": {
+      "n": 24,
+      "median_p95": [
+        582.143,
+        753.675
+      ],
+      "rss": 371961856,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0403
+    },
+    "ancestry": {
+      "n": 24,
+      "median_p95": [
+        571.492,
+        647.195
+      ],
+      "rss": 372920320,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03821
+    },
+    "caption": {
+      "n": 24,
+      "median_p95": [
+        506.152,
+        694.05
+      ],
+      "rss": 371527680,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03567
+    },
+    "lexicon": {
+      "n": 24,
+      "median_p95": [
+        463.206,
+        594.991
+      ],
+      "rss": 372105216,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03237
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        789.561,
+        821.183
+      ],
+      "rss": 6765240320,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.05688
+    }
+  },
+  "geometry": {
+    "vista": {
+      "detected": 26,
+      "close": 3,
+      "planned": 94,
+      "planned_close": 21
+    },
+    "ancestry": {
+      "detected": 27,
+      "close": 5,
+      "planned": 94,
+      "planned_close": 23
+    },
+    "caption": {
+      "detected": 26,
+      "close": 3,
+      "planned": 94,
+      "planned_close": 21
+    },
+    "lexicon": {
+      "detected": 27,
+      "close": 5,
+      "planned": 94,
+      "planned_close": 23
+    },
+    "reference": {
+      "detected": 86,
+      "close": 37,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}

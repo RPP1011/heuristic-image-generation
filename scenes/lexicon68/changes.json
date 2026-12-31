@@ -1,0 +1,1590 @@
+[
+ {
+  "group": "fresh",
+  "key": "03-0",
+  "text": "a photograph of an ostrich wearing a fedora and singing soulfully into a microphone",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 1,
+     "kind": "region544",
+     "path": [
+      "fedora",
+      "hat"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.7857,
+     "hits": 40,
+     "images": 42,
+     "kind": "person",
+     "margin": 0.156,
+     "other": 8,
+     "same": 1,
+     "score": 0.49105
+    },
+    "kind": "region544",
+    "phrase": "fedora",
+    "source": "ancestry",
+    "span": [
+     37,
+     43
+    ],
+    "target": "region544"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region737",
+   "region685"
+  ],
+  "after": [
+   "region737",
+   "region544",
+   "region685"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "14-0",
+  "text": "a tennis court",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9831,
+     "hits": 1759,
+     "images": 2188,
+     "kind": "tennis racket",
+     "margin": 0.18109,
+     "other": 842,
+     "same": 334,
+     "score": 0.6806
+    },
+    "kind": "tennis racket",
+    "phrase": "tennis court",
+    "source": "caption",
+    "span": [
+     2,
+     14
+    ],
+    "target": "tennis racket"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "tennis racket"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "15-0",
+  "text": "a tennis court with tennis balls scattered all over it",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9831,
+     "hits": 1759,
+     "images": 2188,
+     "kind": "tennis racket",
+     "margin": 0.18109,
+     "other": 842,
+     "same": 334,
+     "score": 0.6806
+    },
+    "kind": "tennis racket",
+    "phrase": "tennis court",
+    "source": "caption",
+    "span": [
+     2,
+     14
+    ],
+    "target": "tennis racket"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region1078",
+   "region1078"
+  ],
+  "after": [
+   "tennis racket",
+   "region1078",
+   "region1078"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "19-0",
+  "text": "a photograph of a knight in shining armor holding a basketball",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 4,
+     "kind": "person",
+     "path": [
+      "knight",
+      "male_aristocrat",
+      "aristocrat",
+      "leader",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": {
+     "head": 0.6,
+     "hits": 16,
+     "images": 20,
+     "kind": "person",
+     "margin": 0.28166,
+     "other": 4,
+     "same": 0,
+     "score": 0.41333
+    },
+    "kind": "person",
+    "phrase": "knight",
+    "source": "both",
+    "span": [
+     18,
+     24
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region21",
+   "region62"
+  ],
+  "after": [
+   "person",
+   "region21",
+   "region62"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "23-0",
+  "text": "snow covering the Great Pyramid",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.744,
+     "hits": 4003,
+     "images": 4915,
+     "kind": "person",
+     "margin": 0.21332,
+     "other": 1331,
+     "same": 1225,
+     "score": 0.40067
+    },
+    "kind": "person",
+    "phrase": "snow",
+    "source": "caption",
+    "span": [
+     0,
+     4
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "person"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "27-0",
+  "text": "a dragon breathing fire onto a knight",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 4,
+     "kind": "person",
+     "path": [
+      "knight",
+      "male_aristocrat",
+      "aristocrat",
+      "leader",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": {
+     "head": 0.6,
+     "hits": 16,
+     "images": 20,
+     "kind": "person",
+     "margin": 0.28166,
+     "other": 4,
+     "same": 0,
+     "score": 0.41333
+    },
+    "kind": "person",
+    "phrase": "knight",
+    "source": "both",
+    "span": [
+     31,
+     37
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "28-0",
+  "text": "a impressionistic painting of a scholarly badger reading the Rosetta Stone",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 3,
+     "kind": "person",
+     "path": [
+      "wisconsinite",
+      "american",
+      "inhabitant",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": null,
+    "kind": "person",
+    "phrase": "badger",
+    "source": "ancestry",
+    "span": [
+     42,
+     48
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region748"
+  ],
+  "after": [
+   "region748",
+   "person"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "31-0",
+  "text": "an invisible man wearing horn-rimmed glasses and a pearl bead necklase while looking at his phone",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 0,
+     "kind": "region995",
+     "path": [
+      "spectacles"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.6576,
+     "hits": 2383,
+     "images": 4792,
+     "kind": "person",
+     "margin": 0.04107,
+     "other": 381,
+     "same": 215,
+     "score": 0.25287
+    },
+    "kind": "region995",
+    "phrase": "glasses",
+    "source": "ancestry",
+    "span": [
+     37,
+     44
+    ],
+    "target": "region995s"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "person",
+   "region311",
+   "cell phone"
+  ],
+  "after": [
+   "person",
+   "region311",
+   "region995",
+   "region995",
+   "cell phone"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "37-0",
+  "text": "Snow mountain and tree reflection in the lake",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9259,
+     "hits": 24,
+     "images": 27,
+     "kind": "person",
+     "margin": 0.19174,
+     "other": 8,
+     "same": 1,
+     "score": 0.48737
+    },
+    "kind": "person",
+    "phrase": "Snow mountain",
+    "source": "caption",
+    "span": [
+     0,
+     13
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "50-0",
+  "text": "A group of friends hanging out in a kitchen together.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 1,
+     "kind": "person",
+     "path": [
+      "friend",
+      "person"
+     ],
+     "senses": 5
+    },
+    "caption": {
+     "head": 0.8093,
+     "hits": 627,
+     "images": 666,
+     "kind": "person",
+     "margin": 0.31576,
+     "other": 58,
+     "same": 7,
+     "score": 0.47522
+    },
+    "kind": "person",
+    "phrase": "friends",
+    "source": "both",
+    "span": [
+     11,
+     18
+    ],
+    "target": "persons"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person",
+   "person"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "56-0",
+  "text": "Softball game in which the batter has just swung at the ball.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 4,
+     "kind": "person",
+     "path": [
+      "batter",
+      "ballplayer",
+      "player",
+      "contestant",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": {
+     "head": 0.6979,
+     "hits": 1274,
+     "images": 1291,
+     "kind": "person",
+     "margin": 0.10258,
+     "other": 84,
+     "same": 7,
+     "score": 0.48909
+    },
+    "kind": "person",
+    "phrase": "batter",
+    "source": "both",
+    "span": [
+     27,
+     33
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "sports ball"
+  ],
+  "after": [
+   "person",
+   "sports ball"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "63-0",
+  "text": "A young man in a suit and tie with a beer in his hand.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 2,
+     "kind": "region5",
+     "path": [
+      "beer",
+      "brew",
+      "alcohol"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.8562,
+     "hits": 321,
+     "images": 584,
+     "kind": "bottle",
+     "margin": 0.00751,
+     "other": 115,
+     "same": 142,
+     "score": 0.33794
+    },
+    "kind": "region5",
+    "phrase": "beer",
+    "source": "ancestry",
+    "span": [
+     37,
+     41
+    ],
+    "target": "region5"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "person",
+   "region1033",
+   "tie"
+  ],
+  "after": [
+   "person",
+   "region1033",
+   "tie",
+   "region5"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "65-0",
+  "text": "A batter prepares to hit a baseball that has just been thrown.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.803,
+     "hits": 893,
+     "images": 949,
+     "kind": "person",
+     "margin": 0.30989,
+     "other": 145,
+     "same": 26,
+     "score": 0.49939
+    },
+    "kind": "person",
+    "phrase": "prepares",
+    "source": "caption",
+    "span": [
+     9,
+     17
+    ],
+    "target": "persons"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region57"
+  ],
+  "after": [
+   "person",
+   "person",
+   "region57"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "72-0",
+  "text": "a woman on a tennis court getting ready to serve the ball",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9831,
+     "hits": 1759,
+     "images": 2188,
+     "kind": "tennis racket",
+     "margin": 0.18109,
+     "other": 842,
+     "same": 334,
+     "score": 0.6806
+    },
+    "kind": "tennis racket",
+    "phrase": "tennis court",
+    "source": "caption",
+    "span": [
+     13,
+     25
+    ],
+    "target": "tennis racket"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "person",
+   "sports ball"
+  ],
+  "after": [
+   "person",
+   "tennis racket",
+   "sports ball"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "73-0",
+  "text": "a man and woman on a patio riding a statue",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.6512,
+     "hits": 198,
+     "images": 324,
+     "kind": "chair",
+     "margin": 0.15669,
+     "other": 107,
+     "same": 56,
+     "score": 0.46422
+    },
+    "kind": "chair",
+    "phrase": "patio",
+    "source": "caption",
+    "span": [
+     21,
+     26
+    ],
+    "target": "chair"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "person",
+   "region1008"
+  ],
+  "after": [
+   "person",
+   "chair",
+   "region1008"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "74-0",
+  "text": "A kitchen area with white stove, sink and a refrigerator.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9524,
+     "hits": 239,
+     "images": 378,
+     "kind": "oven",
+     "margin": 0.18173,
+     "other": 88,
+     "same": 24,
+     "score": 0.52771
+    },
+    "kind": "oven",
+    "phrase": "kitchen area",
+    "source": "caption",
+    "span": [
+     2,
+     14
+    ],
+    "target": "oven"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region1021",
+   "sink",
+   "refrigerator"
+  ],
+  "after": [
+   "oven",
+   "region1021",
+   "sink",
+   "refrigerator"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "75-0",
+  "text": "A trio of men drinking wine at a restaurant table",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9402,
+     "hits": 103,
+     "images": 117,
+     "kind": "wine glass",
+     "margin": 0.32788,
+     "other": 54,
+     "same": 4,
+     "score": 0.82941
+    },
+    "kind": "wine glass",
+    "phrase": "drinking wine",
+    "source": "caption",
+    "span": [
+     14,
+     27
+    ],
+    "target": "wine glass"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "person",
+   "person",
+   "dining table"
+  ],
+  "after": [
+   "person",
+   "person",
+   "wine glass",
+   "dining table"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "79-0",
+  "text": "A blue plate holding food that includes shrimp, fries and greens.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 1,
+     "kind": "region838",
+     "path": [
+      "french_fries",
+      "potato"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.9087,
+     "hits": 290,
+     "images": 504,
+     "kind": "dining table",
+     "margin": 0.10672,
+     "other": 2,
+     "same": 2,
+     "score": 0.36463
+    },
+    "kind": "region838",
+    "phrase": "fries",
+    "source": "ancestry",
+    "span": [
+     48,
+     53
+    ],
+    "target": "region838s"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region818",
+   "region843"
+  ],
+  "after": [
+   "region818",
+   "region843",
+   "region838",
+   "region838"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "81-0",
+  "text": "a living room filled with some balloons and a bookshelf",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8673,
+     "hits": 158,
+     "images": 196,
+     "kind": "book",
+     "margin": 0.39396,
+     "other": 111,
+     "same": 48,
+     "score": 0.6195
+    },
+    "kind": "book",
+    "phrase": "bookshelf",
+    "source": "caption",
+    "span": [
+     46,
+     55
+    ],
+    "target": "book"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region43",
+   "region43"
+  ],
+  "after": [
+   "region43",
+   "region43",
+   "book"
+  ]
+ },
+ {
+  "group": "fresh",
+  "key": "91-0",
+  "text": "A Thanksgiving dinner of turkey, broccoli, sweet potatoes and cranberries.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.4378,
+     "hits": 692,
+     "images": 925,
+     "kind": "dining table",
+     "margin": 0.19391,
+     "other": 77,
+     "same": 5,
+     "score": 0.52321
+    },
+    "kind": "dining table",
+    "phrase": "dinner",
+    "source": "caption",
+    "span": [
+     15,
+     21
+    ],
+    "target": "dining table"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region1128",
+   "broccoli"
+  ],
+  "after": [
+   "dining table",
+   "region1128",
+   "broccoli"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "01-0",
+  "text": "A group of brief cases are piled up on the sidewalks.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8333,
+     "hits": 30,
+     "images": 36,
+     "kind": "suitcase",
+     "margin": 0.42636,
+     "other": 22,
+     "same": 0,
+     "score": 0.76745
+    },
+    "kind": "suitcase",
+    "phrase": "brief cases",
+    "source": "caption",
+    "span": [
+     11,
+     22
+    ],
+    "target": "suitcases"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "suitcase",
+   "suitcase"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "03-0",
+  "text": "Someone playing in a tennis tournament with a crowd looking on.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 0,
+     "kind": "person",
+     "path": [
+      "person"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.6647,
+     "hits": 1867,
+     "images": 2574,
+     "kind": "person",
+     "margin": 0.40721,
+     "other": 1169,
+     "same": 64,
+     "score": 0.49456
+    },
+    "kind": "person",
+    "phrase": "Someone",
+    "source": "both",
+    "span": [
+     0,
+     7
+    ],
+    "target": "person"
+   },
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 1.0,
+     "hits": 11,
+     "images": 16,
+     "kind": "tennis racket",
+     "margin": 0.15798,
+     "other": 5,
+     "same": 1,
+     "score": 0.53905
+    },
+    "kind": "tennis racket",
+    "phrase": "tennis tournament",
+    "source": "caption",
+    "span": [
+     21,
+     38
+    ],
+    "target": "tennis racket"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "person",
+   "tennis racket"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "09-0",
+  "text": "A delicious looking meal of meat and potatoes.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 2,
+     "kind": "apple",
+     "path": [
+      "delicious",
+      "eating_apple",
+      "apple"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.4173,
+     "hits": 136,
+     "images": 278,
+     "kind": "dining table",
+     "margin": 0.11291,
+     "other": 8,
+     "same": 0,
+     "score": 0.32649
+    },
+    "kind": "apple",
+    "phrase": "delicious",
+    "source": "ancestry",
+    "span": [
+     2,
+     11
+    ],
+    "target": "apple"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "apple"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "10-0",
+  "text": "Display featuring military vehicles and large gun with huge mural.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9412,
+     "hits": 17,
+     "images": 17,
+     "kind": "truck",
+     "margin": 0.55163,
+     "other": 12,
+     "same": 1,
+     "score": 0.80264
+    },
+    "kind": "truck",
+    "phrase": "military vehicles",
+    "source": "caption",
+    "span": [
+     18,
+     35
+    ],
+    "target": "trucks"
+   },
+   {
+    "ancestry": {
+     "depth": 1,
+     "kind": "region748",
+     "path": [
+      "mural",
+      "painting"
+     ],
+     "senses": 1
+    },
+    "caption": null,
+    "kind": "region748",
+    "phrase": "mural",
+    "source": "ancestry",
+    "span": [
+     60,
+     65
+    ],
+    "target": "region748"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region523"
+  ],
+  "after": [
+   "truck",
+   "truck",
+   "region523",
+   "region748"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "14-0",
+  "text": "The bedroom is clean and ready for the guests to use.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9245,
+     "hits": 1240,
+     "images": 1325,
+     "kind": "bed",
+     "margin": 0.16954,
+     "other": 1096,
+     "same": 896,
+     "score": 0.46723
+    },
+    "kind": "bed",
+    "phrase": "bedroom",
+    "source": "caption",
+    "span": [
+     4,
+     11
+    ],
+    "target": "bed"
+   },
+   {
+    "ancestry": {
+     "depth": 3,
+     "kind": "person",
+     "path": [
+      "guest",
+      "visitor",
+      "traveler",
+      "person"
+     ],
+     "senses": 4
+    },
+    "caption": {
+     "head": 0.8333,
+     "hits": 46,
+     "images": 108,
+     "kind": "chair",
+     "margin": 0.16525,
+     "other": 25,
+     "same": 1,
+     "score": 0.39167
+    },
+    "kind": "chair",
+    "phrase": "guests",
+    "source": "caption",
+    "span": [
+     39,
+     45
+    ],
+    "target": "chairs"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "bed",
+   "chair",
+   "chair"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "15-0",
+  "text": "Kitchen appliances outside a building with yellow doors.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8889,
+     "hits": 31,
+     "images": 54,
+     "kind": "oven",
+     "margin": 0.13057,
+     "other": 16,
+     "same": 2,
+     "score": 0.52086
+    },
+    "kind": "oven",
+    "phrase": "Kitchen appliances",
+    "source": "caption",
+    "span": [
+     0,
+     18
+    ],
+    "target": "ovens"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "oven",
+   "oven"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "16-0",
+  "text": "A full view of a classroom with students and politicians.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 2,
+     "kind": "person",
+     "path": [
+      "student",
+      "enrollee",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": {
+     "head": 0.7337,
+     "hits": 171,
+     "images": 199,
+     "kind": "person",
+     "margin": 0.1201,
+     "other": 23,
+     "same": 1,
+     "score": 0.44749
+    },
+    "kind": "person",
+    "phrase": "students",
+    "source": "both",
+    "span": [
+     32,
+     40
+    ],
+    "target": "persons"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person",
+   "person"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "18-0",
+  "text": "A catchers mitt sitting inside of a blue baseball hat.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9924,
+     "hits": 124,
+     "images": 132,
+     "kind": "baseball glove",
+     "margin": 0.3262,
+     "other": 40,
+     "same": 0,
+     "score": 0.80612
+    },
+    "kind": "baseball glove",
+    "phrase": "catchers mitt",
+    "source": "caption",
+    "span": [
+     2,
+     15
+    ],
+    "target": "baseball glove"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region57",
+   "region544"
+  ],
+  "after": [
+   "baseball glove",
+   "region57",
+   "region544"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "19-0",
+  "text": "The batter is tapping his bat on home plate.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 4,
+     "kind": "person",
+     "path": [
+      "batter",
+      "ballplayer",
+      "player",
+      "contestant",
+      "person"
+     ],
+     "senses": 2
+    },
+    "caption": {
+     "head": 0.6979,
+     "hits": 1274,
+     "images": 1291,
+     "kind": "person",
+     "margin": 0.10258,
+     "other": 84,
+     "same": 7,
+     "score": 0.48909
+    },
+    "kind": "person",
+    "phrase": "batter",
+    "source": "both",
+    "span": [
+     4,
+     10
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region563"
+  ],
+  "after": [
+   "person",
+   "region563"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "23-0",
+  "text": "An old watering can used as a window sill planter.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 3,
+     "kind": "person",
+     "path": [
+      "planter",
+      "farmer",
+      "creator",
+      "person"
+     ],
+     "senses": 3
+    },
+    "caption": {
+     "head": 0.8667,
+     "hits": 72,
+     "images": 120,
+     "kind": "potted plant",
+     "margin": 0.27181,
+     "other": 25,
+     "same": 2,
+     "score": 0.51002
+    },
+    "kind": "potted plant",
+    "phrase": "planter",
+    "source": "caption",
+    "span": [
+     42,
+     49
+    ],
+    "target": "potted plant"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region1171"
+  ],
+  "after": [
+   "region1171",
+   "potted plant"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "25-0",
+  "text": "She is cross-country skiing for the exercise it provides for her.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.3939,
+     "hits": 831,
+     "images": 853,
+     "kind": "person",
+     "margin": 0.44697,
+     "other": 191,
+     "same": 6,
+     "score": 0.55474
+    },
+    "kind": "person",
+    "phrase": "She",
+    "source": "caption",
+    "span": [
+     0,
+     3
+    ],
+    "target": "person"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "person"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "28-0",
+  "text": "The fireplug is positioned between 2 slanted posts, all three of which are dotted with graffiti.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 0,
+     "kind": "fire hydrant",
+     "path": [
+      "fireplug"
+     ],
+     "senses": 1
+    },
+    "caption": null,
+    "kind": "fire hydrant",
+    "phrase": "fireplug",
+    "source": "ancestry",
+    "span": [
+     4,
+     12
+    ],
+    "target": "fire hydrant"
+   }
+  ],
+  "accepted": true,
+  "before": [
+   "region827",
+   "region827"
+  ],
+  "after": [
+   "fire hydrant",
+   "region827",
+   "region827"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "29-0",
+  "text": "The hand is holding an iPhone for the picture.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8742,
+     "hits": 4800,
+     "images": 5119,
+     "kind": "person",
+     "margin": 0.43719,
+     "other": 1445,
+     "same": 696,
+     "score": 0.51281
+    },
+    "kind": "person",
+    "phrase": "hand",
+    "source": "caption",
+    "span": [
+     4,
+     8
+    ],
+    "target": "person"
+   },
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8594,
+     "hits": 59,
+     "images": 64,
+     "kind": "cell phone",
+     "margin": 0.5463,
+     "other": 37,
+     "same": 1,
+     "score": 0.86283
+    },
+    "kind": "cell phone",
+    "phrase": "iPhone",
+    "source": "caption",
+    "span": [
+     23,
+     29
+    ],
+    "target": "cell phone"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person",
+   "cell phone"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "34-0",
+  "text": "A bedroom with a picture of arches above it.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.9245,
+     "hits": 1240,
+     "images": 1325,
+     "kind": "bed",
+     "margin": 0.16954,
+     "other": 1096,
+     "same": 896,
+     "score": 0.46723
+    },
+    "kind": "bed",
+    "phrase": "bedroom",
+    "source": "caption",
+    "span": [
+     2,
+     9
+    ],
+    "target": "bed"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "bed"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "35-0",
+  "text": "A bridled mule stands in front of trees and leaves.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.8966,
+     "hits": 24,
+     "images": 29,
+     "kind": "horse",
+     "margin": 0.36352,
+     "other": 22,
+     "same": 4,
+     "score": 0.66331
+    },
+    "kind": "horse",
+    "phrase": "mule",
+    "source": "caption",
+    "span": [
+     10,
+     14
+    ],
+    "target": "horse"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "horse"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "38-0",
+  "text": "Baked dessert items being prepared in kitchen area.",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.6,
+     "hits": 24,
+     "images": 35,
+     "kind": "cake",
+     "margin": 0.25836,
+     "other": 16,
+     "same": 0,
+     "score": 0.63298
+    },
+    "kind": "cake",
+    "phrase": "dessert items",
+    "source": "caption",
+    "span": [
+     6,
+     19
+    ],
+    "target": "cakes"
+   }
+  ],
+  "accepted": false,
+  "before": [],
+  "after": [
+   "cake",
+   "cake"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "39-0",
+  "text": "a dig jumps in the air to catch a frisbe",
+  "bindings": [
+   {
+    "ancestry": null,
+    "caption": {
+     "head": 0.7925,
+     "hits": 1206,
+     "images": 1272,
+     "kind": "person",
+     "margin": 0.38183,
+     "other": 572,
+     "same": 169,
+     "score": 0.5879
+    },
+    "kind": "person",
+    "phrase": "jumps",
+    "source": "caption",
+    "span": [
+     6,
+     11
+    ],
+    "target": "persons"
+   }
+  ],
+  "accepted": true,
+  "before": [],
+  "after": [
+   "person",
+   "person"
+  ]
+ },
+ {
+  "group": "focus",
+  "key": "42-0",
+  "text": "A plate has a waffle, some fruit and ice cream on it.",
+  "bindings": [
+   {
+    "ancestry": {
+     "depth": 0,
+     "kind": "region579",
+     "path": [
+      "ice_cream"
+     ],
+     "senses": 1
+    },
+    "caption": {
+     "head": 0.6703,
+     "hits": 93,
+     "images": 185,
+     "kind": "person",
+     "margin": 0.0019,
+     "other": 15,
+     "same": 8,
+     "score": 0.25408
+    },
+    "kind": "region579",
+    "phrase": "ice cream",
+    "source": "ancestry",
+    "span": [
+     37,
+     46
+    ],
+    "target": "region579"
+   }
+  ],
+  "accepted": false,
+  "before": [
+   "region818",
+   "region1149"
+  ],
+  "after": [
+   "region818",
+   "region1149",
+   "region579"
+  ]
+ }
+]
