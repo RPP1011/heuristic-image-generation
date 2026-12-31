@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing from examples · Part study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172c35;--teal:#14675d;--muted:#52696f;--line:#c8d4d4;--paper:#fffefa}
+body{margin:0;background:#edf1ee;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header,main,footer{max-width:1150px;margin:auto;padding:0 28px}
+header,.row,.switch,.options,.pick{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding-block:24px}
+header strong{font:600 26px Georgia,serif;letter-spacing:-.6px}
+.switch{background:#dbe5e1;border-radius:28px;padding:4px;gap:0}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:white;cursor:pointer;padding:10px}
+button{font-weight:600;font-size:14px}
+button:hover{background:#f2f8f5}
+.switch button{border-radius:22px;border:0;background:transparent;padding:8px 18px}
+.switch button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(384px,1fr);gap:22px}
+article,aside{min-width:0}
+article{background:#dce7e2;border-radius:18px;display:grid;align-content:center;justify-items:center;padding:24px}
+#art{width:min(100%,530px);height:auto;box-shadow:0 5px 20px #1c3d3820;border-radius:4px;touch-action:none;cursor:grab}
+#art:active{cursor:grabbing}
+aside{background:var(--paper);border:1px solid #d8e1df;border-radius:18px;padding:24px}
+h1{font:600 32px Georgia,serif;margin:12px 0 4px}
+h2,label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+p{color:var(--muted);margin:8px 0 14px}
+#how{min-height:68px}
+.pick select{flex:1;font-size:18px;text-transform:capitalize;font-weight:600;min-width:0}
+.pick button{font-size:20px;line-height:23px;padding-inline:14px}
+#count{float:right;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.options{gap:8px;align-items:stretch;margin:18px 0 8px}
+.options button{flex:1;display:grid;align-content:start;gap:6px;padding:6px;font-size:12px}
+.options canvas{width:100%;display:block;border-radius:4px}
+.options button[aria-pressed=true]{outline:2px solid var(--teal);border-color:white;color:var(--teal)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#parts{width:100%;min-width:0;flex:1}
+#evidence{min-height:45px;font-size:14px;overflow-wrap:anywhere}
+.save button{flex:1}
+.hint{font-size:13px;text-align:center;margin:18px auto 0;max-width:460px}
+footer{font-size:12px;color:var(--muted);padding-block:18px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #da6932;outline-offset:2px}
+@media(max-width:810px){
+header,main,footer{padding-inline:14px}
+header{flex-wrap:wrap;justify-content:center;padding-block:16px}
+main{display:flex;flex-direction:column;gap:14px}
+article,aside{padding:15px}
+#art{width:min(100%,42svh)}
+.options button{font-size:11px;padding:4px}
+#how{min-height:0}
+}
+</style>
+<header><strong>Drawing from examples</strong>
+<div class="switch"><button id="sketch" aria-pressed="true">Sketches</button><button id="photo" aria-pressed="false">Photos</button></div>
+</header>
+<main>
+<article>
+<canvas id="art" width="640" height="640" tabindex="0" aria-label="Editable subject"></canvas>
+<p class="hint">Drag a line or region to move it. Use the arrow keys for small changes. Select empty space to clear the highlight.</p>
+</article>
+<aside>
+<label for="word">Subject <span id="count"></span></label>
+<div class="pick"><button id="prev" aria-label="Previous subject">←</button><select id="word"></select><button id="next" aria-label="Next subject">→</button></div>
+<div class="options" id="options"></div>
+<h1 id="method"></h1><p id="how"></p>
+<hr>
+<label for="parts">Inspect a component</label>
+<div class="row"><select id="parts"></select><button id="reset">Reset</button></div>
+<p id="evidence" aria-live="polite"></p>
+<div class="row save"><button id="json">Save scene JSON</button><button id="png" class="primary">Save PNG</button></div>
+</aside>
+</main>
+<footer>Each drawing is a fixed learned prototype. Changing the method or subject resets edits. The orange selection is omitted from exports. This file runs offline.
+<br>Sketches derived from <a href="https://github.com/googlecreativelab/quickdraw-dataset">Google Quick, Draw!</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Photo programs use COCO and Localized Narratives. <a href="https://github.com/RPP1011/heuristic-image-generation/tree/main/latent_programs/partfirst">Methods and limitations</a></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script type="importmap">__IMPORTS__</script>
+<script type="module">import "partfirst/lab.mjs"</script>
+</html>
