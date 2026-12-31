@@ -32,7 +32,7 @@ def view(record):
     return observe(record, lambda im, e: np.load(path(record[0], e[0])))
 
 
-def record(group, mask, stem, draws, prior):
+def record(group, mask, stem, draws, prior, *, cache=CACHE):
     aligned, maps = register(group, return_maps=True)
     shares = []
 
@@ -75,7 +75,7 @@ def record(group, mask, stem, draws, prior):
         np.testing.assert_allclose(weights.sum(0), 1, atol=1e-6)
         filename = stem + ".npz"
         np.savez_compressed(
-            CACHE / "maps" / filename, sites=sites, labels=labels, shares=weights
+            cache / "maps" / filename, sites=sites, labels=labels, shares=weights
         )
         stats.update(
             file=filename,
