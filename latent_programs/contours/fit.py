@@ -46,11 +46,8 @@ class View:
     context: np.ndarray
 
 
-def view(record, segment=estimate):
-    uid, event = record
-    full = cv2.imread(str(PHOTOS / (uid + ".jpg")))[:, :, ::-1].copy()
-    small = preview(full)
-    mask = segment(small, event)
+def sampling_grid(mask):
+    """Source preview coordinates at each canonical sample, in pixel edge units."""
     inside = (mask >= 0.5).astype("uint8")
     h, w = mask.shape
     x, y, a, b = cv2.boundingRect(inside)
@@ -58,6 +55,16 @@ def view(record, segment=estimate):
     d = max(a, b, min(h, w) * 0.22) * 1.16
     center = np.float32([x + a / 2, y + b / 2])
     xy = (XY + 0.5 - SIDE / 2) * (d / SIDE) + center
+    return inside, (x, y, a, b), xy
+
+
+def view(record, segment=estimate):
+    uid, event = record
+    full = cv2.imread(str(PHOTOS / (uid + ".jpg")))[:, :, ::-1].copy()
+    small = preview(full)
+    mask = segment(small, event)
+    h, w = mask.shape
+    inside, (x, y, a, b), xy = sampling_grid(mask)
     coords = xy * np.float32(full.shape[1::-1]) / np.float32([w, h]) - 0.5
     rgb = cv2.remap(
         full, coords, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101
@@ -125,7 +132,7 @@ def group_views(views):
         rank[nearest] -= 0.22
 
 
-def register(group):
+def register(group, *, return_maps=False):
     rgb, sdf, context = [], [], []
     for sample, mirror in group:
         step = -1 if mirror else 1
@@ -164,7 +171,10 @@ def register(group):
             ]
         )
 
-    return warp(rgb), warp(sdf), np.stack(context)
+    aligned = warp(rgb), warp(sdf), np.stack(context)
+    if return_maps:
+        return aligned, np.stack([XY + move - drift for move in moves])
+    return aligned
 
 
 def bands(views, gate):
