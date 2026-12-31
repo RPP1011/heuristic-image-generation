@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Splice · Object inspector</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui;color:#192d32;background:#f5f4ee;margin:0}main{max-width:1090px;margin:auto;padding:22px}
+header,nav,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #a9b9af;padding-bottom:15px}b{letter-spacing:.09em;font-size:13px}
+select,button{font:inherit;background:white;color:inherit;border:1px solid #aec0b7;padding:7px 12px;border-radius:5px;max-width:100%;cursor:pointer}
+h1{font:36px/1.2 Georgia,serif;margin:18px 0 10px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}figure{margin:0;padding:12px;background:#fff}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#e6e6e6}
+h2{font-size:15px;margin:0 0 8px}aside{background:#20393e;color:white;padding:12px;margin:12px 0 22px}
+aside label{display:flex;gap:8px;align-items:center}input{accent-color:#eca551}#parts img{max-height:240px}#test{grid-template-columns:repeat(6,1fr)}
+small{display:block;font-size:13px;line-height:1.35;margin-top:7px}details{margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:780px){main{padding:12px}h1{font-size:25px}section{gap:6px}figure{padding:6px}h2{font-size:13px}#test{grid-template-columns:repeat(3,1fr)}nav{gap:6px}small{font-size:12px}}
+</style>
+<main>
+<header><b>SPLICE &nbsp; / &nbsp; OBJECT INSPECTOR</b>
+<nav><select aria-label="Filter by result" id="filter"><option value="all">All subjects</option><option value="won">Splice wins over Press</option><option value="lost">Press wins over Splice</option><option value="miss">Splice misses</option></select>
+<button id="prev" aria-label="Previous">←</button><select aria-label="Pick a layer" id="pick"></select><button id="next" aria-label="Next">→</button></nav></header>
+<h1 id="title"></h1><p id="prompt"></p>
+<section id="parts"><figure><h2>Source A</h2><img id="a" alt="First registered source"><small id="capA"></small></figure>
+<figure><h2>Combined</h2><div style="position:relative"><img id="final" alt="Combined surface"><img id="mask" style="position:absolute;inset:0;opacity:.45" alt="Contribution overlay"></div><small>Before tint and pose</small></figure>
+<figure><h2>Source B</h2><img id="b" alt="Second registered source"><small id="capB"></small></figure></section>
+<aside><span id="weights"></span><label>Source overlay <input type="range" min=0 max=100 value=45 id="opacity"></label></aside>
+<section id="test"></section>
+<p id="stats"></p>
+<small>Source views show registered, color-adjusted fragments. Orange marks A and teal marks B. The mask covers the fine texture. Low frequencies blend more broadly. Share is the mean mask weight inside the object. The six outputs below include pose and tint. Ranks compare the intended object with 79 other category names using a separate evaluator.</small>
+<details><summary>Image credits</summary><p>COCO annotations CC BY 4.0. Adaptations CC BY-SA 2.0. Source images segmented, compressed, warped, recolored and combined.</p><p id="credits"></p></details>
+</main><script>
+const data=PAYLOAD;
+const $=x=>document.getElementById(x),pick=$('pick');
+let list=[];
+function refresh(){
+ const f=$('filter').value;
+ list=data.rows.filter(r=>{let a=r.test[0].rank===1,b=r.test[5].rank===1;return f==='all'||f==='won'&&!a&&b||f==='lost'&&a&&!b||f==='miss'&&!b});
+ pick.replaceChildren();list.forEach((r,i)=>pick.add(new Option((i+1)+' / '+list.length+' · '+r.label,i)));render();
+}
+function render(){
+ let r=list[+pick.value];if(!r)return;
+ $('title').textContent=r.label[0].toUpperCase()+r.label.slice(1)+' · '+r.key+' · layer '+r.layer;
+ $('prompt').textContent=r.prompt;
+ ['a','b','final','mask'].forEach((id,i)=>$(id).src='data:image/webp;base64,'+r.sources[i]);
+ $('capA').textContent='Image '+r.images[0];$('capB').textContent='Image '+r.images[1];
+ $('weights').textContent='A  '+(100*r.share).toFixed(1)+'%    /    B  '+(100-100*r.share).toFixed(1)+'%';
+ $('test').replaceChildren();
+ for(let u of r.test){
+  const t=document.createElement('figure'),h=document.createElement('h2'),im=new Image,n=document.createElement('small');
+  h.textContent=u.name;im.src='data:image/webp;base64,'+u.pic;im.alt=u.name+' rendering';n.textContent='Rank '+u.rank+' · '+u.top;t.append(h,im,n);$('test').append(t);
+ }
+ $('stats').textContent='Closest training silhouette overlap '+r.iou.toFixed(3)+' · strongest lightness correlation '+r.corr.toFixed(3);
+ $('credits').textContent=r.ids.map(i=>{let v=data.refs[i];return (v.title||'Untitled')+' — '+v.author+' '+v.url+' '+v.license}).join(' · ');
+}
+$('filter').onchange=refresh;pick.onchange=render;$('opacity').oninput=e=>$('mask').style.opacity=e.target.value/100;
+for(let [id,k] of [['prev',-1],['next',1]])$(id).onclick=()=>{pick.value=(+pick.value+k+list.length)%list.length;render()};
+refresh();
+</script></html>
