@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning a new word · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ee;color:#193435;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:30px}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #214f4d;padding-bottom:16px;font-size:13px;letter-spacing:.09em}
+h1{font:normal clamp(33px,5vw,62px)/1.1 Georgia,serif;margin:26px 0 12px;letter-spacing:-.025em}
+h2{font:normal 27px/1.2 Georgia,serif;letter-spacing:-.01em;margin:10px 0 14px}
+.lead{font-size:18px;max-width:810px;margin-bottom:26px}
+p{margin:8px 0;color:#485e5d}
+label,.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:#11736f}
+nav{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:20px 0}
+nav div{display:grid;gap:6px;flex:1 1 195px}
+select,input,button{font:inherit;color:inherit;padding:10px 12px;background:white;border-radius:6px;border:1px solid #9cadac;min-width:0}
+button{cursor:pointer;background:#165956;color:white;border-color:#165956}button:hover{background:#247673}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{border-radius:12px;border:1px solid #d9e0d9;padding:22px;background:#fff;min-width:0}
+.metric{font:normal 48px/1.12 Georgia,serif;letter-spacing:-.03em}
+.accent{color:#11736f}
+.note,footer{font-size:14px;color:#526864}
+.bars{margin:20px 0}
+.bar{display:grid;grid-template-columns:140px 1fr 66px;gap:8px;font-size:14px;margin:14px 0;align-items:center}
+.bar b{text-align:right}.track{height:13px;background:#eef1ec;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:#6b8385;border-radius:3px}.main{background:#13837a}.prior{background:#ae6936}
+.line select{max-width:100%}
+#status{min-height:24px}
+.strip{border-left:3px solid #12847a;padding-left:12px;margin:16px 0;font-size:15px}
+footer{padding-top:20px}
+hr{border:0;border-top:1px solid #e2e7df;margin:22px 0}
+@media(max-width:770px){.grid{grid-template-columns:1fr}main{padding:20px 14px}section{padding:16px}nav{gap:10px}nav div{flex-basis:150px}.bar{grid-template-columns:116px 1fr 57px;font-size:13px}header{font-size:11px}h2{font-size:24px}.metric{font-size:44px}}
+
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;text-align:center}
+#tiles img{display:block;width:100%;aspect-ratio:1;margin-bottom:6px;border-radius:5px;image-rendering:pixelated}
+#traceTable .feature{display:grid;grid-template-columns:124px 1fr 59px;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.zero{background:linear-gradient(90deg,#f5ebe1 49.7%,#435c5c 49.7% 50.3%,#e5f2ed 50.3%);height:11px;position:relative;border-radius:2px}
+.zero i{position:absolute;top:0;height:100%;border-radius:2px}
+#outcome{padding:6px 10px;font-size:14px}
+#traceTable b{text-align:right}
+@media(max-width:770px){#answers{grid-template-columns:1fr}#traceTable .feature{grid-template-columns:106px 1fr 53px}}
+</style>
+<main>
+<header><b>HEURISTIC LEARNING</b><span>STUDY 02 &nbsp; / &nbsp; TRANSFER</span></header>
+<h1>How does a word acquire meaning?</h1>
+<p class="lead">A narrator points to two places in one scene. The learner sees which one goes with a word. Can it choose correctly in a different scene after just a few lessons?</p>
+<nav>
+<div><label for="domain">Test scenes</label><select id="domain"><option value="validation">COCO validation</option><option value="external">Open Images</option><option value="video">OVIS video</option></select></div>
+<div><label for="term">Explore a word</label><input type="search" id="term" list="choices" placeholder="All words" autocomplete="off"><datalist id="choices"></datalist></div>
+<button id="all">All words</button><button id="sample">Random word</button>
+</nav>
+<p class="note" id="status" aria-live="polite"></p>
+<div id="answers">
+<section>
+<span class="eyebrow">Visual decoding</span>
+<h2 id="decoded-title"></h2>
+<div id="tiles"><div><img id="positive" alt="Predicted positive appearance">Favors</div><div><img id="negative" alt="Predicted negative appearance">Opposes</div></div>
+<p>Both tiles come from the same word filter and texture seed. They show which colors and textures tend to accompany a high or low response around the center.</p>
+<p class="strip">Recognizable silhouettes are missing. The opposite tile is a visual contrast, not an antonym.</p>
+</section>
+<section>
+<div class="line"><span class="eyebrow">A real decision</span><select id="outcome" aria-label="Choose correct or incorrect trial"></select></div>
+<h2 id="decision"></h2>
+<p class="note" id="source"></p>
+<div id="traceTable"></div>
+<p class="note">The narrator indicated A. Green favors A and brown favors B. The nine contributions add up to the signed score difference. A positive sum selects A. Each example is the middle score for that outcome.</p>
+</section>
+</div>
+<div class="grid">
+<section>
+<span class="eyebrow">01 &nbsp; Learning curve</span>
+<h2 id="heading">New words</h2>
+<div class="line"><strong class="metric accent" id="accuracy"></strong><span>correct point choices</span></div>
+<p id="details" class="note"></p>
+<div class="bars" id="curve"></div>
+<p>Prediction cost in bits. Shorter bars are better. A learner that always gives both positions equal probability costs one bit per question.</p>
+<p class="strip" id="learning"></p>
+</section>
+<section>
+<span class="eyebrow">02 &nbsp; Controlled comparisons</span>
+<h2>Which information helps?</h2>
+<p>Compare on the same questions after all teaching examples. Each version uses a different set of visual cues.</p>
+<div class="bars" id="models"></div>
+<p class="strip" id="comparison"></p>
+<p class="note">Local cues include position, color and texture at a point. Pooled cues add the surrounding patch. The full model also uses directional relations and a dictionary of other words. The direct model omits that dictionary.</p>
+</section>
+<section>
+<span class="eyebrow">03 &nbsp; Without candidate points</span>
+<h2>Can it find the object?</h2>
+<div class="line"><label for="category">COCO category</label><select id="category"></select></div>
+<p class="note" id="categoryN"></p>
+<div id="masks" class="bars"></div>
+<p>Area under the ROC curve measures how often a cell inside a human mask outranks one outside. Higher is better. Chance is 50%.</p>
+</section>
+<section>
+<span class="eyebrow">04 &nbsp; Same scene, two names</span>
+<h2>Which name goes where?</h2>
+<p>In a follow-up test, the learner sees two object masks and two names. It must choose the right assignment. Overlapping cells are excluded.</p>
+<div id="pairs" class="bars"></div>
+<p class="note" id="pairN"></p>
+<hr>
+<h2>What remains open?</h2>
+<p>Learning a reliable association can help locate a region. A word can still match an object's surroundings or its usual place. The experiment does not establish a complete shape, a reusable part or how to draw one.</p>
+</section>
+</div>
+<footer>Each word was excluded from its own rule fit. The first two panels give equal weight to noun-like terms taught on at least eight initial photos. Intervals resample whole photos or clips. The lower panels always use COCO validation. This file works offline and contains no photos or transcripts.</footer>
+</main>
+<script>
+const D=/*REPORT*/;
+const id=x=>document.getElementById(x), pct=x=>(100*x).toFixed(1)+'%', bits=x=>x.toFixed(3), num=x=>x.toLocaleString('en-US');
+function bars(el,rows,values,scale,format){
+ const root=id(el); root.replaceChildren();
+ for(const [key,name] of rows){
+  const bar=document.createElement('div');bar.className='bar';
+  const label=document.createElement('span');label.textContent=name;
+  const track=document.createElement('div');track.className='track';
+  const fill=document.createElement('div');fill.className='fill '+(key==='full'?'main':key==='existing'?'prior':'');
+  fill.style.width=(100*values[key]/scale)+'%';track.append(fill);
+  const v=document.createElement('b');v.textContent=format(values[key]);bar.append(label,track,v);root.append(bar);
+ }
+}
+const steps=[['unseen','Before teaching'],['after_1','1 example'],['after_4','4 examples'],['after_8','8 examples'],['initial','Initial set'],['full','After revision']];
+const models=[['shuffled','Unrelated word'],['position','Position only'],['point','Appearance'],['simple','Local cues'],['pooled','Pooled cues'],['direct','Direct model'],['full','Full model']];
+const tests=[['after_1','1 example'],['after_8','8 examples'],['simple','Local cues'],['existing','Prior locator'],['direct','Direct model'],['full','Full model']];
+function compare(a,b){
+ const diff=a-b;
+ return Math.abs(diff).toFixed(3)+' bits '+(diff>=0?'lower':'higher');
+}
+function interval(x){return '95% interval for bits saved ['+x.source.map(bits).join(', ')+'].'}
+let trial=null;
+function displayTrial(){
+ const record=trial[id('outcome').value];
+ const label={place:'Position',point:'Color and gain',tone:'Tone',texture:'Texture',near:'Nearby patch',wide:'Wide patch',contrast:'Local contrast',axis:'Direction',extent:'Extent'};
+ const effects=Object.entries(record.effects),peak=Math.max(0.000001,...effects.map(x=>Math.abs(x[1])));
+ const total=effects.reduce((v,[k,x])=>v+x,0);
+ id('source').textContent=record.source+' · A ('+record.first.join(', ')+') · B ('+record.second.join(', ')+') · grid 0–31'+(record.source.startsWith('ovis')?' · frame '+record.frame:'');
+ id('decision').textContent=pct(record.probability)+' for A · score '+(total>0?'+':'')+total.toFixed(3);
+ const root=id('traceTable');root.replaceChildren();
+ for(const [k,e] of effects){
+  const row=document.createElement('div');row.className='feature';
+  const span=document.createElement('span');span.textContent=label[k];
+  const bar=document.createElement('div');bar.className='zero';
+  const v=document.createElement('i');v.style.width=Math.abs(e)/peak*50+'%';v.style[e>0?'left':'right']='50%';v.style.background=e>0?'#13837a':'#ae6936';bar.append(v);
+  const b=document.createElement('b');b.textContent=(e>0?'+':'')+e.toFixed(3);row.append(span,bar,b);root.append(row);
+ }
+}
+id('outcome').onchange=displayTrial;
+function update(){
+ const domain=id('domain').value,w=id('term').value.trim().toLowerCase();
+ const terms=D.terms[domain],s=D.overall[domain],r=Object.hasOwn(terms,w)?terms[w]:null;
+ id('status').textContent=(w&&!r?'No eligible exact match. Showing all words. ':'')+num(s.terms)+' eligible terms · '+num(s.sources)+' test scenes · '+num(s.pairs)+' questions';
+ const example=r?r.word:(Object.hasOwn(terms,'car')?'car':Object.keys(terms)[0]);
+ id('decoded-title').textContent=(r?'':'Example · ')+example+' · '+num(terms[example].revised)+' lessons';
+ id('positive').src='data:image/jpeg;base64,'+D.decoded[example][0];
+ id('negative').src='data:image/jpeg;base64,'+D.decoded[example][1];
+ trial=D.traces[domain][example];
+ id('outcome').replaceChildren(...Object.keys(trial).map(x=>new Option(x[0].toUpperCase()+x.slice(1),x)));
+ displayTrial();
+ id('heading').textContent=r?r.word:'All eligible words';
+ id('accuracy').textContent=pct(r?r.accuracy:s.accuracy.full);
+ id('details').textContent=r?num(r.initial)+' initial lessons · '+num(r.revised)+' after revision · '+num(r.queries)+' test questions':'Average across terms after revision';
+ const v=r?r.bits:s.bits,scale=Math.max(...Object.values(v))*1.04;
+ bars('curve',steps,v,scale,bits);bars('models',models,v,scale,bits);
+ id('learning').textContent='After eight lessons the cost was '+compare(1,v.after_8)+' than chance. '+(r?'A single word can have very few test examples.':interval(s.bits_saved.acquisition_after_8));
+ id('comparison').textContent='The full model cost '+compare(v.simple,v.full)+' than local cues alone. '+(r?'':interval(s.bits_saved.simple));
+}
+function refresh(){
+ const names=Object.keys(D.terms[id('domain').value]);id('choices').replaceChildren(...names.map(x=>new Option(x,x)));id('term').value='';update();
+}
+function category(){
+ const k=id('category').value,d=k?D.masks.categories[k]:D.masks.auc;
+ id('categoryN').textContent=k?num(d.n)+' image questions':num(D.masks.pairs)+' image questions · 80 categories';
+ bars('masks',tests,d,1,pct);
+}
+id('category').append(new Option('All categories',''),...Object.keys(D.masks.categories).map(x=>new Option(x,x)));
+id('domain').onchange=refresh;id('term').oninput=update;id('term').onfocus=e=>e.target.select();
+id('all').onclick=()=>{id('term').value='';update()};
+id('sample').onclick=()=>{const names=Object.keys(D.terms[id('domain').value]);id('term').value=names[Math.floor(Math.random()*names.length)];update()};
+id('category').onchange=category;
+bars('pairs',tests,D.pairs.accuracy,1,pct);id('pairN').textContent=num(D.pairs.pairs)+' questions · '+num(D.pairs.images)+' images · '+num(D.pairs.types)+' distinct category pairs';
+refresh();category();
+</script>
+</html>

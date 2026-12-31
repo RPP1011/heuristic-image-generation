@@ -20,7 +20,9 @@ from .render import decoder, evidence, visual_codes
 from .study import OUT, SEED, interval, mean_by_type
 
 
-def masks(ids):
+def masks(ids, split="train"):
+    if split not in ("train", "val"):
+        raise ValueError("unknown COCO split")
     path = ROOT / "annotations.zip"
     if (
         digest(path)
@@ -28,7 +30,7 @@ def masks(ids):
     ):
         raise ValueError("COCO archive mismatch")
     with ZipFile(path) as archive:
-        d = orjson.loads(archive.read("annotations/instances_train2017.json"))
+        d = orjson.loads(archive.read(f"annotations/instances_{split}2017.json"))
     names = {r["id"]: r["name"] for r in d["categories"]}
     sizes = {r["id"]: [r["width"], r["height"]] for r in d["images"] if r["id"] in ids}
     targets = defaultdict(lambda: Image.new("1", (128, 128)))

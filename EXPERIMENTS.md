@@ -4,6 +4,10 @@
 
 The studies below use different models and supervision. Each report describes its own inputs, tests and limitations.
 
+## Acquiring and decoding new words
+
+[Study 2](latent_programs/concepts/README.md) holds each word out of its own rule fit, then teaches it from contrasting locations on separate images. It tests 716 noun-like terms on COCO and 523 of them on Open Images. Word filters improved cell ranking across 80 categories, but the previous locator performed better at assigning two names to two subjects. Run `python3 -m concepts.inspect` from `latent_programs/` for the interactive report, including [visual decodes](latent_programs/run/concepts/decoded.png), decision traces and failure cases.
+
 ## Learning from narrated photos and video
 
 [What does a word predict?](latent_programs/knowledge/README.md) tests 2,260 words using timed pointing, video and a separate multiview check. The fixed program scored 0.640 AUC across 80 categories, compared with 0.634 for simple word counts and 0.687 for the existing locator trained on more data. New-word acquisition remained inconclusive. The [protocol](latent_programs/knowledge/PROTOCOL.md) and [results](latent_programs/run/knowledge/) include failed edits and controls. Run `python3 -m knowledge.inspect_words` from `latent_programs/` to build the offline inspector.

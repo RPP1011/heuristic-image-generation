@@ -1,0 +1,65 @@
+{
+  "base_commit": "3fd1c924cc2501a69eb466bf4b15bbecf84e3607",
+  "protocol": "concepts/PROTOCOL.md",
+  "study": 2,
+  "decision": "Keep the model available for word acquisition and localization. Preserve the existing generator.",
+  "evidence": {
+    "primary": "Positive paired bit savings after eight lessons over unseen responses and after revision over local appearance and position on both photo sources.",
+    "limits": "Uncertain video transfer, no consistent improvement from the dictionary, weaker two-subject assignment than the older locator. Decoded colors and texture do not reconstruct recognizable subjects.",
+    "interim": "The frozen program scored a 488-image partial Open Images download before the full set became available. No parameters changed. All 507 overlapping encoded grids were identical across environments.",
+    "diagnostics": "Binding, equal weights, word-blind salience, reverse correlation and decoding fidelity were follow-ups. Probe locations were jittered to remove seams in the first visualization."
+  },
+  "compute": {
+    "local": "RGB encoding, indexing, aggregation, evaluation, projection and rendering",
+    "remote": "Runpod CPU5c, 4 vCPU, 8 GiB, 5 GB container, python:3.12-slim, no persistent volume",
+    "usd_per_hour_per_pod": 0.14,
+    "jobs": [
+      {
+        "name": "heuristic-concept-acquisition",
+        "purpose": "Fit six quantized variants across five folds on aggregate moments",
+        "created": "2026-12-31T08:43:03Z",
+        "stop_confirmed_by": "2026-12-31T08:43:40Z",
+        "scheduled_stop": "2026-12-31T08:49:59Z",
+        "container_limit_seconds": 360,
+        "command_limit_seconds": 10,
+        "status": "EXITED"
+      },
+      {
+        "name": "heuristic-external-validation",
+        "purpose": "Encode all 1536 public external RGB grids",
+        "created": "2026-12-31T08:49:25Z",
+        "stop_confirmed_by": "2026-12-31T08:57:40Z",
+        "scheduled_stop": "2026-12-31T09:04:21Z",
+        "container_limit_seconds": 840,
+        "command_limit_seconds": 600,
+        "status": "EXITED"
+      }
+    ],
+    "estimated_compute_usd": 0.020689,
+    "basis": "Wall time through stop confirmations at list rate. No per-pod billing records were posted at verification. Storage and billing increments are excluded."
+  },
+  "sha256": {
+    "concepts/encode_open.py": "7b03d20b6810416778aea46d783f805b3411f509da2107b0699dc5ea1bb84c23",
+    "concepts/fit.py": "84690a80b2c1391b723da9c81f7f38a24834d769d693d019d37d84aa94d81a2b",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+    "run/branch_affinity.npz": "dbe229800d8293b795a69aa7650e6ce3b023477ef73fc04ef477ef2f636164d7",
+    "run/concepts/bindings.json": "f2d6ec297715ed2336b7d3979f09fb3d145fde839ca81974d7c9a3e3e13c9d1a",
+    "run/concepts/controls.json": "bac2fe1ba9ad153d7ad206bd59249f7858ccf80e48b899808df4b3d8f94c244d",
+    "run/concepts/decoded.png": "ea474b947cf40661c4801a5ddd7518898ffeb784b59a4916f4695d39d4696fcf",
+    "run/concepts/edits.json": "27c83ad8efd4808da9d9bb5e5b1cc001ec0506e11307bc200bf4111b22a8e6af",
+    "run/concepts/fidelity.json": "2f912401f5feb13a9a79d453916c8340caa2e89913bb55e54783ce81da4fe9bb",
+    "run/concepts/lessons.json": "265dd8ad2bc06f8dd9dca271210e096d5f6b70ff1362e11b4fef98370c18024a",
+    "run/concepts/manifest.json": "7d2e610db6c11e8e40c218ffde58cd0edba1c126a246e53c3f9f84f1e53a5c3c",
+    "run/concepts/masks.json": "f6fff70ba834aff0c33dd8d5075d5a146cfde3540d9de1eec6a21e78a25c435d",
+    "run/concepts/memory.npz": "05ab1ead68c994ea06ae3c219bf28f6b172c127ef4513981e59b69ee0c1b74c6",
+    "run/concepts/projection.json": "5dec34a0688553dbeafd30b675a1c36aa6fdf27e45d5592f93209fc393681a5b",
+    "run/concepts/projection.npz": "4f37de33b1b5644090826e0b80f93b2c3f8568464cafa3b0b2ef47abe77d6a5c",
+    "run/concepts/rules.json": "4f1ad61a1385c4723aa404e0e3701402a03a448ff87c5f067b97aa835793c66f",
+    "run/concepts/statistics.json": "6c42c1af2b87d2cbc54b86cb7d1b27b9ed070b345b7e772786407fc7db010aa7",
+    "run/concepts/study.json": "e8863cfe23d3890773901ed0916024eda69d93a67c73345bee6a03e3cf39ff5a",
+    "run/concepts/terms.jsonl": "c0a34fad599e36ff55e5080fc2e5e22fa0a9fc8754c4b060843a3819bb986f9d",
+    "run/concepts/traces.json": "de83f83834c209b21f2b50cb0bce7a72af5e56562ad0ad7f1572902b158f1c6d",
+    "run/grammar.npz": "75397f33d494f2a72780697d7a7aafcc77c90016377c41c90d1b54c3e23a8687",
+    "run/ground.npz": "59e66c9f218721120bf7599ce7f7b5053634a555cb13633f4daccadf1b4502c0"
+  }
+}
