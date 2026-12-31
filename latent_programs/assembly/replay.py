@@ -1,4 +1,4 @@
-"""Generate a shape or load its 20-byte code, change local densities and paint a subtree."""
+"""Generate a shape or load its 20-byte code, change local densities and paint or move one group."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from .partition import partition
 from .program import WEIGHTS, K, P, Vocabulary, pack, points, unpack
 from .render import ANGLES, view
 from .sample import sample
@@ -19,7 +20,26 @@ def subtree(groups, path):
     return (groups >> (5 - len(path))) == int(path, 2)
 
 
-def apply(model, code, updates, paint):
+def intervene(xyz, mask, shift):
+    if shift is None:
+        return xyz
+    delta = np.asarray(shift)
+    if (
+        delta.shape != (3,)
+        or delta.dtype.kind not in "iu"
+        or np.abs(delta.astype(float)).max() > 31
+    ):
+        raise ValueError("shift requires three whole steps in [-31, 31]")
+    if not mask.any():
+        raise ValueError("shift requires a nonempty selection")
+    result = xyz.copy()
+    result[mask] += delta / 32
+    if (np.abs(result) > 1).any():
+        raise ValueError("shift would leave the canonical cube")
+    return result
+
+
+def apply(model, code, updates, paint, piece=None, shift=None):
     q = unpack(pack(code))
     changes = []
     for spec in updates:
@@ -34,7 +54,25 @@ def apply(model, code, updates, paint):
     xyz, ids = points(field)
     groups = model.groups[ids]
     mask = subtree(groups, paint) if paint is not None else np.zeros(len(ids), bool)
+    partition_trace = None
+    if piece is not None:
+        if paint is not None or piece not in (0, 1, 2):
+            raise ValueError("choose one piece from 0, 1, 2 or a binary prefix")
+        pieces = partition(xyz)
+        mask = pieces == piece
+        partition_trace = [
+            {
+                "count": int((pieces == i).sum()),
+                "min_y": float(xyz[pieces == i, 1].min()),
+                "max_y": float(xyz[pieces == i, 1].max()),
+            }
+            for i in range(3)
+        ]
+    xyz = intervene(xyz, mask, shift)
     trace = {
+        "piece": piece,
+        "cuts": partition_trace,
+        "shift_steps": shift,
         "before": pack(code).hex(),
         "after": pack(q).hex(),
         "updates": changes,
@@ -53,20 +91,48 @@ def main():
     source.add_argument("--hex", help="40 hexadecimal characters")
     source.add_argument("--seed", type=int, default=123)
     p.add_argument("--set", action="append", default=[], metavar="SLOT=VALUE")
-    p.add_argument("--paint", help="binary prefix of a five-bit slot address")
+    source.add_argument(
+        "--attached",
+        type=int,
+        metavar="SEED",
+        help="choose a coherent completion at fixed novelty",
+    )
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--piece",
+        type=int,
+        choices=range(3),
+        help="adaptive upright band in low-to-high order",
+    )
+    p.add_argument(
+        "--shift",
+        nargs=3,
+        type=int,
+        metavar=("X", "Y", "Z"),
+        help="translate the orange group in units of 1/32",
+    )
+    selection.add_argument("--paint", help="binary prefix of a five-bit slot address")
     p.add_argument("--out", type=Path, default=Path("cache/assembly/replay"))
     args = p.parse_args()
     with np.load(WEIGHTS) as w:
         model = Vocabulary(w, "learned")
     try:
-        if args.hex is None:
+        if args.attached is not None:
+            from .contact import produce
+
+            try:
+                source_trace = produce(model, 1, args.attached)
+            except RuntimeError as error:
+                p.error(str(error))
+            q = unpack(bytes.fromhex(source_trace["rows"][0]["attach"]))
+        elif args.hex is None:
             q, source_trace = sample(
                 model.index, "context", np.random.default_rng(args.seed)
             )
             source_trace["seed"] = args.seed
         else:
             q, source_trace = unpack(bytes.fromhex(args.hex)), {"input": "hex"}
-        image, trace = apply(model, q, args.set, args.paint)
+        image, trace = apply(model, q, args.set, args.paint, args.piece, args.shift)
     except ValueError as e:
         p.error(str(e))
     trace["source"] = source_trace

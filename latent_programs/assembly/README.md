@@ -1,6 +1,12 @@
 # Can a 20-byte shape program discover editable parts?
 
-**No convincing evidence yet.** A tree of learned regions improved silhouette overlap over a fixed grid by 1.7 percentage points on 128 unseen identities. It trailed an equal-length linear code by 4.2 points. Clicking a learned region selected the intended part about as well as selecting nearby points. Both [criteria for scaling](PROTOCOL.md) failed. We stopped the paid pilot.
+**Two inference changes helped.** A [check for detached pieces](CONTACT.md) reduced disconnected foreground pixels from 2.16% to 1.68% in generated images at matched code distance. [Adaptive upright cuts](REPLICATION.md) increased part selection overlap from .432 to .552 on 128 fresh identities. These rules reuse the same weights and improve specific behaviors. Neither establishes reusable semantic parts.
+
+![One editable generated shape viewed from three cameras](move.png)
+
+## Original learned regions
+
+**The original tree failed both tests.** A tree of learned regions improved silhouette overlap over a fixed grid by 1.7 percentage points on 128 unseen identities. It trailed an equal-length linear code by 4.2 points. Clicking a learned region selected the intended part about as well as selecting nearby points. Both [criteria for scaling](PROTOCOL.md) failed. We stopped the paid pilot.
 
 This extends the [calibrated image generator](../stills/README.md) to previously unseen shapes. The question is whether the vocabulary learned on other objects can generate plausible views and expose useful edits without fitting a new model per object. These are geometry-assisted, single-object stills in a supplied canonical frame. They do not test RGB-only discovery, natural texture, motion, free text or learned camera control.
 
@@ -14,6 +20,7 @@ From `latent_programs`, use Python 3.12 and the checked-in weights. No HDF5 file
 python -m pip install -r joints/requirements.txt -r assembly/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m assembly.sample --gallery-only
+python -m assembly.replay --attached 39045 --piece 2 --shift 0 6 0 --out cache/assembly/moved
 python -m assembly.replay --seed 123 --out cache/assembly/base
 python -m assembly.replay --seed 123 --set 3=9 --paint 01
 python -m assembly.replay --hex 8341eeb01f970000f01d2b0002d0002501bfec17 --paint 01 --out cache/assembly/first
@@ -74,4 +81,4 @@ The fetch checks [hashes](hashes.json). The board regenerates `cache/assembly/co
 
 Runpod used a single cpu5c instance with 8 vCPUs and 16 GB RAM, Python 3.12 slim, three BLAS threads, a 355-second command limit and a nine-minute automatic stop. Creation request to confirmed exit took 82 seconds at a listed $0.28/hour, approximately $0.0064 for compute. Actual billing may differ. Evaluation and replay ran locally. No GPU was needed.
 
-**Next test.** Share prototypes across positions in local coordinates and give each child an explicit attachment to its parent. Compare against the position-specific tree and PCA at equal program length, including the cost of the attachments. Check whether moving one attachment preserves the rest of the shape and improves edit selection on fresh identities before increasing compute.
+**Open question.** Share prototypes across positions in local coordinates and give each child an explicit attachment to its parent. Compare against the position-specific tree and PCA at equal program length, including the cost of the attachments. Check whether moving one attachment preserves the rest of the shape and improves edit selection on fresh identities before increasing compute.
