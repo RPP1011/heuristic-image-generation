@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Fifty-five experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Fifty-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Stencil](scenes/stencil/README.md). Edit the contact between a posed figure and an object, inspect the joints and compare masked backgrounds with SANA-Sprint.
 
 [Try Splice with registered textures](scenes/splice55/README.md). Inspect how two examples combine into one subject, edit the split and compare source reuse and caption matching across 96 fresh prompts.
 
