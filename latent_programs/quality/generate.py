@@ -127,7 +127,7 @@ def surroundings(fields, rng):
     return body(128, 128, parts)
 
 
-def plan(prompt, seed=23, lessons=True):
+def plan(prompt, seed=23, lessons=True, *, corrected=False):
     vocab = vocabulary(lessons)
     words, relation = parse(prompt, vocab)
     rng = np.random.default_rng(seed)
@@ -153,7 +153,10 @@ def plan(prompt, seed=23, lessons=True):
         pos = [middle]
     for g, p in zip(groups, pos, strict=True):
         g["x"], g["y"] = map(round, p.tolist())
-    return scene([surroundings(fields, rng), *groups], 256)
+    program = scene([surroundings(fields, rng), *groups], 256)
+    if corrected:
+        program["readout"] = "phase5"
+    return program
 
 
 if __name__ == "__main__":
@@ -161,8 +164,9 @@ if __name__ == "__main__":
     parser.add_argument("prompt")
     parser.add_argument("--out", type=Path, default=Path("drawing"))
     parser.add_argument("--seed", type=int, default=23)
+    parser.add_argument("--corrected", action="store_true")
     args = parser.parse_args()
-    z = plan(args.prompt, args.seed)
+    z = plan(args.prompt, args.seed, corrected=args.corrected)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "state.json").write_text(json.dumps(z, separators=(",", ":")) + "\n")
     Image.fromarray(decode(z)).save(args.out / "image.png")

@@ -159,7 +159,14 @@ def decode(z):
         if layer is not None:
             canvas += layer[..., :3] / np.maximum(1, layer[..., 3:])
     grid = encode(np.clip(canvas[None] * 255 / 31, 0, 255), book)
-    return render(grid, book)[0].round().astype("uint8")
+    image = render(grid, book)[0].round().astype("uint8")
+    if z.get("readout") == "phase5":
+        from quality.restore import apply
+
+        return apply(image)
+    if "readout" in z:
+        raise ValueError("unknown readout")
+    return image
 
 
 def edit(z, scope, i, j, **values):
