@@ -1,0 +1,66 @@
+{
+  "named": {
+    "controls": {
+      "color": {
+        "edits": 96,
+        "different_neighbor": 12,
+        "median_left": 0.18991756439208984,
+        "median_right": 0.0,
+        "over_one_percent_right": 12
+      },
+      "noun": {
+        "edits": 48,
+        "different_neighbor": 0,
+        "median_left": 0.25648021697998047,
+        "median_right": 0.0,
+        "over_one_percent_right": 0
+      }
+    },
+    "hits": 77,
+    "both": 49,
+    "median_ms": 275.538
+  },
+  "local": {
+    "controls": {
+      "color": {
+        "edits": 96,
+        "different_neighbor": 0,
+        "median_left": 0.18991756439208984,
+        "median_right": 0.0,
+        "over_one_percent_right": 0
+      },
+      "noun": {
+        "edits": 48,
+        "different_neighbor": 0,
+        "median_left": 0.25648021697998047,
+        "median_right": 0.0,
+        "over_one_percent_right": 0
+      }
+    },
+    "hits": 74,
+    "both": 46,
+    "median_ms": 280.81899999999996
+  },
+  "local_minus_named": {
+    "hit": [
+      -0.015625,
+      -0.046875,
+      0.005208
+    ],
+    "both": [
+      -0.015625,
+      -0.046875,
+      0.0
+    ],
+    "color_local": [
+      0.125,
+      0.041667,
+      0.229167
+    ],
+    "noun_local": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

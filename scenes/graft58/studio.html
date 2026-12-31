@@ -1,0 +1,79 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Graft · Naming a shape</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f3ec;color:#182e31;font:16px/1.45 system-ui}
+main{max-width:1140px;margin:auto;padding:2.3vw}header,nav,.line{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #bdc6bc;padding-bottom:16px}header b{letter-spacing:.18em}
+button,select,input{max-width:100%;font:inherit;color:inherit;border:1px solid #b2bfb7;border-radius:5px;padding:8px 11px;background:#fff}
+button{cursor:pointer}button:hover,button#show{background:#075c52;color:white}button:disabled{opacity:.5}
+nav{margin:18px 0}input{flex:1;min-width:100px}h1{font:clamp(27px,4vw,47px)/1.1 Georgia,serif;margin:18px 0 6px}
+p{margin:8px 0 16px}h2{font-size:17px;margin:0 0 10px}small,summary{font-size:14px;color:#455d5e}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3vw}
+#layout[hidden]{display:none}article{overflow-wrap:anywhere}
+#mix,.pair figure{background:#e4e7dc;display:flex;align-items:center;justify-content:center;margin:0;border-radius:6px}
+#mix{height:292px;background:radial-gradient(ellipse,#fffdf5,#dfddce)}
+#mix img{max-height:84%;max-width:85%;filter:drop-shadow(2px 6px 6px #0002)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pair figure{height:107px;background:#ece9e1}
+#guesses{font:32px/1.2 Georgia,serif;color:#04554a;margin:.3em 0}
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:5px;border-bottom:1px solid #c4ccc3;font-size:14px}
+td:first-child,th:first-child{text-align:left}td:first-child{max-width:180px}
+tr.kept td:first-child{color:#056c5c;font-weight:700}#answer{padding:10px 0}#answer b{color:#8d4518}
+code{font-size:13px}summary{cursor:pointer}#credits{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:740px){#layout{grid-template-columns:minmax(0,1fr)}main{padding:14px}#mix{height:210px}nav>*{flex-grow:1}h1{margin-top:16px}#which{width:100%}#pick{max-width:145px}}
+</style><main>
+<header><b>GRAFT &nbsp; / &nbsp; 58</b><div class=line><button id=prev aria-label=Previous>←</button><select id=pick aria-label="Group"></select><button id=next aria-label=Next>→</button></div></header>
+<h1>What would you call this object?</h1>
+<p>Two photo regions form one shape. The naming algorithm sees the captions for each group of training images. Reveal the annotation to check its guess.</p>
+<nav><input id=filter type=search placeholder="Search names, guesses or IDs" aria-label="Search"><select id=which aria-label="Filter"><option value=all>All groups</option><option value=match>At least one synonym matched</option><option value=miss>Different name inferred</option><option value=none>No accepted name</option></select><button id=reset>Reset</button><small id=count></small></nav>
+<p id=empty hidden>No matching groups. Clear the search to start again.</p>
+<section id=layout><article><div id=mix></div><div id=sources class=pair></div><small id=blend></small>
+<p><code id=cmd></code></p>
+<details><summary>Image credits and annotation IDs</summary><div id=credits></div></details></article>
+<article><h2>Names inferred from captions</h2><div id=guesses></div>
+<div class=line><small id=total></small><button id=show>Reveal name</button></div>
+<div id=answer hidden></div>
+<h2>Evidence for this group</h2>
+<table><thead><tr><th>Phrase</th><th>Here</th><th>All train</th><th>Score</th></tr></thead><tbody id=rows></tbody></table>
+<small>Counts are distinct training images with the phrase in at least one caption. The score rewards phrases that occur often in this group and rarely elsewhere. Bold terms passed the selection rules. A guess can describe the scene around the object.</small></article></section>
+</main><script>
+const db=PAYLOAD, $=id=>document.getElementById(id);
+let selected=[], index=0;
+function place(v,node,large=false){
+ let img=new Image();img.src='data:image/webp;base64,'+v.pic;img.alt=large?'Combined surface':'Masked source';
+ if(large){img.style.transform=v.mirror?'scaleX(-1)':'';img.onload=()=>{img.style.width=(v.ratio>=1?'75%':'auto');img.style.height=(v.ratio>=1?'auto':'75%');img.style.objectFit='contain'}}
+ node.replaceChildren(img)
+}
+function draw(){
+ let item=selected[index];$('layout').hidden=!item;$('empty').hidden=!!item;
+ $('prev').disabled=$('next').disabled=!item;if(!item)return;
+ $('pick').value=index;$('answer').hidden=true;$('show').textContent='Reveal name';
+ $('answer').replaceChildren();let strong=document.createElement('b');strong.textContent=item.names.join(' · ');$('answer').append(strong,document.createTextNode(item.matched.length?' · Match':' · No lexical match'));
+ place(item,$('mix'),true);$('sources').replaceChildren();$('credits').textContent='LVIS & COCO CC BY 4.0. Cropped, warped and mixed. Adaptations CC BY-SA 2.0.';
+ for(let v of item.sources){
+  let fig=document.createElement('figure');$('sources').append(fig);place(v,fig);
+  let p=document.createElement('p'),r=db.refs[v.image];p.textContent='Mask '+v.id+' · '+r.title+' · '+r.author+' · '+r.url+' · '+r.license;$('credits').append(p)
+ }
+ $('blend').textContent='First source supplies '+(item.fraction*100).toFixed(1)+'% of the mask weight.'+(item.reflect?' Second source mirrored.':'')+' Compressed previews.';
+ $('cmd').textContent='python draw.py --region '+item.id+' --seed 8139';
+ $('guesses').textContent=item.inferred.join(' · ')||'No accepted name';
+ $('total').textContent=item.n+' training images';$('rows').replaceChildren();
+ for(let [score,t,n,d] of item.top){
+  let row=document.createElement('tr');if(item.inferred.includes(t))row.className='kept';
+  for(let v of [t,n,d,score.toFixed(2)]){let td=document.createElement('td');td.textContent=v;row.append(td)}
+  $('rows').append(row)
+ }
+}
+function reset(){
+ let q=$('filter').value.toLowerCase().trim(),mode=$('which').value;
+ selected=db.items.filter(v=>(mode==='all'||mode===(v.matched.length?'match':v.inferred.length?'miss':'none'))&&[v.id,...v.names,...v.inferred].join(' ').toLowerCase().includes(q));
+ $('pick').replaceChildren(...selected.map((v,i)=>new Option('Group '+v.id,i)));
+ $('count').textContent=selected.length+' / '+db.items.length;index=0;draw()
+}
+$('prev').onclick=()=>{index=(index+selected.length-1)%selected.length;draw()};
+$('next').onclick=()=>{index=(index+1)%selected.length;draw()};
+$('pick').onchange=()=>{index=+$('pick').value;draw()};
+$('show').onclick=()=>{$('answer').hidden=!$('answer').hidden;$('show').textContent=$('answer').hidden?'Reveal name':'Hide name'};
+$('filter').oninput=$('which').onchange=reset;
+$('reset').onclick=()=>{$('filter').value='';$('which').value='all';reset()};reset()
+</script></html>
