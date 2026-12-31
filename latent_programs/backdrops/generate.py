@@ -68,6 +68,10 @@ def field(contexts, exposure, tint, seed, draw):
 
 def backdrop(contexts, exposure, tint, seed, draw):
     image = field(contexts, exposure, tint, seed, draw)
+    return compile_field(image)
+
+
+def compile_field(image):
     grid = quantize(
         image, np.ones(image.shape[:2], "f"), links(), basis()[0].reshape(64, 16)
     )
