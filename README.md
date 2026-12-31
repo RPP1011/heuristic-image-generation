@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Eighty-three experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eighty-four experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Stage](scenes/stage84/README.md). Switch a setting while keeping the foreground fixed. Trace the four masked photographs behind a scene and compare the results against Ground and SANA-Sprint.
 
 [Try Ground](scenes/ground83/README.md). Toggle individual objects and the surfaces they rest on. A cross-catalog matching test measures duplicate counts and checks whether repairing a source improves the finished scene.
 
