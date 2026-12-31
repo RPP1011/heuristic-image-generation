@@ -56,12 +56,12 @@ FILES = [
 ]
 
 
-def write(path):
-    entries = {name: Path(name).read_bytes() for name in FILES}
+def write(path, *, files=FILES, guide="backdrops/STUDIO.md"):
+    entries = {name: Path(name).read_bytes() for name in files}
     for folder in {Path(p).parent for p in entries if p.endswith(".py") and "/" in p}:
         init = folder / "__init__.py"
         entries[str(init)] = init.read_bytes() if init.exists() else b""
-    entries["README.md"] = Path("backdrops/STUDIO.md").read_bytes()
+    entries["README.md"] = Path(guide).read_bytes()
     entries["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {name}\n"
         for name, data in sorted(entries.items())
