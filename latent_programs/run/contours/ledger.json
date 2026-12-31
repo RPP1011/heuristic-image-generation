@@ -1,0 +1,19 @@
+{
+  "date_utc": "2026-12-31",
+  "currency": "USD",
+  "provider": "Runpod",
+  "task": "Fit the constrained pointer timing distribution from summed training moments",
+  "input": "solve.py and agreement.json only",
+  "worker": "cpu5c, 4 vCPU, 8 GB RAM, 5 GB container, no volume",
+  "image": "python:3.12-slim",
+  "job_timeout_seconds": 16,
+  "idle_exit_seconds": 285,
+  "started_utc": "10:38:57.716",
+  "verified_exited_utc": "10:39:35",
+  "verified_again_utc": "10:42:21",
+  "status": "EXITED",
+  "usd_per_hour": 0.14,
+  "provision_to_exit_estimate_usd": 0.00148,
+  "scheduled_compute_bound_usd": 0.013,
+  "notes": "Initial call during startup returned an error. A probe and retry succeeded on the same worker. Local reproduction matched byte for byte. Stopped explicitly. Billing can lag. All image processing, evaluation and rendering on existing Cloud CPU."
+}
