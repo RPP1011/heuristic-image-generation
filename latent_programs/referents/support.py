@@ -47,7 +47,17 @@ def color_map(indices, odds):
     return (response - 0.7 * response.mean()).clip(-2, 2)
 
 
-def predict(image, event, cue, phase, field=None, *, training=False, controls=False):
+def predict(
+    image,
+    event,
+    cue,
+    phase,
+    field=None,
+    *,
+    training=False,
+    controls=False,
+    structure=None,
+):
     word = event[0]
     totals = memory(phase)
     features, other = cue
@@ -73,6 +83,13 @@ def predict(image, event, cue, phase, field=None, *, training=False, controls=Fa
         return refine(seed, r, local + 1.36 * a - 1.85 * c, edges)
 
     r, app = adjust(total)
+    if structure is not None:
+        assert not controls
+        unary = local + 1.36 * app - 1.85 * rivals
+        return [
+            refine(seed, r, unary + term, edges)
+            for term in ([0] if not training else []) + list(structure)
+        ]
     full = cut(r, app, rivals)
     if controls:
         s, alt = adjust(shifted(totals, word))
