@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Sixty-five experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Sixty-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Constellation](scenes/constellation66/README.md). Move actors and objects as units, trace multi-object layouts and test previously unseen triples against SANA-Sprint.
 
 [Try Vista](scenes/vista65/README.md). Inspect learned background regions, swap their materials and compare 1,728 renders with SANA-Sprint on 144 new prompts.
 
