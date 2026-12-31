@@ -1,4 +1,4 @@
-"""Batch unedited, aligned, opaque 8-pixel tiles in the shared rasterizer."""
+"""Batch unedited, aligned, opaque 4- and 8-pixel tiles in the shared rasterizer."""
 
 import cv2
 import numpy as np
@@ -9,8 +9,14 @@ PROJECT = np.array([[2.0, 0.0, 0.5], [0.0, 2.0, 0.5], [0.0, 0.0, 1.0]])
 def tile_grid(canvas, group, shared, bank):
     """Return False for anything that needs the general quadrilateral path."""
     side = len(canvas)
-    width = side // 8
-    if side % 8 or group.get("join") or shared or len(group["parts"]) != width * width:
+    step = 4 if len(group["parts"]) == (side // 4) ** 2 else 8
+    width = side // step
+    if (
+        side % step
+        or group.get("join")
+        or shared
+        or len(group["parts"]) != width * width
+    ):
         return False
     if any(
         type(group.get(k, v)) is not int or group.get(k, v) != v
@@ -27,10 +33,10 @@ def tile_grid(canvas, group, shared, bank):
             "warp" in n
             or n.get("angle", 0) != 0
             or n.get("opacity", 31) != 31
-            or n["width"] != 8
-            or n["height"] != 8
-            or n["x"] != 8 * (j % width) + 4 - side // 2
-            or n["y"] != 8 * (j // width) + 4 - side // 2
+            or n["width"] != step
+            or n["height"] != step
+            or n["x"] != step * (j % width) + step // 2 - side // 2
+            or n["y"] != step * (j // width) + step // 2 - side // 2
             or any(
                 type(n.get(k, 0)) is not int
                 for k in ("angle", "opacity", "width", "height", "x", "y", "type")
@@ -56,20 +62,24 @@ def tile_grid(canvas, group, shared, bank):
     # Interpolate values before composition, matching paint() even at roundoff.
     texture = c[:, None, None, :] + a[:, None, None, :] * bank[codes, :, :, None]
     # Use the same OpenCV call and dimensions for identical float rounding.
-    tiles = np.stack(
-        [
-            cv2.warpPerspective(
-                block,
-                PROJECT,
-                (8, 8),
-                flags=cv2.INTER_LINEAR,
-                borderMode=cv2.BORDER_REPLICATE,
-            )
-            for block in texture
-        ]
+    tiles = (
+        texture
+        if step == 4
+        else np.stack(
+            [
+                cv2.warpPerspective(
+                    block,
+                    PROJECT,
+                    (8, 8),
+                    flags=cv2.INTER_LINEAR,
+                    borderMode=cv2.BORDER_REPLICATE,
+                )
+                for block in texture
+            ]
+        )
     )
     pixels = (
-        tiles.reshape(width, width, 8, 8, 3)
+        tiles.reshape(width, width, step, step, 3)
         .transpose(0, 2, 1, 3, 4)
         .reshape(side, side, 3)
     )

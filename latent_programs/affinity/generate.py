@@ -56,7 +56,7 @@ def subject(mode, rng, pair, exposure, tint):
     return group, extent, context
 
 
-def compose(prompt, seed, vocab, corrected):
+def compose(prompt, seed, vocab, corrected, *, backdrop=None):
     words, relation = parse(prompt, vocab)
     rng = np.random.default_rng(seed)
     exposure = rng.uniform(0.95, 1.06)
@@ -72,7 +72,12 @@ def compose(prompt, seed, vocab, corrected):
         sizes.append(extent)
         contexts.append(ctx)
     place(groups, sizes, relation, rng)
-    z = scene([defocus(environment(contexts, exposure, tint)), *groups], 256)
+    context = (
+        defocus(environment(contexts, exposure, tint))
+        if backdrop is None
+        else backdrop(contexts, exposure, tint)
+    )
+    z = scene([context, *groups], 256)
     if corrected:
         z["readout"] = "phase5"
     return z
