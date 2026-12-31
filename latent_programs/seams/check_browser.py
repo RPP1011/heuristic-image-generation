@@ -10,13 +10,13 @@ from . import aligned, direct, generate
 from .inspect import FOLDER
 
 
-def verify():
+def verify(aligned=aligned, generate=generate, direct=direct, folder=FOLDER):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/chromium")
         page = browser.new_page(viewport={"width": 1190, "height": 950})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)[:120]))
-        page.set_content((FOLDER / "scenes.html").read_text())
+        page.set_content((folder / "scenes.html").read_text())
         page.wait_for_function(
             "document.querySelector('#number').textContent.startsWith('1 of 520')"
         )

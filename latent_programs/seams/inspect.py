@@ -14,15 +14,15 @@ from . import aligned, generate
 FOLDER = Path("cache/seams")
 
 
-def build():
-    export(aligned.plan, FOLDER)
+def build(aligned=aligned, generate=generate, folder=FOLDER, *, labels=None):
+    export(aligned.plan, folder)
     with ProcessPoolExecutor(max_workers=3) as pool:
         records = pool.map(
             partial(compact, planner=generate.plan), tasks().items(), chunksize=4
         )
         other = {key: bits for key, _, _, _, bits in records}
     assert other.keys() == tasks().keys()
-    path = FOLDER / "scenes.html"
+    path = folder / "scenes.html"
     page = path.read_text()
 
     def substitute(a, b):
@@ -66,6 +66,9 @@ $('direct').onchange=()=>{
 };
 selectTrial(0);""",
     )
+    if labels:
+        for source, target in labels.items():
+            substitute(source, target)
     path.write_text(page)
 
 
