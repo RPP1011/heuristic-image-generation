@@ -71,3 +71,9 @@ python -m assembly.slot_view
 Open `latent_programs/cache/assembly/slots.html` from the repository root. Compare one occurrence with every use of the shared type, then switch cameras. The page shows precomputed views of the same edit. [Python commands and tests](latent_programs/SLOTS.md) reproduce it directly.
 
 See the [experiment archive](EXPERIMENTS.md) for model sizes, training protocols, earlier benchmarks, dataset credits, the shoe editor and [image classification](imagenet/README.md).
+
+
+## READ THESE
+- https://latent-space-programming.github.io/
+- https://trinkle23897.github.io/learning-beyond-gradients/
+- https://trinkle23897.github.io/beating-neural-nets/
