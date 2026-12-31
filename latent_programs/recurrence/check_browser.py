@@ -10,7 +10,7 @@ from backdrops.check_browser import check
 from .studio import CACHE, MODELS, build
 
 
-def test(browser, path, indices, count, *, cache=CACHE, models=MODELS):
+def test(browser, path, indices, count, *, cache=CACHE, models=MODELS, repaint=False):
     page = browser.new_page(viewport={"width": 1260, "height": 960})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)[:155]))
@@ -39,6 +39,16 @@ def test(browser, path, indices, count, *, cache=CACHE, models=MODELS):
         page.press("#num-x", "Tab")
         expected = translate(z, 1, 0, 6, 0)
         scores.append(check(page, expected))
+        if repaint:
+            previous = translate(models[1].plan(*args), 1, 0, 6, 0)
+            page.click("#applyPrior")
+            scores.append(check(page, previous))
+            page.click("#applyGradient")
+            scores.append(check(page, expected))
+            page.click("#undo")
+            scores.append(check(page, previous))
+            page.click("#undo")
+            scores.append(check(page, expected))
         page.click("#undo")
         scores.append(check(page, z))
         page.set_input_files(
@@ -51,6 +61,8 @@ def test(browser, path, indices, count, *, cache=CACHE, models=MODELS):
         )
         page.wait_for_function("$('case').value==='imported'")
         scores.append(check(page, expected))
+        if repaint:
+            assert page.locator("#material").is_hidden()
         print(args, max(scores), flush=True)
     assert not errors, errors
     page.close()

@@ -15,12 +15,17 @@ python3 -m discovery.editor --state drawing/state.json --png replay.png
 ```
 
 Open **collection/scenes.html** locally. Select a trial and switch
-**Subject fit**. The first change constrains object size from gesture
+**Starting fit**. The first change constrains object size from gesture
 statistics during fitting. The second keeps geometry fixed while
 using derivatives to re-estimate surface appearance. The background
 stays the same. All three use the same drawing commands.
 
 Select **Move region** and drag a handle, or enter a numerical coordinate.
+For the last two fits, click **Original color** or **Integrated edges**
+to apply a different material without moving the edited geometry. **Undo**
+reverses a material change. Shared type edits lock that switch because
+the two materials use different primitive types.
+
 **One part** changes a cell, **Parent group** transforms the subject,
 and **Shared type** changes every occurrence of a primitive. Use the
 changed-pixel preview to see which pixels move. **Save JSON** before
