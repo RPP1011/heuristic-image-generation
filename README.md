@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Fifty-three experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Fifty-four experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Motif and Press](scenes/motif/README.md). Sample pooled shape models, edit vector contours and compare two CPU renderers against SANA-Sprint on fresh prompts.
 
 [Try Weave and Cut](scenes/weave/README.md). Inspect texture patches and seams, replay a scene offline and compare source reuse on 96 new prompts with SANA-Sprint.
 

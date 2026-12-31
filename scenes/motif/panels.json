@@ -1,0 +1,1029 @@
+{
+  "n": 270,
+  "prompts": 88,
+  "labels": 48,
+  "methods": {
+    "motif": {
+      "first": 58,
+      "topfive": 116,
+      "median": 7.0,
+      "macro": 0.22430555555555556,
+      "by": {
+        "airplane": [
+          1,
+          8
+        ],
+        "apple": [
+          3,
+          6
+        ],
+        "bear": [
+          0,
+          2
+        ],
+        "bird": [
+          0,
+          4
+        ],
+        "boat": [
+          0,
+          10
+        ],
+        "book": [
+          0,
+          2
+        ],
+        "bottle": [
+          10,
+          10
+        ],
+        "bowl": [
+          4,
+          6
+        ],
+        "broccoli": [
+          2,
+          2
+        ],
+        "cake": [
+          0,
+          4
+        ],
+        "car": [
+          2,
+          2
+        ],
+        "carrot": [
+          0,
+          4
+        ],
+        "cat": [
+          0,
+          2
+        ],
+        "cell phone": [
+          1,
+          2
+        ],
+        "chair": [
+          2,
+          8
+        ],
+        "clock": [
+          7,
+          8
+        ],
+        "couch": [
+          0,
+          4
+        ],
+        "cow": [
+          0,
+          2
+        ],
+        "cup": [
+          3,
+          4
+        ],
+        "dining table": [
+          0,
+          8
+        ],
+        "dog": [
+          0,
+          6
+        ],
+        "donut": [
+          2,
+          2
+        ],
+        "elephant": [
+          0,
+          2
+        ],
+        "fire hydrant": [
+          0,
+          2
+        ],
+        "fork": [
+          0,
+          4
+        ],
+        "giraffe": [
+          2,
+          2
+        ],
+        "horse": [
+          0,
+          6
+        ],
+        "hot dog": [
+          0,
+          2
+        ],
+        "keyboard": [
+          0,
+          2
+        ],
+        "laptop": [
+          0,
+          10
+        ],
+        "motorcycle": [
+          1,
+          4
+        ],
+        "orange": [
+          2,
+          8
+        ],
+        "parking meter": [
+          0,
+          4
+        ],
+        "person": [
+          10,
+          60
+        ],
+        "potted plant": [
+          0,
+          4
+        ],
+        "refrigerator": [
+          0,
+          6
+        ],
+        "skateboard": [
+          0,
+          4
+        ],
+        "snowboard": [
+          0,
+          2
+        ],
+        "stop sign": [
+          2,
+          4
+        ],
+        "surfboard": [
+          0,
+          6
+        ],
+        "tie": [
+          1,
+          2
+        ],
+        "toilet": [
+          0,
+          2
+        ],
+        "train": [
+          1,
+          10
+        ],
+        "truck": [
+          0,
+          4
+        ],
+        "tv": [
+          0,
+          2
+        ],
+        "umbrella": [
+          0,
+          4
+        ],
+        "vase": [
+          2,
+          6
+        ],
+        "zebra": [
+          0,
+          2
+        ]
+      }
+    },
+    "ink": {
+      "first": 62,
+      "topfive": 119,
+      "median": 7.0,
+      "macro": 0.2894097222222222,
+      "by": {
+        "airplane": [
+          8,
+          8
+        ],
+        "apple": [
+          0,
+          6
+        ],
+        "bear": [
+          1,
+          2
+        ],
+        "bird": [
+          2,
+          4
+        ],
+        "boat": [
+          0,
+          10
+        ],
+        "book": [
+          0,
+          2
+        ],
+        "bottle": [
+          7,
+          10
+        ],
+        "bowl": [
+          0,
+          6
+        ],
+        "broccoli": [
+          2,
+          2
+        ],
+        "cake": [
+          0,
+          4
+        ],
+        "car": [
+          0,
+          2
+        ],
+        "carrot": [
+          1,
+          4
+        ],
+        "cat": [
+          0,
+          2
+        ],
+        "cell phone": [
+          0,
+          2
+        ],
+        "chair": [
+          3,
+          8
+        ],
+        "clock": [
+          0,
+          8
+        ],
+        "couch": [
+          0,
+          4
+        ],
+        "cow": [
+          1,
+          2
+        ],
+        "cup": [
+          2,
+          4
+        ],
+        "dining table": [
+          0,
+          8
+        ],
+        "dog": [
+          1,
+          6
+        ],
+        "donut": [
+          1,
+          2
+        ],
+        "elephant": [
+          2,
+          2
+        ],
+        "fire hydrant": [
+          1,
+          2
+        ],
+        "fork": [
+          2,
+          4
+        ],
+        "giraffe": [
+          1,
+          2
+        ],
+        "horse": [
+          3,
+          6
+        ],
+        "hot dog": [
+          1,
+          2
+        ],
+        "keyboard": [
+          0,
+          2
+        ],
+        "laptop": [
+          0,
+          10
+        ],
+        "motorcycle": [
+          0,
+          4
+        ],
+        "orange": [
+          8,
+          8
+        ],
+        "parking meter": [
+          0,
+          4
+        ],
+        "person": [
+          4,
+          60
+        ],
+        "potted plant": [
+          0,
+          4
+        ],
+        "refrigerator": [
+          0,
+          6
+        ],
+        "skateboard": [
+          0,
+          4
+        ],
+        "snowboard": [
+          2,
+          2
+        ],
+        "stop sign": [
+          3,
+          4
+        ],
+        "surfboard": [
+          0,
+          6
+        ],
+        "tie": [
+          1,
+          2
+        ],
+        "toilet": [
+          0,
+          2
+        ],
+        "train": [
+          0,
+          10
+        ],
+        "truck": [
+          3,
+          4
+        ],
+        "tv": [
+          0,
+          2
+        ],
+        "umbrella": [
+          0,
+          4
+        ],
+        "vase": [
+          2,
+          6
+        ],
+        "zebra": [
+          0,
+          2
+        ]
+      }
+    },
+    "press": {
+      "first": 107,
+      "topfive": 201,
+      "median": 2.0,
+      "macro": 0.3829861111111111,
+      "by": {
+        "airplane": [
+          8,
+          8
+        ],
+        "apple": [
+          0,
+          6
+        ],
+        "bear": [
+          0,
+          2
+        ],
+        "bird": [
+          3,
+          4
+        ],
+        "boat": [
+          2,
+          10
+        ],
+        "book": [
+          2,
+          2
+        ],
+        "bottle": [
+          10,
+          10
+        ],
+        "bowl": [
+          0,
+          6
+        ],
+        "broccoli": [
+          2,
+          2
+        ],
+        "cake": [
+          1,
+          4
+        ],
+        "car": [
+          0,
+          2
+        ],
+        "carrot": [
+          0,
+          4
+        ],
+        "cat": [
+          1,
+          2
+        ],
+        "cell phone": [
+          0,
+          2
+        ],
+        "chair": [
+          3,
+          8
+        ],
+        "clock": [
+          3,
+          8
+        ],
+        "couch": [
+          0,
+          4
+        ],
+        "cow": [
+          2,
+          2
+        ],
+        "cup": [
+          2,
+          4
+        ],
+        "dining table": [
+          0,
+          8
+        ],
+        "dog": [
+          4,
+          6
+        ],
+        "donut": [
+          0,
+          2
+        ],
+        "elephant": [
+          2,
+          2
+        ],
+        "fire hydrant": [
+          1,
+          2
+        ],
+        "fork": [
+          1,
+          4
+        ],
+        "giraffe": [
+          2,
+          2
+        ],
+        "horse": [
+          3,
+          6
+        ],
+        "hot dog": [
+          1,
+          2
+        ],
+        "keyboard": [
+          0,
+          2
+        ],
+        "laptop": [
+          7,
+          10
+        ],
+        "motorcycle": [
+          2,
+          4
+        ],
+        "orange": [
+          4,
+          8
+        ],
+        "parking meter": [
+          0,
+          4
+        ],
+        "person": [
+          26,
+          60
+        ],
+        "potted plant": [
+          0,
+          4
+        ],
+        "refrigerator": [
+          1,
+          6
+        ],
+        "skateboard": [
+          1,
+          4
+        ],
+        "snowboard": [
+          1,
+          2
+        ],
+        "stop sign": [
+          2,
+          4
+        ],
+        "surfboard": [
+          0,
+          6
+        ],
+        "tie": [
+          0,
+          2
+        ],
+        "toilet": [
+          1,
+          2
+        ],
+        "train": [
+          3,
+          10
+        ],
+        "truck": [
+          4,
+          4
+        ],
+        "tv": [
+          0,
+          2
+        ],
+        "umbrella": [
+          0,
+          4
+        ],
+        "vase": [
+          1,
+          6
+        ],
+        "zebra": [
+          1,
+          2
+        ]
+      }
+    },
+    "rigid": {
+      "first": 120,
+      "topfive": 213,
+      "median": 2.0,
+      "macro": 0.47795138888888894,
+      "by": {
+        "airplane": [
+          8,
+          8
+        ],
+        "apple": [
+          0,
+          6
+        ],
+        "bear": [
+          1,
+          2
+        ],
+        "bird": [
+          3,
+          4
+        ],
+        "boat": [
+          2,
+          10
+        ],
+        "book": [
+          2,
+          2
+        ],
+        "bottle": [
+          10,
+          10
+        ],
+        "bowl": [
+          0,
+          6
+        ],
+        "broccoli": [
+          2,
+          2
+        ],
+        "cake": [
+          1,
+          4
+        ],
+        "car": [
+          0,
+          2
+        ],
+        "carrot": [
+          0,
+          4
+        ],
+        "cat": [
+          1,
+          2
+        ],
+        "cell phone": [
+          1,
+          2
+        ],
+        "chair": [
+          3,
+          8
+        ],
+        "clock": [
+          4,
+          8
+        ],
+        "couch": [
+          2,
+          4
+        ],
+        "cow": [
+          2,
+          2
+        ],
+        "cup": [
+          2,
+          4
+        ],
+        "dining table": [
+          0,
+          8
+        ],
+        "dog": [
+          4,
+          6
+        ],
+        "donut": [
+          1,
+          2
+        ],
+        "elephant": [
+          2,
+          2
+        ],
+        "fire hydrant": [
+          2,
+          2
+        ],
+        "fork": [
+          1,
+          4
+        ],
+        "giraffe": [
+          2,
+          2
+        ],
+        "horse": [
+          3,
+          6
+        ],
+        "hot dog": [
+          1,
+          2
+        ],
+        "keyboard": [
+          1,
+          2
+        ],
+        "laptop": [
+          9,
+          10
+        ],
+        "motorcycle": [
+          2,
+          4
+        ],
+        "orange": [
+          4,
+          8
+        ],
+        "parking meter": [
+          0,
+          4
+        ],
+        "person": [
+          27,
+          60
+        ],
+        "potted plant": [
+          0,
+          4
+        ],
+        "refrigerator": [
+          1,
+          6
+        ],
+        "skateboard": [
+          1,
+          4
+        ],
+        "snowboard": [
+          1,
+          2
+        ],
+        "stop sign": [
+          3,
+          4
+        ],
+        "surfboard": [
+          0,
+          6
+        ],
+        "tie": [
+          1,
+          2
+        ],
+        "toilet": [
+          1,
+          2
+        ],
+        "train": [
+          1,
+          10
+        ],
+        "truck": [
+          4,
+          4
+        ],
+        "tv": [
+          0,
+          2
+        ],
+        "umbrella": [
+          0,
+          4
+        ],
+        "vase": [
+          2,
+          6
+        ],
+        "zebra": [
+          2,
+          2
+        ]
+      }
+    },
+    "photo": {
+      "first": 198,
+      "topfive": 256,
+      "median": 1.0,
+      "macro": 0.8012152777777777,
+      "by": {
+        "airplane": [
+          8,
+          8
+        ],
+        "apple": [
+          5,
+          6
+        ],
+        "bear": [
+          2,
+          2
+        ],
+        "bird": [
+          4,
+          4
+        ],
+        "boat": [
+          4,
+          10
+        ],
+        "book": [
+          2,
+          2
+        ],
+        "bottle": [
+          10,
+          10
+        ],
+        "bowl": [
+          4,
+          6
+        ],
+        "broccoli": [
+          2,
+          2
+        ],
+        "cake": [
+          3,
+          4
+        ],
+        "car": [
+          1,
+          2
+        ],
+        "carrot": [
+          3,
+          4
+        ],
+        "cat": [
+          2,
+          2
+        ],
+        "cell phone": [
+          1,
+          2
+        ],
+        "chair": [
+          7,
+          8
+        ],
+        "clock": [
+          8,
+          8
+        ],
+        "couch": [
+          4,
+          4
+        ],
+        "cow": [
+          2,
+          2
+        ],
+        "cup": [
+          4,
+          4
+        ],
+        "dining table": [
+          2,
+          8
+        ],
+        "dog": [
+          6,
+          6
+        ],
+        "donut": [
+          1,
+          2
+        ],
+        "elephant": [
+          2,
+          2
+        ],
+        "fire hydrant": [
+          2,
+          2
+        ],
+        "fork": [
+          3,
+          4
+        ],
+        "giraffe": [
+          2,
+          2
+        ],
+        "horse": [
+          6,
+          6
+        ],
+        "hot dog": [
+          2,
+          2
+        ],
+        "keyboard": [
+          2,
+          2
+        ],
+        "laptop": [
+          10,
+          10
+        ],
+        "motorcycle": [
+          4,
+          4
+        ],
+        "orange": [
+          8,
+          8
+        ],
+        "parking meter": [
+          4,
+          4
+        ],
+        "person": [
+          27,
+          60
+        ],
+        "potted plant": [
+          0,
+          4
+        ],
+        "refrigerator": [
+          6,
+          6
+        ],
+        "skateboard": [
+          4,
+          4
+        ],
+        "snowboard": [
+          0,
+          2
+        ],
+        "stop sign": [
+          4,
+          4
+        ],
+        "surfboard": [
+          3,
+          6
+        ],
+        "tie": [
+          1,
+          2
+        ],
+        "toilet": [
+          2,
+          2
+        ],
+        "train": [
+          9,
+          10
+        ],
+        "truck": [
+          4,
+          4
+        ],
+        "tv": [
+          0,
+          2
+        ],
+        "umbrella": [
+          4,
+          4
+        ],
+        "vase": [
+          2,
+          6
+        ],
+        "zebra": [
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "paired": {
+    "press_minus_motif": [
+      0.181481,
+      0.093985,
+      0.274194
+    ],
+    "press_minus_ink": [
+      0.166667,
+      0.091912,
+      0.241382
+    ],
+    "press_minus_rigid": [
+      -0.048148,
+      -0.090517,
+      -0.007299
+    ],
+    "press_minus_photo": [
+      -0.337037,
+      -0.413669,
+      -0.25746
+    ]
+  }
+}
