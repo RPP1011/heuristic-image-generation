@@ -13,14 +13,10 @@ from discovery.hidden import interval
 from discovery.review import SET, tasks
 from referents import generate
 
+from .scale import area
+
 OUT = Path("run/framing")
 FLOOR = 0.5 / 1024
-
-
-def area(group):
-    count = sum(p["opacity"] >= 16 for p in group["parts"])
-    assert count > 0 and all(p["width"] == p["height"] == 4 for p in group["parts"])
-    return count * 16 * group["width"] * group["height"] / (100**2 * 256**2)
 
 
 def paired(word, seed):
