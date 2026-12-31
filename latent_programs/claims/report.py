@@ -48,13 +48,14 @@ def run(
     labels=TITLES,
     title="Which word explains the surface?",
     caption="Previous, new region, new group",
+    start=1,
 ):
     cv2.setNumThreads(1)
     folder = models[-1].ROOT
     compare(title + "   /   First six scenes", [m.ROOT for m in models], labels, folder)
     pairs(folder, models, labels, title)
     out = {}
-    for old, new in itertools.pairwise(models):
+    for old, new in itertools.pairwise(models[start - 1 :]):
         out[str(new.ROOT)] = {
             "fields": LABELS,
             "groups": collect(new.ROOT, old.ROOT),

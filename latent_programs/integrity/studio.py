@@ -20,9 +20,45 @@ def programs(prompt, seed):
     return studio.programs(prompt, seed, MODELS)
 
 
-def write(rows, folder, custom=False):
+def evidence(record, i):
+    if i == 0:
+        data_rows = [
+            [uid, score, None, None, None]
+            for uid, score in zip(record["sources"], record["scores"], strict=True)
+        ]
+    else:
+        data_rows = [
+            [
+                uid,
+                d["previous"],
+                d["increments"][1],
+                d["measures"][5 + i],
+                score,
+            ]
+            for uid, d, score in zip(
+                record["sources"],
+                record["evidence"],
+                record["scores"],
+                strict=True,
+            )
+        ]
+    return data_rows
+
+
+def write(
+    rows,
+    folder,
+    custom=False,
+    *,
+    models=MODELS,
+    ctrl=controls,
+    titles=TITLES,
+    describe=evidence,
+    custom_note=None,
+    headers=None,
+):
     photos = []
-    for model in MODELS:
+    for model in models:
         sources = {}
         for name in ["base", "lessons"]:
             sources.update(
@@ -32,40 +68,18 @@ def write(rows, folder, custom=False):
     audit = []
     motion = []
     for _, _, prompt, seed, _ in rows:
-        banks = [list(controls(prompt, seed, i)) for i in range(3)]
+        banks = [list(ctrl(prompt, seed, i)) for i in range(3)]
         info = []
         for subjects in zip(*banks, strict=True):
             w, k, *_ = subjects[0]
             assert all(t[:2] == (w, k) for t in subjects)
             silhouettes = []
             sources = []
-            for i, (m, data) in enumerate(zip(MODELS, photos, strict=True)):
+            for i, (m, data) in enumerate(zip(models, photos, strict=True)):
                 solid = m.vocabulary()[w][k][0][..., 7] >= 16
                 silhouettes.append(b64encode(np.packbits(solid).tobytes()).decode())
                 record = data[w][k]
-                if i == 0:
-                    data_rows = [
-                        [uid, score, None, None, None]
-                        for uid, score in zip(
-                            record["sources"], record["scores"], strict=True
-                        )
-                    ]
-                else:
-                    data_rows = [
-                        [
-                            uid,
-                            d["previous"],
-                            d["increments"][1],
-                            d["measures"][5 + i],
-                            score,
-                        ]
-                        for uid, d, score in zip(
-                            record["sources"],
-                            record["evidence"],
-                            record["scores"],
-                            strict=True,
-                        )
-                    ]
+                data_rows = describe(record, i)
                 sources.append(data_rows)
             info.append([w, k, silhouettes, sources])
         audit.append(info)
@@ -78,7 +92,7 @@ def write(rows, folder, custom=False):
                 for bank in banks
             ]
         )
-    p = studio.write(rows, folder, custom, labels=TITLES)
+    p = studio.write(rows, folder, custom, labels=titles)
     attach(p, manual=motion, by_fit=True)
     note = (
         NOTE.split("<strong>")[0]
@@ -93,7 +107,7 @@ def write(rows, folder, custom=False):
         "const audit="
         + json.dumps(audit, separators=(",", ":"))
         + ";\n"
-        + script.replace("['Previous','All photos','Exclusion']", json.dumps(TITLES))
+        + script.replace("['Previous','All photos','Exclusion']", json.dumps(titles))
         + """
     const table=element('table',null,block),head=element('tr',null,table);
     for(const label of ['Photo','Base','Shape','Edge','Total'])element('th',label,head);
@@ -105,6 +119,12 @@ def write(rows, folder, custom=False):
 }
 """
     )
+    if custom_note is not None:
+        note = NOTE.split("<strong>")[0] + custom_note
+    if headers is not None:
+        script = script.replace(
+            "['Photo','Base','Shape','Edge','Total']", json.dumps(headers)
+        )
     page = p.read_text()
     for old, new in [
         ("Compare learned boundaries", "Where does the outline come from?"),
