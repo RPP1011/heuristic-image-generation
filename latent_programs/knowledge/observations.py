@@ -16,6 +16,8 @@ import orjson
 from codec import encode, heldout
 
 from .fetch import ROOT, digest, open_jobs, selected_videos, video_split
+from .narratives import line_at
+from .narratives import source as input_stream
 
 FIELDS = {"place": 16, "color": 64, "detail": 4, "direction": 9, "motion": 9}
 DB = ROOT / "events.sqlite"
@@ -143,9 +145,7 @@ def events(source, row, grids, record, flows=None):
 def read_at(ref):
     """Recover the original trace, including the points omitted by quantization."""
     name, offset, index, utterance = ref.split(":")
-    with (ROOT / Path(name).name).open("rb") as f:
-        f.seek(int(offset))
-        obj = orjson.loads(f.readline())
+    obj = orjson.loads(line_at(ROOT / Path(name).name, int(offset)))
     return (
         obj["actor_narratives"][int(index)] if "actor_narratives" in obj else obj
     ), int(utterance)
@@ -202,7 +202,7 @@ def build(shards, narrations, full=False):
         for name in names:
             p = ROOT / name
             files[name] = digest(p)
-            with p.open("rb") as f:
+            with input_stream(p) as f:
                 while True:
                     pos = f.tell()
                     line = f.readline()

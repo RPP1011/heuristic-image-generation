@@ -10,6 +10,7 @@ import orjson
 import pyarrow.parquet as pq
 
 from knowledge.fetch import ROOT, digest, get
+from knowledge.narratives import source as input_stream
 from quality.data import sources, targets
 
 CACHE = Path("cache/contours")
@@ -20,7 +21,7 @@ TEST = ROOT / "shard06.parquet"
 def narratives(ids):
     seen = defaultdict(list)
     for f in range(4):
-        with (ROOT / f"ln{f}.jsonl").open("rb") as stream:
+        with input_stream(ROOT / f"ln{f}.jsonl") as stream:
             for line in stream:
                 match = re.search(rb'"image_id"\s*:\s*"?(\d+)', line[:256])
                 if not match or match[1].decode() not in ids:

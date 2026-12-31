@@ -40,6 +40,7 @@ def extract():
     OUT.mkdir(parents=True, exist_ok=True)
     from concepts.data import external_ids
     from knowledge.fetch import ROOT, records
+    from knowledge.narratives import source as input_stream
 
     words = set()
     for k in ("fit", "revision"):
@@ -58,7 +59,7 @@ def extract():
     (OUT / "open-ids.txt").write_text("\n".join(keys) + "\n")
     sources = defaultdict(list)
     for i in range(4):
-        with (ROOT / f"ln{i}.jsonl").open("rb") as f:
+        with input_stream(ROOT / f"ln{i}.jsonl") as f:
             for line in f:
                 # Parse IDs first so irrelevant long pointer trajectories stay on disk.
                 m = re.search(rb'"image_id"\s*:\s*"?(\d+)', line[:256])

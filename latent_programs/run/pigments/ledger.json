@@ -14,6 +14,8 @@
  "implementation_notes": "The first report call expected an array from an interval function that already returned lists. Removed the extra conversion and ran the report again. Browser and loopback tests required approved sandbox retries. The local test used one ephemeral loopback port and shut down after five requests.",
  "checks": "173 prior tests and 13 new tests passed across the edge and color work. Additional offline browser tests checked 24 states in the short editor and 55 in the complete one, including all-cell paint, shape mixtures, undo, import, unsupported request and small-screen layout. Maximum mean absolute RGB error 0.058 in byte units. Clean bundle extraction passed all file hashes and replayed automatic, bent and selective outputs exactly. Manual abstract program replay checked independently.",
  "offline_editor_sha256": "2f100d9f221c32eedb54d95bbde119e12244d3dc2b4d949ec0eebd592218d2b1",
- "bundle_sha256": "33c031bfd48d05d1bf9fd7122f7287b6dd065010d8a597e458537972beeaf1cd",
- "outcome": "The forced association test passed. The distance control and comparison to broader edits failed on all three panels. Preserved 560 ordinary and 560 selective outputs including the ungrounded request. The grammar rejects all 32 reference attempts. Visual quality remains below the minimum. No human annotation."
+ "bundle_sha256": "df86483797d06219f080900baa0354bd584b327f78e2bbbbef7b478095127e08",
+ "outcome": "The forced association test passed. The distance control and comparison to broader edits failed on all three panels. Preserved 560 ordinary and 560 selective outputs including the ungrounded request. The grammar rejects all 32 reference attempts. Visual quality remains below the minimum. No human annotation.",
+ "bundle_before_cache_support_sha256": "33c031bfd48d05d1bf9fd7122f7287b6dd065010d8a597e458537972beeaf1cd",
+ "offline_recheck": "After adding optional gzip reading to the training corpus module, rebuilt the inference archive, extracted it in a fresh directory and repeated all three replay comparisons. The four-scene editor also matched byte for byte."
 }

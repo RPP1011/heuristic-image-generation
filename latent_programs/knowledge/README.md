@@ -133,3 +133,23 @@ The optional `knowledge.check_inspector` smoke test needs Playwright and Chromiu
 * [COCO](https://cocodataset.org/) training photos via [pinned Hugging Face shards](../shards.txt) and [Open Images](https://storage.googleapis.com/openimages/web/index.html) validation photos, joined to [Localized Narratives](https://google.github.io/localized-narratives/) by image ID. See Pont-Tuset et al., *Connecting Vision and Language with Localized Narratives*. The Open Images pilot considered 917 complete records in the first 24 MiB. The COCO instance archive and [WordNet](https://wordnet.princeton.edu/) index via NLTK are hash-checked evaluation inputs.
 * [Video Localized Narratives](https://google.github.io/video-localized-narratives/) with official video grounding splits, [OVIS RGB frames](https://huggingface.co/datasets/QuanzhuNiu/OVIS_RGBD/tree/131d2a61dfb2130d15a8f766c0b15d5090af5397) and the existing [uCO3D preview selection](../motion/real.py). The latter favors short, compressible videos.
 * [Download code](fetch.py) records versions in URLs. The manifest gives shard and narration hashes and hashes of encoded validation and video grids. The [view report](../run/knowledge/views.json) lists source video hashes. Original photos, videos, annotations and dictionary files remain subject to their respective terms. This distribution includes derived statistics and synthetic renders only.
+
+### Keep source traces in less space
+
+All four COCO training narration shards can stay available locally
+in about 1.31 GB instead of 5.45 GB. Use
+`python3 -m knowledge.narratives 0 1 2 3` from `latent_programs/`
+to write verified gzip copies of the cached files. Add `--replace`
+to remove each raw copy only after checking its SHA-256 against
+the [original manifest](../run/concepts/manifest.json) and comparing
+every decompressed block byte for byte. Under low disk space, run
+the replace option from the start so only one temporary copy is needed.
+
+Each gzip member covers one MiB of the original stream, except
+possibly the last. The adjacent `.offsets` file records compressed
+byte positions for fast access by `read_at`. If the index is absent,
+the loader can still reach a record by scanning the gzip stream.
+Use `knowledge.narratives.source` with the original path to read
+the raw bytes in order. Plain files take precedence. To materialize
+a raw copy for another application, for example, run
+`gzip -dk cache/knowledge/ln0.jsonl.gz` when enough space is available.

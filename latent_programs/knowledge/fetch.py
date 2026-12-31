@@ -15,6 +15,8 @@ from PIL import Image
 
 from codec import encode
 
+from .narratives import packed, source
+
 ROOT = Path("cache/knowledge")
 LN = "https://storage.googleapis.com/localized-narratives/annotations/"
 VLN = "https://storage.googleapis.com/video-localized-narratives/"
@@ -25,13 +27,13 @@ OVIS = (
 
 
 def digest(path):
-    with path.open("rb") as f:
+    with source(path) as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def get(name, url, max_bytes=2**31, prefix=False):
     dest = ROOT / name
-    if not dest.exists():
+    if not dest.exists() and not packed(dest):
         dest.parent.mkdir(exist_ok=True, parents=True)
         tmp = dest.with_suffix(".part")
         if shutil.disk_usage(ROOT).free < max_bytes + 512 * 1024**2:
@@ -139,7 +141,7 @@ def metadata(i):
 
 
 def records(name):
-    with (ROOT / name).open("rb") as f:
+    with source(ROOT / name) as f:
         for row in f:
             yield orjson.loads(row)
 
