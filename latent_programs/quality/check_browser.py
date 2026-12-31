@@ -9,29 +9,29 @@ from discovery.check_browser import check
 from .generate import plan
 
 
-def main():
+def main(planner=plan, folder=Path("cache/quality")):
     with sync_playwright() as p:
         driver = p.chromium.launch(executable_path="/usr/bin/chromium")
         page = driver.new_page(viewport={"width": 1180, "height": 930})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)[:120]))
-        page.set_content(Path("cache/quality/scenes.html").read_text())
+        page.set_content((folder / "scenes.html").read_text())
         page.wait_for_function(
             "document.querySelector('#number').textContent.startsWith('1 of 520')"
         )
-        page.screenshot(path="cache/quality/preview.png")
+        page.screenshot(path=folder / "preview.png")
         for index in [0, 257, 322, 519]:
             page.select_option("#trial", str(index))
             page.wait_for_function(
                 f"document.querySelector('#number').textContent.startsWith('{index + 1} of 520')"
             )
             name, seed = page.evaluate("language[+list.value].slice(2,4)")
-            assert page.evaluate("z") == plan(name, seed)
+            assert page.evaluate("z") == planner(name, seed)
             d = check(page)
             print(index, name, d, flush=True)
             assert d < 0.5
             page.check("#correction")
-            assert page.evaluate("z") == plan(name, seed, corrected=True)
+            assert page.evaluate("z") == planner(name, seed, corrected=True)
             assert check(page) < 0.5
             page.click("#undo")
             assert not page.is_checked("#correction")

@@ -73,18 +73,23 @@ def photos():
     return np.stack(values)
 
 
-def collect():
-    current = json.loads((ROOT / "manifest.json").read_text())
-    previous = json.loads((OLD / "key.json").read_text())
+def collect(root=ROOT, old_root=OLD):
+    current = json.loads((root / "manifest.json").read_text())
+    keyfile = json.loads((OLD / "key.json").read_text())
+    previous = (
+        keyfile
+        if old_root == OLD
+        else json.loads((old_root / "manifest.json").read_text())
+    )
     suite = tasks()
     group = defaultdict(lambda: defaultdict(list))
     rows = {}
     with (
-        zipfile.ZipFile(OLD / "images.zip") as prior,
-        zipfile.ZipFile(ROOT / "images.zip") as arc,
+        zipfile.ZipFile(old_root / "images.zip") as prior,
+        zipfile.ZipFile(root / "images.zip") as arc,
     ):
         for key, (kind, terms, seed) in suite.items():
-            assert previous[key]["terms"] == terms and previous[key]["seed"] == seed
+            assert keyfile[key]["terms"] == terms and keyfile[key]["seed"] == seed
             results = []
             for archive, manifest in [(prior, previous), (arc, current)]:
                 raw = archive.read(key + ".png")
@@ -93,7 +98,7 @@ def collect():
             group[kind][seed if kind == "pair" else terms[0]].append(results)
             rows[key] = np.stack(results)
     np.savez_compressed(
-        ROOT / "stats.npz", ids=list(rows), values=list(rows.values()), fields=LABELS
+        root / "stats.npz", ids=list(rows), values=list(rows.values()), fields=LABELS
     )
     report = {}
     for kind, units in group.items():
@@ -137,21 +142,21 @@ def sheet(arc, ids, rows, cols, width, title, old=None):
     return image
 
 
-def galleries():
+def galleries(root=ROOT, old_root=OLD):
     suite = tasks()
     lookup = {(tuple(terms), s): k for k, (_, terms, s) in suite.items()}
     words = SET["words"] + list(SET["lessons"])
     seed = SET["seeds"][0]
     with (
-        zipfile.ZipFile(OLD / "images.zip") as old,
-        zipfile.ZipFile(ROOT / "images.zip") as new,
+        zipfile.ZipFile(old_root / "images.zip") as old,
+        zipfile.ZipFile(root / "images.zip") as new,
     ):
         for j, s in enumerate(SET["seeds"]):
             items = [(lookup[(w,), s], f"{w} / {s}") for w in words]
             if s == seed:
                 sheet(
                     new, items, 16, 5, 134, f"Single subjects   /   Seed {s}", old
-                ).save(ROOT / "comparison.png")
+                ).save(root / "comparison.png")
             sheet(
                 new,
                 items,
@@ -159,7 +164,7 @@ def galleries():
                 8,
                 156,
                 f"All 64 original and 16 new terms   /   Seed {s}",
-            ).save(ROOT / f"singles-{j}.png")
+            ).save(root / f"singles-{j}.png")
         for j in range(4):
             pairs = SET["pairs"][50 * j : 50 * j + 50]
             items = [
@@ -172,7 +177,7 @@ def galleries():
                 6,
                 225,
                 f"Pair reversals   /   {25 * j + 1}–{25 * j + 25} of 100",
-            ).save(ROOT / f"pairs-{j}.png")
+            ).save(root / f"pairs-{j}.png")
 
 
 if __name__ == "__main__":

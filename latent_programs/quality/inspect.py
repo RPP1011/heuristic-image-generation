@@ -4,6 +4,7 @@ import base64
 import gzip
 import json
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 
 import cv2
@@ -15,11 +16,11 @@ from .generate import plan
 from .restore import table
 
 
-def compact(item):
+def compact(item, planner=plan):
     key, (kind, terms, seed) = item
     cv2.setNumThreads(1)
     prompt = " ".join(terms)
-    z = plan(prompt, seed)
+    z = planner(prompt, seed)
     for g in z["groups"]:
         g["parts"] = [
             [
@@ -45,7 +46,7 @@ def compact(item):
     ]
 
 
-def export():
+def export(planner=plan, folder=Path("cache/quality")):
     page = Path("discovery/editor.html").read_text()
     bank, book = basis()
     jobs = tasks()
@@ -60,7 +61,13 @@ def export():
         )
 
     with ProcessPoolExecutor(max_workers=3) as pool:
-        rows = list(pool.map(compact, sorted(jobs.items(), key=order), chunksize=4))
+        rows = list(
+            pool.map(
+                partial(compact, planner=planner),
+                sorted(jobs.items(), key=order),
+                chunksize=4,
+            )
+        )
     payload = {
         "cases": examples(),
         "bank": bank.ravel().tolist(),
@@ -113,7 +120,7 @@ def export():
         .replace("__CODEC__", tile)
         .replace("__PAYLOAD__", json.dumps(payload, separators=(",", ":")))
     )
-    out = Path("cache/quality/scenes.html")
+    out = folder / "scenes.html"
     out.parent.mkdir(exist_ok=True, parents=True)
     out.write_text(page)
 

@@ -127,13 +127,7 @@ def surroundings(fields, rng):
     return body(128, 128, parts)
 
 
-def plan(prompt, seed=23, lessons=True, *, corrected=False):
-    vocab = vocabulary(lessons)
-    words, relation = parse(prompt, vocab)
-    rng = np.random.default_rng(seed)
-    groups, sizes, fields = zip(
-        *(realize(vocab[w], rng, bool(relation)) for w in words), strict=True
-    )
+def place(groups, sizes, relation, rng):
     middle = 128 + rng.integers(-6, 7, 2)
     if relation:
         angles = json.loads(DIRECTIONS.read_text())
@@ -153,20 +147,34 @@ def plan(prompt, seed=23, lessons=True, *, corrected=False):
         pos = [middle]
     for g, p in zip(groups, pos, strict=True):
         g["x"], g["y"] = map(round, p.tolist())
+
+
+def plan(prompt, seed=23, lessons=True, *, corrected=False):
+    vocab = vocabulary(lessons)
+    words, relation = parse(prompt, vocab)
+    rng = np.random.default_rng(seed)
+    groups, sizes, fields = zip(
+        *(realize(vocab[w], rng, bool(relation)) for w in words), strict=True
+    )
+    place(groups, sizes, relation, rng)
     program = scene([surroundings(fields, rng), *groups], 256)
     if corrected:
         program["readout"] = "phase5"
     return program
 
 
-if __name__ == "__main__":
+def main(planner=plan):
     parser = argparse.ArgumentParser()
     parser.add_argument("prompt")
     parser.add_argument("--out", type=Path, default=Path("drawing"))
     parser.add_argument("--seed", type=int, default=23)
     parser.add_argument("--corrected", action="store_true")
     args = parser.parse_args()
-    z = plan(args.prompt, args.seed, corrected=args.corrected)
+    z = planner(args.prompt, args.seed, corrected=args.corrected)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "state.json").write_text(json.dumps(z, separators=(",", ":")) + "\n")
     Image.fromarray(decode(z)).save(args.out / "image.png")
+
+
+if __name__ == "__main__":
+    main()
