@@ -30,8 +30,8 @@ def measure(truth, pred):
     )
 
 
-def main():
-    data = np.load(OUT / "proposals.npz")
+def main(out=OUT):
+    data = np.load(out / "proposals.npz")
     tags = [(int(i), str(w)) for i, w in zip(data["ids"], data["names"], strict=True)]
     indices = {x: i for i, x in enumerate(tags)}
     assert len(indices) == len(tags)
@@ -65,8 +65,8 @@ def main():
             for k, v in sorted(by_term.items())
         },
     }
-    (OUT / "localization.json").write_text(json.dumps(report, indent=1) + "\n")
-    (OUT / "matches.json").write_text(json.dumps(rows, separators=(",", ":")) + "\n")
+    (out / "localization.json").write_text(json.dumps(report, indent=1) + "\n")
+    (out / "matches.json").write_text(json.dumps(rows, separators=(",", ":")) + "\n")
     print(len(rows), len(by_image), len(by_term))
     for k in methods:
         print(
