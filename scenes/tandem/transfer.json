@@ -1,0 +1,120 @@
+{
+  "sources": {
+    "images": 70,
+    "prompts": 35,
+    "poses": 50,
+    "layouts": 50,
+    "actor_sources": 35,
+    "prop_sources": 45,
+    "pairs": 68,
+    "max_repeats": 2
+  },
+  "changed": 70,
+  "reference": {
+    "person": 94,
+    "props": 95,
+    "both": 93,
+    "caption": 91,
+    "active_both": 67,
+    "active_caption": 66,
+    "align": 0.32039792214830715,
+    "aesthetic": 6.755984644095103,
+    "seed_distance": 0.10322154189149539
+  },
+  "tailor": {
+    "person": 92,
+    "props": 51,
+    "both": 49,
+    "caption": 32,
+    "active_both": 38,
+    "active_caption": 21,
+    "align": 0.24218941146197417,
+    "aesthetic": 4.731297632058461,
+    "seed_distance": 0.20931562036275864
+  },
+  "tandem": {
+    "person": 94,
+    "props": 61,
+    "both": 60,
+    "caption": 35,
+    "active_both": 49,
+    "active_caption": 24,
+    "align": 0.24066969938576221,
+    "aesthetic": 4.768565500775973,
+    "seed_distance": 0.20675682028134665
+  },
+  "tandem_minus_tailor": {
+    "person": [
+      0.020833,
+      -0.020833,
+      0.0625
+    ],
+    "props": [
+      0.104167,
+      0.0,
+      0.21875
+    ],
+    "both": [
+      0.114583,
+      0.0,
+      0.229167
+    ],
+    "caption": [
+      0.03125,
+      -0.041667,
+      0.104427
+    ],
+    "align": [
+      -0.00152,
+      -0.009214,
+      0.006066
+    ],
+    "aesthetic": [
+      0.037268,
+      -0.065602,
+      0.144299
+    ],
+    "diversity": [
+      -0.002559,
+      -0.023041,
+      0.019138
+    ]
+  },
+  "tandem_minus_reference": {
+    "person": [
+      0.0,
+      -0.041667,
+      0.041667
+    ],
+    "props": [
+      -0.354167,
+      -0.447917,
+      -0.260417
+    ],
+    "both": [
+      -0.34375,
+      -0.447917,
+      -0.239583
+    ],
+    "caption": [
+      -0.583333,
+      -0.708333,
+      -0.458333
+    ],
+    "align": [
+      -0.079728,
+      -0.094279,
+      -0.065982
+    ],
+    "aesthetic": [
+      -1.987419,
+      -2.198084,
+      -1.773585
+    ],
+    "diversity": [
+      0.103535,
+      0.080608,
+      0.12645
+    ]
+  }
+}

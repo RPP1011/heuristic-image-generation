@@ -1,0 +1,623 @@
+{
+  "sources": {
+    "images": 188,
+    "prompts": 94,
+    "poses": 81,
+    "layouts": 67,
+    "actor_sources": 50,
+    "prop_sources": 40,
+    "pairs": 163,
+    "max_repeats": 3
+  },
+  "broad_sources": {
+    "images": 2,
+    "prompts": 1,
+    "poses": 2,
+    "layouts": 2,
+    "actor_sources": 2,
+    "prop_sources": 1,
+    "pairs": 2,
+    "max_repeats": 1
+  },
+  "tailor": {
+    "means": {
+      "assignment": 0.5572916666666666,
+      "binary": 0.5677083333333334,
+      "both_binary": 0.20833333333333334,
+      "presence": 0.671875,
+      "mask_both": 0.010416666666666666,
+      "action_close": 0.6041666666666666,
+      "side_apart": 0.041666666666666664,
+      "visible": 0.6770833333333334,
+      "caption": 0.109375,
+      "cosine": 0.25135127008737373,
+      "aesthetic": 4.686454360683759,
+      "diversity": 0.214593301837643,
+      "margin": 0.003011213343900939
+    },
+    "person": 192,
+    "prop": 129,
+    "both": 129,
+    "both_by_role": [
+      62,
+      67
+    ],
+    "caption": 21,
+    "exact_ties": 21,
+    "visible": [
+      62,
+      68
+    ],
+    "close_near": [
+      63,
+      64,
+      66
+    ],
+    "pass_by_threshold": [
+      [
+        57,
+        5
+      ],
+      [
+        58,
+        4
+      ],
+      [
+        62,
+        2
+      ]
+    ],
+    "unique": 171,
+    "per_class": {
+      "bicycle": {
+        "assignment": 0.9166666666666666,
+        "presence": 0.8333333333333334,
+        "mask_both": 0.0,
+        "caption": 0.25
+      },
+      "horse": {
+        "assignment": 0.5833333333333334,
+        "presence": 0.3333333333333333,
+        "mask_both": 0.0,
+        "caption": 0.08333333333333333
+      },
+      "skateboard": {
+        "assignment": 0.25,
+        "presence": 0.875,
+        "mask_both": 0.0,
+        "caption": 0.041666666666666664
+      },
+      "bench": {
+        "assignment": 0.5833333333333334,
+        "presence": 0.625,
+        "mask_both": 0.0,
+        "caption": 0.041666666666666664
+      },
+      "chair": {
+        "assignment": 0.9166666666666666,
+        "presence": 0.3333333333333333,
+        "mask_both": 0.0,
+        "caption": 0.16666666666666666
+      },
+      "umbrella": {
+        "assignment": 0.4166666666666667,
+        "presence": 1.0,
+        "mask_both": 0.0,
+        "caption": 0.125
+      },
+      "suitcase": {
+        "assignment": 0.375,
+        "presence": 0.8333333333333334,
+        "mask_both": 0.08333333333333333,
+        "caption": 0.08333333333333333
+      },
+      "baseball bat": {
+        "assignment": 0.4166666666666667,
+        "presence": 0.5416666666666666,
+        "mask_both": 0.0,
+        "caption": 0.08333333333333333
+      }
+    }
+  },
+  "apart": {
+    "means": {
+      "assignment": 0.4895833333333333,
+      "binary": 0.4947916666666667,
+      "both_binary": 0.16666666666666666,
+      "presence": 0.703125,
+      "mask_both": 0.0,
+      "action_close": 0.010416666666666666,
+      "side_apart": 0.7395833333333334,
+      "visible": 0.796875,
+      "caption": 0.14583333333333334,
+      "cosine": 0.25192424810181063,
+      "aesthetic": 4.54968208198746,
+      "diversity": 0.19392974860966206,
+      "margin": 0.0012828691396862268
+    },
+    "person": 191,
+    "prop": 136,
+    "both": 135,
+    "both_by_role": [
+      68,
+      67
+    ],
+    "caption": 28,
+    "exact_ties": 0,
+    "visible": [
+      81,
+      72
+    ],
+    "close_near": [
+      1,
+      1,
+      2
+    ],
+    "pass_by_threshold": [
+      [
+        1,
+        71
+      ],
+      [
+        1,
+        71
+      ],
+      [
+        1,
+        70
+      ]
+    ],
+    "unique": 192,
+    "per_class": {
+      "bicycle": {
+        "assignment": 0.3333333333333333,
+        "presence": 1.0,
+        "mask_both": 0.0,
+        "caption": 0.20833333333333334
+      },
+      "horse": {
+        "assignment": 0.6666666666666666,
+        "presence": 0.7916666666666666,
+        "mask_both": 0.0,
+        "caption": 0.125
+      },
+      "skateboard": {
+        "assignment": 0.5833333333333334,
+        "presence": 0.5,
+        "mask_both": 0.0,
+        "caption": 0.125
+      },
+      "bench": {
+        "assignment": 0.8333333333333334,
+        "presence": 0.6666666666666666,
+        "mask_both": 0.0,
+        "caption": 0.125
+      },
+      "chair": {
+        "assignment": 0.75,
+        "presence": 0.6666666666666666,
+        "mask_both": 0.0,
+        "caption": 0.16666666666666666
+      },
+      "umbrella": {
+        "assignment": 0.25,
+        "presence": 1.0,
+        "mask_both": 0.0,
+        "caption": 0.08333333333333333
+      },
+      "suitcase": {
+        "assignment": 0.16666666666666666,
+        "presence": 0.5833333333333334,
+        "mask_both": 0.0,
+        "caption": 0.125
+      },
+      "baseball bat": {
+        "assignment": 0.3333333333333333,
+        "presence": 0.4166666666666667,
+        "mask_both": 0.0,
+        "caption": 0.20833333333333334
+      }
+    }
+  },
+  "tandem": {
+    "means": {
+      "assignment": 0.5208333333333334,
+      "binary": 0.5364583333333334,
+      "both_binary": 0.21875,
+      "presence": 0.734375,
+      "mask_both": 0.6041666666666666,
+      "action_close": 0.6666666666666666,
+      "side_apart": 0.7395833333333334,
+      "visible": 0.71875,
+      "caption": 0.16666666666666666,
+      "cosine": 0.25552131747826934,
+      "aesthetic": 4.655662838369608,
+      "diversity": 0.1927745838960012,
+      "margin": 0.0030455393716692924
+    },
+    "person": 191,
+    "prop": 142,
+    "both": 141,
+    "both_by_role": [
+      74,
+      67
+    ],
+    "caption": 32,
+    "exact_ties": 0,
+    "visible": [
+      66,
+      72
+    ],
+    "close_near": [
+      1,
+      1,
+      2
+    ],
+    "pass_by_threshold": [
+      [
+        64,
+        71
+      ],
+      [
+        64,
+        71
+      ],
+      [
+        64,
+        70
+      ]
+    ],
+    "unique": 192,
+    "per_class": {
+      "bicycle": {
+        "assignment": 0.4166666666666667,
+        "presence": 1.0,
+        "mask_both": 1.0,
+        "caption": 0.25
+      },
+      "horse": {
+        "assignment": 0.75,
+        "presence": 0.7916666666666666,
+        "mask_both": 0.6666666666666666,
+        "caption": 0.25
+      },
+      "skateboard": {
+        "assignment": 0.5833333333333334,
+        "presence": 0.5416666666666666,
+        "mask_both": 0.5833333333333334,
+        "caption": 0.125
+      },
+      "bench": {
+        "assignment": 1.0,
+        "presence": 0.6666666666666666,
+        "mask_both": 0.3333333333333333,
+        "caption": 0.125
+      },
+      "chair": {
+        "assignment": 0.6666666666666666,
+        "presence": 0.5416666666666666,
+        "mask_both": 0.3333333333333333,
+        "caption": 0.125
+      },
+      "umbrella": {
+        "assignment": 0.25,
+        "presence": 1.0,
+        "mask_both": 1.0,
+        "caption": 0.20833333333333334
+      },
+      "suitcase": {
+        "assignment": 0.16666666666666666,
+        "presence": 0.6666666666666666,
+        "mask_both": 0.4166666666666667,
+        "caption": 0.08333333333333333
+      },
+      "baseball bat": {
+        "assignment": 0.3333333333333333,
+        "presence": 0.6666666666666666,
+        "mask_both": 0.5,
+        "caption": 0.16666666666666666
+      }
+    }
+  },
+  "reference": {
+    "means": {
+      "assignment": 0.9479166666666666,
+      "binary": 0.7291666666666666,
+      "both_binary": 0.46875,
+      "presence": 0.9583333333333334,
+      "mask_both": 0.28125,
+      "action_close": 0.9375,
+      "side_apart": 0.3020833333333333,
+      "visible": 0.96875,
+      "caption": 0.6458333333333334,
+      "cosine": 0.32848236345065135,
+      "aesthetic": 6.892979065577189,
+      "diversity": 0.0901746799548467,
+      "margin": 0.008889443706721067
+    },
+    "person": 188,
+    "prop": 188,
+    "both": 184,
+    "both_by_role": [
+      93,
+      91
+    ],
+    "caption": 124,
+    "exact_ties": 0,
+    "visible": [
+      93,
+      93
+    ],
+    "close_near": [
+      57,
+      64,
+      74
+    ],
+    "pass_by_threshold": [
+      [
+        90,
+        36
+      ],
+      [
+        90,
+        29
+      ],
+      [
+        90,
+        19
+      ]
+    ],
+    "unique": 192,
+    "per_class": {
+      "bicycle": {
+        "assignment": 1.0,
+        "presence": 0.9583333333333334,
+        "mask_both": 0.08333333333333333,
+        "caption": 0.625
+      },
+      "horse": {
+        "assignment": 1.0,
+        "presence": 0.875,
+        "mask_both": 0.16666666666666666,
+        "caption": 0.6666666666666666
+      },
+      "skateboard": {
+        "assignment": 1.0,
+        "presence": 1.0,
+        "mask_both": 0.3333333333333333,
+        "caption": 0.9166666666666666
+      },
+      "bench": {
+        "assignment": 1.0,
+        "presence": 1.0,
+        "mask_both": 0.25,
+        "caption": 0.625
+      },
+      "chair": {
+        "assignment": 1.0,
+        "presence": 0.9583333333333334,
+        "mask_both": 0.5,
+        "caption": 0.875
+      },
+      "umbrella": {
+        "assignment": 0.8333333333333334,
+        "presence": 1.0,
+        "mask_both": 0.3333333333333333,
+        "caption": 0.4583333333333333
+      },
+      "suitcase": {
+        "assignment": 0.8333333333333334,
+        "presence": 1.0,
+        "mask_both": 0.3333333333333333,
+        "caption": 0.4583333333333333
+      },
+      "baseball bat": {
+        "assignment": 0.9166666666666666,
+        "presence": 0.875,
+        "mask_both": 0.25,
+        "caption": 0.5416666666666666
+      }
+    }
+  },
+  "tandem_minus_tailor": {
+    "assignment": [
+      -0.036458,
+      -0.234375,
+      0.166667
+    ],
+    "binary": [
+      -0.03125,
+      -0.109375,
+      0.06263
+    ],
+    "both_binary": [
+      0.010417,
+      -0.15625,
+      0.177083
+    ],
+    "presence": [
+      0.0625,
+      -0.098958,
+      0.21875
+    ],
+    "mask_both": [
+      0.59375,
+      0.427083,
+      0.78125
+    ],
+    "action_close": [
+      0.0625,
+      -0.125,
+      0.270833
+    ],
+    "side_apart": [
+      0.697917,
+      0.604167,
+      0.8125
+    ],
+    "visible": [
+      0.041667,
+      -0.114583,
+      0.223958
+    ],
+    "caption": [
+      0.057292,
+      0.015625,
+      0.098958
+    ],
+    "cosine": [
+      0.00417,
+      -0.004642,
+      0.012879
+    ],
+    "aesthetic": [
+      -0.030792,
+      -0.182664,
+      0.109387
+    ],
+    "diversity": [
+      -0.021819,
+      -0.041859,
+      -0.002331
+    ],
+    "margin": [
+      3.4e-05,
+      -0.003311,
+      0.003283
+    ]
+  },
+  "tandem_minus_apart": {
+    "assignment": [
+      0.03125,
+      -0.020833,
+      0.083333
+    ],
+    "binary": [
+      0.041667,
+      0.005208,
+      0.078125
+    ],
+    "both_binary": [
+      0.052083,
+      0.010417,
+      0.09375
+    ],
+    "presence": [
+      0.03125,
+      -0.03125,
+      0.104167
+    ],
+    "mask_both": [
+      0.604167,
+      0.4375,
+      0.78125
+    ],
+    "action_close": [
+      0.65625,
+      0.520833,
+      0.8125
+    ],
+    "side_apart": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "visible": [
+      -0.078125,
+      -0.135417,
+      -0.03125
+    ],
+    "caption": [
+      0.020833,
+      -0.020833,
+      0.067708
+    ],
+    "cosine": [
+      0.003597,
+      0.002193,
+      0.004883
+    ],
+    "aesthetic": [
+      0.105981,
+      0.071304,
+      0.140659
+    ],
+    "diversity": [
+      -0.001155,
+      -0.007878,
+      0.006212
+    ],
+    "margin": [
+      0.001763,
+      0.00062,
+      0.00355
+    ]
+  },
+  "tandem_minus_reference": {
+    "assignment": [
+      -0.427083,
+      -0.5625,
+      -0.28125
+    ],
+    "binary": [
+      -0.192708,
+      -0.28125,
+      -0.098958
+    ],
+    "both_binary": [
+      -0.25,
+      -0.458333,
+      -0.052083
+    ],
+    "presence": [
+      -0.223958,
+      -0.34375,
+      -0.098958
+    ],
+    "mask_both": [
+      0.322917,
+      0.104167,
+      0.552083
+    ],
+    "action_close": [
+      -0.270833,
+      -0.427083,
+      -0.114583
+    ],
+    "side_apart": [
+      0.4375,
+      0.260417,
+      0.614583
+    ],
+    "visible": [
+      -0.25,
+      -0.359375,
+      -0.125
+    ],
+    "caption": [
+      -0.479167,
+      -0.609375,
+      -0.364583
+    ],
+    "cosine": [
+      -0.072961,
+      -0.079114,
+      -0.067181
+    ],
+    "aesthetic": [
+      -2.237316,
+      -2.419923,
+      -2.055052
+    ],
+    "diversity": [
+      0.1026,
+      0.075222,
+      0.125804
+    ],
+    "margin": [
+      -0.005844,
+      -0.008815,
+      -0.002733
+    ]
+  }
+}
