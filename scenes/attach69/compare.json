@@ -1,0 +1,88 @@
+{
+  "rate_usd_hour": 0.24,
+  "host": "RTX 2000 Ada 16 GiB, EPYC 7443P, 5.1 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "vista": {
+      "n": 24,
+      "median_p95": [
+        255.316,
+        302.139
+      ],
+      "rss": 373088256,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0168
+    },
+    "neutral": {
+      "n": 24,
+      "median_p95": [
+        257.903,
+        320.598
+      ],
+      "rss": 373067776,
+      "gpu_allocated": 0,
+      "usd_1000": 0.01705
+    },
+    "anchor": {
+      "n": 24,
+      "median_p95": [
+        254.766,
+        314.427
+      ],
+      "rss": 372944896,
+      "gpu_allocated": 0,
+      "usd_1000": 0.01689
+    },
+    "attach": {
+      "n": 24,
+      "median_p95": [
+        255.282,
+        313.949
+      ],
+      "rss": 373116928,
+      "gpu_allocated": 0,
+      "usd_1000": 0.01688
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        938.777,
+        962.869
+      ],
+      "rss": 6694383616,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.0635
+    }
+  },
+  "geometry": {
+    "vista": {
+      "detected": 33,
+      "close": 4,
+      "planned": 94,
+      "planned_close": 15
+    },
+    "neutral": {
+      "detected": 34,
+      "close": 4,
+      "planned": 94,
+      "planned_close": 15
+    },
+    "anchor": {
+      "detected": 33,
+      "close": 5,
+      "planned": 94,
+      "planned_close": 16
+    },
+    "attach": {
+      "detected": 34,
+      "close": 6,
+      "planned": 94,
+      "planned_close": 18
+    },
+    "reference": {
+      "detected": 87,
+      "close": 39,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}

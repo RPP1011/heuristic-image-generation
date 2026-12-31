@@ -1,0 +1,35 @@
+"""Rebuild portable examples and code without neural dependencies."""
+from draw import *
+from zipfile import ZipFile,ZIP_DEFLATED,ZipInfo
+def main():
+    files=['draw.py','attach.py','anchors.json','focus.json','natural.json','holdout.json']
+    with ZipFile('examples.zip','w',ZIP_DEFLATED) as z:
+        e=Attach()
+        for g,i in [('focus',0),('focus',1),('focus',24),('focus',25),('natural',30),('fresh',57)]:
+            q=read('holdout' if g=='fresh' else g)[i]
+            p=embed(e,e.plan(q['text'],q['seeds'][0]))
+            f=Path('examples',g+f'-{i:02d}.png')
+            export(f,p)
+            assert p['sha256']==read(g+'_attach')[f'{i:02d}-0']['sha']
+            for v in (f,f.with_suffix('.json')):z.write(v,v.name)
+            files.append(str(f.with_suffix('.json')))
+    with ZipFile('kit.zip','w') as z:
+        def add(name,b):
+            z.writestr(ZipInfo(name,date_time=(2020,1,1,0,0,0)),b,compress_type=ZIP_DEFLATED)
+        for path in sorted(Path('runtime').glob('*')):
+            if path.is_file() and path.name not in ('draw.py','README.txt','holdout.json','natural.json') and '-' not in path.name:
+                add(path.name,path.read_bytes())
+        for f in files:add(Path(f).name,Path(f).read_bytes())
+        add('README.txt',b"""Attach 69
+Use Python 3.10 in this directory.
+python -m pip install numpy==2.2.6 opencv-python-headless==5.1.0.95
+python draw.py --replay focus-00.json --out pair.png
+python draw.py --replay focus-00.json --relation hand --out shift.png
+For new prompts add fields.zip, poses.zip, vectors.zip, strokes.zip and parts.zip here, still compressed.
+python draw.py "A woman holding a red hat outside." --seed 27 --out pets.png
+python draw.py --group focus --case 1 --out pair.png
+Keep the JSON with each render for attribution.
+https://github.com/RPP1011/Heuristic-Learning/tree/experiment/attach69/scenes/attach69
+""")
+    print('PACKED')
+if __name__=='__main__':main()

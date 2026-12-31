@@ -1,0 +1,1033 @@
+{
+  "natural": {
+    "methods": {
+      "vista": {
+        "hits": 45,
+        "alignment": 0.25239,
+        "aesthetic": 5.62258,
+        "diversity": 0.12551,
+        "unique": 96,
+        "ms": [
+          283.89,
+          339.8
+        ],
+        "gpu": 0,
+        "rss": 372559872,
+        "changed": 0,
+        "active": 0,
+        "blanks": 0,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "detected": 33,
+        "eligible": 96,
+        "noperson": 27,
+        "person": 18
+      },
+      "neutral": {
+        "hits": 46,
+        "alignment": 0.25196,
+        "aesthetic": 5.58751,
+        "diversity": 0.11744,
+        "unique": 96,
+        "ms": [
+          300.23,
+          374.31
+        ],
+        "gpu": 0,
+        "rss": 373219328,
+        "changed": 10,
+        "active": 10,
+        "blanks": 0,
+        "filled": 0,
+        "won": 2,
+        "lost": 1,
+        "detected": 34,
+        "eligible": 96,
+        "noperson": 27,
+        "person": 19
+      },
+      "anchor": {
+        "hits": 45,
+        "alignment": 0.25258,
+        "aesthetic": 5.60509,
+        "diversity": 0.11702,
+        "unique": 96,
+        "ms": [
+          292.18,
+          377.55
+        ],
+        "gpu": 0,
+        "rss": 373116928,
+        "changed": 10,
+        "active": 10,
+        "blanks": 0,
+        "filled": 0,
+        "won": 2,
+        "lost": 2,
+        "detected": 33,
+        "eligible": 96,
+        "noperson": 27,
+        "person": 18
+      },
+      "attach": {
+        "hits": 47,
+        "alignment": 0.25443,
+        "aesthetic": 5.60232,
+        "diversity": 0.11947,
+        "unique": 96,
+        "ms": [
+          295.36,
+          359.05
+        ],
+        "gpu": 0,
+        "rss": 373383168,
+        "changed": 10,
+        "active": 10,
+        "blanks": 0,
+        "filled": 0,
+        "won": 2,
+        "lost": 0,
+        "detected": 34,
+        "eligible": 96,
+        "noperson": 27,
+        "person": 20
+      },
+      "reference": {
+        "hits": 91,
+        "alignment": 0.3207,
+        "aesthetic": 6.60697,
+        "diversity": 0.07478,
+        "unique": 96,
+        "ms": [
+          924.96,
+          939.61
+        ],
+        "gpu": 10919767040,
+        "rss": 6574235648,
+        "detected": 87,
+        "eligible": 96,
+        "noperson": 45,
+        "person": 46
+      }
+    },
+    "paired": {
+      "anchor_minus_neutral": {
+        "hit": [
+          -0.010417,
+          -0.052083,
+          0.020833
+        ],
+        "alignment": [
+          0.00062,
+          -0.000445,
+          0.002044
+        ],
+        "aesthetic": [
+          0.017576,
+          0.001218,
+          0.04101
+        ],
+        "diversity": [
+          -0.000418,
+          -0.002287,
+          0.001138
+        ],
+        "complete": [
+          -0.010417,
+          -0.0625,
+          0.03125
+        ]
+      },
+      "attach_minus_neutral": {
+        "hit": [
+          0.010417,
+          0.0,
+          0.03125
+        ],
+        "alignment": [
+          0.002477,
+          0.000549,
+          0.004808
+        ],
+        "aesthetic": [
+          0.014807,
+          -0.007294,
+          0.041305
+        ],
+        "diversity": [
+          0.002027,
+          6e-06,
+          0.005273
+        ],
+        "complete": [
+          0.0,
+          -0.052083,
+          0.041667
+        ]
+      },
+      "attach_minus_anchor": {
+        "hit": [
+          0.020833,
+          0.0,
+          0.052083
+        ],
+        "alignment": [
+          0.001858,
+          0.000465,
+          0.003698
+        ],
+        "aesthetic": [
+          -0.002769,
+          -0.015011,
+          0.006484
+        ],
+        "diversity": [
+          0.002444,
+          -1.7e-05,
+          0.00642
+        ],
+        "complete": [
+          0.010417,
+          0.0,
+          0.03125
+        ]
+      },
+      "attach_minus_vista": {
+        "hit": [
+          0.020833,
+          0.0,
+          0.052083
+        ],
+        "alignment": [
+          0.00204,
+          -0.000632,
+          0.005424
+        ],
+        "aesthetic": [
+          -0.020258,
+          -0.057642,
+          0.003125
+        ],
+        "diversity": [
+          -0.006046,
+          -0.012552,
+          -0.000831
+        ],
+        "complete": [
+          0.010417,
+          -0.020833,
+          0.041667
+        ]
+      },
+      "attach_minus_reference": {
+        "hit": [
+          -0.458333,
+          -0.59375,
+          -0.322917
+        ],
+        "alignment": [
+          -0.066268,
+          -0.078991,
+          -0.054115
+        ],
+        "aesthetic": [
+          -1.004653,
+          -1.233854,
+          -0.789366
+        ],
+        "diversity": [
+          0.044691,
+          0.029496,
+          0.060023
+        ],
+        "complete": [
+          -0.552083,
+          -0.697917,
+          -0.40625
+        ]
+      },
+      "vista_minus_reference": {
+        "hit": [
+          -0.479167,
+          -0.614583,
+          -0.333333
+        ],
+        "alignment": [
+          -0.068308,
+          -0.081482,
+          -0.055558
+        ],
+        "aesthetic": [
+          -0.984395,
+          -1.221664,
+          -0.755922
+        ],
+        "diversity": [
+          0.050737,
+          0.035469,
+          0.065794
+        ],
+        "complete": [
+          -0.5625,
+          -0.708333,
+          -0.416667
+        ]
+      }
+    }
+  },
+  "fresh": {
+    "methods": {
+      "vista": {
+        "hits": 69,
+        "alignment": 0.23704,
+        "aesthetic": 5.22481,
+        "diversity": 0.10146,
+        "unique": 192,
+        "ms": [
+          253.47,
+          313.45
+        ],
+        "gpu": 0,
+        "rss": 404402176,
+        "changed": 0,
+        "active": 0,
+        "blanks": 32,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "detected": 43,
+        "eligible": 84,
+        "parti": 32,
+        "coco": 37
+      },
+      "neutral": {
+        "hits": 69,
+        "alignment": 0.2371,
+        "aesthetic": 5.21816,
+        "diversity": 0.10133,
+        "unique": 192,
+        "ms": [
+          258.29,
+          338.87
+        ],
+        "gpu": 0,
+        "rss": 403296256,
+        "changed": 2,
+        "active": 2,
+        "blanks": 32,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "detected": 43,
+        "eligible": 84,
+        "parti": 32,
+        "coco": 37
+      },
+      "anchor": {
+        "hits": 69,
+        "alignment": 0.23714,
+        "aesthetic": 5.22112,
+        "diversity": 0.10161,
+        "unique": 192,
+        "ms": [
+          260.15,
+          339.0
+        ],
+        "gpu": 0,
+        "rss": 403107840,
+        "changed": 2,
+        "active": 2,
+        "blanks": 32,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "detected": 43,
+        "eligible": 84,
+        "parti": 32,
+        "coco": 37
+      },
+      "attach": {
+        "hits": 69,
+        "alignment": 0.23714,
+        "aesthetic": 5.21968,
+        "diversity": 0.10175,
+        "unique": 192,
+        "ms": [
+          253.65,
+          337.72
+        ],
+        "gpu": 0,
+        "rss": 405909504,
+        "changed": 2,
+        "active": 2,
+        "blanks": 32,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "detected": 43,
+        "eligible": 84,
+        "parti": 32,
+        "coco": 37
+      },
+      "reference": {
+        "hits": 186,
+        "alignment": 0.31379,
+        "aesthetic": 6.51554,
+        "diversity": 0.09065,
+        "unique": 192,
+        "ms": [
+          940.25,
+          951.02
+        ],
+        "gpu": 10919767040,
+        "rss": 6694383616,
+        "detected": 82,
+        "eligible": 84,
+        "parti": 95,
+        "coco": 91
+      }
+    },
+    "paired": {
+      "anchor_minus_neutral": {
+        "hit": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alignment": [
+          3.8e-05,
+          0.0,
+          0.000114
+        ],
+        "aesthetic": [
+          0.002969,
+          0.0,
+          0.008908
+        ],
+        "diversity": [
+          0.000281,
+          0.0,
+          0.000844
+        ],
+        "complete": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "attach_minus_neutral": {
+        "hit": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alignment": [
+          4e-05,
+          0.0,
+          0.000121
+        ],
+        "aesthetic": [
+          0.001525,
+          0.0,
+          0.004576
+        ],
+        "diversity": [
+          0.000415,
+          0.0,
+          0.001244
+        ],
+        "complete": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "attach_minus_anchor": {
+        "hit": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alignment": [
+          2e-06,
+          0.0,
+          7e-06
+        ],
+        "aesthetic": [
+          -0.001444,
+          -0.004332,
+          0.0
+        ],
+        "diversity": [
+          0.000133,
+          0.0,
+          0.0004
+        ],
+        "complete": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "attach_minus_vista": {
+        "hit": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alignment": [
+          9.8e-05,
+          0.0,
+          0.000294
+        ],
+        "aesthetic": [
+          -0.005125,
+          -0.015376,
+          0.0
+        ],
+        "diversity": [
+          0.000291,
+          0.0,
+          0.000873
+        ],
+        "complete": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "attach_minus_reference": {
+        "hit": [
+          -0.609375,
+          -0.692708,
+          -0.520833
+        ],
+        "alignment": [
+          -0.076647,
+          -0.08621,
+          -0.06707
+        ],
+        "aesthetic": [
+          -1.295862,
+          -1.498533,
+          -1.101129
+        ],
+        "diversity": [
+          0.0111,
+          -0.003573,
+          0.025708
+        ],
+        "complete": [
+          -0.464286,
+          -0.583333,
+          -0.333333
+        ]
+      },
+      "vista_minus_reference": {
+        "hit": [
+          -0.609375,
+          -0.692708,
+          -0.520833
+        ],
+        "alignment": [
+          -0.076745,
+          -0.086306,
+          -0.067136
+        ],
+        "aesthetic": [
+          -1.290736,
+          -1.494466,
+          -1.096775
+        ],
+        "diversity": [
+          0.010809,
+          -0.003861,
+          0.025315
+        ],
+        "complete": [
+          -0.464286,
+          -0.583333,
+          -0.333333
+        ]
+      }
+    }
+  },
+  "focus": {
+    "methods": {
+      "vista": {
+        "hits": 27,
+        "alignment": 0.25594,
+        "aesthetic": 6.1724,
+        "diversity": 0.12589,
+        "unique": 96,
+        "ms": [
+          295.44,
+          326.37
+        ],
+        "gpu": 0,
+        "rss": 372559872,
+        "changed": 0,
+        "active": 0,
+        "blanks": 0,
+        "filled": 0,
+        "won": 0,
+        "lost": 0,
+        "assignment": 33.0,
+        "ties": 0,
+        "both": 14,
+        "head": 20.0,
+        "beside": 13.0,
+        "action": 57,
+        "margin": 0.001436,
+        "object": 29,
+        "object_head": 7,
+        "detected": 14,
+        "eligible": 96,
+        "people": 23,
+        "pair_hits": 10,
+        "prop_hits": 25
+      },
+      "neutral": {
+        "hits": 17,
+        "alignment": 0.24894,
+        "aesthetic": 6.01196,
+        "diversity": 0.11552,
+        "unique": 48,
+        "ms": [
+          271.93,
+          309.68
+        ],
+        "gpu": 0,
+        "rss": 373219328,
+        "changed": 96,
+        "active": 96,
+        "blanks": 0,
+        "filled": 0,
+        "won": 5,
+        "lost": 15,
+        "assignment": 24.0,
+        "ties": 48,
+        "both": 0,
+        "head": 12.0,
+        "beside": 12.0,
+        "action": 48,
+        "margin": 0.0,
+        "object": 22,
+        "object_head": 6,
+        "detected": 8,
+        "eligible": 96,
+        "people": 18,
+        "pair_hits": 2,
+        "prop_hits": 22
+      },
+      "anchor": {
+        "hits": 18,
+        "alignment": 0.25494,
+        "aesthetic": 6.16822,
+        "diversity": 0.11389,
+        "unique": 96,
+        "ms": [
+          272.79,
+          304.4
+        ],
+        "gpu": 0,
+        "rss": 373116928,
+        "changed": 96,
+        "active": 96,
+        "blanks": 0,
+        "filled": 0,
+        "won": 7,
+        "lost": 16,
+        "assignment": 44.0,
+        "ties": 0,
+        "both": 16,
+        "head": 22.0,
+        "beside": 22.0,
+        "action": 62,
+        "margin": 0.00295,
+        "object": 25,
+        "object_head": 11,
+        "detected": 12,
+        "eligible": 96,
+        "people": 20,
+        "pair_hits": 3,
+        "prop_hits": 23
+      },
+      "attach": {
+        "hits": 22,
+        "alignment": 0.25414,
+        "aesthetic": 6.14591,
+        "diversity": 0.11251,
+        "unique": 96,
+        "ms": [
+          268.34,
+          307.18
+        ],
+        "gpu": 0,
+        "rss": 373383168,
+        "changed": 96,
+        "active": 96,
+        "blanks": 0,
+        "filled": 0,
+        "won": 10,
+        "lost": 15,
+        "assignment": 42.0,
+        "ties": 0,
+        "both": 16,
+        "head": 24.0,
+        "beside": 18.0,
+        "action": 61,
+        "margin": 0.002721,
+        "object": 28,
+        "object_head": 7,
+        "detected": 12,
+        "eligible": 96,
+        "people": 17,
+        "pair_hits": 6,
+        "prop_hits": 27
+      },
+      "reference": {
+        "hits": 69,
+        "alignment": 0.34264,
+        "aesthetic": 6.86128,
+        "diversity": 0.1079,
+        "unique": 96,
+        "ms": [
+          941.75,
+          947.78
+        ],
+        "gpu": 10919767040,
+        "rss": 6437638144,
+        "assignment": 46.0,
+        "ties": 0,
+        "both": 22,
+        "head": 24.0,
+        "beside": 22.0,
+        "action": 69,
+        "margin": 0.005619,
+        "object": 78,
+        "object_head": 38,
+        "detected": 92,
+        "eligible": 96,
+        "people": 96,
+        "pair_hits": 44,
+        "prop_hits": 44
+      }
+    },
+    "paired": {
+      "anchor_minus_neutral": {
+        "hit": [
+          0.010417,
+          -0.041667,
+          0.0625
+        ],
+        "alignment": [
+          0.005998,
+          0.00199,
+          0.010511
+        ],
+        "aesthetic": [
+          0.156257,
+          0.09454,
+          0.21809
+        ],
+        "diversity": [
+          -0.00163,
+          -0.007667,
+          0.003584
+        ],
+        "assignment": [
+          0.416667,
+          0.333333,
+          0.479167
+        ],
+        "both": [
+          0.333333,
+          0.208333,
+          0.479167
+        ],
+        "action": [
+          0.145833,
+          0.072917,
+          0.21875
+        ],
+        "margin": [
+          0.00295,
+          0.00228,
+          0.003668
+        ],
+        "object": [
+          0.03125,
+          -0.072917,
+          0.135417
+        ],
+        "complete": [
+          0.041667,
+          -0.010417,
+          0.114583
+        ]
+      },
+      "attach_minus_neutral": {
+        "hit": [
+          0.052083,
+          -0.010417,
+          0.114583
+        ],
+        "alignment": [
+          0.005197,
+          0.000907,
+          0.009926
+        ],
+        "aesthetic": [
+          0.133952,
+          0.078124,
+          0.192202
+        ],
+        "diversity": [
+          -0.003014,
+          -0.011068,
+          0.004358
+        ],
+        "assignment": [
+          0.375,
+          0.270833,
+          0.458333
+        ],
+        "both": [
+          0.333333,
+          0.208333,
+          0.479167
+        ],
+        "action": [
+          0.135417,
+          0.052083,
+          0.21875
+        ],
+        "margin": [
+          0.002721,
+          0.002009,
+          0.003525
+        ],
+        "object": [
+          0.0625,
+          -0.020833,
+          0.15625
+        ],
+        "complete": [
+          0.041667,
+          -0.010417,
+          0.09375
+        ]
+      },
+      "attach_minus_anchor": {
+        "hit": [
+          0.041667,
+          -0.03125,
+          0.114583
+        ],
+        "alignment": [
+          -0.0008,
+          -0.003611,
+          0.002272
+        ],
+        "aesthetic": [
+          -0.022304,
+          -0.056487,
+          0.008615
+        ],
+        "diversity": [
+          -0.001384,
+          -0.005498,
+          0.003193
+        ],
+        "assignment": [
+          -0.041667,
+          -0.145833,
+          0.0625
+        ],
+        "both": [
+          0.0,
+          -0.166667,
+          0.145833
+        ],
+        "action": [
+          -0.010417,
+          -0.104167,
+          0.083333
+        ],
+        "margin": [
+          -0.000228,
+          -0.000845,
+          0.000379
+        ],
+        "object": [
+          0.03125,
+          -0.041667,
+          0.104427
+        ],
+        "complete": [
+          0.0,
+          -0.0625,
+          0.0625
+        ]
+      },
+      "attach_minus_vista": {
+        "hit": [
+          -0.052083,
+          -0.145833,
+          0.03125
+        ],
+        "alignment": [
+          -0.001804,
+          -0.008836,
+          0.004663
+        ],
+        "aesthetic": [
+          -0.026489,
+          -0.129641,
+          0.079713
+        ],
+        "diversity": [
+          -0.013384,
+          -0.026096,
+          -0.000538
+        ],
+        "assignment": [
+          0.1875,
+          0.041667,
+          0.333333
+        ],
+        "both": [
+          0.041667,
+          -0.104167,
+          0.1875
+        ],
+        "action": [
+          0.041667,
+          -0.072917,
+          0.145833
+        ],
+        "margin": [
+          0.001285,
+          0.000128,
+          0.002459
+        ],
+        "object": [
+          -0.010417,
+          -0.114583,
+          0.09375
+        ],
+        "complete": [
+          -0.020833,
+          -0.114583,
+          0.072917
+        ]
+      },
+      "attach_minus_reference": {
+        "hit": [
+          -0.489583,
+          -0.614583,
+          -0.354167
+        ],
+        "alignment": [
+          -0.088496,
+          -0.09682,
+          -0.080283
+        ],
+        "aesthetic": [
+          -0.715367,
+          -0.9565,
+          -0.468189
+        ],
+        "diversity": [
+          0.004607,
+          -0.01313,
+          0.022918
+        ],
+        "assignment": [
+          -0.083333,
+          -0.1875,
+          0.0
+        ],
+        "both": [
+          -0.125,
+          -0.375,
+          0.104167
+        ],
+        "action": [
+          -0.083333,
+          -0.21875,
+          0.052083
+        ],
+        "margin": [
+          -0.002898,
+          -0.004176,
+          -0.001675
+        ],
+        "object": [
+          -0.520833,
+          -0.677083,
+          -0.364583
+        ],
+        "complete": [
+          -0.833333,
+          -0.916667,
+          -0.75
+        ]
+      },
+      "vista_minus_reference": {
+        "hit": [
+          -0.4375,
+          -0.541667,
+          -0.333333
+        ],
+        "alignment": [
+          -0.086692,
+          -0.096123,
+          -0.077517
+        ],
+        "aesthetic": [
+          -0.688878,
+          -0.924617,
+          -0.448449
+        ],
+        "diversity": [
+          0.017991,
+          0.000605,
+          0.034528
+        ],
+        "assignment": [
+          -0.270833,
+          -0.395833,
+          -0.145833
+        ],
+        "both": [
+          -0.166667,
+          -0.395833,
+          0.0625
+        ],
+        "action": [
+          -0.125,
+          -0.25,
+          0.0
+        ],
+        "margin": [
+          -0.004183,
+          -0.005475,
+          -0.00288
+        ],
+        "object": [
+          -0.510417,
+          -0.65625,
+          -0.364583
+        ],
+        "complete": [
+          -0.8125,
+          -0.885417,
+          -0.729167
+        ]
+      }
+    }
+  }
+}
