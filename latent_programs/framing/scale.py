@@ -2,6 +2,7 @@
 
 import math
 
+import cv2
 import numpy as np
 
 from discovery.geometry import matrix
@@ -54,3 +55,14 @@ def reframe(groups, radii, sign):
     for g in groups:
         g["x"] += int(shift[0])
         g["y"] += int(shift[1])
+
+
+def mask(group):
+    cells = np.zeros((256, 256), "uint8")
+    for p in group["parts"]:
+        if p["opacity"] >= 16:
+            x, y = p["x"] + 126, p["y"] + 126
+            cells[y : y + 4, x : x + 4] = 1
+    m = matrix(group)[:2]
+    m[:, 2] -= m[:, :2] @ np.float32([127.5, 127.5]) + 0.5
+    return cv2.warpAffine(cells, m, (256, 256), flags=cv2.INTER_NEAREST)

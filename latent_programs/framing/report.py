@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from backdrops import mean
-from discovery.geometry import decode, matrix
+from discovery.geometry import decode
 from discovery.hidden import interval
 from discovery.review import SET, tasks
 from quality.report import LABELS, collect, sheet
@@ -21,7 +21,7 @@ from referents.placement import analyze
 from . import generate, opposite
 from .diagnosis import compare
 from .generate import ROOT, radii
-from .scale import area, reframe
+from .scale import area, mask, reframe
 
 MODELS = (mean, opposite, generate)
 FIELDS = [
@@ -38,17 +38,6 @@ FIELDS = [
     "overlap_pixels",
     "overlap_fraction",
 ]
-
-
-def mask(group):
-    cells = np.zeros((256, 256), "uint8")
-    for p in group["parts"]:
-        if p["opacity"] >= 16:
-            x, y = p["x"] + 126, p["y"] + 126
-            cells[y : y + 4, x : x + 4] = 1
-    m = matrix(group)[:2]
-    m[:, 2] -= m[:, :2] @ np.float32([127.5, 127.5]) + 0.5
-    return cv2.warpAffine(cells, m, (256, 256), flags=cv2.INTER_NEAREST)
 
 
 def measure(z, relation):
