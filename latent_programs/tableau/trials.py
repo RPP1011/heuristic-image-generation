@@ -1,6 +1,7 @@
 """Frozen multi-clause comparisons. Keep every program outcome, including misses."""
 
 import json
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
@@ -177,7 +178,7 @@ def summarize(rows):
 def run():
     ROOT.mkdir(exist_ok=True)
     rows = []
-    with ProcessPoolExecutor(3) as pool, ZipFile(ROOT / "triples.zip", "w") as arc:
+    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as pool, ZipFile(ROOT / "triples.zip", "w") as arc:
         for i, (r, pics) in enumerate(pool.map(process, cases(), chunksize=2)):
             rows.append(r)
             for field, pic in zip(["plain", "detailed", "green"], pics, strict=True):
@@ -198,7 +199,7 @@ def demos():
     )
     for x, name in zip(
         [24, 366, 708],
-        ["Subjects and positions", "With colors and sizes", "One color changed"],
+        ["Base description", "With colors and sizes", "One color changed"],
         strict=True,
     ):
         label(pen, x, 83, name, 17, True)
@@ -229,5 +230,6 @@ def demos():
 
 
 if __name__ == "__main__":
+    cv2.setNumThreads(1)
     demos()
     run()

@@ -1,0 +1,557 @@
+[
+ [
+  "A bird above a boat. A car left of the boat.",
+  {
+   "entities": [
+    {
+     "noun": "bird",
+     "color": null,
+     "size": null,
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "boat",
+     "color": null,
+     "size": null,
+     "pose": 1,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "car",
+     "color": null,
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "left",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A small yellow bird above a large blue boat. A red car left of the boat.",
+  {
+   "entities": [
+    {
+     "noun": "bird",
+     "color": "yellow",
+     "size": "small",
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "boat",
+     "color": "blue",
+     "size": "large",
+     "pose": 1,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "car",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "left",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A small green bird above a large blue boat. A red car left of the boat.",
+  {
+   "entities": [
+    {
+     "noun": "bird",
+     "color": "green",
+     "size": "small",
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "boat",
+     "color": "blue",
+     "size": "large",
+     "pose": 1,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "car",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "left",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A red airplane above a blue airplane. A clock right of the red airplane.",
+  {
+   "entities": [
+    {
+     "noun": "airplane",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "airplane",
+     "color": "blue",
+     "size": null,
+     "pose": 5,
+     "occurrence": 1,
+     "group": 2
+    },
+    {
+     "noun": "clock",
+     "color": null,
+     "size": null,
+     "pose": 5,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "right",
+     1
+    ]
+   ]
+  }
+ ],
+ [
+  "A red airplane above a blue airplane. A small white clock right of the red airplane.",
+  {
+   "entities": [
+    {
+     "noun": "airplane",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "airplane",
+     "color": "blue",
+     "size": null,
+     "pose": 5,
+     "occurrence": 1,
+     "group": 2
+    },
+    {
+     "noun": "clock",
+     "color": "white",
+     "size": "small",
+     "pose": 5,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "right",
+     1
+    ]
+   ]
+  }
+ ],
+ [
+  "A green airplane above a blue airplane. A small white clock right of the green airplane.",
+  {
+   "entities": [
+    {
+     "noun": "airplane",
+     "color": "green",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "airplane",
+     "color": "blue",
+     "size": null,
+     "pose": 5,
+     "occurrence": 1,
+     "group": 2
+    },
+    {
+     "noun": "clock",
+     "color": "white",
+     "size": "small",
+     "pose": 5,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "above",
+     2
+    ],
+    [
+     3,
+     "right",
+     1
+    ]
+   ]
+  }
+ ],
+ [
+  "A apple left of a bear. A banana below the apple. A umbrella above the bear.",
+  {
+   "entities": [
+    {
+     "noun": "apple",
+     "color": null,
+     "size": null,
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bear",
+     "color": null,
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "banana",
+     "color": null,
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    },
+    {
+     "noun": "umbrella",
+     "color": null,
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 4
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "left",
+     2
+    ],
+    [
+     3,
+     "below",
+     1
+    ],
+    [
+     4,
+     "above",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A small green apple left of a large brown bear. A yellow banana below the apple. A red umbrella above the bear.",
+  {
+   "entities": [
+    {
+     "noun": "apple",
+     "color": "green",
+     "size": "small",
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bear",
+     "color": "brown",
+     "size": "large",
+     "pose": 0,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "banana",
+     "color": "yellow",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    },
+    {
+     "noun": "umbrella",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 4
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "left",
+     2
+    ],
+    [
+     3,
+     "below",
+     1
+    ],
+    [
+     4,
+     "above",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A small purple apple left of a large brown bear. A yellow banana below the apple. A red umbrella above the bear.",
+  {
+   "entities": [
+    {
+     "noun": "apple",
+     "color": "purple",
+     "size": "small",
+     "pose": 3,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bear",
+     "color": "brown",
+     "size": "large",
+     "pose": 0,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "banana",
+     "color": "yellow",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 3
+    },
+    {
+     "noun": "umbrella",
+     "color": "red",
+     "size": null,
+     "pose": 0,
+     "occurrence": 0,
+     "group": 4
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "left",
+     2
+    ],
+    [
+     3,
+     "below",
+     1
+    ],
+    [
+     4,
+     "above",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A tree right of a bicycle. A hat above the bicycle.",
+  {
+   "entities": [
+    {
+     "noun": "tree",
+     "color": null,
+     "size": null,
+     "pose": 1,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bicycle",
+     "color": null,
+     "size": null,
+     "pose": 2,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "hat",
+     "color": null,
+     "size": null,
+     "pose": 4,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "right",
+     2
+    ],
+    [
+     3,
+     "above",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A large green tree right of a blue bicycle. A small red hat above the bicycle.",
+  {
+   "entities": [
+    {
+     "noun": "tree",
+     "color": "green",
+     "size": "large",
+     "pose": 1,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bicycle",
+     "color": "blue",
+     "size": null,
+     "pose": 2,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "hat",
+     "color": "red",
+     "size": "small",
+     "pose": 4,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "right",
+     2
+    ],
+    [
+     3,
+     "above",
+     2
+    ]
+   ]
+  }
+ ],
+ [
+  "A large purple tree right of a blue bicycle. A small red hat above the bicycle.",
+  {
+   "entities": [
+    {
+     "noun": "tree",
+     "color": "purple",
+     "size": "large",
+     "pose": 1,
+     "occurrence": 0,
+     "group": 1
+    },
+    {
+     "noun": "bicycle",
+     "color": "blue",
+     "size": null,
+     "pose": 2,
+     "occurrence": 0,
+     "group": 2
+    },
+    {
+     "noun": "hat",
+     "color": "red",
+     "size": "small",
+     "pose": 4,
+     "occurrence": 0,
+     "group": 3
+    }
+   ],
+   "relations": [
+    [
+     1,
+     "right",
+     2
+    ],
+    [
+     3,
+     "above",
+     2
+    ]
+   ]
+  }
+ ]
+]
