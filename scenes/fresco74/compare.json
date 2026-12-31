@@ -1,0 +1,120 @@
+{
+  "rate_usd_hour": 0.24,
+  "host": "RTX 2000 Ada 16 GiB, EPYC 7352, 5.1 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "joint": {
+      "n": 24,
+      "median_p95": [
+        424.775,
+        632.815
+      ],
+      "rss": 374673408,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0294
+    },
+    "grade": {
+      "n": 24,
+      "median_p95": [
+        445.75,
+        642.048
+      ],
+      "rss": 378048512,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03077
+    },
+    "round": {
+      "n": 24,
+      "median_p95": [
+        612.619,
+        807.97
+      ],
+      "rss": 377909248,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0407
+    },
+    "fresco": {
+      "n": 24,
+      "median_p95": [
+        637.327,
+        820.672
+      ],
+      "rss": 378068992,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04186
+    },
+    "detail": {
+      "n": 24,
+      "median_p95": [
+        777.557,
+        931.641
+      ],
+      "rss": 378789888,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04947
+    },
+    "ink": {
+      "n": 24,
+      "median_p95": [
+        775.006,
+        938.896
+      ],
+      "rss": 378515456,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04951
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        1023.0,
+        1072.161
+      ],
+      "rss": 6551707648,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.07005
+    }
+  },
+  "geometry": {
+    "joint": {
+      "detected": 38,
+      "close": 11,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "grade": {
+      "detected": 33,
+      "close": 9,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "round": {
+      "detected": 3,
+      "close": 0,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "fresco": {
+      "detected": 11,
+      "close": 4,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "detail": {
+      "detected": 20,
+      "close": 4,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "ink": {
+      "detected": 20,
+      "close": 6,
+      "planned": 88,
+      "planned_close": 30
+    },
+    "reference": {
+      "detected": 89,
+      "close": 52,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresco · Paint inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ea;color:#203835;font:16px/1.5 system-ui}header{padding:18px 4%;display:flex;justify-content:space-between;border-bottom:1px solid #bdc7bf;letter-spacing:.16em;font:bold 13px system-ui}
+main{margin:3vw auto;width:92%;max-width:1300px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:4%}aside{min-width:0}
+h1{font:normal clamp(24px,2.4vw,38px)/1.12 Georgia;margin:17px 0 24px}canvas,img{display:block;width:100%;border-radius:4px;cursor:crosshair;background:#f2e0ca}label{display:block;margin:14px 0 0}button,select{color:inherit;font:inherit;max-width:100%;background:white;border:1px solid #a4b6ad;border-radius:6px;padding:8px 13px;cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}button[aria-pressed=true],button:hover{color:white;background:#28534d}input{display:block;width:100%;accent-color:#28534d;margin:9px 0}output{float:right;font-variant-numeric:tabular-nums}#pick{width:100%}
+small,summary{color:#53635d}details{margin:14px 0;padding:10px 0;border-top:1px solid #b2bfb7;overflow-wrap:anywhere}summary{cursor:pointer}pre{white-space:pre-wrap;font:14px/1.5 system-ui}
+#stroke{background:#e4e6dc;padding:12px;margin:10px 0;min-height:74px;border-radius:6px;font-size:14px}#tone{float:right;width:44px;height:44px;border-radius:50%;margin-left:6px}
+@media(max-width:780px){main{display:flex;flex-direction:column;gap:15px}aside{padding-bottom:35px}header{font-size:11px}}
+</style>
+<header><span>FRESCO &nbsp; / &nbsp; 74</span><span>PAINT INSPECTOR</span></header>
+<main><section><canvas width="1024" height="1024" aria-label="Painting. Select a point to inspect a stroke."></canvas>
+<small>Canvas preview · The Python renderer gives exact benchmark pixels.</small>
+<div id="stroke"><span id="tone"></span><span id="info">Click or tap the paint to identify the top stroke.</span></div></section>
+<aside><select aria-label="Example" id="pick"></select><h1></h1>
+<nav><button id="base">Joint</button><button id="art">Paint</button><button id="ref">Sprint</button><button id="reset">Reset</button></nav>
+<div id="controls">
+<label>Passes <output id="n"></output><input type="range" id="pass" min="1" max="4" value="4"></label>
+<label>Stroke width <output id="w"></output><input type="range" id="width" min="12" max="200" value="100"></label>
+<label>Rotation <output id="r"></output><input type="range" id="angle" min="-90" max="90" value="0"></label>
+<nav><button id="circle">Round</button><button id="mono">Grayscale</button></nav>
+<small>Round redistributes each stroke’s area into a circle. Rotation acts around each stroke’s center. The benchmark uses the initial settings.</small></div>
+<details><summary>Scene plan and credits</summary><pre id="credits"></pre></details>
+</aside></main>
+<script>
+const data=PAYLOAD,$=id=>document.getElementById(id),sel=$('pick'),c=document.querySelector('canvas'),ctx=c.getContext('2d');
+let mode='art',mono=false,circle=false,drawn=[],version=0;
+data.forEach((d,i)=>sel.add(new Option(d.name+' · '+d.text,i)));
+function draw(){
+ const d=data[+sel.value],ver=++version;
+ document.querySelector('h1').textContent=d.text;
+ $('credits').textContent=d.plan+'\nSeed '+d.seed+'\n\n'+d.changes+'\n'+d.license+'\n\n'+d.credits.map(r=>[r.title,r.author,r.url,r.license].join(' · ')).join('\n\n');
+ $('controls').hidden=mode!=='art';
+ $('info').textContent=mode==='art'?'Click or tap the paint to identify the top stroke.':'JPEG preview of the matched benchmark render.';
+ $('tone').style.background='transparent';
+ for(let id of ['base','art','ref'])$(id).setAttribute('aria-pressed',id===mode);
+ $('circle').setAttribute('aria-pressed',circle);$('mono').setAttribute('aria-pressed',mono);
+ ctx.fillStyle='#f2e0ca';ctx.fillRect(0,0,1024,1024);drawn=[];
+ if(mode!=='art'){const im=new Image();im.onload=()=>{if(ver===version)ctx.drawImage(im,0,0,1024,1024)};im.src='data:image/jpeg;base64,'+d[mode];return}
+ const w=+$('width').value,r=+$('angle').value,p=+$('pass').value;
+ $('w').textContent=w+'%';$('r').textContent=r+'°';
+ for(let j=0;j<p;j++)for(let [x,y,a,b,t,B,G,R] of d.levels[j]){
+  x/=4;y/=4;a/=4;b*=w/400;t=(t+r)*Math.PI/180;
+  if(circle)a=b=Math.sqrt(a*b);
+  if(mono)B=G=R=Math.round(.114*B+.587*G+.299*R);
+  const color='rgb('+[R,G,B].join(',')+')';ctx.fillStyle=color;
+  ctx.beginPath();ctx.ellipse(x,y,a,b,t,0,2*Math.PI);ctx.fill();
+  drawn.push([j,x,y,a,b,t,color])
+ }
+ $('n').textContent=p+' / 4 · '+drawn.length.toLocaleString()+' strokes';
+}
+c.onclick=e=>{
+ if(mode!=='art')return;
+ const box=c.getBoundingClientRect(),X=1024*(e.clientX-box.left)/box.width,Y=1024*(e.clientY-box.top)/box.height;
+ for(let i=drawn.length-1;i>=0;i--){
+  let [j,x,y,a,b,t,col]=drawn[i],u=X-x,v=Y-y,C=Math.cos(t),S=Math.sin(t);
+  if(((u*C+v*S)/a)**2+((v*C-u*S)/b)**2<=1){
+   $('info').textContent='Pass '+(j+1)+' · #'+(i+1)+' · '+col+' · Center ('+x+', '+y+') · Radii '+a.toFixed(2)+' × '+b.toFixed(2)+' px · '+Math.round(t*180/Math.PI)+'°';
+   $('tone').style.background=col;return
+  }
+ }
+ $('info').textContent='Exposed paper';$('tone').style.background='#f2e0ca'
+};
+for(let id of ['base','art','ref'])$(id).onclick=()=>{mode=id;draw()};
+function reset(){mode='art';circle=mono=false;$('pass').value=4;$('width').value=100;$('angle').value=0;draw()}
+$('reset').onclick=reset;sel.onchange=reset;$('mono').onclick=()=>{mono=!mono;draw()};$('circle').onclick=()=>{circle=!circle;draw()};
+for(let id of ['pass','width','angle'])$(id).oninput=draw;
+reset();
+</script></html>
