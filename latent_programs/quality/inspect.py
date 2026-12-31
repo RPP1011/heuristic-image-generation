@@ -10,7 +10,6 @@ from pathlib import Path
 import cv2
 
 from discovery.geometry import basis, examples
-from discovery.review import SET, tasks
 
 from .generate import plan
 from .restore import table
@@ -46,9 +45,9 @@ def compact(item, planner=plan):
     ]
 
 
-def export(planner=plan, folder=Path("cache/quality")):
-    page = Path("discovery/editor.html").read_text()
-    bank, book = basis()
+def frozen_rows(planner):
+    from discovery.review import SET, tasks
+
     jobs = tasks()
 
     def order(item):
@@ -61,13 +60,20 @@ def export(planner=plan, folder=Path("cache/quality")):
         )
 
     with ProcessPoolExecutor(max_workers=3) as pool:
-        rows = list(
+        return list(
             pool.map(
                 partial(compact, planner=planner),
                 sorted(jobs.items(), key=order),
                 chunksize=4,
             )
         )
+
+
+def export(planner=plan, folder=Path("cache/quality"), *, rows=None):
+    page = Path("discovery/editor.html").read_text()
+    bank, book = basis()
+    if rows is None:
+        rows = frozen_rows(planner)
     payload = {
         "cases": examples(),
         "bank": bank.ravel().tolist(),
@@ -118,7 +124,10 @@ def export(planner=plan, folder=Path("cache/quality")):
     page = (
         page.replace("__WORDPLAN__", logic)
         .replace("__CODEC__", tile)
-        .replace("__PAYLOAD__", json.dumps(payload, separators=(",", ":")))
+        .replace(
+            "__PAYLOAD__",
+            json.dumps(payload, separators=(",", ":")).replace("<", r"\u003c"),
+        )
     )
     out = folder / "scenes.html"
     out.parent.mkdir(exist_ok=True, parents=True)

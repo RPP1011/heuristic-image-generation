@@ -9,8 +9,8 @@ from .generate import plan
 FOLDER = Path("cache/affinity")
 
 
-def build(planner, folder):
-    export(planner, folder)
+def build(planner, folder, *, rows=None):
+    export(planner, folder, rows=rows)
     path = folder / "scenes.html"
     page = (
         path.read_text()

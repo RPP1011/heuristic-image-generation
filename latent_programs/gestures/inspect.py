@@ -11,8 +11,8 @@ from .light import parameters
 FOLDER = Path("cache/gestures")
 
 
-def export(planner, folder):
-    build(planner, folder)
+def export(planner, folder, *, rows=None):
+    build(planner, folder, rows=rows)
     path = folder / "scenes.html"
     page = path.read_text().replace("Move a learned region", "Explore shape and light")
     page = page.replace(

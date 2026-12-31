@@ -14,6 +14,21 @@ It still draws objects that seem to float in front of a mottled wall.
 
 ## Try it
 
+To [build a standalone editor for your own prompts](STUDIO.md), run
+`python3 -m backdrops.studio 'boat above cat' 'boat below cat' --seed 23`
+after installing the requirements below. Open `studio/scenes.html`.
+Use `python3 -m backdrops.studio --words` for the vocabulary. Each
+prompt is generated once per condition, without a gallery or answer
+key. The words and the seed suffice. This retains the original grammar.
+
+Build the small inference archive with
+`python3 -m backdrops.bundle studio.zip`. The
+[clean extraction test](test_studio.py) compares a fresh two-subject
+generation with the same command in the repository. No training data,
+test prompts or example images are bundled. The
+[custom editor check](check_studio.py) covers single and multiple
+prompts, navigation and matching the Python decoder.
+
 Use Python 3.12 from `latent_programs/`. Training data is unnecessary for these commands.
 
 ```bash
@@ -212,7 +227,8 @@ python3 -m backdrops.coherence
 python3 -m backdrops.gallery
 python3 -m backdrops.inspect
 python3 -m backdrops.check_browser
-python3 -m unittest backdrops.test_backdrops
+python3 -m backdrops.check_studio
+python3 -m unittest backdrops.test_backdrops backdrops.test_studio
 ```
 
 The shared solve used a bounded Runpod CPU worker. Local replay matched

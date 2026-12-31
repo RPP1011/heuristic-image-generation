@@ -47,9 +47,9 @@ def compact(prompt, seed):
     return original
 
 
-def build():
-    export(compact, CACHE)
-    path = CACHE / "scenes.html"
+def build(folder=CACHE, *, rows=None):
+    export(compact, folder, rows=rows)
+    path = folder / "scenes.html"
     page = path.read_text()
 
     def replace(source, target):
@@ -122,6 +122,19 @@ selectTrial(0);""",
         "z=undoStack.pop();ui()",
         """z=undoStack.pop();if(+$('gi').value===0)parts();else ui()""",
     )
+    if rows is not None:
+        replace("Frozen prompt and seed", "Prompt and seed")
+        replace("All 520 frozen scenes in the new study.", "Your prompts and seed.")
+        replace("About this study", "About these scenes")
+        replace(
+            "base:'Original vocabulary'",
+            "custom:'Custom prompt',base:'Original vocabulary'",
+        )
+        if len(rows) == 1:
+            for key in ("prev", "next"):
+                replace(
+                    f'<button id="{key}"', f'<button style="display:none" id="{key}"'
+                )
     path.write_text(page)
 
 
