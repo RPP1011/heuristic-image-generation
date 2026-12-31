@@ -169,11 +169,11 @@ def _camera(rows):
 
 
 def _locations(timestamps, views=12):
-    if len(timestamps) < views or np.any(np.diff(timestamps) <= 0):
+    if len(timestamps) < views or np.any(np.diff(timestamps) < 0):
         raise ValueError("not enough ordered camera timestamps")
     targets = np.linspace(timestamps[0], timestamps[-1], views)
     choice = np.abs(timestamps[:, None] - targets).argmin(axis=0)
-    if np.any(np.diff(choice) <= 0):
+    if np.any(np.diff(timestamps[choice]) <= 0):
         raise ValueError("not enough distinct sampled views")
     return choice
 

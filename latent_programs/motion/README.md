@@ -2,6 +2,12 @@
 
 **Use a fixed tracker and store the measured displacement.** On 16 fresh MOVi-E clips a two-frame, zero-training rule reduced moving-object prediction error by 27.8%. A separate learned switch among six simpler forecasts gave a negligible gain on the development set. The most useful next experiment is to group reliable tracks into parts and carry the same edit through a disappearance and return.
 
+## Follow-up experiments
+
+- [One 3D edit across camera views](TRANSFER.md) includes the command format, per-scene comparisons and replication on eight fresh identities. [The 3D renderer](VIEW3D.md) synthesizes withheld viewpoints using one quantized cloud per scene.
+- [Temporal groups](PERSISTENCE.md) test whether learned neighborhoods improve four-step tracking. [Occlusion prediction](OCCLUDE.md) compares motion with a simpler image-edge control.
+- [Isolating identity](ISOLATE.md) shows how the background can change the result of a color-based retrieval test.
+
 ## What can be written directly?
 
 For a point with known depth and camera pose, unproject the pixel, apply a rigid transformation, then project into the new camera. [These equations](geometry.py) need no training. Under constant velocity the weights on the current and previous positions are simply +2 and −1. Two matched observations determine displacement. A third can measure the change in velocity. A fourth can test that forecast.

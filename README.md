@@ -34,6 +34,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Motion and edit transfer](latent_programs/motion/README.md) tests which parts of a motion forecast need training. A fixed two-frame tracker beat the original forecast on 14 of 16 fresh clips. A two-byte motion code routed 56.7% of visible edits to the correct next cell.
 
+[Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |

@@ -12,6 +12,11 @@ def group(grid, book, params, mode="full"):
     h, w = grid.shape[:2]
     n = h * w
     u, v, d = costs(grid, book, params, mode)
+    return merge_edges(n, u, v, d)
+
+
+def merge_edges(n, u, v, d):
+    """Agglomerate a connected cell graph with caller-supplied seam costs."""
     adj = [{} for _ in range(n)]
     sizes = [1] * n
     heap = []

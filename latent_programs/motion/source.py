@@ -13,6 +13,8 @@ ROOT = Path("cache/motion")
 
 
 SHA256 = {
+    "movi_e-test.tfrecord-00003-of-00064": "92bff5d7482eb7a4044b9d9090c71eb95d2dc2d28ed7440428cfd7c635ece45f",
+    "movi_e-test.tfrecord-00004-of-00064": "bc148390346fd8fc156c04c8753d195f2f815d4a5c458e4ec6eddb08546f2b67",
     "movi_e-train.tfrecord-00000-of-01024": "0b6162e86425a9247ad114612369a6318dfd373ffc87c3217dc7a88a0109c21e",
     "movi_e-test.tfrecord-00000-of-00064": "cb88fab259df57a4bd3ad714d7e704cb1851d42fd0a7231d6f80782784d40cc2",
     "movi_e-test.tfrecord-00001-of-00064": "dab034895552bdd391cd2cbe4bd79f72f24aad1cbc98d2125e981320005bbc12",
@@ -86,6 +88,8 @@ def decode(buf, eval_only, diagnostic=False):
             ],
         )
         if diagnostic:
+            scene["centers"] = floats("instances/positions").reshape(-1, 24, 3)
+            scene["attitudes"] = floats("instances/quaternions").reshape(-1, 24, 4)
             a, b = floats("metadata/backward_flow_range")
             encoded = np.asarray(
                 f["backward_flow"].int64_list.value, dtype="f"
