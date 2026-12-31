@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from backdrops.bundle import FILES, write
+from extent.bundle import EXTRA
 from framing.bundle import ADDED
 from layout.bundle import LAYOUT
 from recurrence.bundle import NEW
@@ -15,6 +16,20 @@ UPDATED = [
     for prefix in ("", "fixed/")
     for phase in ("base", "lessons")
 ]
+
+
+UPDATED += (
+    [p for p in EXTRA if p.endswith(".py")]
+    + [
+        "distinctive/surface/" + name + ".py"
+        for name in ("data", "generate", "fixed", "studio")
+    ]
+    + [
+        "run/distinctive/surface/" + prefix + phase + ".npz"
+        for prefix in ("", "support/")
+        for phase in ("base", "lessons")
+    ]
+)
 
 
 def pack(path):

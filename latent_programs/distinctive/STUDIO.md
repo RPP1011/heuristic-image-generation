@@ -36,3 +36,24 @@ Use one known term, or two with **left of**, **right of**, **above** or
 **below** and an unsigned 32-bit seed.
 
 [Study, evidence and failures](https://github.com/RPP1011/Heuristic-Learning/tree/knowledge-creation/latent_programs/distinctive)
+
+## Compare colors without losing an edit
+
+The local material experiment holds the geometry and the observation
+groups fixed. In the second editor, start with **Foreground** or
+**Local evidence**, move a linked region, then switch material using
+the buttons below the picture. They replace each cell's material and
+preserve its edited coordinates. **Undo** restores the previous material.
+A shared type edit locks switching until you undo or reset.
+
+```bash
+python3 -m distinctive.surface.studio 'elephant' 'guitar' 'cup above pizza' 'cup below pizza' --seed 319 --out color-study
+python3 -m distinctive.surface.fixed 'cup above pizza' --seed 319 --out support
+python3 -m distinctive.surface.generate 'cup above pizza' --seed 319 --out color
+python3 -m discovery.editor --state color/state.json --png replay-color.png
+```
+
+Open **color-study/scenes.html**. The first fit shows the region mixture
+before local reweighting. The other two fits compare contributions from
+likely foreground positions with and without evidence specific to the
+spoken term.

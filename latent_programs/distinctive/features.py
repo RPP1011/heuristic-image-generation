@@ -47,6 +47,11 @@ def describe(rgb, mask):
         - 0.80 * max(0, area - 0.58) / 0.42
     )
 
+    whole, feature = appearance(lab, m, valid)
+    return float(generic), whole, feature
+
+
+def appearance(lab, m, valid, *, dense=False):
     # Whole-shape overlap, color histograms and HOG. Average with a reflection.
     def reduce(f, n):
         return cv2.resize(f, (n, n), interpolation=cv2.INTER_AREA)
@@ -85,6 +90,8 @@ def describe(rgb, mask):
     occupancy = reduce(m, 12)
     mass = occupancy.ravel().cumsum()
     idx = np.searchsorted(mass, (np.arange(POINTS) + 0.5) * mass[-1] / POINTS)
+    if dense:
+        idx = np.arange(144)
     py, px = np.unravel_index(idx, occupancy.shape)
     ys = py * 8 + 4
     xs = px * 8 + 4
@@ -110,15 +117,15 @@ def describe(rgb, mask):
                         [s[:, :6], (s[:, 6:7] - mean[:, :1]).clip(-40, 40) * 0.35], 1
                     )
                 )
-        z = np.stack(texture, 1).reshape(POINTS, 3, 3, 7)
+        z = np.stack(texture, 1).reshape(len(idx), 3, 3, 7)
         z = (z + z[:, :, ::-1, flip + [6]]) * 0.5
         z[..., :6] = np.sqrt(np.maximum(0, z[..., :6]))
         z[..., 6] = np.sign(z[..., 6]) * np.sqrt(abs(z[..., 6]))
-        local.append(np.sqrt(0.32) * unit(z.reshape(POINTS, -1)))
+        local.append(np.sqrt(0.32) * unit(z.reshape(len(idx), -1)))
         color = (mean - np.float32([127, 128, 128])) / np.float32([80, 27, 27])
         local.append(
-            np.sqrt(0.18) * unit(np.column_stack([color, std / 28, np.ones(POINTS)]))
+            np.sqrt(0.18) * unit(np.column_stack([color, std / 28, np.ones(len(idx))]))
         )
     feature = np.concatenate(local, 1)
     assert np.isfinite(feature).all() and np.isfinite(whole).all()
-    return float(generic), whole.astype("f"), feature.astype("f")
+    return whole.astype("f"), feature.astype("f")
