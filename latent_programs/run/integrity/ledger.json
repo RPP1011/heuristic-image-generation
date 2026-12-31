@@ -1,0 +1,17 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "compute": "Local CPU inference, filtering and evaluation. No shared model training or changes to existing pods.",
+ "bundle_sha256": "9e0db8f6b499ebbb28d77d0cd411cd76074fbeb21aad0c45c1a0456287bd06a3",
+ "protocol": "4277c5f",
+ "scores": "c9e50d7",
+ "poses": "cba05d5",
+ "results": "cd9c6fd",
+ "tests": "25cdb91",
+ "gallery_sha256": "cef8e1bfdc8c7381e64a96d81af96d6fd1717acfd25e8cefdddbb61bb549898b",
+ "inputs": "Prior 3052 proposals from 6060 original photos and 128 lesson observations. Three previously examined development panels. Score 8090 original word queries of 10568. COCO masks used only for evaluation.",
+ "checks": "Both 520-image archives checked. Aligned edits on all 520. Retention and outcome replay passed. Chromium tested custom edits and five suite prompts in all three modes. Maximum observed channel MAE below 0.049. Both standalone editors reproduced exactly on clean extraction.",
+ "execution": "The first contour pass used the wrong remap dtype and was corrected to float32 before scoring. Rebuilt the lesson figure once edit data were ready. Chromium required an approved retry after a sandbox startup failure.",
+ "result": "Failed to beat all controls for overlap or for target and rival weight. Both sets of images fall below the reference. No annotations solicited."
+}
