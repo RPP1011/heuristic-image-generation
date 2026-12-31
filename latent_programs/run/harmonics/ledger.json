@@ -1,0 +1,18 @@
+{
+ "date_utc": "2026-12-31",
+ "additional_runpod_usd": 0,
+ "new_workers": 0,
+ "prior_worker": "Confirmed EXITED at 19:24 UTC. No worker changes.",
+ "protocol": "ddefda3",
+ "frozen_solver": "0a50afc",
+ "archives": "7d95527",
+ "local_protocol": "c87309c",
+ "runtime": "Existing Cloud CPU, three workers, one BLAS thread each. No refitting of shared weights. Used existing RGB, pointing and narration measurements and the prior multiscale fit.",
+ "data": "Original 6060 training photos, 16 lessons with 8 sources each. Same 475 source triples, mirror flags and ordering as claims. COCO validation shard 1, 400 distinct IDs after prior 120, no category or segmentation data. SHA recorded in hidden.npz.",
+ "ordered_statistics": "520 prior PNGs verified, 1560 new complete PNGs and 520 linked-region changes. 100 unchanged pairs of source estimates under direction reversal in every version. Full scoring on the same cohort is development work.",
+ "diagnostic": "Paired resampling over words, pairs or photos, 4000 draws at 734721. All evidence fields retained. Boundaries improved but overall error increased with coupling. Worsened fine contrast, low subject coherence, 32 unsupported reference attempts. No blinded respondents.",
+ "checks": "23 Python checks. Chromium compared every token and pixel on four fixed descriptions times four methods, edited subject, region, direct cell, undo and reset, tested phone layout and typed prompt acceptance and rejection. No numerical discrepancies observed. Verified fresh extraction, four generation paths, manual coordinates, saved code replay, saved problem replay, and byte-identical studio.",
+ "execution": "Initial Chromium sandbox startup failed. Local browser and loopback-only checks passed on authorized retries. Initial gallery attempt preceded the final manifest, then succeeded after all archives closed. Reclaimed ignored copies of eight earlier generated HTML pages after verifying byte-identical delivered files were retained.",
+ "inference_sha256": "92d9a93c56f92284fe3347a32f7945bfa049d9a7dfe93761577e2c0e31164045",
+ "prior_interface": "The only prior file changed is confluence/studio.py, adding injectable page builder and row callback. The original package and manifest are preserved at 80900e6. The prior token solver and data are unchanged."
+}

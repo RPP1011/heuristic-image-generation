@@ -61,6 +61,10 @@ def export(prompts=(), seed=1049):
     )
     solver += "\n" + (HERE / "spatial.js").read_text()
     changes = [
+        (
+            "</style>",
+            "#methods select{flex:1 0 210px} #methods small{margin:0} @media(max-width:580px){#methods small{flex-basis:100%}}</style>",
+        ),
         ("Shape the scene", "Explore scene detail"),
         ("Editable experiment", "Spatial detail study"),
         ('<select id="policy"', '<select hidden id="policy"'),
