@@ -2,7 +2,7 @@
 
 import itertools
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
+from functools import cache
 
 import cv2
 import numpy as np
@@ -19,7 +19,7 @@ from .place import MODES, arrange, describe, metadata, place
 RELS = ("left of", "right of", "above", "below")
 
 
-@lru_cache(maxsize=None)
+@cache
 def single(word, seed):
     modes = vocabulary(False)[word]
     index, rng = draw(word, seed, 0, modes)
@@ -33,7 +33,8 @@ def batch(pair):
     for seed in SET["seeds"]:
         objects, extents, shapes = zip(*(single(w, seed) for w in pair), strict=True)
         by_rel = []
-        for rel in RELS:
+        for phrase in RELS:
+            rel = phrase.split()[0]
             # Replay the previous planner's random stream, excluding colors.
             groups = [g.copy() for g in objects]
             rng = np.random.default_rng(seed)

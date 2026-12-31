@@ -5,6 +5,7 @@ from backdrops.generate import vocabulary
 from discovery.generate import parse
 from quality.generate import main
 
+from .data import ROOT as ROOT
 from .place import place
 
 
