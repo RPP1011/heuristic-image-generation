@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream · Inspect a shape</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;padding:0 16px;max-width:1060px;color:#1d3637;background:#f8f6ef;font:16px/1.48 system-ui}h1{font:normal clamp(30px,5vw,50px)/1.06 Georgia;margin:16px 0}select,button{font:inherit;background:white;color:inherit;border:1px solid #a9b7b5;border-radius:7px;padding:9px;cursor:pointer;max-width:100%}button:hover,#learned{background:#154442;color:white}nav,section{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}section label{flex:1 1 145px;border-left:6px solid;padding:6px 10px;background:#efefe7}section select{display:block;width:100%;margin-top:6px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}img{display:block;width:100%;margin:9px 0;border-radius:7px}input{width:100%;accent-color:#154442}pre{white-space:pre-wrap;overflow-wrap:anywhere}b{letter-spacing:.08em}small{color:#466260}
+@media(max-width:670px){main{grid-template-columns:1fr 1fr}main div:nth-child(2){grid-row:1/3;grid-column:1/3}main div:nth-child(2) img{max-width:310px;margin:auto}}
+</style>
+<b>STREAM 62 &nbsp; / &nbsp; SHAPE INSPECTOR</b>
+<h1>How far does the outline move?</h1>
+<nav><select id="pick" aria-label="Drawing"></select><button id="next">Next drawing →</button></nav>
+<main><div>Target A<img alt="Target" id="target"></div><div>Moving drawing B<img alt="Deformed donor" id="moving"></div><div>Overlap <strong id="iou"></strong><img alt="Mask comparison" id="gap"></div></main>
+<label>Strength &nbsp; <strong id="value"></strong><input id="strength" type="range" min="0" max="5" step="1" value="3"></label>
+<small>0 keeps B unchanged. The benchmark uses 0.65. Dark pixels are shared. Orange belongs to A alone and teal to the moving B alone.</small>
+<p>The slider selects six actual samples on the 192 px grid. The scene renderer then adjusts the aspect ratio, applies light and color, and positions the drawing.</p>
+<pre id="commands"></pre>
+<details><summary>Credits and sources</summary>COCO and LVIS annotations CC BY 4.0. Traced and warped illustrations CC BY-SA 2.0.<pre id="credits"></pre></details>
+<script>
+const data=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick');
+data.cases.forEach((r,i)=>pick.add(new Option(r.name+' · Seed '+(r.second?'B':'A'),i)));
+function show(){
+ let r=data.cases[+pick.value], [w,x,m,k]=r.options[+el('strength').value];
+ for(let [name,src] of [['target',r.target],['moving',x],['gap',m]])el(name).src='data:image/webp;base64,'+src;
+ el('iou').textContent=k+'%';el('value').textContent=w;
+ el('commands').textContent='Drawing IDs '+r.ids.join(' / ')+'\npython draw.py --method stream --case '+r.case+(r.second?' --second':'')+' --strength '+w+' --out scene.png';
+}
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%data.cases.length;show()};
+pick.onchange=el('strength').oninput=show;
+el('credits').textContent=data.credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');show()
+</script></html>

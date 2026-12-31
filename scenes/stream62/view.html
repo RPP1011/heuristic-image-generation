@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stream · All methods</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#163938;font:16px/1.48 system-ui;max-width:1230px;margin:3vw auto;padding:0 16px}
+h1{font:normal clamp(26px,4vw,48px)/1.1 Georgia;margin:18px 0 26px;overflow-wrap:anywhere}h2{font:normal 29px Georgia;margin:6px 0}
+select,button{min-width:0;background:#fffdf8;border:1px solid #acb8af;border-radius:7px;color:#193735;font:inherit;padding:9px 11px}button{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#194440}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}#pick{flex:1;min-width:125px}main{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}img{width:100%;border-radius:4px;display:block;margin:5px 0}small{display:block;color:#526765}section{display:grid;grid-template-columns:minmax(220px,34%) auto;gap:4vw;border-top:1px solid #acb8af;margin:24px 0;padding-top:22px}canvas{background:#ece9df;width:100%;border-radius:8px}label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}input{accent-color:#ad4026;min-width:0}pre,footer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#layer{max-width:100%}
+@media(max-width:760px){main{grid-template-columns:repeat(2,1fr)}section{grid-template-columns:1fr}nav #pick{flex-basis:100%;order:2}}
+</style>
+<b>STREAM 62 &nbsp; / &nbsp; SETNAME</b>
+<nav><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></nav>
+<h1></h1><main></main>
+<p>These 168 px previews show the actual renders. Each rank is the position of the requested caption in this set under OpenCLIP. The first five columns in desktop view use the original drawing pairs. Quality changes the selection. Selected adds caption evidence. Guided also deforms the drawings and Stage adds lighting and placement. The final image is from SANA-Sprint.</p>
+<details open><summary>Guided drawing IDs and matching caption terms</summary><pre id="trace"></pre></details>
+<footer>COCO and LVIS annotations CC BY 4.0. Heuristic drawings adapted from photographic material CC BY-SA 2.0. <details><summary>Source credits</summary><pre id="credits"></pre></details></footer>
+<script>
+const data=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick'), titles=['Intact','Donor','Whole','Fixed','Stream','Quality','Selected','Guided','Stage','SANA-Sprint'];
+let j=0;
+data.rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r.text,i)));
+function show(){
+ let r=data.rows[Number(pick.value)], t=r.versions[j];
+ document.querySelector('h1').textContent=r.text;
+ for(let [k,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',j===k);
+ const main=document.querySelector('main');main.replaceChildren();
+ for(let i of [0,1,2,3,4,5,6,7,8,9]){let [src,rank]=t.pics[i];
+   let d=document.createElement('div'),im=new Image(),s=document.createElement('small');im.src='data:image/webp;base64,'+src;im.alt=titles[i]+' image';
+   s.textContent='Rank '+rank+' of '+data.rows.length;d.append(titles[i],im,s);main.append(d)
+ }
+ el('trace').textContent=t.layers.map(([k,j,h])=>k+' · '+j.join(' / ')+' · '+(Object.entries(h).map(([w,n])=>w+' '+n.toFixed(2)).join(', ') || 'No matches')).join('\n') || 'No foreground'
+}
+el('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+data.rows.length-1)%data.rows.length;show()};
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%data.rows.length;show()};
+el('a').onclick=()=>{j=0;show()};el('b').onclick=()=>{j=1;show()};pick.onchange=show;el('credits').textContent=data.credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');
+show()
+</script></html>
