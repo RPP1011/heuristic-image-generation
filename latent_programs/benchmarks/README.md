@@ -7,15 +7,15 @@ The goal is to match or exceed all eight **base** quality scores from [DreamLite
 | Benchmark | DreamLite2 | Original sampler | Region atlas 01 |
 |---|---:|---:|---:|
 | GenEval | 0.75 | 0.00245 | **[0.58589](geneval/regions01/README.md)** |
-| GenEval2 | 66.3 | Unmeasured | [Generated, unscored](geneval2/README.md) |
-| DPG-Bench | 85.1 | Unmeasured | Unmeasured |
+| GenEval2 | 66.3 | Unmeasured | [39.64 AM / 6.81 GM](geneval2/README.md) |
+| DPG-Bench | 85.1 | Unmeasured | [Generated, unscored](dpg/README.md) |
 | Qwen-Image-Bench | 46.0 | Unmeasured | Unmeasured |
 | ImgEdit-Bench | 4.05 | Unmeasured | Unmeasured |
 | GEdit-Bench | 7.40 | Unmeasured | Unmeasured |
 | REDEdit-Bench | 3.29 | Unmeasured | Unmeasured |
 | MoI-Bench | 0.72 | Unmeasured | Unmeasured |
 
-The goal remains open. The latest [region dictionary](../regions/README.md) uses COCO training labels and masks, a small English grammar and quantized photo regions. It creates a 1024 px canvas. The comparison changes supervision, geometry, resolution and appearance together. The gap to 0.75 is 0.16411 on GenEval. The seven other scores are unknown. The [failure analysis](geneval/regions01/README.md) includes all 2,212 verdicts and replayable programs. The same frozen generator rendered all 800 GenEval 2 prompts, including 148 empty programs.
+The goal remains open. The latest [region dictionary](../regions/README.md) uses COCO training labels and masks, a small English grammar and quantized photo regions. It creates a 1024 px canvas. The comparison changes supervision, geometry, resolution and appearance together. The gap to 0.75 is 0.16411 on GenEval. Both GenEval 2 aggregates are below 66.3. Six other scores are unknown. The [failure analysis](geneval/regions01/README.md) includes all 2,212 verdicts and replayable programs. The same frozen generator rendered all 800 GenEval 2 prompts, including 148 empty programs. The full [GenEval 2 analysis](geneval2/README.md) shows weak action and relation binding. A [separate LVIS development model](../regions/EXPANDED.md) has no benchmark scores.
 
 The third column is the original [automatic sampler](../program.py) with the [frozen grammar](../run/grammar.npz), evaluated separately from the hand-programmed decoder. The [official GenEval summary](geneval/baseline/summary.txt) shows 5 correct images out of 2,212. GenEval equally weights the six category accuracies. The five matches came from three prompts. Detector matches in coarse textures can be false positives.
 
