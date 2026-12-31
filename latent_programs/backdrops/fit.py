@@ -68,7 +68,7 @@ def warp(field, source, dest):
     return cv2.remap(
         field,
         x,
-        y + (source - dest) * strength * n / 64,
+        y + np.float32(source - dest) * strength * n / 64,
         cv2.INTER_LINEAR,
         borderMode=cv2.BORDER_REPLICATE,
     )
