@@ -5,6 +5,7 @@ import json
 import zipfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 
 import cv2
 import numpy as np
@@ -36,10 +37,10 @@ def png(rgb):
     return f.getvalue()
 
 
-def intervene(item):
+def intervene(item, planner=plan):
     key, (_, terms, seed), data = item
     cv2.setNumThreads(1)
-    z = plan(" ".join(terms), seed)
+    z = planner(" ".join(terms), seed)
     labels = z["groups"][1]["regions"]
     counts = Counter(labels)
     selected = max(counts, key=counts.get)
@@ -71,7 +72,7 @@ def intervene(item):
     return key, summary, png(result), highlight
 
 
-def main():
+def main(root=ROOT, previous_root=PREVIOUS, planner=plan):
     suite = tasks()
     sheet = Image.new("RGB", (1096, 6 * 295 + 104), "#f4f2ec")
     draw = ImageDraw.Draw(sheet)
@@ -91,14 +92,14 @@ def main():
         text(18 + 266 * j, 52, label, 17)
     report = {}
     with (
-        zipfile.ZipFile(ROOT / "images.zip") as current,
-        zipfile.ZipFile(PREVIOUS / "images.zip") as previous,
-        zipfile.ZipFile(ROOT / "edited.zip", "w") as edited,
+        zipfile.ZipFile(root / "images.zip") as current,
+        zipfile.ZipFile(previous_root / "images.zip") as previous,
+        zipfile.ZipFile(root / "edited.zip", "w") as edited,
         ProcessPoolExecutor(max_workers=3) as pool,
     ):
         jobs = [(k, v, current.read(k + ".png")) for k, v in suite.items()]
         for i, (k, summary, data, highlight) in enumerate(
-            pool.map(intervene, jobs, chunksize=3)
+            pool.map(partial(intervene, planner=planner), jobs, chunksize=3)
         ):
             edited.writestr(zipfile.ZipInfo(k + ".png"), data)
             report[k] = summary
@@ -119,8 +120,8 @@ def main():
                     )
             if (i + 1) % 100 == 0:
                 print(i + 1, flush=True)
-    (ROOT / "edits.json").write_text(json.dumps(report, indent=1) + "\n")
-    sheet.save(ROOT / "edits.png")
+    (root / "edits.json").write_text(json.dumps(report, indent=1) + "\n")
+    sheet.save(root / "edits.png")
     for name in ["regions", "members", "changed", "outside"]:
         v = [r[name] for r in report.values()]
         print(name, min(v), float(np.median(v)), max(v), v.count(0))

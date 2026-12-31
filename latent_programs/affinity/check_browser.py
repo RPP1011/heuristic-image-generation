@@ -12,24 +12,24 @@ from .generate import plan, translate
 from .inspect import FOLDER
 
 
-def check_regions():
+def check_regions(planner=plan, folder=FOLDER):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/chromium")
         page = browser.new_page(viewport={"width": 1240, "height": 970})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)[:160]))
-        page.set_content((FOLDER / "scenes.html").read_text())
+        page.set_content((folder / "scenes.html").read_text())
         page.wait_for_function(
             "document.querySelector('#number').textContent.startsWith('1 of 520')"
         )
-        z = plan(*page.evaluate("language[+list.value].slice(2,4)"))
+        z = planner(*page.evaluate("language[+list.value].slice(2,4)"))
         assert z == page.evaluate("z")
         labels = z["groups"][1]["regions"]
         index = labels.index(Counter(labels).most_common(1)[0][0])
         page.select_option("#ni", index=index)
         assert page.evaluate("Number($('ni').value)") == index
         page.click("#region")
-        page.screenshot(path=FOLDER / "region.png")
+        page.screenshot(path=folder / "region.png")
         x = page.evaluate("part().x")
         page.fill("#num-x", str(x + 8))
         page.press("#num-x", "Tab")

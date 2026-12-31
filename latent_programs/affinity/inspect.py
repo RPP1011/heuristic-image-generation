@@ -8,9 +8,10 @@ from .generate import plan
 
 FOLDER = Path("cache/affinity")
 
-if __name__ == "__main__":
-    export(plan, FOLDER)
-    path = FOLDER / "scenes.html"
+
+def build(planner, folder):
+    export(planner, folder)
+    path = folder / "scenes.html"
     page = (
         path.read_text()
         .replace("Explore the generated scenes", "Move a learned region")
@@ -20,3 +21,7 @@ if __name__ == "__main__":
         )
     )
     path.write_text(page)
+
+
+if __name__ == "__main__":
+    build(plan, FOLDER)
