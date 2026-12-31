@@ -1,4 +1,4 @@
-"""Three backgrounds per scene. Store only one copy of the identical subjects."""
+"""Five backgrounds per scene. Store only one copy of the identical subjects."""
 
 import base64
 
@@ -8,7 +8,7 @@ from discovery.geometry import body
 from gestures.inspect import export
 from referents.generate import plan as earlier
 
-from . import generate, mean
+from . import generate, guided, mean, uniform
 from .data import CACHE
 
 
@@ -36,6 +36,8 @@ def compact(prompt, seed):
         ("previous", earlier),
         ("mean", mean.plan),
         ("sample", generate.plan),
+        ("uniform", uniform.plan),
+        ("guided", guided.plan),
     ]:
         state = fn(prompt, seed) if name != "previous" else original
         assert state["groups"][1:] == original["groups"][1:]
@@ -60,12 +62,14 @@ def build():
     replace(
         '<small id="number"></small>',
         """<small id="number"></small>
-<fieldset id="backdrops"><legend>Replace background</legend>
+<fieldset id="backdrops" style="border:1px solid #adc2b6;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px"><legend>Replace background</legend>
 <button id="previous">Previous</button>
 <button id="mean">Mean</button>
 <button id="sample">Sample</button>
+<button id="uniform">Uniform</button>
+<button id="guided">Guided</button>
 </fieldset>
-<small>Only the background resets. Subject edits stay in place. Use Undo to restore the previous background.</small>""",
+<small>Scenes start with Guided. Only the background resets when you switch. Subject edits stay in place. Use Undo to restore the previous background.</small>""",
     )
     replace(
         '<output id="diff">',
@@ -81,7 +85,7 @@ def build():
         "    cases.current=scene;",
         """    choices=scene.backdrops;
     delete scene.backdrops;
-    scene.groups[0].parts=unpack(choices.sample);
+    scene.groups[0].parts=unpack(choices.guided);
     cases.current=scene;""",
     )
     replace(
@@ -96,7 +100,7 @@ function unpack(bits){
    width:step,height:step,angle:0,rgb:[a[j+1],a[j+2],a[j+3]],gain:[a[j+4],a[j+5],a[j+6]],opacity:31};
  });
 }
-for(const key of ['previous','mean','sample']){
+for(const key of ['previous','mean','sample','uniform','guided']){
  $(key).onclick=()=>{
   historyStep();
   const g=structuredClone(cases.current.groups[0]);

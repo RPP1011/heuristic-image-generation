@@ -3,7 +3,7 @@
 from quality.generate import main
 
 from .generate import ROOT as BASE
-from .generate import plan as sample
+from .guided import plan as sample
 
 ROOT = BASE / "direct"
 
