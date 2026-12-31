@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One scene · Geometry studio</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#143a36;margin:0 auto;max-width:1170px;padding:26px;font:16px/1.45 system-ui,sans-serif}
+header,.row,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #ced7ce;padding-bottom:12px}
+header,small,.label{color:#466660;font-size:14px}header,.label{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font:normal 44px/1.04 Georgia;margin:20px 0 10px;letter-spacing:-.03em}h2{font-size:25px;margin:14px 0 8px}
+main{display:grid;grid-template-columns:minmax(250px,512px) minmax(330px,1fr);gap:36px;margin-top:22px}
+button,select,input,textarea,a{font:inherit;background:white;color:inherit;border:1px solid #a9bab4;border-radius:7px;padding:8px 11px;max-width:100%;min-width:0}button,select,a{cursor:pointer}
+a{text-decoration:none}button:hover,a:hover{background:#e3efe9}button.on,.primary{background:#174840;color:#fff}button:disabled{opacity:.5;cursor:default}
+select,textarea,.grow{flex:1}textarea{display:block;width:100%;resize:vertical;margin:10px 0}input[type=range]{min-width:48px;width:100%;padding:0;accent-color:#18584c}input[type=number]{width:78px}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;border-radius:6px}small{display:block;margin:9px 0}
+hr{border:none;border-bottom:1px solid #ced7ce;margin:16px 0}.row{margin:10px 0}.control{display:grid;align-items:center;grid-template-columns:85px 1fr 76px;gap:10px;margin:8px 0;font-size:14px}
+#caption{margin:8px 0;font-size:19px;line-height:1.36;text-wrap:pretty}#pill{border-radius:20px;background:#dfeae1;padding:6px 12px;font-size:13px}#status{color:#8a321d}
+details{margin:12px 0}summary{cursor:pointer}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;font:13px/1.38 monospace}button:focus-visible,select:focus-visible{outline:3px solid #cb813b}
+[hidden]{display:none!important}@media(max-width:800px){main{grid-template-columns:1fr;gap:12px}body{padding:15px}h1{font-size:35px}#picture{max-width:420px;margin:auto}header{font-size:10px}a,button,select{font-size:14px}}
+</style>
+<header><span>Heuristic Learning &nbsp; / &nbsp; Scene studio</span><span>256 × 256 &nbsp; · &nbsp; one token grid</span></header>
+<div class="line"><h1>Shape the scene</h1><span id="pill">Editable experiment</span></div>
+<div class="row"><button id="prev" aria-label="Previous scene">‹</button><select aria-label="Example" id="list"></select><button id="next" aria-label="Next scene">›</button><button id="reset">Reset</button><button id="undo">Undo</button></div>
+<form id="promptform" hidden><textarea id="prompt" rows="2" maxlength="500" aria-label="New prompt"></textarea>
+<div class="row"><label>Seed <input id="seed" type="number" min="0" max="9999999" value="1049"></label><select id="policy" aria-label="Pose choice"><option value="light">Original pose probabilities</option><option value="coupled">Condition poses on setting</option></select><button class="primary">Generate</button></div></form>
+<div role="status" id="status"></div>
+<main><div><canvas width="256" height="256" id="picture" aria-label="Decoded scene. Drag to move the selected geometry."></canvas>
+<small id="hint">Drag to move the selected subject. Release to solve the whole field again.</small>
+<div class="line"><span id="delta"></span><span class="label" id="number"></span></div>
+<div class="row"><a class="primary" id="png" download="scene.png">Image</a><a id="state" download="state.json">Tokens</a><a id="problem" download="problem.json">Geometry</a></div>
+<small>Tokens replay the exact image. Geometry includes the observations needed to solve again. Save edits before changing scenes.</small>
+<details><summary>How does this work?</summary>
+<small>Each subject contributes position, color and pattern measurements. They constrain the same scene as a coarse estimate of the surroundings. Changing a subject can affect nearby colors. Only the finished 64 × 64 grid enters the decoder.</small>
+<small>Some generated shapes contain fragments of other objects. Settings are coarse and often lack depth. Subjects can overlap without plausible occlusion.</small></details>
+</div><section>
+<div class="label" id="policyLabel"></div><p id="caption"></p><div class="row" id="entities"></div>
+<small id="pose"></small>
+<hr><div class="line"><h2>Geometry</h2><select aria-label="Edit scope" id="scope"><option value="parent">Subject</option><option value="region">Linked region</option><option value="one">One point</option><option value="type">Shared pattern</option><option value="ambient">Scene light</option><option value="token">Direct token</option></select></div>
+<div id="local" class="row" hidden><label>Point <input type="number" min="1" step="1" id="point"></label><small id="rid"></small></div>
+<div id="controls"></div>
+<small id="note"></small>
+<details><summary>Inspect active coordinates</summary><pre id="values"></pre></details>
+<hr><details id="grammar"><summary>Writing a description</summary>
+<small>Introduce a subject with “a” or “an”. Use “the” to refer to one earlier subject. Use one relation per sentence. A red airplane above a blue airplane. A small clock right of the red airplane.</small>
+<small id="offline">This offline file includes editable presets. Run <code>python3 -m confluence.studio --serve</code> in the inference package to type new prompts.</small>
+<small>Use small, medium or large. Use above, below, left of or right of. Supported colors and nouns follow.</small><small id="words"></small>
+</details></section></main>
+<script>
+'use strict';
+const {rows,weights,words}=__DATA__;
+__SOLVER__
+const $=id=>document.getElementById(id), picture=$('picture'),ctx=picture.getContext('2d');
+let index=0,problem,z,original,entity=0,point=0,tile=[32,32],historyRows=[],drag=null;
+const mode=()=>$('scope').value,node=()=>problem.nodes[entity],sample=()=>node().points[point];
+const local=()=>['one','region','type'].includes(mode());
+const clone=x=>structuredClone(x);
+const push=()=>{historyRows.push([clone(problem),clone(z)]);if(historyRows.length>14)historyRows.shift()};
+function link(k,data){
+ const a=$(k);if(a.href)URL.revokeObjectURL(a.href);
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+}
+function display(){
+ const im=decode(z);ctx.putImageData(im,0,0);$('png').href=picture.toDataURL();
+ link('state',z);link('problem',problem);
+ let count=0;
+ for(let i=0;i<im.data.length;i+=4)if(im.data[i]!==original[i]||im.data[i+1]!==original[i+1]||im.data[i+2]!==original[i+2])count++;
+ $('delta').textContent=count.toLocaleString('en')+' pixels changed';
+ $('undo').disabled=!historyRows.length;
+}
+function refresh(){z=infer(problem);display();controls()}
+function load(i){
+ index=(i+rows.length)%rows.length;const row=rows[index];
+ $('list').value=String(index);$('status').textContent='';
+ $('caption').textContent=$('prompt').value=row.prompt;$('policy').value=row.meta.mode;$('seed').value=row.seed;
+ $('number').textContent=(index+1)+' / '+rows.length;
+ $('policyLabel').textContent='Seed '+row.seed+' · '+(row.meta.mode==='light'?'Shared illumination':'Experimental pose coupling');
+ historyRows=[];problem=clone(row.problem);entity=0;point=0;$('scope').value='parent';
+ $('entities').replaceChildren(...row.meta.entities.map((e,i)=>{
+  const b=document.createElement('button');b.textContent=[e.size,e.color,e.noun].filter(Boolean).join(' ');
+  b.onclick=()=>{entity=i;point=0;$('scope').value='parent';controls()};return b;
+ }));
+ z=infer(problem);original=decode(z).data;display();controls();
+}
+function selected(){
+ const p=sample();
+ if(mode()==='one')return [p];
+ if(mode()==='region')return node().points.filter(q=>q[2]===p[2]);
+ return problem.nodes.flatMap(e=>e.points.filter(q=>q[3]===p[3]));
+}
+function move(dx,dy){
+ if(mode()==='parent'){node().x+=dx;node().y+=dy}
+ else if(local())for(const q of selected()){q[0]+=dx;q[1]+=dy}
+}
+function control(label,current,min,max,apply){
+ const box=document.createElement('div');box.className='control';
+ const text=document.createElement('span');text.textContent=label;box.append(text);
+ const fields=['range','number'].map(type=>{
+  const el=document.createElement('input');el.type=type;el.min=min;el.max=max;el.step=1;el.value=current;
+  el.setAttribute('aria-label',label+(type==='number'?' value':''));box.append(el);return el;
+ });
+ for(const el of fields){
+  const value=()=>clamp(Math.round(Number(el.value)),min,max);
+  el.oninput=()=>{if(el===fields[0])fields[1].value=value()};
+  el.onchange=()=>{const v=value();if(v!==current){push();apply(v);if(mode()==='token'){display();controls()}else refresh()}};
+ }
+ $('controls').append(box);
+}
+function controls(){
+ const g=node(),p=sample(),e=rows[index].meta.entities[entity];
+ Array.from($('entities').children).forEach((b,i)=>b.classList.toggle('on',entity===i));
+ $('pose').textContent='Subject '+(entity+1)+' · pose '+(e.pose+1)+' · '+g.points.length+' observations';
+ $('controls').replaceChildren();$('local').hidden=!local();$('point').max=g.points.length;$('point').value=point+1;
+ $('rid').textContent='Region '+p[2]+' · pattern '+p[3];
+ let details,note='',hint='Drag to move the selected subject. Release to solve the whole field again.';
+ if(mode()==='parent'){
+  for(const [key,title,lo,hi] of [['x','X',-100,356],['y','Y',-100,356],['width','Width %',15,400],['height','Height %',15,400],['angle','Angle',-180,180]])
+   control(title,g[key],Math.min(lo,g[key]),Math.max(hi,g[key]),v=>g[key]=v);
+  const {points,...pose}=g;details=pose;
+  note='Position is in scene pixels. Width and height use percentages. Angles are in degrees.';
+ }else if(local()){
+  const subset=selected();
+  for(const i of [0,1])control(['Local X','Local Y'][i],p[i],Math.min(-200,p[i]),Math.max(200,p[i]),v=>move(i?0:v-p[i],i?v-p[i]:0));
+  if(mode()==='one')for(const [i,title] of [[3,'Pattern'],[4,'Red'],[5,'Green'],[6,'Blue']])control(title,p[i],0,i===3?63:31,v=>p[i]=v);
+  note='The edit reaches '+subset.length+' observations. Shared patterns can occur in several subjects.';
+  hint='Click near a point to select it. Drag to move the selected set in local coordinates.';
+  details={x:p[0],y:p[1],region:p[2],pattern:p[3],rgb:p.slice(4,7),gain:p.slice(7)};
+ }else if(mode()==='ambient'){
+  const a=problem.ambient.flat();
+  for(const [c,name] of ['Red','Green','Blue'].entries())control(name+' shift',0,-12,12,v=>a.forEach(q=>q[c]=clamp(q[c]+256*v,0,7936)));
+  details={mean:[0,1,2].map(c=>a.reduce((s,q)=>s+q[c],0)/65536)};
+  note='Each relative shift changes the coarse observations. Sliders return to zero after each change.';hint='Use the sliders to change illumination across the scene.';
+ }else{
+  const [x,y]=tile,t=z.tokens[y][x];
+  for(const [j,label] of ['Red','Green','Blue','Pattern','Strength'].entries())control(label,t[j],0,[31,31,31,255,15][j],v=>t[j]=v);
+  details={column:x,row:y,token:t};
+  note='Editing column '+x+', row '+y+'. Save Tokens to preserve this change. Geometry changes recompute the grid and replace direct token edits.';
+  hint='Click the image to choose a 4 × 4 pixel cell. Editing its token bypasses the solver.';
+ }
+ $('values').textContent=JSON.stringify(details,null,2);$('note').textContent=note;$('hint').textContent=hint;
+}
+const xy=e=>{const r=picture.getBoundingClientRect();return [(e.clientX-r.left)*256/r.width,(e.clientY-r.top)*256/r.height]};
+picture.onpointerdown=e=>{
+ const [x,y]=xy(e);
+ if(mode()==='token'){tile=[x,y].map(c=>clamp(Math.floor(c/4),0,63));controls();return}
+ if(mode()==='ambient')return;
+ drag=[x,y];picture.setPointerCapture(e.pointerId);
+};
+picture.onpointercancel=()=>drag=null;
+picture.onpointerup=e=>{
+ if(!drag)return;
+ const [x,y]=xy(e),dx=x-drag[0],dy=y-drag[1];drag=null;
+ if(!local()){push();move(Math.round(dx),Math.round(dy));refresh();return}
+ const g=node(),t=-g.angle*Math.PI/180;
+ const localXY=(u,v)=>[(u*Math.cos(t)-v*Math.sin(t))*100/g.width,(u*Math.sin(t)+v*Math.cos(t))*100/g.height];
+ if(Math.hypot(dx,dy)<2){
+  const [a,b]=localXY(x-g.x,y-g.y);let best=Infinity;
+  g.points.forEach((p,i)=>{const d=(p[0]-a)**2+(p[1]-b)**2;if(d<best){point=i;best=d}});controls();
+ }else{push();move(...localXY(dx,dy).map(Math.round));refresh()}
+};
+$('undo').onclick=()=>{if(historyRows.length){[problem,z]=historyRows.pop();display();controls()}};
+$('point').onchange=()=>{point=clamp(Math.round(Number($('point').value))-1,0,node().points.length-1);controls()};
+$('scope').onchange=controls;$('list').onchange=()=>load(+$('list').value);
+$('prev').onclick=()=>load(index-1);$('next').onclick=()=>load(index+1);$('reset').onclick=()=>load(index);
+const option=(r,i)=>new Option((i+1)+'   /   '+r.prompt+' · '+r.meta.mode,i);
+$('words').textContent=words;$('list').replaceChildren(...rows.map(option));
+if(location.hostname==='127.0.0.1'&&location.protocol==='http:'){
+ $('promptform').hidden=false;$('offline').hidden=true;
+ $('promptform').onsubmit=async e=>{
+  e.preventDefault();$('status').textContent='Solving…';
+  try{
+   const reply=await fetch('/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:$('prompt').value,seed:+$('seed').value,mode:$('policy').value})});
+   const row=await reply.json();if(!reply.ok)throw Error(row.error);
+   rows.push(row);$('list').append(option(row,rows.length-1));load(rows.length-1);
+  }catch(error){$('status').textContent=error.message}
+ };
+}
+load(0);
+</script></html>
