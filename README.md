@@ -54,6 +54,8 @@ Run `node --test tests/*.test.mjs` with Node 20 or newer. The [browser guide](la
 
 ## Research
 
-The longer-term goal is to learn editable structure that transfers across examples and viewpoints. The [cat](latent_programs/tabby/README.md), [zebra](latent_programs/stripes/README.md) and [five other reconstructions](latent_programs/folio/README.md) explore what one supplied layout can express. The [research notes](RESEARCH.md) and [experiment archive](EXPERIMENTS.md) document the learning experiments, evaluation procedures and failures.
+The longer-term goal is to learn editable structure that transfers across examples and viewpoints. In an [80-word experiment](latent_programs/partstudy/README.md), the automatically fitted parts could be edited locally, but a single shared silhouette matched their average performance on other photos.
+
+The [cat](latent_programs/tabby/README.md), [zebra](latent_programs/stripes/README.md) and [five other reconstructions](latent_programs/folio/README.md) explore what one supplied layout can express. The [research notes](RESEARCH.md) and [experiment archive](EXPERIMENTS.md) document the learning experiments, evaluation procedures and failures.
 
 [Font and data credits](docs/CREDITS.txt)

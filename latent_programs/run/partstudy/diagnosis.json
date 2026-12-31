@@ -1,0 +1,681 @@
+{
+ "unique_programs": 73,
+ "collisions": [
+  [
+   "airplane",
+   "bridge"
+  ],
+  [
+   "bed",
+   "laptop"
+  ],
+  [
+   "couch",
+   "orange"
+  ],
+  [
+   "cow",
+   "fork",
+   "shoe"
+  ],
+  [
+   "keyboard",
+   "skateboard"
+  ],
+  [
+   "surfboard",
+   "umbrella"
+  ]
+ ],
+ "mean": {
+  "nearest_agreement": 0.7398787089801878,
+  "central_to_target": 0.9660557603059935,
+  "first_to_target": 0.8519413224630685,
+  "full_to_target": 0.8770239866812825,
+  "added_area": 37.7375,
+  "fraction_new": 0.03632362937981498
+ },
+ "median_fraction_new_with_extra_parts": 0.06052141527001862,
+ "terms": {
+  "airplane": {
+   "nearest_agreement": 0.7652134577431399,
+   "central_to_target": 0.9758064516129032,
+   "first_to_target": 0.8605697151424287,
+   "full_to_target": 0.8605697151424287,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "apple": {
+   "nearest_agreement": 0.8492410936760959,
+   "central_to_target": 0.9734513274336283,
+   "first_to_target": 0.9275683665927569,
+   "full_to_target": 0.9558498896247241,
+   "added_area": 50,
+   "fraction_new": 0.03802281368821293
+  },
+  "backpack": {
+   "nearest_agreement": 0.7554388247081233,
+   "central_to_target": 0.9521428571428572,
+   "first_to_target": 0.8776978417266187,
+   "full_to_target": 0.9033404406538735,
+   "added_area": 68,
+   "fraction_new": 0.05101275318829707
+  },
+  "banana": {
+   "nearest_agreement": 0.8141266048843397,
+   "central_to_target": 0.9781144781144782,
+   "first_to_target": 0.9156151419558359,
+   "full_to_target": 0.9156151419558359,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "bear": {
+   "nearest_agreement": 0.8235833517526964,
+   "central_to_target": 0.9805194805194806,
+   "first_to_target": 0.8944954128440367,
+   "full_to_target": 0.9182582123758595,
+   "added_area": 33,
+   "fraction_new": 0.025660964230171075
+  },
+  "bed": {
+   "nearest_agreement": 0.8074433817876331,
+   "central_to_target": 0.9571678321678322,
+   "first_to_target": 0.8438461538461538,
+   "full_to_target": 0.8438461538461538,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "bench": {
+   "nearest_agreement": 0.7877176800602359,
+   "central_to_target": 0.9852262234533703,
+   "first_to_target": 0.8658969804618117,
+   "full_to_target": 0.9027169149868537,
+   "added_area": 70,
+   "fraction_new": 0.0639269406392694
+  },
+  "bicycle": {
+   "nearest_agreement": 0.7762085110244173,
+   "central_to_target": 0.9398148148148148,
+   "first_to_target": 0.8725135623869801,
+   "full_to_target": 0.9195298372513563,
+   "added_area": 52,
+   "fraction_new": 0.048826291079812206
+  },
+  "bird": {
+   "nearest_agreement": 0.8135580081814839,
+   "central_to_target": 0.9181818181818182,
+   "first_to_target": 0.8977941176470589,
+   "full_to_target": 0.9306569343065694,
+   "added_area": 64,
+   "fraction_new": 0.04815650865312265
+  },
+  "boat": {
+   "nearest_agreement": 0.8063669463574082,
+   "central_to_target": 0.9511854951185496,
+   "first_to_target": 0.876967095851216,
+   "full_to_target": 0.9048951048951049,
+   "added_area": 50,
+   "fraction_new": 0.07385524372230429
+  },
+  "book": {
+   "nearest_agreement": 0.8222163787405615,
+   "central_to_target": 0.975548060708263,
+   "first_to_target": 0.8985959438377535,
+   "full_to_target": 0.8985959438377535,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "bottle": {
+   "nearest_agreement": 0.772061082423777,
+   "central_to_target": 0.9515981735159817,
+   "first_to_target": 0.8831985624438454,
+   "full_to_target": 0.9149689991142604,
+   "added_area": 66,
+   "fraction_new": 0.061395348837209304
+  },
+  "bowl": {
+   "nearest_agreement": 0.8825947600965248,
+   "central_to_target": 0.9907321594068582,
+   "first_to_target": 0.9333333333333333,
+   "full_to_target": 0.9559633027522936,
+   "added_area": 44,
+   "fraction_new": 0.041627246925260174
+  },
+  "broccoli": {
+   "nearest_agreement": 0.8447131464702494,
+   "central_to_target": 0.9842209072978304,
+   "first_to_target": 0.8547794117647058,
+   "full_to_target": 0.8965201465201466,
+   "added_area": 53,
+   "fraction_new": 0.04971857410881801
+  },
+  "bus": {
+   "nearest_agreement": 0.7960096988189553,
+   "central_to_target": 0.9548717948717949,
+   "first_to_target": 0.8661338661338661,
+   "full_to_target": 0.9239881539980257,
+   "added_area": 81,
+   "fraction_new": 0.08231707317073171
+  },
+  "cake": {
+   "nearest_agreement": 0.791516470181597,
+   "central_to_target": 0.9613636363636363,
+   "first_to_target": 0.8371134020618557,
+   "full_to_target": 0.8371134020618557,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "car": {
+   "nearest_agreement": 0.8177717253818869,
+   "central_to_target": 0.983947119924457,
+   "first_to_target": 0.8731884057971014,
+   "full_to_target": 0.900990099009901,
+   "added_area": 44,
+   "fraction_new": 0.041627246925260174
+  },
+  "carrot": {
+   "nearest_agreement": 0.7677658008693156,
+   "central_to_target": 0.9782608695652174,
+   "first_to_target": 0.8860294117647058,
+   "full_to_target": 0.9315693430656934,
+   "added_area": 65,
+   "fraction_new": 0.06052141527001862
+  },
+  "cat": {
+   "nearest_agreement": 0.8307159795574321,
+   "central_to_target": 0.9467455621301775,
+   "first_to_target": 0.8972667295004713,
+   "full_to_target": 0.8972667295004713,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "chair": {
+   "nearest_agreement": 0.8142334737675818,
+   "central_to_target": 0.9830348727615457,
+   "first_to_target": 0.8563734290843806,
+   "full_to_target": 0.9032541776605101,
+   "added_area": 96,
+   "fraction_new": 0.08656447249774572
+  },
+  "clock": {
+   "nearest_agreement": 0.8378650554148628,
+   "central_to_target": 0.9519615692554043,
+   "first_to_target": 0.9322033898305084,
+   "full_to_target": 0.9322033898305084,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "couch": {
+   "nearest_agreement": 0.8008946222857674,
+   "central_to_target": 0.9777587681779298,
+   "first_to_target": 0.832824427480916,
+   "full_to_target": 0.832824427480916,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "cow": {
+   "nearest_agreement": 0.679913869906471,
+   "central_to_target": 0.9671610169491526,
+   "first_to_target": 0.790633608815427,
+   "full_to_target": 0.790633608815427,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "cup": {
+   "nearest_agreement": 0.8095279727130031,
+   "central_to_target": 0.9781576448243114,
+   "first_to_target": 0.9293119698397738,
+   "full_to_target": 0.9293119698397738,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "dog": {
+   "nearest_agreement": 0.7829203508945932,
+   "central_to_target": 0.9702780441035475,
+   "first_to_target": 0.8446866485013624,
+   "full_to_target": 0.8767985611510791,
+   "added_area": 56,
+   "fraction_new": 0.052385406922357346
+  },
+  "elephant": {
+   "nearest_agreement": 0.7727688515607544,
+   "central_to_target": 0.9663382594417077,
+   "first_to_target": 0.8507126781695424,
+   "full_to_target": 0.8710644677661169,
+   "added_area": 29,
+   "fraction_new": 0.02241112828438949
+  },
+  "fork": {
+   "nearest_agreement": 0.7348968884655512,
+   "central_to_target": 0.9653767820773931,
+   "first_to_target": 0.8838771593090211,
+   "full_to_target": 0.8838771593090211,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "frisbee": {
+   "nearest_agreement": 0.665517017455673,
+   "central_to_target": 0.9668508287292817,
+   "first_to_target": 0.7883369330453563,
+   "full_to_target": 0.8229901269393513,
+   "added_area": 101,
+   "fraction_new": 0.07459379615952733
+  },
+  "giraffe": {
+   "nearest_agreement": 0.6560902097399945,
+   "central_to_target": 0.9332659251769464,
+   "first_to_target": 0.8386194029850746,
+   "full_to_target": 0.8386194029850746,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "handbag": {
+   "nearest_agreement": 0.6900976928458363,
+   "central_to_target": 0.9726526891522334,
+   "first_to_target": 0.8701880035810206,
+   "full_to_target": 0.8971631205673759,
+   "added_area": 51,
+   "fraction_new": 0.047932330827067667
+  },
+  "horse": {
+   "nearest_agreement": 0.7772638349092328,
+   "central_to_target": 0.9482604817127565,
+   "first_to_target": 0.862992125984252,
+   "full_to_target": 0.862992125984252,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "keyboard": {
+   "nearest_agreement": 0.802229645716508,
+   "central_to_target": 0.9735729386892178,
+   "first_to_target": 0.8461538461538461,
+   "full_to_target": 0.8461538461538461,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "kite": {
+   "nearest_agreement": 0.8250870883844864,
+   "central_to_target": 0.9346361185983828,
+   "first_to_target": 0.9092639593908629,
+   "full_to_target": 0.9092639593908629,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "knife": {
+   "nearest_agreement": 0.7758366740782372,
+   "central_to_target": 0.9832677165354331,
+   "first_to_target": 0.8294223826714802,
+   "full_to_target": 0.862410071942446,
+   "added_area": 44,
+   "fraction_new": 0.041627246925260174
+  },
+  "laptop": {
+   "nearest_agreement": 0.8104618797929772,
+   "central_to_target": 0.9772535804549284,
+   "first_to_target": 0.8563789152024446,
+   "full_to_target": 0.8563789152024446,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "microwave": {
+   "nearest_agreement": 0.8666121252874793,
+   "central_to_target": 0.9853515625,
+   "first_to_target": 0.8493282149712092,
+   "full_to_target": 0.9178338001867413,
+   "added_area": 127,
+   "fraction_new": 0.12330097087378641
+  },
+  "motorcycle": {
+   "nearest_agreement": 0.49294547175572584,
+   "central_to_target": 0.9602385685884692,
+   "first_to_target": 0.7258225324027916,
+   "full_to_target": 0.8450844091360477,
+   "added_area": 127,
+   "fraction_new": 0.14301801801801803
+  },
+  "mouse": {
+   "nearest_agreement": 0.7912078745613916,
+   "central_to_target": 0.9624134520276953,
+   "first_to_target": 0.8971698113207547,
+   "full_to_target": 0.8971698113207547,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "orange": {
+   "nearest_agreement": 0.8599617055706997,
+   "central_to_target": 0.9825783972125436,
+   "first_to_target": 0.8793103448275862,
+   "full_to_target": 0.8793103448275862,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "oven": {
+   "nearest_agreement": 0.8477692270943372,
+   "central_to_target": 0.9728014505893019,
+   "first_to_target": 0.8503937007874016,
+   "full_to_target": 0.917312661498708,
+   "added_area": 111,
+   "fraction_new": 0.09875444839857651
+  },
+  "person": {
+   "nearest_agreement": 0.7932093871901332,
+   "central_to_target": 0.9787414965986394,
+   "first_to_target": 0.8845553822152886,
+   "full_to_target": 0.8845553822152886,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "pizza": {
+   "nearest_agreement": 0.8725243469221865,
+   "central_to_target": 0.9805555555555555,
+   "first_to_target": 0.8940217391304348,
+   "full_to_target": 0.9463806970509383,
+   "added_area": 87,
+   "fraction_new": 0.07909090909090909
+  },
+  "refrigerator": {
+   "nearest_agreement": 0.8288459684698378,
+   "central_to_target": 0.97571189279732,
+   "first_to_target": 0.8551933282789992,
+   "full_to_target": 0.8765151515151515,
+   "added_area": 30,
+   "fraction_new": 0.023310023310023312
+  },
+  "remote": {
+   "nearest_agreement": 0.7794064844589839,
+   "central_to_target": 0.9807302231237323,
+   "first_to_target": 0.8576779026217228,
+   "full_to_target": 0.8744186046511628,
+   "added_area": 31,
+   "fraction_new": 0.029693486590038315
+  },
+  "sandwich": {
+   "nearest_agreement": 0.469207632658408,
+   "central_to_target": 0.9385113268608414,
+   "first_to_target": 0.7705627705627706,
+   "full_to_target": 0.7705627705627706,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "scissors": {
+   "nearest_agreement": 0.7767245925020244,
+   "central_to_target": 0.9812992125984252,
+   "first_to_target": 0.8977485928705441,
+   "full_to_target": 0.9241573033707865,
+   "added_area": 32,
+   "fraction_new": 0.03062200956937799
+  },
+  "sheep": {
+   "nearest_agreement": 0.7423205911594329,
+   "central_to_target": 0.9394273127753304,
+   "first_to_target": 0.8816067653276956,
+   "full_to_target": 0.8816067653276956,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "sink": {
+   "nearest_agreement": 0.8312076889473023,
+   "central_to_target": 0.9771062271062271,
+   "first_to_target": 0.8619768477292965,
+   "full_to_target": 0.9213780918727915,
+   "added_area": 84,
+   "fraction_new": 0.07657247037374658
+  },
+  "skateboard": {
+   "nearest_agreement": 0.7606214485339349,
+   "central_to_target": 0.9720837487537388,
+   "first_to_target": 0.8771106941838649,
+   "full_to_target": 0.8771106941838649,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "skis": {
+   "nearest_agreement": 0.4550481553502083,
+   "central_to_target": 0.9882352941176471,
+   "first_to_target": 0.7608318890814558,
+   "full_to_target": 0.7608318890814558,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "snowboard": {
+   "nearest_agreement": 0.5772578607950022,
+   "central_to_target": 0.9245773732119635,
+   "first_to_target": 0.7064116985376828,
+   "full_to_target": 0.8056155507559395,
+   "added_area": 155,
+   "fraction_new": 0.1699561403508772
+  },
+  "spoon": {
+   "nearest_agreement": 0.8166326699006078,
+   "central_to_target": 0.9743303571428571,
+   "first_to_target": 0.8857142857142857,
+   "full_to_target": 0.8857142857142857,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "suitcase": {
+   "nearest_agreement": 0.7600386198042539,
+   "central_to_target": 0.9682539682539683,
+   "first_to_target": 0.8145038167938932,
+   "full_to_target": 0.8145038167938932,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "surfboard": {
+   "nearest_agreement": 0.7743145753706697,
+   "central_to_target": 0.9690831556503199,
+   "first_to_target": 0.8767967145790554,
+   "full_to_target": 0.8767967145790554,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "tie": {
+   "nearest_agreement": 0.7572635364918953,
+   "central_to_target": 0.9519927536231884,
+   "first_to_target": 0.8537234042553191,
+   "full_to_target": 0.8752151462994836,
+   "added_area": 88,
+   "fraction_new": 0.08021877848678213
+  },
+  "toaster": {
+   "nearest_agreement": 0.6971057013919774,
+   "central_to_target": 0.9883879781420765,
+   "first_to_target": 0.8342391304347826,
+   "full_to_target": 0.8872282608695652,
+   "added_area": 78,
+   "fraction_new": 0.058602554470323066
+  },
+  "toilet": {
+   "nearest_agreement": 0.7829900110229379,
+   "central_to_target": 0.9796460176991151,
+   "first_to_target": 0.8414164742109315,
+   "full_to_target": 0.8414164742109315,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "toothbrush": {
+   "nearest_agreement": 0.7168167631475945,
+   "central_to_target": 0.9702572347266881,
+   "first_to_target": 0.8767123287671232,
+   "full_to_target": 0.8998482549317147,
+   "added_area": 38,
+   "fraction_new": 0.02943454686289698
+  },
+  "train": {
+   "nearest_agreement": 0.7945146658140446,
+   "central_to_target": 0.967605633802817,
+   "first_to_target": 0.8121137206427689,
+   "full_to_target": 0.8121137206427689,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "truck": {
+   "nearest_agreement": 0.7876375201314145,
+   "central_to_target": 0.9560878243512974,
+   "first_to_target": 0.8213256484149856,
+   "full_to_target": 0.9038095238095238,
+   "added_area": 103,
+   "fraction_new": 0.10218253968253968
+  },
+  "tv": {
+   "nearest_agreement": 0.737209339957963,
+   "central_to_target": 0.9696202531645569,
+   "first_to_target": 0.8520213577421816,
+   "full_to_target": 0.8520213577421816,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "umbrella": {
+   "nearest_agreement": 0.777721278225556,
+   "central_to_target": 0.9621559633027523,
+   "first_to_target": 0.8431578947368421,
+   "full_to_target": 0.8431578947368421,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "vase": {
+   "nearest_agreement": 0.7335491916528208,
+   "central_to_target": 0.9782608695652174,
+   "first_to_target": 0.8599819331526649,
+   "full_to_target": 0.8930817610062893,
+   "added_area": 48,
+   "fraction_new": 0.04524033930254477
+  },
+  "zebra": {
+   "nearest_agreement": 0.7218268917078602,
+   "central_to_target": 0.9738219895287958,
+   "first_to_target": 0.859375,
+   "full_to_target": 0.859375,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "bridge": {
+   "nearest_agreement": 0.6675235562081215,
+   "central_to_target": 0.9545454545454546,
+   "first_to_target": 0.8110944527736131,
+   "full_to_target": 0.8110944527736131,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "camera": {
+   "nearest_agreement": 0.5838039159456696,
+   "central_to_target": 0.9368191721132898,
+   "first_to_target": 0.7959830866807611,
+   "full_to_target": 0.8532494758909853,
+   "added_area": 69,
+   "fraction_new": 0.07931034482758621
+  },
+  "fence": {
+   "nearest_agreement": 0.6018262256960731,
+   "central_to_target": 0.9560439560439561,
+   "first_to_target": 0.8287731685789939,
+   "full_to_target": 0.882145998240985,
+   "added_area": 68,
+   "fraction_new": 0.06313834726090993
+  },
+  "flower": {
+   "nearest_agreement": 0.6972570042751981,
+   "central_to_target": 0.9476190476190476,
+   "first_to_target": 0.8752310536044362,
+   "full_to_target": 0.8752310536044362,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "guitar": {
+   "nearest_agreement": 0.6552075360122326,
+   "central_to_target": 0.971395881006865,
+   "first_to_target": 0.8492239467849224,
+   "full_to_target": 0.882803943044907,
+   "added_area": 51,
+   "fraction_new": 0.05985915492957746
+  },
+  "hat": {
+   "nearest_agreement": 0.6347294320267777,
+   "central_to_target": 0.9872241579558653,
+   "first_to_target": 0.8780748663101604,
+   "full_to_target": 0.8780748663101604,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "helmet": {
+   "nearest_agreement": 0.6066620805014381,
+   "central_to_target": 0.934931506849315,
+   "first_to_target": 0.7858963466440102,
+   "full_to_target": 0.8438030560271647,
+   "added_area": 70,
+   "fraction_new": 0.06487488415199258
+  },
+  "lamp": {
+   "nearest_agreement": 0.6765979268685526,
+   "central_to_target": 0.991044776119403,
+   "first_to_target": 0.8434065934065934,
+   "full_to_target": 0.8752276867030966,
+   "added_area": 46,
+   "fraction_new": 0.04343720491029273
+  },
+  "mountain": {
+   "nearest_agreement": 0.6093249320358419,
+   "central_to_target": 0.9750692520775623,
+   "first_to_target": 0.8236092265943012,
+   "full_to_target": 0.8795180722891566,
+   "added_area": 60,
+   "fraction_new": 0.08733624454148471
+  },
+  "phone": {
+   "nearest_agreement": 0.6659277295405187,
+   "central_to_target": 0.9429312581063554,
+   "first_to_target": 0.8129496402877698,
+   "full_to_target": 0.842925659472422,
+   "added_area": 25,
+   "fraction_new": 0.031806615776081425
+  },
+  "plate": {
+   "nearest_agreement": 0.7383687556284259,
+   "central_to_target": 0.9595660749506904,
+   "first_to_target": 0.846012832263978,
+   "full_to_target": 0.8988149498632635,
+   "added_area": 69,
+   "fraction_new": 0.06377079482439926
+  },
+  "racket": {
+   "nearest_agreement": 0.4973602476463663,
+   "central_to_target": 0.9677033492822966,
+   "first_to_target": 0.7707423580786026,
+   "full_to_target": 0.8143322475570033,
+   "added_area": 49,
+   "fraction_new": 0.05764705882352941
+  },
+  "river": {
+   "nearest_agreement": 0.603801574830334,
+   "central_to_target": 0.9787234042553191,
+   "first_to_target": 0.7974434611602753,
+   "full_to_target": 0.8672566371681416,
+   "added_area": 71,
+   "fraction_new": 0.0728952772073922
+  },
+  "shoe": {
+   "nearest_agreement": 0.5917556210303418,
+   "central_to_target": 0.9535545023696682,
+   "first_to_target": 0.8413855970829535,
+   "full_to_target": 0.8413855970829535,
+   "added_area": 0,
+   "fraction_new": 0.0
+  },
+  "tower": {
+   "nearest_agreement": 0.6559898511931254,
+   "central_to_target": 0.9665831244778613,
+   "first_to_target": 0.7831423895253683,
+   "full_to_target": 0.8668280871670703,
+   "added_area": 134,
+   "fraction_new": 0.11682650392327812
+  },
+  "tree": {
+   "nearest_agreement": 0.5418009724519193,
+   "central_to_target": 0.9621125143513203,
+   "first_to_target": 0.8469505178365938,
+   "full_to_target": 0.8969072164948454,
+   "added_area": 51,
+   "fraction_new": 0.06280788177339902
+  }
+ }
+}
