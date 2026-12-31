@@ -27,8 +27,8 @@ def text(d, x, y, label, size=18, bold=False, color=INK, align="lt"):
     d.text((x, y), label, fill=color, font=font, anchor=align)
 
 
-def load(i, rec):
-    with np.load(v.ROOT / "unseen.npz") as f:
+def load(i, rec, *, split="unseen", cache=CACHE):
+    with np.load(v.ROOT / f"{split}.npz") as f:
         d = {
             k: f[k]
             for k in (
@@ -42,7 +42,7 @@ def load(i, rec):
             )
         }
     assert rec["id"] == d["ids"][i]
-    with np.load(CACHE / (rec["id"] + ".npz")) as f:
+    with np.load(cache / (rec["id"] + ".npz")) as f:
         cloud, origin, radius = f["cloud"], f["origin"], float(f["radius"])
     if hashlib.sha256(cloud.tobytes()).hexdigest() != rec["cloud_sha256"]:
         raise ValueError("scene code does not match the recorded address")

@@ -1,7 +1,7 @@
 """Evaluation only. Give the editor the exact point that generated each click."""
 
+import argparse
 import json
-from pathlib import Path
 
 import numpy as np
 
@@ -11,11 +11,19 @@ from .anchor_eval import OUT, TINT, compare, location, result, summarize
 from .anchor_replay import load
 
 
-def main():
-    reports = json.loads(OUT.read_text())["scenes"]
+def main(orbit=False):
+    if orbit:
+        from . import orbit_eval
+
+        path = orbit_eval.OUT
+        settings = {"split": "orbit", "cache": orbit_eval.CACHE}
+    else:
+        path = OUT
+        settings = {}
+    reports = json.loads(path.read_text())["scenes"]
     audit = []
     for i, rec in enumerate(reports):
-        scene, origin, r, cams = load(i, rec)
+        scene, origin, r, cams = load(i, rec, **settings)
         src = [cams[j] for j in v.SOURCE]
         points = probes.read(rec["id"])
         uv, _ = cams[0].project(points)
@@ -47,15 +55,20 @@ def main():
                         "view": j,
                         "probe": ctrl,
                         "front": row["scores"]["front"],
+                        **({"pooled": row["scores"]["pooled"]} if orbit else {}),
                     }
                 )
-        metrics = summarize([{m: row[m] for m in ("probe", "front")} for row in rows])
+        methods = ("probe", "front", "pooled") if orbit else ("probe", "front")
+        metrics = summarize([{m: row[m] for m in methods} for row in rows])
         audit.append({"id": rec["id"], "metrics": metrics, "rows": rows})
         print(rec["class"], metrics["probe"], flush=True)
     summary = summarize([s["metrics"] for s in audit])
     interval = {k: compare(audit, "probe", "front", k) for k in summary["probe"]}
     print(summary, interval)
-    Path("run/motion_anchor_probe.json").write_text(
+    if orbit:
+        interval = {k: compare(audit, "probe", "pooled", k) for k in summary["probe"]}
+        print("against pooled", interval)
+    path.with_name(path.stem + "_probe.json").write_text(
         json.dumps(
             {"summary": summary, "comparison": interval, "results": audit},
             allow_nan=False,
@@ -66,4 +79,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--orbit", action="store_true")
+    main(parser.parse_args().orbit)

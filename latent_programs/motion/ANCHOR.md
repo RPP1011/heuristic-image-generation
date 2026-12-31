@@ -4,6 +4,8 @@
 
 **A two-click edit located a tint to within 3.52 pixels on average, compared with 10.37 pixels from a single click.** These were simulated correspondences on static uCO3D scenes. Given a correct match, the existing quantized scene usually supports the intended edit. Finding the match automatically is still unreliable. The proposed automatic patch matcher failed its independent screen.
 
+[Independent follow-up on 12 more subjects](ORBIT.md) tested automatic temporal placement and guidance for a second click without supplying annotated visibility to the camera selector.
+
 ## What the generator stores
 
 The same [stereo reconstruction](VIEW3D.md) converts eight 128 × 128 RGB observations and calibrated cameras into at most 16,384 six-byte codes per scene. Each code has a 3D position, RGB5 color, source index and confidence. No annotated depth, masks, category names or reference clouds enter reconstruction. Camera calibration may depend on the whole video. The [renderer](resolve.py) draws from these codes and camera geometry alone. One cloud supplies every output image, including withheld views and edited states.

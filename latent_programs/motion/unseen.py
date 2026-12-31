@@ -2,8 +2,11 @@
 
 Only the pinned ZIP's cached directory, metadata, RGB videos and separate
 segmented probe clouds are needed. Selection uses compressed video size.
+The default selects eight sequences after real and fresh. Use --orbit to
+select the next twelve after real, fresh and unseen.
 """
 
+import argparse
 import itertools
 import threading
 import time
@@ -18,13 +21,15 @@ import numpy as np
 from . import probes, real
 
 LIMIT = 600_000_000
+ORBIT_LIMIT = 1_200_000_000
 CHUNK = 8 * 1024**2
 
 
 class Download:
     """Bound archive byte requests across workers, including failed reads."""
 
-    def __init__(self):
+    def __init__(self, limit=LIMIT):
+        self.limit = limit
         self.lock = threading.Lock()
         self.reserved = 0
         self.received = 0
@@ -35,8 +40,8 @@ class Download:
         size = stop - start
         for attempt in range(4):
             with self.lock:
-                if self.reserved + size > LIMIT:
-                    raise RuntimeError("600 MB range budget exhausted")
+                if self.reserved + size > self.limit:
+                    raise RuntimeError(f"{self.limit} byte range budget exhausted")
                 self.reserved += size
             try:
                 request = urllib.request.Request(
@@ -62,27 +67,70 @@ class Download:
         raise OSError(f"archive range unavailable at {start}")
 
 
-def subset(entries):
-    prior = set()
-    for name in ("real", "fresh"):
+def _previous(orbit):
+    prior, hashes = set(), set()
+    files = ("real", "fresh", "unseen") if orbit else ("real", "fresh")
+    for name in files:
         with np.load(real.ROOT / f"{name}.npz", allow_pickle=False) as data:
             prior.update(data["ids"].tolist())
-    if len(prior) != 16:
-        raise ValueError("expected 16 earlier sequences")
+            hashes.update(data["sha256"].tolist())
+    if len(prior) != 8 * len(files) or len(hashes) != len(prior):
+        raise ValueError("expected disjoint earlier sequences")
+    return prior, hashes
+
+
+def subset(entries, orbit=False):
+    prior, _ = _previous(orbit)
+    count = 12 if orbit else 8
     videos = sorted(
         (item.compress_size, item.filename)
         for item in entries
         if item.filename.endswith("/rgb_video.mp4")
         and item.filename.split("/")[-2] not in prior
     )
-    selected = [name for _, name in videos[:8]]
+    selected = [name for _, name in videos[:count]]
     ids = {name.split("/")[-2] for name in selected}
-    if len(ids) != 8 or prior.intersection(ids):
-        raise ValueError("expected eight new sequences")
+    if len(ids) != count or prior.intersection(ids):
+        raise ValueError(f"expected {count} new sequences")
     return selected
 
 
-def stage():
+def verify(result, videos, orbit=False):
+    count = len(videos)
+    if result["ids"].tolist() != [v.split("/")[-2] for v in videos] or result[
+        "rgb"
+    ].shape != (count, 12, 128, 128, 3):
+        raise ValueError("unexpected sequence order or view count")
+    prior, old_hashes = _previous(orbit)
+    ids, hashes = set(result["ids"]), set(result["sha256"])
+    if len(ids) != count or len(hashes) != count or ids & prior or hashes & old_hashes:
+        raise ValueError("sequence or video overlap")
+    for key in (
+        "R",
+        "T",
+        "principal_point",
+        "distortion",
+        "focal_length",
+        "timestamps",
+        "fps",
+    ):
+        if not np.isfinite(result[key]).all():
+            raise ValueError(f"non-finite {key}")
+    rotations = result["R"]
+    if not (
+        (result["intrinsics_format"] == "ndc_isotropic").all()
+        and (result["focal_length"] > 0).all()
+        and (result["source_hw"] > 0).all()
+        and np.allclose(rotations @ rotations.swapaxes(-1, -2), np.eye(3), atol=1e-4)
+        and np.allclose(np.linalg.det(rotations), 1, atol=1e-4)
+        and (np.diff(result["frame_indices"], axis=1) > 0).all()
+        and (np.diff(result["timestamps"], axis=1) > 0).all()
+    ):
+        raise ValueError("invalid calibration or frame order")
+
+
+def stage(orbit=False):
+    limit = ORBIT_LIMIT if orbit else LIMIT
     cv2.setNumThreads(1)
     directory = (real.ROOT / "isolate_directory.bin").read_bytes()
 
@@ -90,7 +138,7 @@ def stage():
         return zipfile.ZipFile(real._Window(directory, real.SIZE - len(directory)))
 
     with archive() as z:
-        videos = subset(z.infolist())
+        videos = subset(z.infolist(), orbit)
         names = [
             v.replace("rgb_video.mp4", "segmented_point_cloud.ply") for v in videos
         ] + videos
@@ -103,10 +151,10 @@ def stage():
         ):
             raise ValueError("cached metadata mismatch")
         planned = sum(ends[v] - z.getinfo(v).header_offset for v in names)
-        if planned > LIMIT:
+        if planned > limit:
             raise ValueError("archive selection exceeds budget")
         print("planned", planned, flush=True)
-    download = Download()
+    download = Download(limit)
 
     def load(name):
         seq = name.split("/")[-2]
@@ -144,12 +192,19 @@ def stage():
             flush=True,
         )
     result = {k: np.stack([row[k] for row in clips]) for k in clips[0]}
-    if result["ids"].tolist() != [v.split("/")[-2] for v in videos] or result[
-        "rgb"
-    ].shape != (8, 12, 128, 128, 3):
-        raise ValueError("unexpected sequence order or view count")
-    np.savez_compressed(real.ROOT / "unseen.npz", **result)
+    verify(result, videos, orbit)
+    dest = real.ROOT / ("orbit.npz" if orbit else "unseen.npz")
+    np.savez_compressed(dest, **result)
+    print(dest, result["rgb"].shape)
 
 
 if __name__ == "__main__":
-    stage()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--orbit", action="store_true", help="stage twelve additional sequences"
+    )
+    mode.add_argument(
+        "--default", action="store_true", help="stage the original eight sequences"
+    )
+    stage(parser.parse_args().orbit)
