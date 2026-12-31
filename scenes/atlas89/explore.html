@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Where does a word land? · Atlas</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,4vw,42px);max-width:1050px;background:#faf6eb;color:#183835;font:16px/1.45 system-ui}
+header,nav,section,aside{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+header{font-size:13px;letter-spacing:.1em;border-bottom:1px solid #afbfac;padding-bottom:14px}
+h1{font:normal clamp(30px,5vw,54px)/1.1 Georgia;margin:20px 0}nav{justify-content:flex-start}
+button,input,select{font:inherit;border-radius:6px;border:1px solid #b8c9c2;padding:.48em .67em;color:inherit;background:white;max-width:100%}
+button{cursor:pointer}button:hover{background:#e5eadc}#term{width:12em}#metric{font-size:14px;min-height:1.45em}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,2vw,16px);margin:18px auto}
+canvas{width:100%;display:block;border-radius:5px;background:#d7dfcf}figure{margin:0}figcaption{margin:3px 0;font-weight:600;font-size:clamp(12px,2vw,16px)}
+b{color:#a33e17}#links{justify-content:flex-start}aside input{padding:0;accent-color:#9a4116}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}details,footer{border-top:1px solid #adbaaf;padding:12px 0;font-size:.9rem}
+@media(max-width:570px){main{grid-template-columns:1fr 1fr}figure:first-child{grid-column:span 2}figure:first-child canvas{max-width:280px;margin:auto}figure:first-child figcaption{text-align:center}}
+</style>
+<header><strong>ATLAS &nbsp; / &nbsp; 89</strong><span id="position"></span></header>
+<h1>Where does a word land?</h1>
+<nav><button id="prev" aria-label="Previous">←</button><select aria-label="Photograph" id="pick"></select><button id="next" aria-label="Next">→</button><input aria-label="Visual word" id="term" list="vocabulary" autocomplete="off"><datalist id="vocabulary"></datalist></nav>
+<main>
+<figure><canvas width="384" height="384" id="map"></canvas><figcaption>Learned association</figcaption></figure>
+<figure><canvas width="384" height="384" id="pic"></canvas><figcaption>Unseen photo</figcaption></figure>
+<figure><canvas width="384" height="384" id="mask"></canvas><figcaption id="category"></figcaption></figure>
+</main>
+<aside><span><b>Orange</b> favors this term · Blue disfavors it</span><label>Opacity <input type="range" value="82" id="opacity"></label></aside>
+<p id="metric"></p><section id="links"></section>
+<p>Try any of the 1,755 terms. Each square represents a visual cluster learned from other photographs. The right-hand mask stays fixed so you can see whether changing the word moves the prediction. The white ring marks one maximum. Equal scores can occur in several cells.</p>
+<details><summary>How to read this test</summary><p>These are 24 systematically spaced examples from the held-out location test. The model groups small regions by color, texture and edge directions. Each word gets a score for each cluster based on how often they appeared together across training photos. Heat intensity uses the current term's maximum absolute score on this photo. Scores are rounded for the display. The recorded area under the ROC curve (AUC) uses full precision and compares mostly-inside cells with mostly-outside cells. A random ordering averages 0.5.</p></details>
+<details><summary>Source and license</summary><pre></pre></details><footer>COCO annotations CC BY 4.0 · Photo adaptations CC BY-SA 2.0</footer>
+<script>
+const data=PAYLOAD,Q=s=>document.querySelector(s),rows=data.rows,term=Q('#term'),pick=Q('#pick')
+const scores=Uint8Array.from(atob(data.lut),c=>c.charCodeAt(0)),M=data.words.length
+let row,photo,mask,version=0
+rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r.category,i)))
+for(const w of data.words)Q('#vocabulary').append(new Option(w,w))
+function draw(){
+ if(!photo||!mask)return
+ const idx=data.words.indexOf(term.value.toLowerCase().trim()),v=Q('#metric'),ctx=Q('#map').getContext('2d')
+ ctx.drawImage(photo,0,0,384,384)
+ if(idx<0){v.textContent='Select a term from the vocabulary.';return}
+ const heat=row.codes.map(k=>(scores[idx*384+k]-100)/90),peak=Math.max(.001,...heat.map(Math.abs))
+ heat.forEach((s,k)=>{
+ ctx.fillStyle=s>=0?'#ff6d16':'#0261bd';ctx.globalAlpha=Math.abs(s)/peak*Q('#opacity').value/100
+ ctx.fillRect((k%12)*32,Math.floor(k/12)*32,32,32)})
+ ctx.globalAlpha=1
+ let j=heat.indexOf(Math.max(...heat))
+ ctx.beginPath();ctx.arc((j%12)*32+16,Math.floor(j/12)*32+16,10,0,Math.PI*2)
+ ctx.strokeStyle='#153732';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke()
+ v.textContent=term.value===row.words[0]?'Location AUC for '+row.category+'   ·   Atlas '+row.stats.atlas[0].toFixed(3)+'   ·   Center '+row.stats.center[0].toFixed(3):'Exploratory term. The fixed mask belongs to '+row.category+'.'
+}
+async function select(){
+ const id=++version;row=rows[+pick.value];photo=mask=null
+ term.value=row.words[0];Q('#category').textContent='Mask · '+row.category;Q('#position').textContent=(+pick.value+1)+' / '+rows.length
+ Q('pre').textContent=JSON.stringify(row.credit,null,2)
+ const a=new Image(),b=new Image();a.src='data:image/webp;base64,'+row.photo;b.src='data:image/png;base64,'+row.mask
+ await Promise.all([a.decode(),b.decode()]);if(id!==version)return
+ photo=a;mask=b
+ Q('#pic').getContext('2d').drawImage(a,0,0,384,384)
+ Q('#mask').getContext('2d').drawImage(b,0,0,384,384)
+ Q('#links').replaceChildren()
+ for(let w of [...new Set([row.words[0],...row.related])]){
+ let node=document.createElement('button');node.textContent=w;node.onclick=()=>{term.value=w;draw()};Q('#links').append(node)}
+ draw()
+}
+function step(n){pick.value=(+pick.value+n+rows.length)%rows.length;select()}
+Q('#next').onclick=()=>step(1);Q('#prev').onclick=()=>step(-1);pick.onchange=select
+term.oninput=draw;Q('#opacity').oninput=draw;select()
+</script></html>
