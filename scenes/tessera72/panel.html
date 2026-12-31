@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessera · Shape and color</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:36px 26px;background:#f9f7f0;color:#172f36;font:16px/1.5 system-ui}
+header,small{color:#35645a;font-size:12px;letter-spacing:.1em;font-weight:bold;text-transform:uppercase}
+h1{font:clamp(38px,5vw,60px)/1.12 Georgia;margin:10px 0 12px}p{max-width:785px;margin:6px 0 18px}
+.line,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,select{font:inherit;max-width:100%;padding:8px 14px;border:1px solid #a7b5ac;border-radius:7px;background:#fffefa;color:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#194a44;color:white}select{flex:1;min-width:0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:22px}
+section,figure{min-width:0;margin:0}canvas,img{width:100%;height:auto;display:block;border-radius:9px}
+figcaption{font-size:14px;color:#486265;margin:8px 0}
+h2{font:normal 28px/1.2 Georgia;margin:0 0 12px}
+label{display:grid;grid-template-columns:98px 1fr 58px;align-items:center;gap:9px;margin:11px 0;padding:7px 4px;border-radius:5px}
+label:hover,label:focus-within{background:#e1ece4}input{width:100%;accent-color:#15675b;cursor:pointer;margin:0;min-width:0}output{font:15px monospace;text-align:right}
+pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#cmd{background:#e7ece5;border-radius:7px;padding:14px}
+#context{display:grid;grid-template-columns:132px 1fr;gap:15px;align-items:center;margin-top:16px;font-size:14px}
+details{border-top:1px solid #b5c2b5;margin-top:22px;padding-top:12px}summary{cursor:pointer}
+@media(max-width:740px){body{padding:18px 14px}main{grid-template-columns:1fr;gap:15px}nav select{flex-basis:100%}button{padding:6px 10px}label{margin:5px 0}}
+</style>
+<header>72 &nbsp; / &nbsp; Tessera</header>
+<h1>What changes together?</h1>
+<p>Move one slider at a time. The first changes the whole object. The next four change regions learned from seven aligned examples. Try the same edit on just the outline or just the color.</p>
+<nav><select id="pick" aria-label="Example"></select><button id="zero">Mean</button><button id="reset">Reset</button><button id="sample">Resample</button></nav>
+<main><figure>
+<canvas id="art" width="576" height="576" aria-label="Live model preview"></canvas>
+<figcaption id="caption"></figcaption>
+</figure>
+<section><h2>Learned controls</h2>
+<div class="line" id="modes"><button data-id="both">Together</button><button data-id="shape">Shape</button><button data-id="color">Color</button></div>
+<div id="sliders"></div>
+<div class="line"><button id="boxes" aria-pressed="true">Show regions</button><button id="mask" aria-pressed="false">Silhouette</button></div>
+<small>Reproduce in the Python kit</small>
+<pre id="cmd"></pre>
+<div id="context"><img id="scene" alt="Original full scene"><div><small>Original scene</small><p id="prompt"></p></div></div>
+</section></main>
+<details><summary>How to read this preview and source credits</summary>
+<p>Each control adds one learned change to a 48 × 48 field of signed distance and color. Thin margins blend adjacent regions. The browser enlarges the working grid for inspection. Python adds smooth resampling, island removal, contrast adjustment, lighting and the final scene transform. The original scene thumbnail stays fixed. COCO and LVIS annotations CC BY 4.0. Adapted art CC BY-SA 2.0.</p><pre id="credits"></pre></details>
+<script>
+const items=PAYLOAD,$=id=>document.getElementById(id),sel=$('pick'),ctx=$('art').getContext('2d');
+let obj,planes,mode='both',v,boxes=true,mask=false,active=-1;
+const inputs=[],labels=['Whole','Region 1','Region 2','Region 3','Region 4'];
+items.forEach((d,i)=>sel.add(new Option(d.name+' · '+d.file+' · layer '+d.layer,i)));
+labels.forEach((name,i)=>{
+ let l=document.createElement('label'),s=document.createElement('input'),n=document.createElement('output');
+ s.type='range';s.step='0.00001';s.min=-2.5;s.max=2.5;s.setAttribute('aria-label',name);
+ s.oninput=()=>{active=i;v[i]=+s.value;render()};
+ l.onpointerenter=()=>{active=i;render()};l.onpointerleave=()=>{active=-1;render()};
+ l.append(name,s,n);$('sliders').append(l);inputs.push([s,n])
+});
+function render(){
+ inputs.forEach(([s,n],i)=>{s.value=v[i];n.textContent=v[i].toFixed(2)});
+ for(let b of $('modes').children)b.setAttribute('aria-pressed',mode===b.dataset.id);
+ $('boxes').setAttribute('aria-pressed',boxes);$('mask').setAttribute('aria-pressed',mask);
+ const field=Float32Array.from(planes[0]);
+ for(let k=1;k<6;k++)for(let i=0;i<field.length;i++){
+   let use=i%4===0?mode!=='color':mode!=='shape';
+   field[i]+=planes[k][i]*(use?v[k-1]:obj.values[k-1]);
+ }
+ let count=0,avg=0;
+ for(let i=0;i<field.length;i+=4)if(field[i]>0){avg+=field[i+1];count++}
+ avg/=Math.max(count,1);
+ let c=document.createElement('canvas');c.width=c.height=48;
+ let h=c.getContext('2d'),im=h.createImageData(48,48);
+ for(let i=0;i<field.length;i+=4){
+   let y=128+avg+1.3*(field[i+1]-avg),u=field[i+2],w=field[i+3];
+   im.data.set(field[i]<=0?[226,230,218,255]:mask?[28,65,58,255]:[y+1.403*u,y-.714*u-.344*w,y+1.773*w,255],i);
+ }
+ h.putImageData(im,0,0);ctx.drawImage(c,0,0,576,576);
+ if(boxes)obj.boxes.slice(1).forEach(([x,y,w,h],i)=>{
+   let on=active===i+1;ctx.strokeStyle=on?'#ef702e':'#ffffffe0';ctx.lineWidth=on?5:2;
+   ctx.strokeRect(x*12+1,y*12+1,w*12-2,h*12-2);ctx.fillStyle=on?'#b94b19':'#154844';ctx.fillRect(12*x+8,12*y+8,30,30);
+   ctx.font='bold 18px system-ui';ctx.fillStyle='white';ctx.fillText(i+1,12*x+17,12*y+30);
+ });
+ $('caption').textContent=obj.name+' · '+(100*count/2304).toFixed(1)+'% of grid inside the outline · 48 × 48 working grid';
+ $('cmd').textContent='python draw.py --replay '+obj.file+' --layer '+obj.layer+' --channel '+mode+' '+v.map((x,i)=>'--axis '+i+' '+x).join(' ')+' --out edit.png'
+}
+function load(){
+ obj=items[sel.selectedIndex];v=obj.values.slice();active=-1;
+ planes=obj.planes.map(s=>{let b=Uint8Array.from(atob(s),t=>t.charCodeAt(0));return Float32Array.from(new Int16Array(b.buffer),t=>t/64)});
+ $('scene').src='data:image/webp;base64,'+obj.scene;$('prompt').textContent=obj.prompt;$('credits').textContent=obj.credits;render()
+}
+sel.onchange=load;$('zero').onclick=()=>{v.fill(0);render()};$('reset').onclick=()=>{mode='both';load()};
+$('sample').onclick=()=>{v=v.map(()=>+Math.max(-1.848,Math.min(1.848,1.12*Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()))).toFixed(5));render()};
+$('boxes').onclick=()=>{boxes=!boxes;render()};$('mask').onclick=()=>{mask=!mask;render()};
+for(let b of $('modes').children)b.onclick=()=>{mode=b.dataset.id;render()};
+load()
+</script></html>

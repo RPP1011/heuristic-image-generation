@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-one experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Seventy-two experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Tessera](scenes/tessera72/README.md). Vary shape and color in learned regions without loading individual photographs or outlines. Regional controls help fit a known object, but independent sampling loses detail and scene recognition trails photo fusion.
 
 [Try Alloy](scenes/alloy71/README.md). Inspect two registered source surfaces, the learned arrangement and the drawing order. On 96 pair images, refitting the composition raised close placements with both subjects detected from 5 to 15. SANA-Sprint reached 45.
 

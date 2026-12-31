@@ -1,0 +1,120 @@
+{
+  "rate_usd_hour": 0.24,
+  "host": "RTX 2000 Ada 16 GiB, EPYC 7352, 5.1 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "vista": {
+      "n": 24,
+      "median_p95": [
+        366.554,
+        453.491
+      ],
+      "rss": 373301248,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02429
+    },
+    "joint": {
+      "n": 24,
+      "median_p95": [
+        434.928,
+        625.063
+      ],
+      "rss": 373456896,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02976
+    },
+    "center": {
+      "n": 24,
+      "median_p95": [
+        366.566,
+        458.319
+      ],
+      "rss": 356270080,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02422
+    },
+    "whole": {
+      "n": 24,
+      "median_p95": [
+        365.847,
+        451.114
+      ],
+      "rss": 355790848,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0242
+    },
+    "split": {
+      "n": 24,
+      "median_p95": [
+        363.992,
+        454.798
+      ],
+      "rss": 356900864,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02404
+    },
+    "tessera": {
+      "n": 24,
+      "median_p95": [
+        369.794,
+        457.944
+      ],
+      "rss": 355205120,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02418
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        981.401,
+        991.708
+      ],
+      "rss": 6532075520,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.06656
+    }
+  },
+  "geometry": {
+    "vista": {
+      "detected": 30,
+      "close": 4,
+      "planned": 88,
+      "planned_close": 18
+    },
+    "joint": {
+      "detected": 35,
+      "close": 8,
+      "planned": 88,
+      "planned_close": 26
+    },
+    "center": {
+      "detected": 4,
+      "close": 0,
+      "planned": 88,
+      "planned_close": 27
+    },
+    "whole": {
+      "detected": 11,
+      "close": 2,
+      "planned": 88,
+      "planned_close": 27
+    },
+    "split": {
+      "detected": 9,
+      "close": 0,
+      "planned": 88,
+      "planned_close": 27
+    },
+    "tessera": {
+      "detected": 12,
+      "close": 2,
+      "planned": 88,
+      "planned_close": 27
+    },
+    "reference": {
+      "detected": 75,
+      "close": 40,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}
