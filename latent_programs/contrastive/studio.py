@@ -46,6 +46,7 @@ def write(
     control=controls,
     titles=TITLES,
     gesture=False,
+    edge=False,
 ):
     trace = {
         (k, w): x for k, w, x in json.loads((ROOT / "sources-pools.json").read_bytes())
@@ -72,6 +73,8 @@ def write(
                 sources.append([uid, d["rival"], d["target_counts"], d["rival_counts"]])
                 if gesture:
                     sources[-1].append(ref[word][k]["gesture_area"][j])
+                if edge:
+                    sources[-1].extend(ref[word][k]["boundary_edits"][j])
             entry.append([word, k, silhouettes, sources])
         audit.append(entry)
         motion.append(
@@ -105,6 +108,17 @@ def write(
             .replace(
                 "summary(r)]", "summary(r), (100*a).toFixed(2)+'%'+(a<1/16?'*':'')]"
             )
+        )
+    if edge:
+        note = note.replace(
+            "Counts show",
+            "The last column shows the number of cells added and removed in the Edge rule at 32 × 32. Subject and rival counts show",
+        )
+        script = (
+            script.replace("['Previous','All photos','Exclusion']", json.dumps(titles))
+            .replace("'Subject','Rival']", "'Subject','Rival','Edge']")
+            .replace("[key,v,t,r]", "[key,v,t,r,add,cut]")
+            .replace("summary(r)]", "summary(r), '+'+add+' / −'+cut]")
         )
     for before, after in [
         ('<output id="diff"></output>', '<output id="diff"></output>' + note),
