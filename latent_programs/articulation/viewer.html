@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a pose edit</title>
+<style>
+*{box-sizing:border-box} body{font:16px/1.48 system-ui,sans-serif;color:#19362f;background:#f6f6f1;margin:0 auto;max-width:1120px;padding:3vw}
+h1{font:normal clamp(36px,5vw,64px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:.3em 0}
+p{margin:8px 0 16px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,small{font:600 12px/1.6 monospace;letter-spacing:.06em;text-transform:uppercase;color:#40695b}
+nav{justify-content:flex-start;margin:24px 0 16px}button,a{font:inherit;font-size:14px;border:1px solid #98ab9f;padding:9px 14px;background:transparent;color:inherit;cursor:pointer;border-radius:6px;text-decoration:none}
+button[aria-pressed=true],a:hover,button:hover{background:#134c40;color:white;border-color:#134c40}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5%;align-items:start}
+figure{position:relative;margin:0}img,svg{display:block;width:100%;border-radius:8px}svg{position:absolute;top:0;left:0;pointer-events:none}
+figcaption{font-size:14px;margin:10px 0 20px}aside{min-width:0}section{border-top:1px solid #bbcdc1;padding:15px 0}b{font-weight:620}
+input{accent-color:#136b56;cursor:pointer}input[type=range]{width:100%;margin:12px 0 18px}
+output,code{font:14px/1.45 monospace;color:#096952}pre{overflow:auto;max-height:420px;font-size:13px;padding:12px;background:#fff}
+summary{cursor:pointer}#cell{font-size:14px}#cell code{display:block;margin:6px 0}
+@media(max-width:760px){main{display:block}body{padding:20px}button{padding:8px}header{font-size:10px}}
+</style>
+<header>Heuristic Learning &nbsp; / &nbsp; Pose study <span>Actor 475889 &nbsp; · &nbsp; Ball 1458898</span></header>
+<h1>Inside a pose edit</h1>
+<p>Compare a hand-built kick with a change of verb. The actor, the ball and their texture codes stay fixed.</p>
+<nav aria-label="Edit presets">
+<button data-id="0,0">Original throw</button><button data-id="move">Move ball only</button>
+<button data-id="10,10">Manual kick</button><button data-id="auto">Automatic kick</button>
+</nav>
+<main><figure><img id="pic" alt="Rendered actor and ball"><svg id="joints" viewBox="0 0 600 600"></svg>
+<figcaption id="note"></figcaption></figure>
+<aside>
+<section>
+<div class="line"><small>Pose controls</small><label><input id="show" type="checkbox"> Show joints</label></div>
+<p><label for="arm">Lower throwing arm</label> <output id="anglesA"></output></p>
+<input id="arm" type="range" min="0" max="10" value="10">
+<div class="line"><label for="leg">Swing leading leg</label> <output id="anglesB"></output></div>
+<input id="leg" type="range" min="0" max="10" value="10">
+<small>Manual path · 121 cached renders</small>
+</section>
+<section><div class="line"><b>Changed fields</b><a id="save" download="pose.json">Save program</a></div>
+<p>Ball center &nbsp; <code id="center"></code><br>Moved landmarks &nbsp; <code id="points"></code></p>
+<details><summary>Inspect full program</summary><pre id="program"></pre></details></section>
+<section id="cell"><b>What changes in a color edit?</b>
+<p>In a separate cyan edit, 1,452 cells change. Read the middle ball cell as red, green, blue, pattern ID and gain index.</p>
+<code id="before"></code><code id="after"></code>
+Only the first three numbers change. Each cell decodes into a 4 × 4 pixel patch.</section>
+</aside></main>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id), arm=$('arm'),leg=$('leg');
+const buttons=[...document.querySelectorAll('button')];
+const fixed=xy=>xy.map(x=>x.toFixed(3)).join(', ');
+const pair=(a,b)=>a+'° / '+b+'°';
+let id='10,10';
+function render(key) {
+  id=key;
+  const {program:p,src}=data.frames[id],r=p.rig,t=r?.target||data.source;
+  $('pic').src=src;
+  buttons.forEach(el=>el.setAttribute('aria-pressed',el.dataset.id===id));
+  let auto=id==='auto',move=id==='move';
+  [arm.value,leg.value]=(auto||move)?[0,0]:key.split(',');
+  $('anglesA').textContent=auto?'donor pose':pair(-6.5*arm.value,-7*arm.value);
+  $('anglesB').textContent=auto?'donor pose':pair(4.5*leg.value,2*leg.value);
+  const actor=p.layers.find(l=>l.slot==='actor'),ball=p.layers.find(l=>l.slot==='object');
+  $('center').textContent=fixed(ball.center);
+  $('points').textContent=t.map((q,i)=>q.some((v,k)=>Math.abs(v-data.source[i][k])>1e-6)?i:null).filter(x=>x!==null).join(', ')||'none';
+  $('program').textContent=JSON.stringify(p,null,2);
+  $('save').href='data:application/json;charset=utf-8,'+encodeURIComponent($('program').textContent);
+  $('note').textContent=auto?'Donor '+r.operations[0].trace.target+' supplies angles. The rule puts the ball near the knee. Sliders return to the manual path.':
+    move?'Only the ball moves. No joint changes.':key==='0,0'?'Original throwing program, seed 1.':
+    leg.value>0?'The ball follows an offset from the ankle, set by hand. Look for stretching at the hip.':'The ball follows a hand-set offset from the wrist.';
+  function xy(i) {return [0,1].map(k=>600*(actor.center[k]+(t[i][k]/data.shape[k]-.5)*actor.size[k]))}
+  const links=[[6,8,10],[5,7,9],[11,13,15],[12,14,16]];
+  $('joints').innerHTML=$('show').checked?links.map(chain=>{
+    const pts=chain.map(xy),color=chain[0]===6||chain[0]===11?'#6cffe1':'#fff';
+    return '<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+pts.join(' ')+'"/>'+
+        pts.map(([x,y])=>'<circle stroke="#163832" stroke-width="2" fill="'+color+'" cx="'+x+'" cy="'+y+'" r="6"/>').join('');
+  }).join(''):'';
+}
+for(const k of ['before','after']) $(k).textContent=k+'  ['+data.tint[k].join(', ')+']';
+buttons.forEach(el=>el.onclick=()=>render(el.dataset.id));
+arm.oninput=leg.oninput=()=>render(arm.value+','+leg.value);
+$('show').onchange=()=>render(id);
+render(id);
+</script></html>

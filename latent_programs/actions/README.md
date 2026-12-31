@@ -1,6 +1,6 @@
 # Can a verb move an object?
 
-The answer depends on the edit. The model can recolor and move a ball without changing the person. It cannot bend that person's joints to turn a throw into a kick. When asked to generate a new action from scratch, it selects a different photographed pose. The current decoder has no representation of the hidden surfaces or articulated parts needed to pose that same person.
+The answer depends on the edit. The model can recolor and move a ball without changing the person. It cannot bend that person's joints to turn a throw into a kick. When asked to generate a new action from scratch, it selects a different photographed pose. This version lacks articulated parts. The [follow-up pose editor](../articulation/README.md) adds joint controls to the same appearance bank. Hidden surfaces remain unresolved.
 
 This is a development experiment with V-COCO training roles, COCO keypoints and the original 80-category region model. It has no official benchmark score. No benchmark prompts, judges or score lists are inputs to this fit.
 
