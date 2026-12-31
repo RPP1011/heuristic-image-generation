@@ -70,3 +70,15 @@ Report the size of the change, unchanged examples, color separation,
 full images, all eight-shot draws and failures. Do not use similarity
 to our own swatch as proof of word learning or recognition.
 Use the [minimum visual standard](../quality/PROTOCOL.md) throughout.
+
+## Empty reference case found before evaluation
+
+The initial palette build failed a positive-count assertion. Only
+one of the 880 combinations has zero observations after exclusion.
+“Orange orange” (trial c076) removes every reference to its modifier,
+since the two tokens coincide. Keep the exclusion rule, emit the
+uncolored baseline as an explicitly marked failed attempt in the
+archive and assign no credit. Do not replace it, use a supplied shade
+or borrow the unfiltered color. Report the number of distinct programs
+that actually change and warn the user for any such ungrounded request.
+This clarification preceded the first assignment scores and renders.
