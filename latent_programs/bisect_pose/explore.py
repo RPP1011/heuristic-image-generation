@@ -29,7 +29,7 @@ def build():
         states[name] = z
 
     for path in sorted((ROOT / "states").glob("*.json")):
-        if "order-" not in path.name:
+        if "order-" not in path.name and not path.stem.endswith("-written"):
             add(path.stem, read(path))
     for w in ("bird", "zebra"):
         with ZipFile(ROOT / (w + "-bands.zip")) as f:

@@ -9,8 +9,9 @@ from PIL import Image
 
 from pigments.report import SUB, label, sheet
 
+from .inverse import record
 from .motion import WORDS
-from .scene import ROOT, SEED
+from .scene import ROOT, SEED, planted
 
 
 def read(key):
@@ -31,6 +32,30 @@ def row(page, draw, y, heads, images, notes):
         label(draw, x, y, title, 16, True)
         page.paste(img, (x, y + 28))
         label(draw, x, y + 34 + img.height, note, 13, False, SUB)
+
+
+def direct():
+    record("zebra-written", planted("zebra"))
+    page, pen = sheet(
+        1120,
+        422,
+        "A red zebra above a blue zebra",
+        "Seed 1049    /    Same decoder throughout. The first three panels share the setting and parent transforms. The last bypasses the text planner.",
+    )
+    row(
+        page,
+        pen,
+        87,
+        ["Prompt output", "Only the lower pose", "Both poses", "Written from weights"],
+        [load("zebra-" + code) for code in ["00", "lower", "11", "written"]],
+        [
+            "Poses 1 and 3.",
+            "Pose 0 replaces pose 3.",
+            "Both use learned pose 0.",
+            "Explicit placement and pigments.",
+        ],
+    )
+    page.save(ROOT / "zebras.png")
 
 
 def example():
@@ -309,6 +334,7 @@ def registration():
 
 
 if __name__ == "__main__":
+    direct()
     example()
     flight()
     motion()
