@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from build_evolution import build as build_evolution
 from build_prediction import build as build_prediction
 from build_rules import build as build_rules
+from objects import build as build_objects
 from program import ROOT, Model
 
 
@@ -66,6 +67,7 @@ def build(samples=False):
     build_rules()
     build_evolution()
     build_prediction()
+    build_objects()
 
 
 if __name__ == "__main__":

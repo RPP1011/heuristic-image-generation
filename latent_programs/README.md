@@ -1,5 +1,7 @@
 # Visual programs for photographs
 
+**[Sixth experiment · Objects from scratch](OBJECTS.md)** bypasses the image encoder. Open `objects.html` after building to inspect the six objects, the ID-only control and the three independent camera edits.
+
 **[Fifth experiment · Training for prediction](PREDICTION.md)** compares matched reconstruction, masked, cross-scale and joint fits. Open `prediction.html` to trace patterns and test missing pixels.
 
 **[Fourth experiment · Revising the vocabulary](EVOLUTION.md)** shows the learned tiles at four scales and separates the contributions of allocation, hierarchy and residual correction. Open `evolution.html` after building.

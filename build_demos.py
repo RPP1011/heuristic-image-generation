@@ -32,3 +32,7 @@ if __name__ == "__main__":
             if not prediction.exists() or prediction.stat().st_size < 100000:
                 raise RuntimeError(f"Missing or incomplete demo at {prediction}")
             print(prediction)
+            objects = folder / "objects.html"
+            if not objects.exists() or objects.stat().st_size < 100000:
+                raise RuntimeError(f"Missing or incomplete demo at {objects}")
+            print(objects)

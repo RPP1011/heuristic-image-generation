@@ -12,6 +12,8 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 [Training for prediction](latent_programs/PREDICTION.md) compares reconstruction alone with masked prediction, cross-scale prediction and both together.
 
+[Decoder-only programming](latent_programs/OBJECTS.md) shows how to construct six objects by hand. The strictest test produces a sailboat using only pattern IDs.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
@@ -30,6 +32,7 @@ python build_demos.py
 | [Visual rules](latent_programs/GENERATORS.md) | `latent_programs/rule_explorer.html` | Explore 4,096 generated rules, compare hidden cases and export JSON |
 | [Vocabulary revision](latent_programs/EVOLUTION.md) | `latent_programs/evolution.html` | Trace 1,024 patterns and inspect three correction updates |
 | [Learning to predict](latent_programs/PREDICTION.md) | `latent_programs/prediction.html` | Compare matched patterns, replay masks and recover fine detail |
+| [Objects from scratch](latent_programs/OBJECTS.md) | `latent_programs/objects.html` | Inspect hand-written programs, combine edits and export codes |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 
