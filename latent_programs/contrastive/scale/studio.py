@@ -9,7 +9,12 @@ from .data import CACHE
 from .shape import MODELS, controls
 
 TITLES = ("Previous", "Exclusion", "Gesture area")
-programs = partial(studio.programs, models=MODELS)
+
+
+def programs(prompt, seed):
+    return studio.programs(prompt, seed, MODELS)
+
+
 write = partial(
     prior.write, models=MODELS, control=controls, titles=TITLES, gesture=True
 )
