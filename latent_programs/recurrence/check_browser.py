@@ -10,14 +10,14 @@ from backdrops.check_browser import check
 from .studio import CACHE, MODELS, build
 
 
-def test(browser, path, indices, count):
+def test(browser, path, indices, count, *, cache=CACHE, models=MODELS):
     page = browser.new_page(viewport={"width": 1260, "height": 960})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)[:155]))
     page.set_content(path.read_text(), timeout=120000)
     page.wait_for_function(f"$('number').textContent.startsWith('1 of {count}')")
     if count > 1:
-        page.screenshot(path=CACHE / "preview.png")
+        page.screenshot(path=cache / "preview.png")
     for index in indices:
         if index:
             page.select_option("#trial", str(index))
@@ -30,7 +30,7 @@ def test(browser, path, indices, count):
             page.evaluate("()=>{window.oldState=z;window.renderToken=token}")
             page.select_option("#fit", str(i))
             page.wait_for_function("token>window.renderToken && window.oldState!==z")
-            z = MODELS[i].plan(*args)
+            z = models[i].plan(*args)
             scores.append(check(page, z))
         page.select_option("#ni", index=0)
         page.click("#region")

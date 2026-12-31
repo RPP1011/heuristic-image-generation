@@ -51,7 +51,7 @@ def membership():
     (ROOT / "membership.json").write_text(json.dumps(results, indent=1) + "\n")
 
 
-def pairs():
+def pairs(root=ROOT, models=MODELS, labels=CAPTIONS, title="Local structure"):
     index = {(tuple(t), s): key for key, (_, t, s) in tasks().items()}
     image = Image.new("RGB", (1652, 1850), "#f4f2ec")
     draw = ImageDraw.Draw(image)
@@ -59,11 +59,11 @@ def pairs():
     def text(x, y, s, size):
         draw.text((x, y), s, font=ImageFont.load_default(size=size), fill="#123933")
 
-    text(18, 12, "Local structure    /    First six pairs in both directions", 27)
+    text(18, 12, f"{title}    /    First six pairs in both directions", 27)
     with ExitStack() as stack:
-        arcs = [stack.enter_context(ZipFile(m.ROOT / "images.zip")) for m in MODELS]
+        arcs = [stack.enter_context(ZipFile(m.ROOT / "images.zip")) for m in models]
         for col in range(2):
-            for j, label in enumerate(CAPTIONS):
+            for j, label in enumerate(labels):
                 text(18 + 816 * col + 266 * j, 52, label, 18)
         for i, (a, r, b, s) in enumerate(SET["pairs"][:12]):
             x = 18 + 816 * (i % 2)
@@ -75,7 +75,7 @@ def pairs():
                     Image.open(io.BytesIO(arc.read(key + ".png"))),
                     (x + 266 * j, y + 23),
                 )
-    image.save(ROOT / "reversals.png")
+    image.save(root / "reversals.png")
 
 
 def main():

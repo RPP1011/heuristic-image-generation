@@ -14,8 +14,8 @@ from .data import CACHE
 MODELS = (contact, fixed, generate)
 
 
-def programs(prompt, seed):
-    states = [m.plan(prompt, seed) for m in MODELS]
+def programs(prompt, seed, models=MODELS):
+    states = [m.plan(prompt, seed) for m in models]
     base = states[0]["groups"][0]
     assert all(z["groups"][0] == base for z in states)
     assert all(
@@ -34,7 +34,7 @@ def encode(item, states):
     return compact(item, planner=lambda *_: packed)
 
 
-def write(rows, folder, custom=False):
+def write(rows, folder, custom=False, *, labels=None):
     export(generate.plan, folder, rows=rows)
     path = folder / "scenes.html"
     page = path.read_text()
@@ -64,6 +64,15 @@ def write(rows, folder, custom=False):
         """$('fit').onchange=()=>selectTrial(Number(list.value));
 selectTrial(0);""",
     )
+    if labels is not None:
+        from html import escape
+
+        previous = ("Previous", "Structure alone", "Structure and regrouping")
+        for i, (old, label) in enumerate(zip(previous, labels, strict=True)):
+            replace(
+                f'<option value="{i}">{old}</option>',
+                f'<option value="{i}">{escape(label)}</option>',
+            )
     if custom:
         replace("Frozen prompt and seed", "Prompt and seed")
         replace("All 520 frozen scenes in the new study.", "Your selected prompts.")
@@ -78,7 +87,7 @@ selectTrial(0);""",
     return path
 
 
-def build(prompts, seed=23, folder=CACHE):
+def build(prompts, seed=23, folder=CACHE, *, planner=programs, writer=write):
     if not 0 <= seed < 2**32:
         raise ValueError("Choose a seed from 0 to 4294967295")
     if not prompts:
@@ -89,8 +98,8 @@ def build(prompts, seed=23, folder=CACHE):
     for i, prompt in enumerate(prompts, 1):
         words = re.findall("[a-z]+", prompt.lower())
         item = (f"scene {i}", ("custom", words, seed))
-        rows.append(encode(item, programs(" ".join(words), seed)))
-    return write(rows, folder, True)
+        rows.append(encode(item, planner(" ".join(words), seed)))
+    return writer(rows, folder, True)
 
 
 if __name__ == "__main__":

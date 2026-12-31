@@ -90,7 +90,7 @@ def run():
         records.append([uid, w, int(truth.sum()), values.tolist()])
     out = report(records, json.loads((ROOT / "forecasts.json").read_bytes()))
     out.update(
-        proposed=len(entries), photos=len(ids), terms=len(set(w for _, w in entries))
+        proposed=len(entries), photos=len(ids), terms=len({w for _, w in entries})
     )
     (ROOT / "matches.json").write_text(
         json.dumps(records, separators=(",", ":")) + "\n"

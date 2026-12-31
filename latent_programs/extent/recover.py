@@ -9,7 +9,7 @@ import numpy as np
 from affinity.fit import material
 from contours.fit import average
 from discovery.hidden import interval
-from quality.fit import N, SIDE, XY
+from quality.fit import SIDE, XY, N
 
 from .data import CACHE, ROOT
 from .material import surface

@@ -5,6 +5,7 @@ import json
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
+from functools import partial
 from zipfile import ZipFile, ZipInfo
 
 import cv2
@@ -17,18 +18,20 @@ from discovery.review import SET, tasks
 from framing.report import FIELDS, measure
 from quality.render import references
 
-from .data import CACHE, ROOT
+from .data import CACHE
 from .studio import MODELS, encode, programs, write
 
 
-def worker(item):
+def worker(item, *, planner=programs, targets=None):
     cv2.setNumThreads(1)
     key, (kind, terms, s) = item
     prompt = " ".join(terms)
-    states = programs(prompt, s)
+    states = planner(prompt, s)
     if kind == "base":
-        for m, z in zip(MODELS[1:], states[1:], strict=True):
-            assert z == m.plan(prompt, s, lessons=False)
+        for plan, z in zip(
+            targets or [m.plan for m in MODELS[1:]], states[1:], strict=True
+        ):
+            assert z == plan(prompt, s, lessons=False)
     files = []
     geometry = []
     for i, z in enumerate(states):
@@ -54,7 +57,10 @@ def worker(item):
     return key, files, geometry, encode(item, states)
 
 
-def summarize(records):
+LABELS = ("previous", "fixed", "regrouped")
+
+
+def summarize(records, labels=LABELS):
     pairs = defaultdict(list)
     for k, (kind, terms, s) in tasks().items():
         if kind == "pair":
@@ -70,7 +76,7 @@ def summarize(records):
     data = np.array(units)
     values = data.mean(1)
     return {
-        "methods": ["previous", "fixed", "regrouped"],
+        "methods": list(labels),
         "fields": FIELDS,
         "preserved_reversals": len(units),
         "correct": data[..., 0].sum((0, 1)).tolist(),
@@ -81,8 +87,10 @@ def summarize(records):
     }
 
 
-def run():
-    targets = MODELS[1:]
+def run(*, models=MODELS, planner=programs, writer=write, cache=CACHE, labels=LABELS):
+    targets = models[1:]
+    root = models[-1].ROOT
+    job = partial(worker, planner=planner, targets=tuple(m.plan for m in targets))
     for m in targets:
         references(m.ROOT, m.plan)
     suite = tasks()
@@ -94,7 +102,7 @@ def run():
         ]
         manifests = [{} for _ in targets]
         with ProcessPoolExecutor(max_workers=3) as pool:
-            for key, files, geom, row in pool.map(worker, suite.items(), chunksize=2):
+            for key, files, geom, row in pool.map(job, suite.items(), chunksize=2):
                 for arc, manifest, (file, count) in zip(
                     arcs, manifests, files, strict=True
                 ):
@@ -111,8 +119,10 @@ def run():
     for manifest, model in zip(manifests, targets, strict=True):
         assert set(manifest) == set(suite)
         (model.ROOT / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
-    (ROOT / "geometry.json").write_text(json.dumps(summarize(records), indent=1) + "\n")
-    (ROOT / "geometry-rows.json").write_text(json.dumps(records, indent=1) + "\n")
+    (root / "geometry.json").write_text(
+        json.dumps(summarize(records, labels), indent=1) + "\n"
+    )
+    (root / "geometry-rows.json").write_text(json.dumps(records, indent=1) + "\n")
     order = {(tuple(t), s): k for k, (_, t, s) in suite.items()}
     ids = [
         order[(w,), s]
@@ -121,7 +131,7 @@ def run():
     ]
     ids += [order[(a, r, b), s] for a, r, b, s in SET["pairs"]]
     assert len(set(ids)) == 520
-    print(write([editor[k] for k in ids], CACHE))
+    print(writer([editor[k] for k in ids], cache))
 
 
 if __name__ == "__main__":
