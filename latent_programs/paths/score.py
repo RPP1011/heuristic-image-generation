@@ -61,7 +61,7 @@ def pair(job):
     return appearance(photos()[a], photos()[b], d, i % 4)
 
 
-def rgb(units, values):
+def rgb(units, values, methods=METHODS):
     groups = defaultdict(list)
     for key, item in zip(units, values, strict=True):
         groups[key].append(item)
@@ -72,7 +72,7 @@ def rgb(units, values):
         "units": len(x),
         "trials": len(values),
         "fields": ["mae", "gradient_cosine", "outside"],
-        "methods": METHODS,
+        "methods": methods,
         "groups": means,
         "means": interval(x),
         "delta": delta,
@@ -80,7 +80,7 @@ def rgb(units, values):
     }
 
 
-def report(names, counts, distance, hidden):
+def report(names, counts, distance, hidden, methods=METHODS):
     index = np.repeat(np.arange(len(counts)), counts)
     out = {}
     for k, take in [
@@ -90,7 +90,7 @@ def report(names, counts, distance, hidden):
     ]:
         n = np.bincount(index[take], minlength=len(counts))
         used = n > 0
-        doc = result(names[used], n[used], distance[:, take], methods=METHODS)
+        doc = result(names[used], n[used], distance[:, take], methods=methods)
         for label in ["transfer", "geometry", "orientation"]:
             del doc[label]
         doc["empty_pairs"] = int((~used).sum())
