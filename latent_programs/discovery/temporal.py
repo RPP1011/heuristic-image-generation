@@ -11,8 +11,8 @@ import numpy as np
 from motion.source import get, scenes
 from motion.thread_truth import probes
 
+from . import consensus, drift
 from .corpus import OUT
-from .drift import interpolate, recover
 from .geometry import body, component, decode, edit, scene
 from .hidden import interval
 from .tracker import DATES, bindings
@@ -34,7 +34,8 @@ def hashkey(row):
     return hashlib.sha256(str(row).encode()).hexdigest()
 
 
-def evaluate(s):
+def evaluate(s, second=False):
+    tracker = consensus if second else drift
     cv2.setNumThreads(1)
     d = probes(s, 96)
     pos = d["clicks"]
@@ -45,10 +46,10 @@ def evaluate(s):
     types = bindings(frames[3], pos)[0]
     # Compute before any target RGB is processed by the recovery pass.
     earlier = {t: a for t, a in frames.items() if t not in DATES}
-    held = dict(interpolate(earlier, pos))
+    held = dict(tracker.interpolate(earlier, pos))
     rows = []
     edits = []
-    for t, r in recover(frames, pos):
+    for t, r in tracker.recover(frames, pos):
         target = d["xy"][:, t]
         visible = d["visible"][:, t]
         controls = {
@@ -140,7 +141,7 @@ def measure(candidate, seg, method):
     }
 
 
-def edit_report(by_id, seg):
+def edit_report(by_id, seg, folder=OUT):
     picks = []
     for j in range(max(map(len, by_id.values()))):
         for key in sorted(by_id, key=hashkey):
@@ -158,7 +159,7 @@ def edit_report(by_id, seg):
     counts = np.array([len(a) for a in scores.values()])
     take = np.random.default_rng(734721).integers(len(sums), size=(4000, len(sums)))
     boots = sums[take].sum(1) / counts[take].sum(1)[:, None]
-    (OUT / "edits.json").write_text(json.dumps(picks, indent=1) + "\n")
+    (folder / "edits.json").write_text(json.dumps(picks, indent=1) + "\n")
     return {
         "hits": dict(zip(methods, sums.sum(0).tolist(), strict=True)),
         "clips": len(scores),
@@ -171,14 +172,14 @@ def edit_report(by_id, seg):
     }
 
 
-def write(rows, edits):
+def write(rows, edits, folder=OUT):
     data = np.array(rows, dtype=float)
     clip = data[:, 0].astype(int)
     blocked = data[:, 3].astype(bool)
     dynamic = data[:, 4].astype(bool)
     hits = (data[:, 5:] <= 6).astype(float)
     np.savez_compressed(
-        OUT / "motion-errors.npz",
+        folder / "motion-errors.npz",
         data=data,
         fields=["clip", "frame", "index", "blocked", "dynamic", *FIELDS],
     )
@@ -198,12 +199,24 @@ def write(rows, edits):
             "pck6": dict(zip(FIELDS, interval(values), strict=True)),
             "gain": dict(zip(FIELDS, interval(values[:, [-1]] - values), strict=True)),
         }
-    (OUT / "temporal.json").write_text(json.dumps(result, indent=2) + "\n")
+    (folder / "temporal.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result["returns"], result["edits"])
 
 
 def main():
-    spec = json.loads((OUT / "challenge.json").read_text())
+    import argparse
+    from functools import partial
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--second", action="store_true")
+    second = parser.parse_args().second
+    folder = OUT / "second" if second else OUT
+    spec = json.loads((folder / "challenge.json").read_text())
+    previous = (
+        set(json.loads((OUT / "temporal.json").read_text())["all_ids"])
+        if second
+        else set()
+    )
     found = {}
     seg = {}
     rows = []
@@ -213,13 +226,13 @@ def main():
             batch = list(scenes("test", int(shard), True))
             for s in batch:
                 k = str(s["id"])
-                assert k not in seg
+                assert k not in seg and int(k) not in previous
                 seg[k] = s["seg"]
-            for key, values, picks in pool.map(evaluate, batch):
+            for key, values, picks in pool.map(partial(evaluate, second=second), batch):
                 rows.extend(values)
                 found[key] = picks
             print(shard, len(found), flush=True)
-    write(rows, edit_report(found, seg))
+    write(rows, edit_report(found, seg, folder), folder)
 
 
 if __name__ == "__main__":
