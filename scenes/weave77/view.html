@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weave · Scene comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:3vw auto;max-width:1240px;padding:0 17px;color:#183533;background:#f6f4ed;font:16px/1.5 system-ui}h1{font:normal clamp(25px,3.2vw,44px)/1.12 Georgia;margin:16px 0 25px}nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}select,button{min-width:0;padding:9px 12px;border:1px solid #b4c0b8;color:inherit;background:white;font:inherit;border-radius:7px;cursor:pointer}select{flex:1;min-width:100px}button:hover,button[aria-pressed=true]{background:#1d4644;color:white}header{letter-spacing:.13em;font-size:13px;font-weight:700}main{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}figure{min-width:0;margin:0}article{position:relative;margin:5px 0}img,canvas{width:100%;display:block;border-radius:6px}canvas{position:absolute;inset:0;opacity:0;pointer-events:none}.inspect canvas{opacity:1}small{color:#43615b}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 system-ui}details{margin-top:18px;border-top:1px solid #a8b5ac;padding-top:10px}summary{cursor:pointer}
+@media(max-width:770px){main{grid-template-columns:repeat(2,minmax(0,1fr))}#pick{flex-basis:100%;order:2}button{padding:8px}}
+</style><header>WEAVE &nbsp; / &nbsp; SETNAME</header>
+<nav><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button><button id="joints" aria-pressed="false">Layout</button></nav>
+<h1></h1><main></main>
+<p>Layout shows each CPU object's center and nominal extent, including the space around non-square objects. Joint uses two photographic sources. Anchor transfers one texture. Pool averages all selected textures. Bands cuts straight across the shape. Seam finds a path with low disagreement. Weave blends low and high frequencies separately. Phase* is a later test using the edges of one source and the texture statistics of several. The displayed ranks compare the render to all captions in this set using OpenCLIP.</p>
+<details open><summary>Object programs, mask hashes and layout choices</summary><pre id="trace"></pre></details>
+<details><summary>Photo credits and annotation sources</summary>COCO and LVIS annotations CC BY 4.0. Adapted art CC BY-SA 2.0.<pre id="credits"></pre></details>
+<script>
+const data=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick');let j=0;
+data.rows.forEach(([r],i)=>pick.add(new Option((i+1)+' / '+r.text,i)));
+function overlay(c,r){
+ let x=c.getContext('2d'); x.font='bold 40px system-ui';
+ for(let [name,a,b,d] of r.layers||[]){
+  let X=a*1024,Y=b*1024,w=d*1024;
+  x.strokeStyle='#072d2b';x.lineWidth=11;x.strokeRect(X-w/2,Y-w/2,w,w);
+  x.strokeStyle='#81ffe1';x.lineWidth=5;x.strokeRect(X-w/2,Y-w/2,w,w);
+  x.fillStyle='#072d2b';x.fillRect(X-w/2,Y-w/2,w,54);
+  x.fillStyle='white';x.fillText(name,X-w/2+5,Y-w/2+42,Math.max(1,w-10));x.beginPath();x.arc(X,Y,11,0,Math.PI*2);x.fill()
+ }
+}
+function show(){
+ let r=data.rows[+pick.value][0],v=r.versions[j];
+ document.querySelector('h1').textContent=r.text;
+ for(let [i,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',j===i);
+ let main=document.querySelector('main'),trace=[];main.replaceChildren();
+ for(let [i,[src,rank,actors]] of v.pics.entries()){
+   let f=document.createElement('figure'),d=document.createElement('article'),s=document.createElement('small'),im=new Image(),c=document.createElement('canvas');
+   c.width=c.height=1024;im.src='data:image/webp;base64,'+src;im.alt=data.methods[i]+' · '+r.text;
+   overlay(c,actors);
+   for(let [name,id,hash,op,w] of actors.drawings||[]){
+     trace.push(data.methods[i]+' · '+name+' · '+id.join(' + ')+' · mask '+hash+(op?.key?' · '+op.key+' · shape '+op.coeff.join(', ')+(w?' · fine detail weights '+w.map(x=>Math.round(x*100)+'%').join(', '):' · large edges from first source'):op?' · '+op.rule+' · shape '+op.shape.toFixed(2)+(op.rule==='solo'?'':' · share '+op.share.toFixed(2)):''))
+   }
+   if(actors.frame){
+     let t=actors.frame;
+     trace.push('   Layout '+t.candidate+' · '+t.links.length+' learned links · blend '+t.blend+' · spread '+t.spread);
+     for(let e of t.links)trace.push('   '+e.key.split('|').join(' and ')+' · '+e.n+' training observations in mode');
+   }
+   d.append(im,c);s.textContent='Rank '+rank+' of '+data.size;f.append(data.methods[i],d,s);main.append(f)
+ }
+ el('trace').textContent=trace.join('\n')||'No drawing layers.';
+}
+el('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+data.rows.length-1)%data.rows.length;show()};
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%data.rows.length;show()};
+el('a').onclick=()=>{j=0;show()};el('b').onclick=()=>{j=1;show()};pick.onchange=show;
+el('joints').onclick=()=>el('joints').setAttribute('aria-pressed',document.body.classList.toggle('inspect'));
+el('credits').textContent=data.credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');show()
+</script></html>

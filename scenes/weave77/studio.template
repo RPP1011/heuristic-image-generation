@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weave · Texture sources</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:3vw auto;padding:0 18px;color:#203a42;background:#f1ede6;font:16px/1.45 system-ui}
+header,h2{font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}h1{font:normal clamp(30px,4vw,43px)/1.15 Georgia;margin:8px 0 20px}h2{margin:0 0 9px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+select,button{border:1px solid #a2b4b1;padding:9px 12px;background:white;min-width:0;border-radius:6px;font:inherit;color:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#195451;color:white}#object{flex:1;min-width:120px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:25px}
+img{display:block;width:100%;aspect-ratio:1;border-radius:8px}figure{min-width:0;margin:0}section{min-width:0}
+#tiles{display:flex;gap:8px;margin-bottom:20px}#tiles>figure{width:33%}figcaption,small{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+#right{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;margin-top:14px}input{width:100%;accent-color:#225d57}
+code,pre{overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.5 monospace}code{display:block;padding:14px;background:#16343b;color:#f7f5ed;border-radius:8px}
+details{margin:15px 0}summary{cursor:pointer}b{display:inline-block;border-radius:3px;color:white;text-align:center;width:23px}
+@media(max-width:680px){main{grid-template-columns:1fr}#object{flex-basis:100%}#output{max-width:340px;margin:auto}nav{gap:6px}select,button{padding:7px}}
+</style>
+<header>Weave &nbsp; / &nbsp; Experiment 77</header>
+<h1>Where does the detail come from?</h1>
+<nav><select id="object" aria-label="Object"></select><select id="style" aria-label="Texture method">
+<option value="anchor">Anchor</option><option value="pool">Pool</option><option value="bands">Bands</option><option value="seam">Seam</option><option value="weave" selected>Weave</option></select>
+<button id="reliability" aria-pressed="false">Show support</button><button id="reset">Reset</button></nav>
+<main>
+<figure><h2 id="title"></h2><img id="output" alt="Combined surface before scene effects"><figcaption id="prompt"></figcaption></figure>
+<section><h2 id="inputs">Registered photo textures</h2><div id="tiles"></div>
+<div id="right"><figure><h2>Detail weights</h2><img id="map" alt="Local source shares"></figure>
+<figure><h2>Shape edit</h2><img id="preview" alt="Weave with edited geometry"></figure></div>
+<label for="shape">Shape axis 0 · <span id="amount"></span></label><input id="shape" type="range" min="0" max="4" value="2" step="1">
+<small>Moving the slider switches the command to the Weave shape preview. The large image keeps the sampled shape.</small></section>
+</main>
+<p id="description"></p><code></code>
+<details><summary>Source credits and usage</summary><p>Registered, blended and deformed photographs. Adaptations CC BY-SA 2.0. COCO and LVIS annotations CC BY 4.0.</p><pre id="credits"></pre></details>
+<script>
+const data=PAYLOAD,$=id=>document.getElementById(id);
+let support=false,edit=false;
+const pic=s=>'data:image/webp;base64,'+s;
+const palette=['#0b70b2','#e0773d','#94387e'];
+data.rows.forEach((r,i)=>$('object').add(new Option((i+1)+' / '+r.name+' · '+r.file.replace('.json','')+' · layer '+r.layer,i)));
+function render(){
+ const r=data.rows[+$('object').value],method=$('style').value,s=r.styles[method];
+ $('title').textContent=r.name+' · '+method;$('output').src=pic(s.pic);$('map').src=pic(s.map);
+ $('prompt').textContent=r.prompt;$('inputs').textContent=support?'Support · yellow is high':'Registered photo textures';
+ $('tiles').replaceChildren();
+ r.inputs.forEach((src,i)=>{
+    let f=document.createElement('figure'),im=new Image(),l=document.createElement('figcaption'),b=document.createElement('b');
+    im.src=pic(support?r.support[i]:src);im.alt='Source '+i;
+    b.style.background=palette[i];b.textContent=i;l.append(b,' '+(100*s.shares[i]).toFixed(1)+'%');f.append(im,l);$('tiles').append(f)
+ });
+ let a=+$('shape').value,v=(a-2)*.75;
+ $('amount').textContent=v;$('preview').src=pic(r.previews[a]);
+ $('description').textContent='Object grid before perspective, lighting and scene effects. Weights describe fine detail. In Weave, coarse shading crosses these boundaries. The support map combines local appearance agreement with valid silhouette coverage.';
+ document.querySelector('code').textContent='python draw.py --replay '+r.file+' --layer '+r.layer+' --mode '+(edit?'weave --axis 0 '+v:method)+' --out edited.png';
+ $('credits').textContent=data.credits.filter(v=>r.op.images.includes(v.image)).map(v=>[v.image,v.title,v.author,v.url,v.license].join(' · ')).join('\n')
+}
+$('shape').oninput=()=>{edit=true;render()};$('style').onchange=$('object').onchange=()=>{edit=false;render()};
+$('reliability').onclick=()=>{$('reliability').setAttribute('aria-pressed',support=!support);render()};
+$('reset').onclick=()=>{edit=false;support=false;$('reliability').setAttribute('aria-pressed','false');$('shape').value=2;$('style').value='weave';render()};
+render()
+</script></html>

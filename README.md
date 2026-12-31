@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Seventy-seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Weave](scenes/weave77/README.md). Inspect how several photographs contribute to one generated object. A learned shape model improved held-out silhouette overlap, but the 12-pixel patch audit shows how much source detail survives.
 
 [Try Inlay](scenes/inlay76/README.md). Edit 2,556 drawing programs in an offline browser studio. A separate placement rule improved spatial composition on two prompt sets. The general caption test still favors SANA-Sprint by a wide margin.
 

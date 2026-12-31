@@ -1,0 +1,40 @@
+{
+ "views": 234,
+ "categories": 80,
+ "means": {
+  "mean_iou": 0.768856,
+  "single_iou": 0.720527,
+  "medoid_iou": 0.750203,
+  "best_fit": 0.802614,
+  "random": 30.613636,
+  "local": 27.864255,
+  "global_best": 27.588355,
+  "oracle": 12.84791,
+  "average_pixels": 23.489729
+ },
+ "mean_iou_minus_single_iou": [
+  0.048329,
+  0.042661,
+  0.053811
+ ],
+ "mean_iou_minus_medoid_iou": [
+  0.018653,
+  0.011908,
+  0.024726
+ ],
+ "local_minus_random": [
+  -2.749381,
+  -3.264934,
+  -2.238664
+ ],
+ "local_minus_global_best": [
+  0.2759,
+  -0.477746,
+  1.046682
+ ],
+ "local_minus_average_pixels": [
+  4.374526,
+  3.661743,
+  5.091407
+ ]
+}
