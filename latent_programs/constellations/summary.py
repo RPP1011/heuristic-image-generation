@@ -88,8 +88,8 @@ def chart():
             46,
             y,
             w.replace("pottedplant", "potted plant")
-            .replace("tvmonitor", "TV monitor")
-            .capitalize(),
+            .capitalize()
+            .replace("Tvmonitor", "TV monitor"),
             20,
             w == "Mean",
             anchor="lm",
