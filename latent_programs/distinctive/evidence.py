@@ -127,7 +127,7 @@ def run(split):
     if not train:
         output.update(votes=votes, terms=bank.words, swap=swap, actual=actual)
     np.savez_compressed(
-        ROOT / (split + ".npz"),
+        ROOT / (("lessons-evidence" if split == "lessons" else split) + ".npz"),
         **output,
         components=votes[ids, actual],
         rank=np.stack(rank, 1),

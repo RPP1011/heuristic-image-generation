@@ -118,7 +118,9 @@ def run():
         with np.load(PRIOR / (name + ".npz")) as f:
             bank = {key: f[key] for key in f.files}
         ranks = {w: {} for w in entries}
-        with np.load(ROOT / (phase + ".npz")) as f:
+        with np.load(
+            ROOT / (("lessons-evidence" if phase == "lessons" else phase) + ".npz")
+        ) as f:
             for w, k, pair in zip(f["words"], f["ids"], f["rank"], strict=True):
                 ranks[w][k] = pair.tolist()
         jobs = []
