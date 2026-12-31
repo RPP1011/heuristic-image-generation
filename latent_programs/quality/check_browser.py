@@ -9,7 +9,7 @@ from discovery.check_browser import check
 from .generate import plan
 
 
-def main(planner=plan, folder=Path("cache/quality")):
+def main(planner=plan, folder=Path("cache/quality"), alternate=None):
     with sync_playwright() as p:
         driver = p.chromium.launch(executable_path="/usr/bin/chromium")
         page = driver.new_page(viewport={"width": 1180, "height": 930})
@@ -35,6 +35,16 @@ def main(planner=plan, folder=Path("cache/quality")):
             assert check(page) < 0.5
             page.click("#undo")
             assert not page.is_checked("#correction")
+            if alternate is not None:
+                page.click("#soft")
+                assert page.evaluate("z") == alternate(name, seed)
+                assert check(page) < 0.5
+                page.click("#sharp")
+                assert page.evaluate("z") == planner(name, seed)
+                page.click("#undo")
+                assert page.evaluate("z") == alternate(name, seed)
+                page.click("#undo")
+                assert page.evaluate("z") == planner(name, seed)
         page.click("#next")
         page.wait_for_function(
             "document.querySelector('#number').textContent.startsWith('1 of 520')"

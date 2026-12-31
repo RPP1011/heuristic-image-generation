@@ -15,5 +15,13 @@
   "usd_per_hour": 0.14,
   "provision_to_exit_estimate_usd": 0.00148,
   "scheduled_compute_bound_usd": 0.013,
-  "notes": "Initial call during startup returned an error. A probe and retry succeeded on the same worker. Local reproduction matched byte for byte. Stopped explicitly. Billing can lag. All image processing, evaluation and rendering on existing Cloud CPU."
+  "notes": "Initial call during startup returned an error. A probe and retry succeeded on the same worker. Local reproduction matched byte for byte. Stopped explicitly. Billing can lag. All image processing, evaluation and rendering on existing Cloud CPU.",
+  "protocol": "b15910e",
+  "localization_freeze": "3084fee",
+  "generation_freeze": "979d2e8",
+  "background_freeze": "467b78c",
+  "budget": "Checked project-day account spend against existing unspent $50 authorization before launch. No additional authorization.",
+  "billing": "No itemized charge posted for this worker at 10:51 UTC. Retain the estimate.",
+  "last_status_check": "EXITED at check 10:50 UTC",
+  "human_review": "Deferred for image quality. No outreach."
 }

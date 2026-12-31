@@ -2,8 +2,9 @@
 
 from quality.check_browser import main
 
+from .focus import plan as alternate
 from .generate import plan
 from .inspect import FOLDER
 
 if __name__ == "__main__":
-    main(plan, FOLDER)
+    main(plan, FOLDER, alternate)
