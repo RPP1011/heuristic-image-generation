@@ -101,6 +101,10 @@ def view(record, segment=estimate):
 def neighborhoods(records, segment=estimate):
     candidates = sorted(records, key=lambda x: (-x[1][1], x[0]))[:20]
     views = [view(item, segment) for item in candidates]
+    yield from group_views(views)
+
+
+def group_views(views):
     desc = np.stack([x.desc for x in views])
     scores = np.array([x.score for x in views])
 

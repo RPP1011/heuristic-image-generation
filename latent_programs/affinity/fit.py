@@ -157,7 +157,10 @@ def fit_term(item):
 
 
 def fit(phase, name, out=OUT, learner=fit_term):
-    data = episodes(phase)
+    fit_groups(episodes(phase), name, out, learner)
+
+
+def fit_groups(data, name, out, learner):
     words, params, contexts, bindings, audit = [], [], [], [], {}
     with ProcessPoolExecutor(max_workers=3) as workers:
         for word, batches in workers.map(learner, sorted(data.items())):
