@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[When should an edit disappear?](RETURN.md) Adding two bytes of surface direction and testing depth improved successful hide-and-return edits from 7 to 59 of 181 on eight new subjects. Most failures still involve a visible tint on a hidden surface.
+
 [**Use short tracks for a single click**](ORBIT.md) compares the same renderer on 12 more subjects. Pooling 29 local tracks reduced error by 31% versus the stereo rule and 13% versus tracking one point. The second-view recommendation failed to beat simpler choices.
 
 [**One click or two?**](ANCHOR.md) On eight new uCO3D subjects a simulated second correspondence reduced tint error from 10.37 to 3.52 pixels. An automatic patch matcher failed. The same quantized codes support [direct replay](anchor_replay.py) of an address in four new views.

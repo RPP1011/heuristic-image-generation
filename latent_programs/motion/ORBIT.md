@@ -57,6 +57,8 @@ To isolate the camera term, replace every source center with the target center i
 
 **Keep this as a diagnostic.** Among 100 additional projections in the frame that failed the evaluation cloud's front-surface test, the automatic method produced a strong tint (peak at least 32) in 88 cases normally and 94 with camera weighting removed. The cloud is sparse and this counts change anywhere in the image. A neighborhood may remain partly visible when the exact center is hidden. These are warnings about visibility, not definitive per-pixel occlusion labels. Neither method reliably suppresses an edit when its anchor disappears. Better depth ordering and surface membership are the priorities before loosening visibility weights.
 
+[When should an edit disappear?](RETURN.md) Adding two bytes of surface direction and testing depth improved successful hide-and-return edits from 7 to 59 of 181 on eight new subjects. Most failures still involve a visible tint on a hidden surface.
+
 ## Reproduce
 
 Use Python 3.12, DejaVu Sans and the [same source setup](ANCHOR.md#replay-from-the-repository) through `python -m motion.unseen` for the first 24 videos. Follow the [official preview terms](https://github.com/facebookresearch/uco3d). The per-scene codes, photo renderings and video excerpts stay in the local cache. The public chart needs only the checked-in report and software dependencies.
