@@ -26,6 +26,10 @@ def row(prompt, seed, mode):
 
 
 def export(prompts=(), seed=1049):
+    return page([row(p, seed, "light") for p in prompts or studio.EXAMPLES])
+
+
+def page(rows):
     _, basis, atoms = field.tensors()
     patterns, edges = dictionary()
     weights = {
@@ -48,7 +52,7 @@ def export(prompts=(), seed=1049):
     payload = json.dumps(
         {
             "weights": weights,
-            "rows": [row(p, seed, "light") for p in prompts or studio.EXAMPLES],
+            "rows": rows,
             "words": ", ".join(WORDS) + ".  " + ", ".join(sorted(vocabulary())) + ".",
         },
         separators=(",", ":"),

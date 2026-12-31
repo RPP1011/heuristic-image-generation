@@ -26,10 +26,10 @@ def ambient_shift(observed, reference):
     return 0.25 * (rim(observed) - rim(reference)) * 31 / 255
 
 
-def constraints(prompt, seed=23, lessons=True, *, mode="light"):
+def constraints(prompt, seed=23, lessons=True, *, mode="light", lexicon=None):
     if mode not in {"light", "coupled"}:
         raise ValueError("Choose light or coupled")
-    vocab = vocabulary(lessons)
+    vocab = vocabulary(lessons) if lexicon is None else lexicon
     names, edges = parse(prompt, vocab)
     words = [e.noun for e in names]
     choices, (who, which), probs = sample(
