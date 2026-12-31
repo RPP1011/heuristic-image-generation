@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split inspector · Visual programs</title>
+<style>
+:root{--ink:#182825;--dim:#586964;--rule:#dbe2dc;--paper:#fff;--pos:#006957;--neg:#b44a24;--mint:#dff3ed;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:15px/1.45 system-ui,sans-serif;accent-color:var(--pos)}
+main{width:min(1280px,95%);margin:auto;padding:22px 0 48px}
+header,.row,.tools,.tags,.group,.stepper,.odds,.rulehead{display:flex;align-items:center;gap:10px}
+header,.row,.tools,.odds,.rulehead{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #ced8d1}
+.brand{font-weight:720;letter-spacing:-.025em;font-size:18px;white-space:nowrap}
+.logo{display:grid;grid-template-columns:12px 12px;gap:2px;transform:rotate(-8deg)}
+.logo i{display:block;height:12px;background:var(--pos);border-radius:2px}
+.logo i:nth-child(2){background:#e37c4c}.logo i:nth-child(3){opacity:.45}
+button,select{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1px solid #cad6cf;border-radius:9px;min-height:40px}
+button{padding:7px 13px;font-weight:600}
+button:hover,select:hover{border-color:var(--pos)}
+:focus-visible{outline:3px solid #068969;outline-offset:3px}
+select{width:min(33vw,400px);padding:6px 8px;text-overflow:ellipsis}
+.stepper{gap:5px;min-width:0}
+.stepper button{font-size:19px;line-height:1}
+.num,output,.chip,.value{font:13px var(--mono);font-variant-numeric:tabular-nums}
+.num{color:var(--dim);margin-right:6px;white-space:nowrap}
+.intro{margin:25px 0 22px;align-items:end}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(23px,2.3vw,34px);font-weight:610;line-height:1.2;letter-spacing:-.035em;max-width:880px;overflow-wrap:anywhere}
+h2{font-size:18px;letter-spacing:-.02em;font-weight:680}
+h3{font-size:14px;font-weight:650}
+.kicker{font-size:11px;letter-spacing:.13em;font-weight:750;color:var(--dim);text-transform:uppercase}
+.intro .kicker{margin-bottom:7px}
+.tags{gap:6px;flex:none;flex-wrap:wrap}
+.chip{padding:6px 9px;border-radius:6px;color:#36564e;background:#e3eae4;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(370px,1fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border-radius:17px;border:1px solid var(--rule);padding:clamp(16px,1.65vw,24px);box-shadow:0 3px 8px #142b1b04;min-width:0}
+.tools{margin-bottom:16px;flex-wrap:wrap}
+.switch{padding:3px;background:#edf1ee;border-radius:9px;display:flex;gap:2px}
+.switch button{font-size:13px;min-height:31px;padding:5px 11px;border:0;background:transparent;border-radius:6px}
+.switch button[aria-pressed=true]{color:white;background:var(--ink)}
+.pictures{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:15px;align-items:start}
+.stack{display:grid;gap:13px}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:7px;font-size:13px;font-weight:660}
+figcaption output{font-size:12px;color:var(--dim)}
+.frame{position:relative;display:block;aspect-ratio:1;width:100%;background:#263630;border-radius:6px;overflow:hidden;border:0;padding:0}
+button.frame{cursor:crosshair;touch-action:manipulation}
+img{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.marker{position:absolute;pointer-events:none;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #101714b0}
+#alternative{position:absolute;inset:0}
+#swap{font-size:13px;margin-top:12px;color:var(--pos);width:100%}
+#swap[aria-pressed=true]{background:var(--mint)}
+.pair{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pair span[id]{image-rendering:pixelated;width:64px;height:64px;outline:1px solid var(--rule);border-radius:4px}
+#target .marker{box-shadow:inset 0 0 0 2px #c4ff75,inset 0 0 0 3px #10201bcc,0 0 0 1px #10201bcc}
+.small,summary,footer{font-size:13px;color:var(--dim);line-height:1.55}
+.hint{margin-top:12px}
+.legend{border-top:1px solid var(--rule);margin-top:18px;padding-top:14px;display:grid;gap:7px}
+.legend strong{color:var(--ink)}
+.where{color:var(--pos);font-weight:600}
+.odds{gap:8px;align-items:stretch;margin:15px 0 10px}
+.candidate{min-width:0;background:#f1f3f1;border-radius:10px;padding:11px 13px;flex:1}
+.candidate:first-child{background:var(--mint)}
+.candidate h3{font-size:13px}
+.candidate .row{margin-top:6px;flex-wrap:wrap;gap:5px}
+.candidate b{font:600 22px var(--mono);letter-spacing:-.06em}
+.candidate output{font-size:15px}
+section+section,details{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+.bars{margin:11px 0}
+.bar{display:grid;grid-template-columns:93px 1fr 62px;align-items:center;gap:8px;min-height:29px;font-size:13px}
+.track{height:12px;background:#eff2f0;border-radius:2px;position:relative}
+.track:after{content:"";position:absolute;left:50%;top:-3px;height:18px;border-left:1px solid #7b8985}
+.track i{position:absolute;height:100%;border-radius:2px;background:currentColor}
+.value{text-align:right}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+#total{font-weight:650}
+.rules{display:grid;gap:12px;margin-top:12px}
+.rulehead{align-items:baseline;gap:6px;flex-wrap:wrap}
+.rulehead output{color:var(--dim);font-size:12px}
+#neighbor{overflow-wrap:anywhere}
+#words{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.word{padding:4px 7px;border-radius:5px;font-size:13px;background:#eef3ef}
+.word.neg{background:#fdf0e9}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+ol{padding-left:25px;margin:12px 0 0;font:13px/1.7 var(--mono);overflow-wrap:anywhere}
+#compare{flex-wrap:wrap} #compare label{font-weight:600;color:var(--pos)}
+footer{padding:16px 2px 0}
+[hidden]{display:none!important}
+@media(max-width:970px){
+.workspace{grid-template-columns:minmax(0,1fr) minmax(330px,1fr);gap:12px}
+.pictures{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}
+.intro{align-items:start;flex-direction:column}
+}
+@media(max-width:745px){
+main{max-width:600px;width:94%;padding-top:14px}
+header{flex-wrap:wrap;gap:14px;padding-bottom:12px}
+.stepper{width:100%}select{width:0;flex:1}
+.intro{margin:16px 0}.workspace{grid-template-columns:1fr}
+.pictures{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.stack{grid-template-columns:1fr;gap:10px}
+figcaption{font-size:12px}.panel{padding:13px}
+.legend{margin-top:10px;padding-top:10px}
+.bar{grid-template-columns:82px 1fr 59px}
+.candidate b{font-size:19px}.candidate output{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="group brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Split inspector</div>
+<nav class="stepper" aria-label="Examples">
+<span class="num" id="counter"></span>
+<button id="prev" aria-label="Previous example">←</button>
+<select id="choose" aria-label="Choose a prompt and seed"></select>
+<button id="next" aria-label="Next example">→</button>
+</nav>
+</header>
+<div id="empty" class="intro" hidden>No examples are embedded in this template.</div>
+<div id="app">
+<div class="intro row">
+<div><p class="kicker">Prompt</p><h1 id="prompt"></h1></div>
+<div class="tags"><span class="chip" id="seed"></span><span class="chip" id="layout"></span></div>
+</div>
+<div class="workspace">
+<article class="panel">
+<div class="tools"><h2>One starting layout</h2>
+<div class="switch" role="group" aria-label="Parent grid">
+<button id="coarse" aria-pressed="true">8 × 8</button><button id="fine" aria-pressed="false">16 × 16</button>
+</div></div>
+<div class="pictures">
+<figure>
+<figcaption>Planned <output id="extent"></output></figcaption>
+<button class="frame" id="target" aria-label="Inspect a planned cell. Use arrow keys to move.">
+<img id="plan" alt="Planned image"><img id="alternative" alt="" hidden><span class="marker"></span>
+</button>
+<button id="swap" aria-pressed="false">Preview best alternative</button>
+<p class="small hint">Select a square or use the arrow keys. Each split assigns colors to four children.</p>
+</figure>
+<div class="stack">
+<figure><figcaption>Base</figcaption><div class="frame"><img id="base" alt="Base image"><span class="marker"></span></div></figure>
+<figure><figcaption>Text off</figcaption><div class="frame"><img id="muted" alt="Text disabled after layout selection"><span class="marker"></span></div></figure>
+</div>
+</div>
+<div class="legend small">
+<p><strong>Base</strong> uses the original grid sampler. <strong>Planned</strong> combines local color, parent, neighbors and text. Both use the same random draw at each position.</p>
+<p><strong>Text off</strong> keeps the planned weights and disables text after choosing the layout. Earlier choices can change what reaches the selected square.</p>
+<div class="row" id="compare"><label><input id="pair" type="checkbox"> Reuse sampled splits when possible</label><output id="diff"></output></div>
+<p id="method"></p>
+</div>
+</article>
+<aside class="panel">
+<section>
+<div class="row"><h2>Selected split</h2><output class="where" id="position" aria-live="polite"></output></div>
+<div class="odds">
+<div class="candidate"><h3>Sampled</h3><div class="row"><b id="id"></b><output id="p"></output></div></div>
+<div class="candidate"><h3>Best alternative</h3><div class="row"><b id="runner"></b><output id="q"></output></div></div>
+</div>
+<div class="pair small"><span id="tileA" title="Sampled patch"></span><span>→</span><span id="tileB" title="Alternative patch"></span><span>Other codes fixed</span></div>
+<p class="small hint" id="verdict"></p><p class="small" id="random"></p>
+</section>
+<section>
+<div class="row"><h3>What favored each split?</h3><output id="total"></output></div>
+<div id="bars" class="bars"></div>
+<p class="small"><b class="pos">Positive</b> values favor the sample. <b class="neg">Negative</b> values favor the best other split. The four terms add up to the natural log of their probability ratio.</p>
+</section>
+<section>
+<h3>Evidence for this choice</h3>
+<div class="rules">
+<div class="rulehead"><span id="parent"></span><output id="support"></output></div>
+<div><div class="rulehead"><span>Strongest neighbor rule for sample</span><output id="hits"></output></div><p class="small" id="neighbor"></p></div>
+<div><div class="rulehead"><span>Word contributions</span><output id="muteID"></output></div><div id="words"></div></div>
+</div>
+</section>
+<details><summary>Local color decision path</summary><ol id="path"></ol></details>
+</aside>
+</div>
+<footer>All views show recorded 128 × 128 outputs. Selecting a square reveals the original sampling trace. Coordinates start at zero.</footer>
+</div>
+</main>
+<script>
+const rows=/*DATA*/[];
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value};
+const pct=v=>v>0&&v<.0001?"<0.01%":(100*v).toFixed(2)+"%";
+const signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);
+const tint=v=>v<0?"neg":v>0?"pos":"";
+const labels=["Local color","Parent","Neighbors","Text"];
+let index=0,n=8,fx=.5,fy=.5;
+function node(tag,cls,text){
+  const a=document.createElement(tag);
+  if(cls)a.className=cls;
+  if(text!==undefined)a.textContent=text;
+  return a;
+}
+function crop(id,url,x,y,n){
+ const a=el(id);
+ a.style.objectFit="none";
+ a.style.backgroundImage='url("'+url+'")';
+ a.style.backgroundSize=(100*n)+"% "+(100*n)+"%";
+ a.style.backgroundPosition=(100*x/(n-1))+"% "+(100*y/(n-1))+"%";
+}
+el("swap").onclick=()=>{
+ const on=el("alternative").hidden;
+ el("alternative").hidden=!on;
+ el("swap").setAttribute("aria-pressed",String(on));
+ put("swap",on?"Restore sampled split":"Preview best alternative");
+};
+function inspect(){
+  const x=Math.floor(fx*n),y=Math.floor(fy*n);
+  const entry=rows[index].splits[n][y*n+x];
+  const images=rows[index].images;
+  const other=images["swap"+n];
+  crop("tileA",images.plan,x,y,n); crop("tileB",other,x,y,n);
+  if(el("alternative").getAttribute("src")!==other)el("alternative").src=other;
+  el("alternative").style.clipPath="inset("+[y,n-1-x,n-1-y,x].map(v=>100*v/n+"%").join(" ")+")";
+  put("random","Draw "+entry.draw.toFixed(5)+" fell in the sampled interval ["+entry.interval.map(v=>v.toFixed(5)).join(", ")+").");
+  for(const mark of document.querySelectorAll(".marker")){
+    Object.assign(mark.style,{top:y*100/n+"%",left:x*100/n+"%",height:100/n+"%",width:100/n+"%"});
+  }
+  put("position","row "+y+" · col "+x);
+  put("extent",128/n+" × "+128/n+" pixels");
+  for(const k of ["id","runner"])put(k,"#"+entry[k]);
+  for(const k of ["p","q"])put(k,pct(entry[k]));
+  const verdict=entry.p>entry.q?"The most probable split was sampled.":entry.p<entry.q?"Sampling picked a less probable split.":"The two splits tie at the recorded precision.";
+  put("verdict",verdict);
+  const max=Math.max(...entry.scores.map(Math.abs),.001);
+  const total=entry.scores.reduce((a,b)=>a+b,0);
+  put("total","Net "+signed(total));
+  el("total").className=tint(total);
+  el("bars").replaceChildren(...entry.scores.map((v,i)=>{
+    const bar=node("div","bar"),track=node("div","track"),fill=node("i",tint(v));
+    fill.style.width=50*Math.abs(v)/max+"%";
+    fill.style[v<0?"right":"left"]="50%";
+    track.append(fill);
+    bar.append(node("span","",labels[i]),track,node("span","value "+tint(v),signed(v)));
+    return bar;
+  }));
+  put("parent",entry.parent>=0?"Parent #"+entry.parent+" · "+entry.quadrant+" child":"No parent vote");
+  put("support",entry.support.toLocaleString()+" observations");
+  put("neighbor",entry.neighbor||"No neighbor vote");
+  put("hits",entry.hits.toLocaleString()+" observations");
+  const paired=el("pair").checked;
+  put("muteID","Text off #"+entry[paired?"paired":"muted"]);
+  el("words").replaceChildren(...entry.words.map(([word,v])=>node("span","word "+tint(v),word+" "+signed(v))));
+  if(!entry.words.length)el("words").append(node("span","small","No contributing words"));
+  el("path").replaceChildren(...entry.path.map(s=>node("li","",s)));
+  if(!entry.path.length)el("path").append(node("li","","No conditions"));
+}
+function show(i){
+  index=(i+rows.length)%rows.length;
+  const row=rows[index];
+  el("choose").selectedIndex=index;
+  put("counter",(index+1)+" / "+rows.length);
+  put("prompt",row.text);
+  put("seed","Seed "+row.seed);
+  put("layout","Layout "+row.layout);
+  for(const k of ["base","plan"])el(k).src=row.images[k];
+  const available=Boolean(row.images.paired);
+  el("compare").hidden=!available;
+  const paired=available && el("pair").checked, key=paired?"paired":"muted";
+  el("muted").src=row.images[key];
+  const count=Object.values(row.splits).flat().filter(e=>e.id!==e[key]).length;
+  put("diff",count+" / 320 changed");
+  put("method",paired?"Text off now preserves each sampled choice as often as the revised probabilities allow. The two comparisons have the same text-off distribution.":"Each view uses the same random number at a given position. Small probability changes can move a draw into a different interval.");
+  inspect();
+}
+function scale(size){
+  n=size;
+  el("coarse").setAttribute("aria-pressed",n===8);
+  el("fine").setAttribute("aria-pressed",n===16);
+  inspect();
+}
+if(rows.length){
+  rows.forEach((r,i)=>el("choose").add(new Option((i+1)+" · "+r.text+" · seed "+r.seed,i)));
+  el("pair").onchange=()=>show(index);
+  el("choose").onchange=e=>show(e.target.selectedIndex);
+  el("prev").onclick=()=>show(index-1);
+  el("next").onclick=()=>show(index+1);
+  el("fine").onclick=()=>scale(16);
+  el("coarse").onclick=()=>scale(8);
+  const clamp=v=>Math.max(0,Math.min(.999999,v));
+  el("target").onclick=e=>{
+    if(e.detail===0)return;
+    const box=e.currentTarget.getBoundingClientRect();
+    fx=clamp((e.clientX-box.left)/box.width);
+    fy=clamp((e.clientY-box.top)/box.height);
+    inspect();
+  };
+  el("target").onkeydown=e=>{
+    const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!dir)return;
+    e.preventDefault();
+    fx=clamp(fx+dir[0]/n);
+    fy=clamp(fy+dir[1]/n);
+    inspect();
+  };
+  show(0);
+}else{
+  el("empty").hidden=false;
+  el("app").hidden=true;
+  document.querySelector(".stepper").hidden=true;
+}
+</script>
+</body>
+</html>

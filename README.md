@@ -30,6 +30,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [One-grid generation](latent_programs/continuum/README.md) draws a full image without separate objects or backgrounds. It learns local color structure and still misses the requested subjects. The [layered comparison](latent_programs/fullscene/README.md) isolates how much recognizable shape and texture come from stored examples.
 
+[Hierarchical planning and the split inspector](latent_programs/planning/README.md) trace a generated pixel from caption and layout through two color decisions and a texture code. Inspect how parent, neighboring patterns and words affect each choice. A fixed-layout test exposes a failure to bind attributes and relations to subjects.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |

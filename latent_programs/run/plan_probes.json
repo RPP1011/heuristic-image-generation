@@ -1,0 +1,66 @@
+[
+  {
+    "test": "Subject substitution",
+    "a": "A horse standing in a grassy field",
+    "b": "A giraffe beside an elephant in a field",
+    "seed": 2,
+    "layout": 98,
+    "changes": {
+      "8": 16,
+      "16": 89
+    },
+    "mean_absolute_difference": 4.60009765625,
+    "sha256": [
+      "aa7e885ff9048d2d1db13c383ea9e4f49fb474c876aec62f19ba156cd3465e22",
+      "d6904d34e2fe9f2ed10490c72877b981b097b7f533c30cd5167803aabcaa0602"
+    ]
+  },
+  {
+    "test": "Reversed relation",
+    "a": "A bicycle left of a tree",
+    "b": "A tree left of a bicycle",
+    "seed": 2,
+    "layout": 137,
+    "changes": {
+      "8": 0,
+      "16": 0
+    },
+    "mean_absolute_difference": 0.0,
+    "sha256": [
+      "911203c403e79bcd8dbf82e14758a5743c7f526130cbdf661d363aa8d97856ed",
+      "911203c403e79bcd8dbf82e14758a5743c7f526130cbdf661d363aa8d97856ed"
+    ]
+  },
+  {
+    "test": "Rebound colors",
+    "a": "A blue vase beside a red cup",
+    "b": "A red vase beside a blue cup",
+    "seed": 2,
+    "layout": 118,
+    "changes": {
+      "8": 0,
+      "16": 0
+    },
+    "mean_absolute_difference": 0.0,
+    "sha256": [
+      "edb3b5a782808b57fb31d1ac0acc430d6fc10711b90e17f5ca9cdc9caee08804",
+      "edb3b5a782808b57fb31d1ac0acc430d6fc10711b90e17f5ca9cdc9caee08804"
+    ]
+  },
+  {
+    "test": "Count change",
+    "a": "One zebra in a field",
+    "b": "Two zebras in a field",
+    "seed": 2,
+    "layout": 143,
+    "changes": {
+      "8": 36,
+      "16": 156
+    },
+    "mean_absolute_difference": 14.90350341796875,
+    "sha256": [
+      "a4b98cdf082cba6291b146cbaa8130fc5f610309906a01ca71f27d5260dcb35f",
+      "13c7bb8a7a1a31a77b060f45dcecdd3cb6e03740b127eaf1ecd198c84a5c835e"
+    ]
+  }
+]
