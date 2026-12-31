@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio • Inspect a scene</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 16px;max-width:980px;color:#193533;background:#f7f5ee;font:16px/1.45 system-ui}
+header,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between}h1{font-size:26px;margin:5px 0}
+select,button{color:inherit;font:inherit;border:1px solid #b3bfbc;border-radius:8px;background:white;padding:8px;cursor:pointer;max-width:100%}
+select{flex:1;min-width:min(100%,270px)}button[aria-pressed=true],button:hover{background:#14483e;color:white}
+main,section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{min-width:0}img{width:100%;aspect-ratio:1;display:block;border-radius:5px;margin-bottom:6px}
+h2{font-size:21px;margin:22px 0 10px}small,footer{font-size:14px;color:#405956}strong,small{display:block}
+footer,article{overflow-wrap:anywhere}footer{margin:25px 0}summary{cursor:pointer}details{white-space:pre-line}
+#mode{margin:12px 0}section{margin-bottom:12px}
+@media(max-width:690px){main,section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><h1>Folio / Scene inspector</h1><span id="info"></span></header>
+<nav><select id="pick" aria-label="Prompt pair"></select><button id="next">Next pair →</button><button id="seed">Seed B</button></nav>
+<h2 id="first"></h2>
+<main id="sources"></main>
+<small>Missing areas are pale. The first photograph supplies the structure. The second supplies broad color and helps fill gaps. Foreground objects use separate source photos.</small>
+<h2>Trace an object through the scene</h2>
+<nav><button id="fit">Use observed position</button><button id="light">Match light</button></nav>
+<section id="trace"></section>
+<small id="values"></small>
+<h2>Replace one object</h2>
+<div id="title"></div>
+<button id="mode">Swap object</button>
+<section id="test"></section>
+<small id="note"></small>
+<footer>Photographs adapted under CC BY-SA 2.0. Cropping, masking, recombination and color edits use COCO and LVIS annotations. Retain credits when sharing.
+<details><summary>Source credits for this example</summary><span id="credit"></span></details></footer>
+<script>
+const rows=PAYLOAD,$=id=>document.getElementById(id),pick=$('pick');
+let seed=0,swap=0,step=2;
+rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r.title,i)));
+function show(){
+ const r=rows[pick.selectedIndex],v=r.versions[seed],src=v.info.sources;
+ function card(where,i,title,extra=''){
+   let a=document.createElement('article'),b=document.createElement('strong'),s=document.createElement('small'),im=new Image();
+   im.src='data:image/webp;base64,'+v.pics[i];im.alt=title;b.textContent=title;s.textContent=extra;
+   a.append(im,b,s);$(where).append(a)
+ }
+ $('info').textContent=v.key+' · Seed '+v.seed;
+ $('first').textContent=r.title;$('title').textContent=swap?r.other:r.title;
+ for(let id of ['sources','trace','test'])$(id).replaceChildren();
+ src.forEach((s,j)=>card('sources',j,'#'+s.id+' · '+Math.round(v.info.stats.shares[j]*100)+'%',s.matched.join(', ')||'No shared terms'));
+ card('sources',2,'Painted background','Before subject layers');
+ card('trace',3,'Independent placement');
+ card('trace',3+step,['Region','Fitted','Folio'][step]);
+ const xy=x=>x.map(t=>Math.round(t*100)+'%').join(' / ');
+ $('values').textContent=v.info.slots.length?v.info.slots.map(s=>{
+   const j=s.layer,t=v.info.fit;
+   return s.kind+' · Center X, Y and extent from '+xy(t.before[j])+' to '+xy(t.after[j])+'. Mean subject RGB '+s.color.slice().reverse().join(', ')+'. Surround RGB '+s.surround.slice().reverse().join(', ')+'.'
+ }).join(' '):'No matching object in the selected scene. The layout stays fixed and the lighting pass can still apply contact shadows and the final color treatment.';
+ card('test',5,'Original');
+ card('test',5+swap,swap?'Same placement':'Original');
+ card('test',7,'Independent second prompt',r.other);
+ $('mode').textContent=swap?'Restore original':'Swap object';
+ $('note').textContent='Layer '+v.orig.slot+' · '+v.orig.kind+' from '+v.orig.images.join(', ')+' → '+v.other.kind+' from '+v.other.images.join(', ')+'. The middle image keeps the first layout, lighting instructions and background.';
+ $('seed').setAttribute('aria-pressed',!!seed);$('mode').setAttribute('aria-pressed',!!swap);
+ $('fit').setAttribute('aria-pressed',step>0);$('light').setAttribute('aria-pressed',step===2);
+ $('credit').textContent=v.credits.map(c=>[c.image,c.title,c.author,c.url,c.license].join(' · ')).join('\n');
+}
+pick.onchange=()=>{swap=0;show()};$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%rows.length;pick.onchange()};
+$('seed').onclick=()=>{seed^=1;show()};$('mode').onclick=()=>{swap^=1;show()};
+$('fit').onclick=()=>{step=step?0:1;show()};$('light').onclick=()=>{step=step===2?1:2;show()};show()
+</script></html>
