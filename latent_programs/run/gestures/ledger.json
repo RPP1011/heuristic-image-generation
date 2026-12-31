@@ -1,0 +1,47 @@
+{
+  "date_utc": "2026-12-31",
+  "currency": "USD",
+  "provider": "Runpod",
+  "worker": "cpu5c, 4 vCPU, 8 GB RAM, 5 GB container, no volume",
+  "image": "python:3.12-slim",
+  "per_job_timeout_seconds": 16,
+  "idle_exit_seconds": 285,
+  "rate_usd_per_hour": 0.14,
+  "jobs": [
+    {
+      "fit": "24 shared gesture-ranking coefficients",
+      "input": "gestures/solve.py and run/gestures/moments.json only",
+      "start_utc": "11:18:08.456",
+      "verified_stop_utc": "11:18:37",
+      "scheduled_stop_utc": "11:23:58",
+      "status": "EXITED",
+      "attempts": 3,
+      "estimated_active_compute_usd": 0.00112
+    },
+    {
+      "fit": "two surface coefficients and constant control",
+      "input": "gestures/lightsolve.py and run/gestures/light/moments.json only",
+      "start_utc": "11:25:01.027",
+      "verified_stop_utc": "11:25:26",
+      "scheduled_stop_utc": "11:30:52",
+      "status": "EXITED",
+      "attempts": 2,
+      "estimated_active_compute_usd": 0.00098
+    }
+  ],
+  "scheduled_compute_bound_usd_total": 0.028,
+  "execution": "Initial exec calls returned INVALID_ARGUMENT during startup. Both succeeded with unchanged arguments on their own worker. Both runs matched local replay byte for byte. Workers explicitly stopped, EXITED verified again at 11:30 and 11:35 UTC. Itemized billing still showed zero then and can lag.",
+  "budget": "Checked aggregate spend before each launch against the existing unspent $50 authorization.",
+  "local": "All RGB, gesture processing, mode fitting, rendering and evaluation used existing Cloud CPU. Neither photos nor narrations left the workspace for fitting.",
+  "gesture_protocol": "174b7a3",
+  "gesture_rules": "b7a2ebe",
+  "gesture_weights": "f53a72a",
+  "lighting_protocol": "2af972d",
+  "lighting_rules": "d101130",
+  "base_and_lesson_weights": "e73d1cb",
+  "lighting_weights": "163153c",
+  "matched_protocol": "9420b07",
+  "matched_weights": "7d6d1ab",
+  "human_review": "Deferred for quality. No outreach.",
+  "predictions": "b5822f1"
+}

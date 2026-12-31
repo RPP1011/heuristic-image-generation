@@ -35,7 +35,7 @@ def compare():
             "Previous generator",
             "Gesture ranking",
             "With surface light",
-            "Absolute change × 5",
+            "Absolute change, 5x",
         ]
     ):
         text(18 + 266 * j, 52, label, 17)
