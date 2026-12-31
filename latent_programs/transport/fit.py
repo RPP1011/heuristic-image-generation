@@ -26,6 +26,7 @@ def pose(group):
         binding=partial(bind, moves=moves, confidence=confidence),
     )
     views, signed, _ = aligned
+    assert views.dtype == np.float32
     distance = average(signed.clip(-13, 13))
     alpha = np.clip(0.5 + distance / 4, 0, 1)
     params, ctx, ids, row = first

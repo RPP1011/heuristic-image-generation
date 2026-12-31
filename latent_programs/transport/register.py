@@ -66,7 +66,7 @@ def match(group):
     moves = np.stack(displacements) - drift
     grids = XY + moves
     aligned = [
-        np.stack([warp(a, b) for a, b in zip(array, grids, strict=True)])
+        np.stack([warp(a.astype("f"), b) for a, b in zip(array, grids, strict=True)])
         for array in [images, signed]
     ]
     return (*aligned, context), moves, np.stack(confidence)

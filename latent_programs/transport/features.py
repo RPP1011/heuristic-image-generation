@@ -25,6 +25,7 @@ def norm(v, reg):
 
 def blocks(rgb, points=GRID):
     assert rgb.shape == (SIDE, SIDE, 3)
+    assert rgb.dtype == np.uint8
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype("f")
     gray = cv2.GaussianBlur(lab[..., 0], (3, 3), 0.7)
     a = cv2.Sobel(gray, cv2.CV_32F, 1, 0, scale=0.125)

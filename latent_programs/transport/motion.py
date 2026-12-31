@@ -29,7 +29,7 @@ def sample(path):
     frame = np.load(path)
     assert frame.shape == (128, 128, 3)
     return SimpleNamespace(
-        rgb=cv2.resize(frame.astype("f"), (SIDE, SIDE)),
+        rgb=cv2.resize(frame, (SIDE, SIDE)),
         sdf=np.full((SIDE, SIDE), 9, "f"),
         context=np.zeros_like(frame),
     ), False
