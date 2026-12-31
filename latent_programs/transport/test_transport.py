@@ -22,6 +22,8 @@ from . import generate
 from .bindings import study
 from .bundle import pack
 from .data import ALIGNED, ROOT
+from .detail import report
+from .detail import study as detail
 from .fit import snapshot
 from .flow import HIDDEN, predict, summary
 from .match import encode, vote
@@ -121,6 +123,20 @@ class TestTransport(unittest.TestCase):
                         self.assertEqual(a["mirror"], b["mirror"])
                         self.assertGreater(a["min_weight"], 0)
 
+    def test_signal(self):
+        image = np.random.default_rng(17821).integers(
+            0, 256, (48, 48, 3), dtype="uint8"
+        )
+        ones = np.ones((48, 48), bool)
+        r = detail([image] * 3, ones, [image])
+        np.testing.assert_allclose(r, np.ones((3, 3)), atol=1e-6)
+        values = read(ROOT / "detail.json")
+        rows = values.pop("rows")
+        self.assertEqual(report(rows), values)
+        self.assertEqual(values["missing"], 0)
+        self.assertEqual(values["poses"], 475)
+        self.assertEqual(values["words"], 80)
+
     def test_manual(self):
         z = manual()
         updated = translate(z, 1, 0, 8, -6)
@@ -153,6 +169,9 @@ class TestTransport(unittest.TestCase):
         )
         edits = read(ROOT / "edits.json")
         self.assertEqual(set(edits), suite)
+        for row in edits.values():
+            self.assertGreater(row["changed"], 0)
+            self.assertEqual(row["outside"], 0)
         with ZipFile(ROOT / "edited.zip") as f:
             self.assertEqual(set(f.namelist()), {k + ".png" for k in suite})
             self.assertIsNone(f.testzip())
