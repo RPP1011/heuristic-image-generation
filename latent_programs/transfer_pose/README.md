@@ -6,6 +6,8 @@
 
 ![Current and predicted edit overlap for each of six robots](results.png)
 
+Follow-ups cover [MP4 output from a latent program](VIDEO.md), [mapping poses between robots](RETARGET.md) and [testing the reader on household objects](HOUSEHOLD.md).
+
 ## What can be programmed directly?
 
 The general rule is simple enough to write down. Rotate or translate a child in its parent's coordinates. Carry the result with every ancestor. Keep each surface sample attached to its controls and project the transformed surface into each camera with visibility testing. The same [decoder](read.py) and [renderer](../motion/FRONT.md) run for all subjects. The flat control adds each displacement from the rest pose. Both methods have the same individual motions, memberships, quantization and rendering budget.
