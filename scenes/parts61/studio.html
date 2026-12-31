@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts · Remap a drawing</title>
+<style>
+*{box-sizing:border-box}body{margin:4vw auto;padding:0 16px;max-width:1060px;color:#1d3637;background:#f8f6ef;font:16px/1.48 system-ui}h1{font:normal clamp(30px,5vw,50px)/1.06 Georgia;margin:16px 0}select,button{font:inherit;background:white;color:inherit;border:1px solid #a9b7b5;border-radius:7px;padding:9px;cursor:pointer;max-width:100%}button:hover,#learned{background:#154442;color:white}nav,section{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}section label{flex:1 1 145px;border-left:6px solid;padding:6px 10px;background:#efefe7}section select{display:block;width:100%;margin-top:6px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}canvas{width:100%;background:#ece9dd;display:block;border-radius:7px;margin:6px 0}small{color:#536865}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#eeeae0}footer{font-size:13px;overflow-wrap:anywhere}#pick{flex:1;min-width:140px}
+@media(max-width:650px){main{grid-template-columns:1fr 1fr}main div:last-child{grid-column:1/-1}section label{flex-basis:125px}section select{font-size:14px}}
+</style>
+<b>PARTS &nbsp; / &nbsp; 61</b>
+<h1>Transfer a drawing, one region at a time</h1>
+<nav><select id="pick" aria-label="Object and seed"></select><button id="next">Next →</button></nav>
+<main><div>Target A<canvas id="a" width="384" height="384"></canvas></div><div>Source B<canvas id="b" width="384" height="384"></canvas></div><div>Recomposed A<canvas id="mix" width="384" height="384"></canvas></div></main>
+<nav><button id="reset">Keep A</button><button id="one">One region</button><button id="learned">Learned match</button><button id="manual">Geometry</button><button id="wrong">Scrambled</button></nav>
+<section></section><small id="summary"></small>
+<p>Choose a source for each region of A. The colors identify regions within one drawing. Each transfer follows the source's row and column ranks. The preview uses compressed vector renderings before lighting, tint and placement.</p>
+<details><summary>Render this mapping at 1024 px</summary><pre id="commands"></pre></details>
+<footer>LVIS and COCO annotations CC BY 4.0. Adapted, traced and remapped photographs CC BY-SA 2.0. <details><summary>Source credits</summary><pre id="refs"></pre></details></footer>
+<script>
+const {cases,credits}=PAYLOAD,el=id=>document.getElementById(id),pick=el('pick');
+const colors=['#b6392b','#1769a9','#886020','#14735a'];
+let current,images,version=0,take=[];
+cases.forEach((r,i)=>pick.add(new Option(r.name+' · seed '+(r.second?'B':'A'),i)));
+const boxes=colors.map((c,k)=>{
+ const lab=document.createElement('label'),s=document.createElement('select');lab.textContent='Target A'+k;lab.style.borderColor=c;
+ s.id='slot'+k;s.add(new Option('Keep A'+k,'-1'));for(let i=0;i<4;i++)s.add(new Option('Source B'+i,i));
+ lab.append(s);document.querySelector('section').append(lab);
+ s.onchange=()=>{take[k]=Number(s.value);show()};return s
+});
+async function pixels(url){
+ const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');c.width=c.height=192;
+ const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return ctx.getImageData(0,0,192,192).data
+}
+function paint(id,mask,src,labels){
+ const out=document.createElement('canvas');out.width=out.height=192;let ctx=out.getContext('2d'),d=ctx.createImageData(192,192);
+ let groups=[[],[],[],[]];
+ for(let k=0;k<192*192;k++){
+   let i=k*4,j=mask[i]-1;if(j<0)continue;
+   let sample=src(j);d.data.set(sample.subarray(i,i+4),i);groups[j].push(k);
+   if(labels && [i-4,i+4,i-768,i+768].some(q=>mask[q]!==mask[i]))d.data.set([255,255,255,255],i);
+ }
+ ctx.putImageData(d,0,0);ctx=el(id).getContext('2d');ctx.clearRect(0,0,384,384);ctx.drawImage(out,0,0,384,384);
+ if(labels)groups.forEach((v,j)=>{
+   let x=0,y=0;for(let k of v){x+=k%192;y+=Math.floor(k/192)}x=2*x/v.length;y=2*y/v.length;
+   ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(x,y,17,0,2*Math.PI);ctx.fill();
+   ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 21px system-ui';ctx.fillText(j,x,y+7)
+ })
+}
+function show(){
+ if(!images)return;
+ boxes.forEach((b,j)=>b.value=take[j]);
+ paint('mix',images[0],j=>images[take[j]===-1?2:4+take[j]],false);
+ const q=current.layer;
+ el('summary').textContent='Learned order '+q.learned.join(' · ')+'   /   Geometry order '+q.match.join(' · ')+'   /   Benchmark region A'+q.part;
+ let cmds=['python draw.py --case '+current.case+(current.second?' --second':'')+' --method intact --out custom.png'];
+ take.forEach((v,j)=>{if(v!==-1)cmds.push('python draw.py --replay custom.json --layer 0 --part '+j+' --from-part '+v+' --out custom.png')});
+ el('commands').textContent=cmds.join('\n')
+}
+function set(m){
+ if(!images)return;
+ take=m==='reset'?[-1,-1,-1,-1]:m==='one'?current.layer.learned.map((v,j)=>j===current.layer.part?v:-1):[...current.layer[m]];
+ show()
+}
+async function openRow(){
+ const v=++version,r=cases[pick.selectedIndex];let imgs=await Promise.all(r.pictures.map(pixels));if(version!==v)return;
+ images=imgs;current=r;
+ paint('a',images[0],()=>images[2],true);paint('b',images[1],()=>images[3],true);set('one');document.body.dataset.ready=pick.value
+}
+for(let [id,m] of Object.entries({reset:'reset',one:'one',manual:'match',learned:'learned',wrong:'wrong'}))el(id).onclick=()=>set(m);
+pick.onchange=openRow;el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%cases.length;openRow()};
+el('refs').textContent=credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');openRow()
+</script></html>

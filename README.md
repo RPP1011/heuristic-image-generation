@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Sixty experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Sixty-one experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Parts](scenes/parts61/README.md). Swap regions between drawings and inspect how cut boundaries change object recognition.
 
 [Try Relief](scenes/relief60/README.md). Draw objects from editable polygons and strokes, adjust their tonal layers offline and compare them with the source-photo control.
 
