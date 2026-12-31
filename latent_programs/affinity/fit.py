@@ -34,7 +34,7 @@ def adjacencies(inside):
     return np.vstack(edges)
 
 
-def regions(views, alpha):
+def regions(views, alpha, *, boundary=None):
     # The same local bond is rated in each of the independent observations.
     coverage = alpha.reshape(N, 4, N, 4).mean((1, 3))
     inside = np.rint(31 * coverage) > 0
@@ -49,6 +49,8 @@ def regions(views, alpha):
     # Graph segmentation with a size-dependent bound on the increase
     # in within-region dissimilarity, followed by small fragment cleanup.
     values = average(costs)
+    if boundary is not None:
+        values += boundary(u, v)
     order = np.argsort(values, kind="stable").tolist()
     parent = list(range(N * N))
     size = [1] * (N * N)
@@ -125,12 +127,12 @@ def material(views, signed, ids):
     return image.clip(0, 255).astype("f"), shares[:, 1:]
 
 
-def pool(group, registration=register, *, surface=material):
+def pool(group, registration=register, *, surface=material, binding=regions):
     views, signed, outside = registration(group)
     distance = average(signed.clip(-13, 13))
     alpha = np.clip(0.5 + distance / 4, 0, 1)
     assert (alpha >= 0.5).any()
-    ids = regions(views, alpha)
+    ids = binding(views, alpha)
     image, shares = surface(views, signed, ids)
     variation = np.sqrt(average((views - average(views)) ** 2).mean(2))
     params = encode(image, alpha, variation)
