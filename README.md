@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Fifty-eight experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Fifty-nine experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Contrast](scenes/contrast59/README.md). Inspect how much source texture survives blending and compare seven non-neural methods with SANA-Sprint on 240 prompts.
 
 [Try Graft](scenes/graft58/README.md). Explore 740 object groups, reveal names learned from captions and test independent changes to a noun and its color.
 

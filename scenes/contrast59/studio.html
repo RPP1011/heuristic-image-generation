@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where does the detail come from?</title>
+<style>
+body{background:#faf9f3;color:#213b38;margin:4vw auto;padding:0 16px;max-width:880px;font:16px/1.5 system-ui}h1{font:normal clamp(28px,5vw,50px)/1.06 Georgia;margin:14px 0 20px}button,select{background:#184b43;color:white;border:0;border-radius:8px;padding:12px;font:inherit;max-width:100%}nav{display:flex;gap:8px;flex-wrap:wrap}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;margin:22px 0}img{display:block;width:100%;border-radius:6px}section{max-width:384px;position:relative;margin:auto}#blend{position:absolute;inset:0}input{width:100%;accent-color:#184b43}pre,footer{white-space:pre-wrap;overflow-wrap:anywhere}footer{font-size:13px;border-top:1px solid #65958a;padding-top:18px}small{display:block}label{display:flex;justify-content:space-between}details{margin:16px 0}
+</style>
+<b>CONTRAST &nbsp; / &nbsp; OBJECT SURFACES</b>
+<h1>Where does the detail come from?</h1>
+<nav><select id="pick" aria-label="Object and seed"></select><button id="next">Next →</button></nav>
+<p>Both photos are warped to a common grid and color matched. The split and whole surfaces precede recoloring, rotation and placement.</p>
+<main><div>Source A<img alt="Registered first source"></div><div>Source B<img alt="Registered second source"></div><div>Split<img alt="Straight splice"><small id="named"></small></div><div>Whole<img alt="Multiscale blend"><small id="whole"></small></div></main>
+<section><img alt="Source A enlarged"><img id="blend" alt="Whole enlarged">
+<label for="slide"><span>Source A</span><span>Whole</span></label><input id="slide" type="range" value="100"></section>
+<p>Move the slider to compare the first source with the blend. The detail score measures cosine similarity to A after subtracting local blur. Tile matches count 8 × 8 interior patches within 5 RGB levels RMS of either source. Scores use uncompressed arrays. These previews use WebP.</p>
+<details><summary>Inspect the layer and seed</summary><pre></pre></details>
+<footer>Adapted LVIS / COCO annotations CC BY 4.0. Cropped, warped and mixed photographs CC BY-SA 2.0.<p id="refs"></p></footer>
+<script>
+const rows=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick');
+rows.forEach((r,i)=>pick.add(new Option(r.term+' · seed '+(i%2?'B':'A'),i)));
+function show(){
+const r=rows[Number(pick.value)];
+[0,1,2,3,0,3].forEach((j,i)=>document.images[i].src='data:image/webp;base64,'+r.pics[j]);
+for(let m of ['named','whole'])el(m).textContent='Detail '+r[m].detail_a.toFixed(3)+' · '+(100*r[m].near_either).toFixed(1)+'% tiles';
+document.querySelector('pre').textContent=JSON.stringify({seed:r.seed,tiles:r.tiles,layer:r.layer},null,2);
+el('refs').textContent=r.credits.map(c=>[c.title,c.author,c.url,c.license].join(' · ')).join('\n');
+}
+el('slide').oninput=e=>el('blend').style.opacity=e.target.value/100;
+pick.onchange=show;el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%rows.length;show()};show()
+</script></html>
