@@ -176,7 +176,7 @@ def galleries(root=ROOT, old_root=OLD):
                 9,
                 6,
                 225,
-                f"Pair reversals   /   {25 * j + 1}–{25 * j + 25} of 100",
+                f"Pair reversals   /   {25 * j + 1} to {25 * j + 25} of 100",
             ).save(root / f"pairs-{j}.png")
 
 
