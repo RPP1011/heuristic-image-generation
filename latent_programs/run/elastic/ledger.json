@@ -1,0 +1,16 @@
+{
+ "date_utc":"2026-12-31",
+ "runpod_new_workers":0,
+ "runpod_additional_compute_usd":0,
+ "prior_runpod_worker":"Last shared fit checked EXITED again at 15:25 UTC. Account balance and seven-day charges checked. Other workers untouched.",
+ "compute":"Local cloud CPU only for fixed-weight inference, fitting per-pose geometry, generation and evaluation. No new shared training or spending from the Runpod allowance.",
+ "data":"Reuse the frozen recurrence RGB support estimates, narration and pointing, membership, orientation and training IDs. Evaluation only uses the previous COCO and LVIS units from profiles. No annotations enter generation.",
+ "protocol":"4a94f0f",
+ "fields_and_forecasts_before_scoring":"78d8bbc",
+ "translation_protocol":"24b6c65",
+ "primary_evidence_and_shared_scale_protocol":"e6586f7",
+ "scale_evaluation_and_studio":"db71dc7",
+ "supplemental":"The score decomposition and both layout corrections followed the initial results. The SCALE protocol was committed with the failed translation result before running the scale test.",
+ "implementation_issues":"The initial translation audit passed raw spatial phrases to an API expecting the parsed relation. Corrected before scoring the 200 images. The browser check needed group selection by index to avoid label ambiguity. Sandboxed Git and Chromium required permitted retries.",
+ "failures":"Motion from a different word beat the matched motion on both datasets. Translation alone made severe overlaps more common. All 32 paper caption attempts per fit were unsupported. Images remain below the quality minimum. No new human judgments requested."
+}
