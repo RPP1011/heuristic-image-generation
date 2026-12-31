@@ -1,0 +1,22 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_runpod_worker": "Rechecked the previous shared training worker at 16:21 UTC. Status EXITED. Verified balance and seven-day billing. No changes to other workers.",
+ "compute": "Local cloud CPU for nonparametric RGB indexing, fixed-triple inference, mesh controls, generation, scoring and testing. No new shared training.",
+ "data": "COCO 2017 training RGB, Localized Narratives, original split, lessons and earlier inferred supports. Shards 13 and 16 are previously used development sets. Shard 14 is a separate panel previously used in the size study. COCO masks enter only retrospective scoring and the upper bounds.",
+ "exclusion_protocol": "5f7e8c1",
+ "reference_bank_and_rules": "7369ef9",
+ "primary_forecasts_and_generators": "8a19a5f",
+ "primary_scores": "5055b56",
+ "area_protocol": "83d6b1d",
+ "primary_images_and_edits": "6ba183a",
+ "area_forecasts_and_generator": "69fe901",
+ "area_scores": "74cc365",
+ "retrospective_bounds": "646021e",
+ "area_images_and_edits": "17bcd31",
+ "ordering": "The area protocol followed the first two localization scores. The upper bounds followed both studies. The 32 reference inputs were attempted per generator. All were unsupported. No human annotation, selection by a reader or matching to a reference image.",
+ "implementation_notes": "A failed range assertion during indexing led to 32-bit signed storage before fitting. A pool startup error in the third generator required a serializable planner wrapper. Its image archive was regenerated from the beginning. The lesson sheet required the edit rows first and was regenerated after those were available. Browser startup required an approved sandbox retry.",
+ "verification": "168 tests passed, including 17 new tests. Offline Chromium checked both editors, five frozen cases plus a custom pair each. The extracted inference package passed SHA-256 checks and reproduced automatic and bent sample images from their saved states byte for byte. All primary and follow-up archives retain the original prompt order and all failures.",
+ "limits": "Neither generation study passed its joint source criterion. The cell bounds use evaluation labels on fixed proposals and cannot measure naming, persistent physical parts or open generation quality. The DreamLite2 minimum has not been met."
+}
