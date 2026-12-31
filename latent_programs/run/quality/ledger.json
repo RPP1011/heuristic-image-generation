@@ -1,0 +1,30 @@
+{
+  "source_revision": "6efb7ea",
+  "motion_development": "3269832",
+  "protocol": "6b3bd65",
+  "generator_freeze": "91a2fe1",
+  "reconstruction_freeze": "18e877f",
+  "filter_freeze": "c6e5dc5",
+  "rgb": "detection-datasets/coco at cf0b22332314a937e9dc8a1957b21725430bb41d. Train 0 to 5 with the existing discovery split. Validation 0 for descriptive statistics, validation 1 for two disjoint reconstruction checks. Only RGB and source IDs read.",
+  "speech": "Existing discovery challenge sources and COCO Localized Narratives pointer summaries. No additional lessons.",
+  "reference": "Rao et al. DreamLite2, arXiv 2612.12225, Figures 1 and 3. Inspected for quality only.",
+  "cloud_cpu": "Source staging, appearance statistics, quantization, rendering, motion experiments, filter sufficient statistics, validation, packaging and byte verification",
+  "runpod": {
+    "authorized": "Existing unspent $50 limit, no increase",
+    "preflight": "Cumulative account charges for the project day checked before launch and under the cap.",
+    "worker": "python:3.12-slim on cpu5c, 4 vCPUs, 5 GB container disk, no volume, no restarts",
+    "job": "quality/solve.py on 12 aggregate normal equations. No images, captions, IDs or access tokens transferred.",
+    "created_utc": "2026-12-31T10:28:49.473Z",
+    "stop_deadline_utc": "2026-12-31T10:34:44Z",
+    "process_limit_seconds": 330,
+    "solver_limit_seconds": 16,
+    "estimated_active_hourly_usd": 0.14,
+    "scheduled_compute_ceiling_usd": 0.014,
+    "confirmed_exited_by_utc": "2026-12-31T10:29:53Z",
+    "confirmed_exited_again_utc": "2026-12-31T10:32:07Z",
+    "estimated_active_compute_usd": 0.00249,
+    "billing": "No itemized charges reported at follow-up. Estimate uses posted active rate through confirmation.",
+    "verification": "The first combined payload was rejected. Bounded transfers in four chunks succeeded. Solver exit 0. The resulting weights matched local replay byte for byte."
+  },
+  "human_annotations": "Deferred for generation quality. No responses or outreach."
+}

@@ -6,6 +6,10 @@ type everywhere. No encoder or source photograph is required for any edit.
 
 ![Direct edits, including parent and shared scope](../run/discovery/geometry.png)
 
+**Historical study.** The [new visual quality requirement](../quality/README.md)
+takes priority. Human review is deferred until quality reaches the DreamLite2
+reference. The archived review files document the original protocol.
+
 ## Run locally
 
 From `latent_programs/` with Python 3.12 and the checked-in weights:
@@ -133,9 +137,10 @@ aliases, controls and scoring. Two independent motion rounds missed the
 thresholds. A successful coordinate edit or external reader cannot stand in
 for three human votes.
 
-### Blind human review
+### Blind human review (deferred)
 
-Run `python3 -m discovery.review --bundle` with the published archive.
+After a future model clears the quality requirement, freeze its own archive.
+The original command was `python3 -m discovery.review --bundle`.
 Only distribute `cache/discovery/blind.html` to independent reviewers.
 It holds opaque IDs, an image, a flag indicating whether one or two
 responses are requested and the archive fingerprint. It contains no
@@ -156,9 +161,9 @@ python3 -m discovery.review --ballots first.json second.json third.json
 
 | Target | Required evidence | Status |
 |---|---|---|
-| Original terms | 128/256, including 40 terms correct on ≥2 seeds | Awaiting people |
-| Unseen compositions | 140/200, both nouns and direction correct | Awaiting people |
-| New concepts | 26/64, with ≤5 percentage points of base loss | Awaiting people |
+| Original terms | 128/256, including 40 terms correct on ≥2 seeds | Deferred for quality |
+| Unseen compositions | 140/200, both nouns and direction correct | Deferred for quality |
+| New concepts | 26/64, with ≤5 percentage points of base loss | Deferred for quality |
 | Hidden motif and offset on two sources | Positive lower 95% bounds | Passed |
 | Reappearance within six pixels | ≥60% and positive gains over both controls | Missed |
 | Held-frame edit preserving sibling | ≥80/100 | Missed |

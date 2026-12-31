@@ -30,6 +30,11 @@ def main():
             d = check(page)
             print(index, name, d, flush=True)
             assert d < 0.5
+            page.check("#correction")
+            assert page.evaluate("z") == plan(name, seed, corrected=True)
+            assert check(page) < 0.5
+            page.click("#undo")
+            assert not page.is_checked("#correction")
         page.click("#next")
         page.wait_for_function(
             "document.querySelector('#number').textContent.startsWith('1 of 520')"

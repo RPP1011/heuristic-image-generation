@@ -12,6 +12,7 @@ from discovery.geometry import basis, examples
 from discovery.review import SET, tasks
 
 from .generate import plan
+from .restore import table
 
 
 def compact(item):
@@ -70,6 +71,26 @@ def export():
     tile = studio[
         studio.index(" const rgba=") : studio.index("let state,uri;")
     ].replace("192", "side")
+    tile = tile.replace(
+        "new ImageData(rgba,side,side)",
+        "new ImageData(correct(rgba,side,scene.readout),side,side)",
+    )
+    assert "correct(rgba," in tile
+    page = page.replace(
+        "function draw(){",
+        """function draw(){
+ $('correction').checked=z.readout==='phase5';""",
+    ).replace(
+        '<output id="diff">',
+        '<label class="row"><input type="checkbox" id="correction">Apply learned boundary filter</label><output id="diff">',
+    )
+    logic = (
+        "const filters="
+        + json.dumps(table().tolist(), separators=(",", ":"))
+        + ";\n"
+        + Path("quality/filter.js").read_text()
+        + Path("quality/inspect.js").read_text()
+    )
     page = (
         page[: page.index('<form id="textform"')]
         + """<div class="row"><button id="prev" aria-label="Previous scene">‹</button>
@@ -88,7 +109,7 @@ def export():
         "Geometry lab ·", "Scene study ·"
     )
     page = (
-        page.replace("__WORDPLAN__", Path("quality/inspect.js").read_text())
+        page.replace("__WORDPLAN__", logic)
         .replace("__CODEC__", tile)
         .replace("__PAYLOAD__", json.dumps(payload, separators=(",", ":")))
     )
