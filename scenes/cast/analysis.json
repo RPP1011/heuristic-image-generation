@@ -1,0 +1,302 @@
+{
+  "n": 192,
+  "n_classes": 56,
+  "found": 188,
+  "cue": 84,
+  "cue_target": 82,
+  "reference": {
+    "detected": [
+      179,
+      175,
+      173
+    ],
+    "present_hits": 171,
+    "cue_hits": 77,
+    "caption": 181,
+    "align": 0.3222155276065071,
+    "aesthetic": 6.754913836717606,
+    "diversity": 0.08142972178757191
+  },
+  "perch": {
+    "detected": [
+      137,
+      128,
+      117
+    ],
+    "present_hits": 128,
+    "cue_hits": 56,
+    "caption": 61,
+    "align": 0.2464313863699014,
+    "aesthetic": 4.742943561325471,
+    "diversity": 0.1425132087121407,
+    "reuse": {
+      "instances": 342,
+      "unique": 203,
+      "effective": 148.81,
+      "shared": [
+        25,
+        94
+      ],
+      "changed": 0
+    }
+  },
+  "quality": {
+    "detected": [
+      140,
+      130,
+      118
+    ],
+    "present_hits": 130,
+    "cue_hits": 57,
+    "caption": 53,
+    "align": 0.24483177508227527,
+    "aesthetic": 4.729910304148992,
+    "diversity": 0.1431067797044913,
+    "reuse": {
+      "instances": 342,
+      "unique": 198,
+      "effective": 148.06,
+      "shared": [
+        33,
+        94
+      ],
+      "changed": 274
+    }
+  },
+  "best": {
+    "detected": [
+      140,
+      127,
+      118
+    ],
+    "present_hits": 127,
+    "cue_hits": 54,
+    "caption": 61,
+    "align": 0.24663714265140393,
+    "aesthetic": 4.654981305201848,
+    "diversity": 0.11625194611648719,
+    "reuse": {
+      "instances": 342,
+      "unique": 86,
+      "effective": 55.7,
+      "shared": [
+        94,
+        94
+      ],
+      "changed": 275
+    }
+  },
+  "cast": {
+    "detected": [
+      140,
+      130,
+      119
+    ],
+    "present_hits": 130,
+    "cue_hits": 57,
+    "caption": 54,
+    "align": 0.24544862277495363,
+    "aesthetic": 4.692322541028261,
+    "diversity": 0.14128332771360874,
+    "reuse": {
+      "instances": 342,
+      "unique": 190,
+      "effective": 130.25,
+      "shared": [
+        38,
+        94
+      ],
+      "changed": 282
+    }
+  },
+  "broad_reuse": {
+    "perch": {
+      "instances": 160,
+      "unique": 94,
+      "effective": 67.02,
+      "shared": [
+        11,
+        48
+      ],
+      "changed": 0
+    },
+    "cast": {
+      "instances": 160,
+      "unique": 94,
+      "effective": 73.14,
+      "shared": [
+        22,
+        48
+      ],
+      "changed": 137
+    }
+  },
+  "cast_minus_perch": {
+    "hit": [
+      0.010417,
+      -0.048553,
+      0.06701
+    ],
+    "caption": [
+      -0.036458,
+      -0.091837,
+      0.016129
+    ],
+    "cosine": [
+      -0.000983,
+      -0.00495,
+      0.002899
+    ],
+    "aesthetic": [
+      -0.050621,
+      -0.121231,
+      0.019558
+    ],
+    "diversity": [
+      -0.00123,
+      -0.008036,
+      0.005898
+    ],
+    "confidence": [
+      0.00159,
+      -0.037591,
+      0.041206
+    ],
+    "cue_hit": [
+      0.012195,
+      -0.090909,
+      0.121622
+    ],
+    "wins_losses": [
+      20,
+      18
+    ],
+    "changed_images": 171
+  },
+  "cast_minus_quality": {
+    "hit": [
+      0.0,
+      -0.026042,
+      0.02551
+    ],
+    "caption": [
+      0.005208,
+      -0.010753,
+      0.023596
+    ],
+    "cosine": [
+      0.000617,
+      -0.001054,
+      0.002322
+    ],
+    "aesthetic": [
+      -0.037588,
+      -0.088499,
+      0.005163
+    ],
+    "diversity": [
+      -0.001823,
+      -0.00745,
+      0.003613
+    ],
+    "confidence": [
+      -0.002365,
+      -0.022955,
+      0.018912
+    ],
+    "cue_hit": [
+      0.0,
+      -0.056851,
+      0.060976
+    ],
+    "wins_losses": [
+      3,
+      3
+    ],
+    "changed_images": 43
+  },
+  "cast_minus_best": {
+    "hit": [
+      0.015625,
+      -0.053767,
+      0.086735
+    ],
+    "caption": [
+      -0.036458,
+      -0.085106,
+      0.010526
+    ],
+    "cosine": [
+      -0.001189,
+      -0.004709,
+      0.002192
+    ],
+    "aesthetic": [
+      0.037341,
+      -0.026583,
+      0.099503
+    ],
+    "diversity": [
+      0.025031,
+      0.018431,
+      0.032179
+    ],
+    "confidence": [
+      0.014509,
+      -0.036373,
+      0.069641
+    ],
+    "cue_hit": [
+      0.036585,
+      -0.025,
+      0.1
+    ],
+    "wins_losses": [
+      21,
+      18
+    ],
+    "changed_images": 144
+  },
+  "cast_minus_reference": {
+    "hit": [
+      -0.234375,
+      -0.327957,
+      -0.146465
+    ],
+    "caption": [
+      -0.661458,
+      -0.727778,
+      -0.597938
+    ],
+    "cosine": [
+      -0.076767,
+      -0.086198,
+      -0.067419
+    ],
+    "aesthetic": [
+      -2.062591,
+      -2.263533,
+      -1.868601
+    ],
+    "diversity": [
+      0.059854,
+      0.047918,
+      0.070909
+    ],
+    "confidence": [
+      -0.235897,
+      -0.312856,
+      -0.165279
+    ],
+    "cue_hit": [
+      -0.243902,
+      -0.363636,
+      -0.130952
+    ],
+    "wins_losses": [
+      8,
+      53
+    ],
+    "changed_images": 192
+  }
+}
