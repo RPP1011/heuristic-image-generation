@@ -28,6 +28,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Latent space and region editing](latent_programs/branches/README.md) separates decoder fidelity, region selection and edit stability on 1,942 held-out photos. Try a signed color edit on your own image, save its region tree and undo it. The optional second detail pattern improves reconstruction at a higher storage cost.
 
+[One-grid generation](latent_programs/continuum/README.md) draws a full image without separate objects or backgrounds. It learns local color structure and still misses the requested subjects. The [layered comparison](latent_programs/fullscene/README.md) isolates how much recognizable shape and texture come from stored examples.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |

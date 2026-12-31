@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the image come from?</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;background:#f5f6f2;color:#142f31;margin:0}
+main{max-width:1340px;margin:auto;padding:clamp(14px,3vw,42px)}
+h1{font-size:clamp(24px,3vw,38px);line-height:1.2;letter-spacing:-.04em;margin:0}
+p{max-width:78ch;color:#405858;margin:8px 0 18px}
+label{font-size:13px;font-weight:600;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;max-width:100%}
+button,select{min-width:0;padding:10px;border:1px solid #cad6ce;color:inherit;background:white;font:500 15px system-ui;border-radius:9px;max-width:100%}
+nav,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-block:20px}
+nav{margin-bottom:12px}
+button{cursor:pointer}
+button[aria-pressed="true"]{color:white;background:#006558;border-color:#006558}
+button:focus-visible,select:focus-visible{outline:3px solid #d47732}
+#pictures{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+figure{margin:0;background:white;border:1px solid #d7ded9;border-radius:15px;padding:12px}
+img{display:block;width:100%;border-radius:7px;aspect-ratio:1}
+figcaption{font-size:14px;color:#415757}
+strong{display:block;font-size:18px;color:#14312d;margin:9px 0 4px}
+small{color:#566d69}
+details{margin-top:16px;border-top:1px solid #c4d0c8;padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+pre{background:white;border-radius:8px;padding:15px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+</style>
+<main>
+<h1>Where does the image come from?</h1>
+<p>Compare a single generated grid with three ways to assemble a scene. All twelve prompts and three seeds are included.</p>
+<div class="bar"><label>Prompt<select id="prompt"></select></label><label>Seed<select id="seed"><option>0</option><option>1</option><option>2</option></select></label>
+<button id="prev" aria-label="Previous prompt">←</button><button id="next" aria-label="Next prompt">→</button></div>
+<nav><button>Single grid</button><button>Layered scenes</button><button>Shape and surface</button></nav>
+<p id="note"></p>
+<div id="pictures"></div>
+<p><small id="meta"></small></p>
+<details><summary>Inspect the generation programs</summary><pre id="trace"></pre></details>
+</main>
+<script>
+const rows=/*DATA*/[], $=id=>document.getElementById(id);
+const descriptions=[
+["Learned color splits","One grid. Each split uses nearby color and edge information. No cutouts."],
+["Earlier sampler","Same starting layout. Local pattern draws supply the detail."],
+["Original scene model","A stored region placed onto an object-removed training background."],
+["Region remix","Two background sources joined along a seam. A second subject changes the surface."],
+["Pooled model","New outlines and textures from aggregate weights, drawn in separate layers."],
+["Stored outline","Restore the training silhouette. Keep the generated surface."],
+["Stored surface","Restore the example’s appearance within the sampled shape."],
+["Stored both","Restore the example in the sampled box. Its aspect can change."]];
+const modes=[[0,1],[2,3,4],[4,5,6,7]],buttons=document.querySelectorAll('nav button');
+let mode=0;
+rows.slice(0,12).forEach((r,i)=>$('prompt').add(new Option(r.prompt,i)));
+function show(){
+ const r=rows[Number($('prompt').value)+12*Number($('seed').value)], p=r.direct;
+ $('note').textContent=[
+ "The prompt only selects one of 512 coarse layouts. Both samplers then refine that layout without reading any more words.",
+ "Each model renders foreground and background separately. The pooled model needs no example grids. Layout and scale vary across methods.",
+ "The background and subject boxes stay fixed. Transferring appearance between different outlines stretches some details and fills gaps with nearby colors."][mode];
+ $('pictures').replaceChildren();
+ for(let k of modes[mode]){
+ const el=document.createElement('figure'),im=new Image(),cap=document.createElement('figcaption'),title=document.createElement('strong');
+ im.src=r.images[k];im.alt=descriptions[k][0]+' · '+r.prompt;title.textContent=descriptions[k][0];
+ cap.append(title,document.createTextNode(descriptions[k][1]));el.append(im,cap);$('pictures').append(el);
+ }
+ $('meta').textContent=(mode===0?'128 × 128 px  ·  layout '+p.layout:'384 × 384 px  ·  visual group '+r.pooled.scene.id)+'  ·  WebP previews';
+ $('trace').textContent=JSON.stringify(mode===0?p:mode===1?{original:r.original,remix:r.remix,trace:r.trace,pooled:r.pooled}:{pooled:r.pooled,source:r.original},null,2);
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;show()});
+$('prompt').onchange=$('seed').onchange=show;
+for(let [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('prompt').selectedIndex=($('prompt').selectedIndex+d+12)%12;show()};
+show();
+</script>
+</html>
