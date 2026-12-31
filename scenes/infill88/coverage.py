@@ -1,0 +1,23 @@
+"""Exploratory comparison conditional on what the parser resolves before rendering."""
+from plan import read,save
+def run():
+    report={}
+    for g in ['fresh','confirm']:
+        ps=read('holdout' if g=='fresh' else g)
+        plans=read(g+'_infill')
+        scores={(r['method'],r['key']):r['rank']==1 for r in read(g+'_scores')}
+        counts=report[g]={}
+        for i,q in enumerate(ps):
+            a,b=[plans[f'{i:02d}-{j}']['query'] for j in (0,1)]
+            assert a==b
+            words=sorted({x['word'] for x in a['targets'] if x['word']})
+            for scope in ['all',q['group']]:
+                for category in (['explicit','multiple' if len(words)>=2 else 'one'] if words else ['unresolved','inferred' if a['targets'] else 'empty']):
+                    rec=counts.setdefault(scope,{}).setdefault(category,dict(ids=[],n=0,cutwork=0,infill=0,weave=0,reference=0))
+                    rec['ids'].append(i);rec['n']+=2
+                    for m in ['infill','cutwork','weave','reference']:
+                        rec[m]+=sum(scores[m,f'{i:02d}-{j}'] for j in (0,1))
+        assert counts['all']['explicit']['n']+counts['all']['unresolved']['n']==len(ps)*2
+        print(g,{k:{m:n for m,n in v.items() if m!='ids'} for k,v in counts['all'].items()})
+    save('coverage',report)
+if __name__=='__main__':run()

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Shape recovery · 88</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:870px;padding:3vw;background:#f8f6ef;color:#163738;font:16px/1.45 system-ui}
+header,nav,section,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+h1{font:normal clamp(25px,5vw,46px) Georgia;margin:16px 0}small,header{font-size:.8em;letter-spacing:.06em}
+button,select{font:inherit;color:inherit;padding:.5em .65em;background:white;border:1px solid #a4b2aa;border-radius:8px}
+button{cursor:pointer}button:hover{background:#dbede6}section{display:grid;grid-template-columns:1fr 2fr;margin:24px auto}
+figure{margin:0;position:relative}figure img{width:100%;display:block}
+#overlay{position:absolute;inset:0}input{width:100%;accent-color:#cc502c;cursor:ew-resize}
+#score{font-variant-numeric:tabular-nums}details,header{padding:12px 0;border-bottom:1px solid #abc1b7}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}b{color:#ad401e}
+</style><header>INFILL &nbsp; / &nbsp; 88 <span id="progress"></span></header>
+<h1></h1><nav><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Test case"></select><button id="next" aria-label="Next">→</button>
+<select id="model" aria-label="Method"></select></nav>
+<section><figure><img id="seen" alt="Visible pixels and peach occlusion">Input</figure>
+<div><figure><img id="truth" alt="Held-out target"><img id="overlay" alt="Prediction"></figure>
+<input aria-label="Comparison divider" type="range" id="range" value="63"><footer><b>Prediction</b>Original</footer></div></section>
+<strong id="score"></strong><p>Drag to compare. The peach region is hidden from the solver. The category and full bounding rectangle are given. Scores use only the hidden region. Color error includes every hidden foreground pixel, even if the mask missed it.</p>
+<details><summary>Neighbor scores and credits</summary><pre></pre></details>
+<p><small>24 of 1,389 trials · COCO annotations CC BY 4.0 · Photo adaptations CC BY-SA 2.0</small></p>
+<script>
+const rows=PAYLOAD,D=s=>document.querySelector(s),pick=D('#pick'),model=D('#model')
+rows.forEach((v,i)=>pick.add(new Option((i+1)+' / '+v.kind,i)))
+Object.keys(rows[0].scores).forEach(k=>model.add(new Option(k,k)))
+model.value='infill'
+function clip(){D('#overlay').style.clipPath='inset(0 '+(100-D('#range').value)+'% 0 0)'}
+function show(){
+ const i=+pick.value,r=rows[i],m=model.value,v=r.scores[m]
+ D('h1').textContent=r.kind+' · '+r.mask
+ D('#progress').textContent=(i+1)+' / '+rows.length
+ for(const [id,key] of [['#truth','truth'],['#seen','seen'],['#overlay',m]])D(id).src='data:image/png;base64,'+r.images[key]
+ D('#score').textContent='Hidden IoU '+v.iou.toFixed(3)+'   ·   Color MAE '+v.mae.toFixed(1)+' / 255'
+ D('pre').textContent=JSON.stringify({source:r.source,neighbors:r.neighbors,credits:r.credits},null,2)
+ clip()
+}
+function step(n){pick.value=(+pick.value+n+rows.length)%rows.length;show()}
+D('#next').onclick=()=>step(1);D('#prev').onclick=()=>step(-1)
+pick.onchange=model.onchange=show;D('#range').oninput=clip;show()
+</script></html>
