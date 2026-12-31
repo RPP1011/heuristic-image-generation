@@ -1,0 +1,19 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_worker": "Last checked EXITED at 17:59 UTC. No launches or changes for this study.",
+ "compute": "Local CPU replay, estimating quantized states and interventions using existing shared weights. No optimization of shared parameters.",
+ "protocol": "730e3c1",
+ "sources_and_first_panel": "cbfe093",
+ "frozen_panels": "a31ecb3",
+ "frozen_poses": "d3340ac",
+ "editor_update": "45f3996",
+ "results_and_tests": "51b981f",
+ "inputs": "Existing RGB, gestures, speech and learned statistics from 6060 original COCO train photos and 128 lesson observations. 3052 original and lesson proposals. 10568 development queries on disjoint panels from shards 13, 16, 14. Assessment annotations joined after predictions were frozen.",
+ "checks": "249 prior tests and 7 new checks passed, including re-evaluation from retained rows. Verified every PNG digest and 520 linked edits. Chromium tested three fits, edited JSON, and a sample of complete scenes. Maximum observed per-channel mean absolute error below 0.069. Clean extraction and replay of standalone generator passed.",
+ "execution": "Corrected observation metadata in the HTML builder. Reassembled the page from the same programs without repeating rendering. Started the audit again after the image archive closed. Chromium required an approved retry after sandbox startup failed.",
+ "bundle_sha256": "3e3e81a029c6a360ec9e2eea7d4e6c88d7e2c654f824c9d81aafb302096ea6c8",
+ "gallery_sha256": "c214aa221ace4c0a297ddb5a854ff6359f2d85fa8ab96900411d92d36349502e",
+ "result": "Better target attribution. Matched-area precision failed on two panels. Withdrawal reduced recall and overlap on all three panels. Both complete galleries below the minimum. No human annotation requested."
+}

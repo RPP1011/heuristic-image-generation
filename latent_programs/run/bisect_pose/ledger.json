@@ -1,0 +1,22 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_worker": "Last checked EXITED at 17:59 UTC. No launches or changes for this study.",
+ "compute": "Local CPU replay, estimating quantized states and interventions using existing shared weights. No optimization of shared parameters.",
+ "primary_protocol": "45f3996",
+ "four_levels_and_color_followup_protocol": "f28d9ff",
+ "motion_protocol_and_inverse": "812e6b2",
+ "forecast_before_motion_test": "6cf9aa6",
+ "support_protocol_after_visual_inspection": "510ca50",
+ "anchor_protocol": "56da305",
+ "band_protocol": "9d43292",
+ "results_editor_and_tests": "9fcfb33",
+ "direct_example": "8596602",
+ "inputs": "Quantized claims poses, learned palette and weights. No outside images added. Source order experiments reprocessed existing training observations. The motion input is a controlled rendered observation with supplied click, displacement, support and pose.",
+ "checks": "8 focused tests passed in addition to the claims and prior tests. Replayed five diagnostic programs from clean extraction plus alternate weighting and another seed. Browser tested 19 saved and edited states with exact JSON and maximum mean absolute channel error below 0.063. Exact zebra endpoint comparison against original panel.",
+ "execution": "Fixed an incorrect PNG helper import before the sweep. Chromium required approved offline retries after sandbox startup failed. Reports use stored native renders and marked crops. Archive checksums refer to the saved files, not regenerated ZIP timestamps.",
+ "bundle_sha256": "293c85cf6d5347663278855382662170473d7190cb21ceb5d07a9fb02f3a032e",
+ "inspector_sha256": "be2701f5666be6d5c220211969c808217bbf2fabff03d2ed8e011db58a7322db",
+ "result": "First airplane passes the weak prompt test. Two ordinary color misses on 80. Postselected zebra recovery and bird regression. Extra motion improved transfer on a simulated task. No free-text or recognition claim and no human annotation requested."
+}
