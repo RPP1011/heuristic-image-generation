@@ -1,3 +1,4 @@
+import { setting } from "./settings.mjs";
 import { stream } from "./random.mjs";
 import { round } from "./draw.mjs";
 
@@ -26,7 +27,7 @@ const FILLERS = new Set([
 ]);
 
 // Keep the title and unparsed text separate from the recognized constraints.
-function parse(prompt) {
+function parse(prompt, seed) {
   const titles = [...prompt.matchAll(TITLE)];
   if (titles.length > 1) throw new Error("Use one quoted title");
   const s = prompt.replace(TITLE, "").toLowerCase();
@@ -36,6 +37,10 @@ function parse(prompt) {
   if (times.length > 1) throw new Error("Choose one time of day");
   if (times.length) facts.time = times[0];
 
+  let body = s;
+  for (const pattern of Object.values(TIMES)) body = body.replace(pattern," ");
+  const other = setting(body, facts, seed, prompt, NUMBERS, COLORS);
+  if (other) return {other};
   const seen = new Set();
   for (const [, count, color, word, side] of s.matchAll(SUBJECT)) {
     const noun = word.replace(/s$/, "");
@@ -58,7 +63,7 @@ function parse(prompt) {
     if (color) facts[role + "_color"] = color;
     if (side) facts[role + "_side"] = side;
   }
-  if (!seen.size) throw new Error("Name a lighthouse, cottage, sailboat or gull");
+  if (!seen.size) throw new Error("Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide.");
   if (facts.landmark_side && facts.boats !== 0 && facts.landmark_side === facts.boats_side) {
     throw new Error("This composition needs open water opposite the headland");
   }
@@ -68,9 +73,10 @@ function parse(prompt) {
   return { facts, unparsed };
 }
 
-export function plan(prompt, seed = 2) {
+function layout(prompt, seed) {
   if (!Number.isSafeInteger(seed)) throw new Error("Use a whole number for the seed");
-  const { facts, unparsed } = parse(prompt);
+  const { facts, unparsed, other } = parse(prompt, seed);
+  if (other) return other;
   const r = stream(seed, "composition");
   const flip = { right: "left", left: "right" };
   const defaults = {
@@ -121,4 +127,30 @@ export function plan(prompt, seed = 2) {
       boats, flock: [birdX, r.randint(67, 83)],
     },
   };
+}
+
+// Keep the default coastal JSON identical to the published Python examples.
+// An explicit control can override the prompt without changing the seed.
+const styleWords = {
+  ink:"ink", engraving:"ink", etched:"ink", neon:"neon",
+  "cut paper":"paper", "cut-paper":"paper", papercut:"paper",
+};
+export function plan(prompt, seed=2, selected="auto") {
+  const styles=new Set();
+  const tokens=new RegExp(TITLE.source+"|\\b(?:"+Object.keys(styleWords).join("|")+")\\b","gi");
+  const text=prompt.replace(tokens,(word,title)=>{
+    if (title) return word;
+    styles.add(styleWords[word.toLowerCase()]);
+    return " ";
+  });
+  if (selected==="auto" && styles.size>1) throw Error("Choose one illustration style");
+  const style=selected==="auto"?[...styles][0]:selected;
+  const spec=layout(text,seed);
+  spec.prompt=prompt;
+  if (style) {
+    if (styles.size===1) spec.explicit.style=[...styles][0];
+    if (selected!=="auto") spec.controls={style};
+    spec.resolved.style=style;
+  }
+  return spec;
 }

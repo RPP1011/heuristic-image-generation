@@ -1,3 +1,4 @@
+import { subjects, inspectSubject } from "./mapping.mjs";
 import { plan, build } from "./generator/index.mjs";
 import { render } from "./renderer.mjs";
 import { compose } from "./prompts.mjs";
@@ -5,8 +6,13 @@ import { compose } from "./prompts.mjs";
 const $ = id => document.getElementById(id);
 const examples = [
   ["Cape Lumen", "A vintage travel poster titled 'Cape Lumen' at sunset, with a red-striped lighthouse on the right, a sailboat on the left, and three gulls."],
+  ["Alpine", "A red train with three carriages on a mountain bridge by day, titled 'Alpine'."],
+  ["Lagoon", "Five tropical fish on a coral reef by day, titled 'Lagoon'."],
+  ["Orbit", "A red rocket on the right near a ringed planet and three moons, titled 'Orbit'."],
+  ["Metropolis", "A city skyline with three towers reflected in a river at night, titled 'Metropolis'."],
+  ["Sunroom", "A blue vase on the left with five white flowers, a teal mug and two red apples at dawn, titled 'Sunroom'."],
+  ["Sonora", "Three hot air balloons on the right above desert mesas at sunset, titled 'Sonora'."],
   ["Starling Bay", "A moonlit travel poster titled 'Starling Bay' with a cottage on the left, two sailboats on the right and no gulls."],
-  ["Port Azure", "A sunny poster titled 'Port Azure' with a blue lighthouse on the left, three sailboats on the right and two gulls."],
 ];
 const starters = ["A red bicycle", "Two zebras", "A sparrow", "An old clock", "A blue vase on", "Two cats and a sofa", "A bus ___ a building"];
 const wait = () => new Promise(resolve=>setTimeout(resolve,0));
@@ -50,7 +56,7 @@ const mode = () => location.hash === "#prompts";
 function refresh() {
   const ready = lab ? draft : poster;
   $("save").disabled = !ready || busy;
-  $("inspect").disabled = $("zoom").disabled = !poster || busy;
+  $("trace").disabled = $("inspect").disabled = $("zoom").disabled = !poster || busy;
   $("make").disabled = busy;
   buttonText("make",lab ? "Generate prompt" : "Generate poster");
   buttonText("save",lab ? "Save plan" : "Download PNG");
@@ -106,7 +112,7 @@ async function draw(scene, spec, manual) {
   display($("image"),bytes,size);
   $("image").setAttribute("aria-label",spec.prompt);
   poster = {scene, spec, tokens, size};
-  $("caption").textContent = [size+" × "+size, "Seed "+spec.seed, codec && "Codec", manual && "Edited"]
+  $("caption").textContent = [size+" × "+size, "Seed "+spec.seed, ({neon:"Neon",paper:"Cut paper",ink:"Ink"})[spec.resolved.style], codec && "Codec", manual && "Edited"]
     .filter(Boolean).join("  ·  ");
   message("notes",spec.unparsed.length ? "Unrecognized words — " + spec.unparsed.join(", ") : "");
 }
@@ -159,7 +165,7 @@ async function run(scroll = false) {
       memory ??= await (await asset("prompt-memory.json")).json();
       write($("idea").value, seed);
     } else {
-      const spec = plan($("prompt").value.trim(), seed);
+      const spec = plan($("prompt").value.trim(), seed, $("style").value);
       buttonText("make","Rendering…");
       await draw(build(spec),spec,false);
     }
@@ -176,14 +182,14 @@ async function run(scroll = false) {
 
 function switchTool() {
   lab = mode();
-  for (const id of ["stage","posterInput","dimensions","codecOption"]) $(id).hidden = lab;
+  for (const id of ["stage","posterInput","dimensions","styleOption","codecOption"]) $(id).hidden = lab;
   $("written").hidden = $("labInput").hidden = !lab;
   $("prompt").disabled = lab;
   $(lab ? "posters" : "prompts").removeAttribute("aria-current");
   $(lab ? "prompts" : "posters").setAttribute("aria-current","page");
   $("context").textContent = lab
-    ? "Prompt lab writes text using patterns from COCO captions. It can suggest scenes beyond the coastal subjects in Poster maker."
-    : "The poster maker draws coastal scenes with lighthouses, cottages, sailboats and gulls.";
+    ? "Prompt lab writes text using patterns from COCO captions. It can suggest scenes beyond the subjects in Poster maker."
+    : "Choose a setting above or check the prompt guide. Each scene can be edited as JSON.";
   message("error");
   message("notes");
   refresh();
@@ -194,14 +200,15 @@ $("controls").onkeydown = e=>{
   if ((e.metaKey || e.ctrlKey) && e.key==="Enter") $("controls").requestSubmit();
 };
 $("prompt").oninput = refresh;
+$("style").onchange = ()=>run();
 $("random").onclick = ()=>{
   $("seed").value = crypto.getRandomValues(new Uint32Array(1))[0]%1000000;
   run(true);
 };
 $("save").onclick = ()=>{
   if (lab) return jsonFile(pretty(draft),"prompt-plan");
-  const name = (poster.spec.resolved.title || "coast").replace(/[^a-z0-9]+/gi,"-").toLowerCase();
-  const suffix = "-" + poster.spec.seed + "-" + poster.size + ".png";
+  const name = (poster.spec.resolved.title || poster.spec.resolved.kind || "coast").replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+  const suffix = (poster.spec.resolved.style ? "-"+poster.spec.resolved.style : "") + "-" + poster.spec.seed + "-" + poster.size + ".png";
   $("image").toBlob(blob=>file(blob,name+suffix),"image/png");
 };
 $("guide").onclick = ()=>$("guideDialog").showModal();
@@ -258,3 +265,29 @@ $("prompt").value = examples[0][1];
 window.addEventListener("hashchange",switchTool);
 switchTool();
 miniatures().catch(e=>message("error",e.message));
+
+$("trace").onclick = ()=>{
+  const {scene,spec} = poster;
+  $("originalPrompt").textContent = spec.prompt;
+  message("ignored",spec.unparsed.length ? "Unrecognized words — "+spec.unparsed.join(", ") : "");
+  const tabs = $("subjectLinks");
+  tabs.replaceChildren();
+  const select = (label,fn)=>{
+    const button = choice("subjectLinks",label,()=>{
+      for (const b of tabs.children) b.setAttribute("aria-pressed",String(b===button));
+      $("mappingJson").textContent = pretty(fn());
+      $("mappingJson").scrollTop = 0;
+    });
+  };
+  select("All fields",()=>({
+    explicit:spec.explicit,controls:spec.controls,defaults:spec.defaults,seed:spec.seed,
+    resolved:{style:"poster",...spec.resolved},rules:spec.rules,geometry:spec.geometry,
+    groups:Object.keys(scene.groups),surface_count:Object.keys(scene.surfaces).length,
+  }));
+  for (const {label,roots,explicit,defaults} of subjects(spec,scene)) {
+    select(label,()=>({explicit,defaults,...inspectSubject(scene,roots)}));
+  }
+  tabs.firstChild.click();
+  $("mapping").showModal();
+};
+$("openScene").onclick = ()=>{ $("mapping").close(); $("inspect").click(); };

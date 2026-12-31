@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Write an image prompt or create a coastal travel poster in your browser.">
+  <meta name="description" content="Write an image prompt or create an editable illustrated poster in your browser.">
   <title>Postcard Studio</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./studio.css">
@@ -54,6 +54,15 @@
           <div id="starters"></div>
         </section>
         <div class="settings">
+          <div id="styleOption"><label for="style">Style</label>
+            <select id="style">
+              <option value="auto">Auto</option>
+              <option value="poster">Vintage</option>
+              <option value="ink">Ink</option>
+              <option value="paper">Cut paper</option>
+              <option value="neon">Neon</option>
+            </select>
+          </div>
           <div><label for="seed">Seed</label>
             <div class="field"><input type="number" step="1" id="seed" required value="2">
               <button type="button" id="random" aria-label="Randomize seed" title="Randomize seed"><svg><use href="#dice"/></svg></button>
@@ -75,9 +84,10 @@
     </aside>
     <section id="stage" aria-label="Generated poster">
       <div class="art">
-        <div id="sheet"><canvas id="image" width="1024" height="1024" role="img" aria-label="Generating coastal poster"></canvas></div>
+        <div id="sheet"><canvas id="image" width="1024" height="1024" role="img" aria-label="Generating poster"></canvas></div>
         <div class="meta">
           <span id="caption" aria-live="polite"></span>
+          <button id="trace" class="link" disabled>Prompt → JSON</button>
           <button id="inspect" class="link" disabled><svg><use href="#braces"/></svg>Scene JSON</button>
           <button id="zoom" title="Enlarge poster" aria-label="Enlarge poster" disabled><svg><use href="#expand"/></svg></button>
         </div>
@@ -98,20 +108,35 @@
   </main>
   <dialog id="guideDialog">
     <div class="row"><h1>Prompt guide</h1><button aria-label="Close guide" data-dismiss><svg><use href="#close"/></svg></button></div>
-    <p>This maker draws square coastal travel posters. Put a title in quotes after “titled” or “called”.</p>
+    <p>Choose a setting. Add a time of day, a side for the main subject and a title in quotes after “titled” or “called”.</p>
     <dl>
-      <dt>Land</dt><dd>One lighthouse or cottage, on the left or right.</dd>
-      <dt>Water</dt><dd>Up to three sailboats, opposite the headland.</dd>
-      <dt>Sky</dt><dd>Up to five gulls. Choose dawn, day, sunset or night.</dd>
+      <dt>Coast</dt><dd>One lighthouse or cottage, up to three sailboats opposite it and five gulls.</dd>
+      <dt>Alpine</dt><dd>A train with one to five carriages on a viaduct.</dd>
+      <dt>Reef</dt><dd>One to eight fish among corals.</dd>
+      <dt>City</dt><dd>One to four main towers above a river.</dd>
+      <dt>Desert</dt><dd>One to four hot air balloons above mesas.</dd>
+      <dt>Still life</dt><dd>Mix a vase, up to seven daisies, two coffee mugs and three apples. Flowers come with a vase.</dd>
+      <dt>Space</dt><dd>A ringed planet with an optional rocket and up to three moons.</dd>
+      <dt>Style</dt><dd>Auto recognizes “ink”, “cut paper” and “neon”. Otherwise you get a vintage print. Choose a style in the menu to override the prompt.</dd>
+      <dt>Light</dt><dd>Dawn, day, sunset or night.</dd>
       <dt>Color</dt><dd>Red, orange, yellow, green, teal, blue, white or black before the subject.</dd>
       <dt>Seed</dt><dd>Change it to vary the composition. Keep it to compare a single edit.</dd>
       <dt>Codec</dt><dd>Optional compression. Each 4 × 4 block uses one of 256 detail patterns. Leave it off for a direct render.</dd>
     </dl>
     <p>Use Prompt lab to write prompts for other subjects. Both tools run locally in this tab.</p>
   </dialog>
+  <dialog id="mapping" aria-labelledby="mappingTitle">
+    <div class="row"><h1 id="mappingTitle">Prompt → Scene JSON</h1><button aria-label="Close mapping" data-dismiss><svg><use href="#close"/></svg></button></div>
+    <p id="originalPrompt"></p>
+    <p id="ignored" hidden></p>
+    <div id="subjectLinks" aria-label="Inspect a subject"></div>
+    <p>“Explicit” comes from your prompt. “Defaults” fills in gaps. Pick a subject to see its current groups and surfaces, including manual edits.</p>
+    <pre id="mappingJson" tabindex="0" aria-label="Prompt mapping"></pre>
+    <button id="openScene" class="dark">Edit full scene</button>
+  </dialog>
   <dialog id="editor">
     <div class="row"><h1>Scene JSON</h1><button data-dismiss aria-label="Close editor"><svg><use href="#close"/></svg></button></div>
-    <p>Edit a group's <code>shift</code> or <code>turn_deg</code>, a surface's <code>tone</code> or the title. Generating from the prompt again resets manual edits.</p>
+    <p>Edit a group's <code>shift</code> or <code>turn_deg</code>, a surface's <code>tone</code> or the title. Changing style or generating from the prompt resets manual edits.</p>
     <div class="row"><label for="source">View</label><select id="source"><option value="scene">Scene</option><option value="plan">Original plan</option><option value="tokens">Token grid</option></select></div>
     <textarea id="json" wrap="off" spellcheck="false" aria-label="JSON"></textarea>
     <p id="editError" role="alert" hidden></p>

@@ -155,7 +155,70 @@ function lattice(u, v, seed) {
          (noise[(index+7919) & 65535]*(1-a) + noise[(index+9210) & 65535]*a)*b;
 }
 
-function material(o, local, m) {
+// Optional hatch material. Index edges in horizontal strips so that a
+// distance check only visits the few segments crossing the current strip.
+function hatchMaterial(h, path, step) {
+  const {angle,pitch,edge,seed,ink,paper,curve=0} = h;
+  if (![angle,pitch,edge,seed,curve].every(Number.isFinite) || pitch<=0 || edge<0 ||
+      ![ink,paper].every(c=>Array.isArray(c) && c.length===3 && c.every(Number.isFinite)))
+    throw Error("Invalid hatch material");
+  const rows = Array.from({length:24},()=>[]);
+  const ys = path.map(p=>p[1]), origin = Math.min(...ys);
+  const rate = 24/Math.max(1,Math.max(...ys)-origin);
+  if (edge>0) {
+    let [x,y] = path.at(-1);
+    for (const [u,v] of path) {
+      const dx=u-x, dy=v-y;
+      const segment = {x,y,dx,dy,inv:1/(dx*dx+dy*dy || 1),
+        left:Math.min(x,u)-edge,right:Math.max(x,u)+edge};
+      const start = Math.max(0, Math.floor((Math.min(y,v)-edge-origin)*rate));
+      const last = Math.min(23, Math.floor((Math.max(y,v)+edge-origin)*rate));
+      for (let j=start; j<=last; j++) rows[j].push(segment);
+      x=u; y=v;
+    }
+  }
+  const xs = path.map(p=>p[0]);
+  const width = Math.max(1,Math.max(...xs)-Math.min(...xs));
+  const lightness = c => (c[0]+2*c[1]+c[2])/4;
+  const white = lightness(paper), range = white-lightness(ink);
+  if (range<=0) throw Error("Hatch ink must be darker than paper");
+  return {rows,origin,rate,ink,paper,seed,white,range,edge2:edge*edge,
+    curve:curve/(width*pitch),cx:Math.min(...xs)+width/2,
+    c:Math.cos(angle*radians)/pitch, s:Math.sin(angle*radians)/pitch,
+    softness:1/Math.max(0.076,step/pitch*0.88)};
+}
+
+// Line widths follow the lit tone at this sample. Both sets of grooves run
+// in the material's local frame. No neighboring pixel or color layer is read.
+function engraving(h,x,y,red,green,blue) {
+  if (h.edge2) {
+    const row = h.rows[Math.max(0,Math.min(23,Math.floor((y-h.origin)*h.rate)))];
+    for (const e of row) {
+      if (x<e.left || x>e.right) continue;
+      const px=x-e.x, py=y-e.y;
+      const t=Math.max(0,Math.min(1,(px*e.dx+py*e.dy)*e.inv));
+      const u=px-t*e.dx, v=py-t*e.dy;
+      if (u*u+v*v<h.edge2) return 1;
+    }
+  }
+  const tone = (red+2*green+blue)/4;
+  const dark = Math.min(1,Math.max(0,(h.white-tone)/h.range));
+  if (dark<0.055) return 0;
+  if (dark>0.95) return 1;
+  const u=x*h.c+y*h.s, v=y*h.c-x*h.s;
+  const wobble=lattice(u*0.21,v*0.73,h.seed)*0.091 + lattice(x*0.037,y*0.037,h.seed)*0.43 +
+    h.curve*(x-h.cx)*(x-h.cx);
+  const line=v+wobble;
+  const cross=u*0.79+v*0.31-wobble;
+  const width=Math.min(0.61,dark*0.93);
+  const extra=(dark-width)/(1-width);
+  const a=(width*0.5-Math.abs(line-Math.round(line)))*h.softness+0.5;
+  const b=(extra*0.5-Math.abs(cross-Math.round(cross)))*h.softness+0.5;
+  const value=Math.max(0,Math.min(1,Math.max(a,extra>0.08 ? b : 0)));
+  return value*0.91+dark*0.09;
+}
+
+function material(o, local, m, hatch) {
   const {a,b,x,y} = m, det = a*a+b*b;
   const xs = local.map(p=>p[0]), ys = local.map(p=>p[1]);
   const l = Math.min(...xs), t = Math.min(...ys), r = Math.max(...xs), bottom = Math.max(...ys);
@@ -179,7 +242,7 @@ function material(o, local, m) {
     a:a/det, b:b/det, x,y, cx:(l+r)/2, cy:(t+bottom)/2, w:Math.max(1,r-l), h:Math.max(1,bottom-t),
     base:color("base"), across:tilt && color("across"), down:tilt && color("down"),
     bx:o.rounded && color("bend_x"), by:o.rounded && color("bend_y"), twist:o.rounded && color("twist"),
-    lights, strength, seed, c:Math.cos(angle*radians)/scale, s:Math.sin(angle*radians)/scale, aspect,
+    lights, strength, seed, hatch, c:Math.cos(angle*radians)/scale, s:Math.sin(angle*radians)/scale, aspect,
   };
 }
 
@@ -198,10 +261,12 @@ export function visibility(scene, size, supported) {
     if (!o.parent || !Array.isArray(o.outline) || o.outline.length < 6 || o.outline.length%2 ||
         !o.outline.every(Number.isFinite)) throw Error("Use a parent and at least three points per surface.");
     for (let i = 0; i < o.outline.length; i += 2) local.push([o.outline[i],o.outline[i+1]]);
-    const pts = (o.smooth ? smooth(local) : local).map(([x,y]) =>
+    const path = o.smooth ? smooth(local) : local;
+    const pts = path.map(([x,y]) =>
       [scale*(m.a*x + m.b*y + m.x), scale*(m.a*y - m.b*x + m.y)]);
     if (!pts.every(pair)) throw Error("Invalid surface transform.");
-    const id = materials.push(material(o,local,m))-1;
+    const hatch = o.hatch && hatchMaterial(o.hatch,path,1/(scale*Math.hypot(m.a,m.b)));
+    const id = materials.push(material(o,local,m,hatch))-1;
     if (o.text) {
       if (pts.length !== 4) throw Error("Use four corners for the title.");
       textIds(ids,n,pts,o.text,id,supported);
@@ -239,6 +304,14 @@ function sample(m, wx, wy, field, i) {
     const grain = m.strength*(.9*lattice(u,v,m.seed) + .55*lattice(2*u,2*v,m.seed+20113) +
                               .35*lattice(.5*u,.5*v,m.seed+43721));
     red += grain; green += grain; blue += grain;
+  }
+  if (m.hatch) {
+    const {ink,paper} = m.hatch;
+    const d = engraving(m.hatch,x,y,red,green,blue);
+    const fleck = 6*lattice(x*2.24,y*2.24,31814);
+    red = paper[0]+d*(ink[0]-paper[0])+fleck;
+    green = paper[1]+d*(ink[1]-paper[1])+fleck;
+    blue = paper[2]+d*(ink[2]-paper[2])+fleck;
   }
   field[i] += .25*clamp(red);
   field[i+1] += .25*clamp(green);
