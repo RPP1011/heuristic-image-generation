@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside a learned pose</title>
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:24px;background:#f5f4ef;color:#1a3834;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:0}h2{font-size:20px;margin:0 0 7px}
+header{color:#42736a;font-size:12px;letter-spacing:.14em;font-weight:700}p{margin:8px 0}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
+select,button{padding:8px;background:white;border:1px solid #aec4bc;border-radius:6px;font:inherit;color:inherit}
+button{cursor:pointer;background:#155147;color:white}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{padding:16px;border:1px solid #d7ded9;border-radius:10px;background:white;min-width:0}
+canvas{image-rendering:pixelated;vertical-align:middle}#view{width:100%;cursor:crosshair}
+small,footer{display:block;font-size:14px;color:#42605a;margin-top:10px}
+.cell{width:76px;height:76px}
+#patches{display:flex;gap:14px;margin:8px 0}
+b{color:#1b4640}table{width:100%;font-variant-numeric:tabular-nums;font-size:14px;border-collapse:collapse}
+td,th{text-align:right;padding:3px 5px;border-bottom:1px solid #e0e6e1}
+td:first-child,th:first-child{text-align:left}
+#detail{font-variant-numeric:tabular-nums}
+#legend{min-height:44px}
+#legend i{display:inline-block;width:12px;height:12px;margin:0 4px 0 7px}
+@media(max-width:800px){main{grid-template-columns:1fr}body{padding:12px}table{font-size:13px}article{padding:12px}}
+</style>
+<header>HEURISTIC LEARNING &nbsp; / &nbsp; WEIGHTS</header>
+<h1>Inside a learned pose</h1>
+<p>Inspect the regrouped model before placement and lighting. Pick a cell to see its exact values. Switch views to see what was stored and where neighboring cells changed the choice.</p>
+<nav><label>Subject <select id="word"></select></label>
+<label>Pose <select id="pose"></select></label>
+<label>View <select id="mode"><option>Stored grid</option><option>No votes</option><option>Changed cells</option><option>Color only</option><option>Opacity</option><option>Disagreement</option><option>Source support</option></select></label>
+<button id="jump">Next changed cell</button></nav>
+<main><article><canvas id="view" width="384" height="384" tabindex="0" aria-label="Learned grid, use arrows to move the selected cell"></canvas>
+<div id="legend"></div><h2>Contribution by source</h2><table id="bands"></table>
+<small>Mean mixing weights over the occupied surface. Low, medium and fine refer to spatial detail. The three photos need not depict matching parts.</small></article>
+<article><h2 id="where"></h2><div id="detail"></div>
+<div id="patches"><div><canvas class="cell" width="4" height="4" id="before"></canvas><small>Local choice</small></div><div><canvas class="cell" width="4" height="4" id="after"></canvas><small>With votes</small></div><div><canvas class="cell" width="4" height="4" id="pattern"></canvas><small>Signed motif</small></div></div>
+<h2>Votes for the two choices</h2>
+<table id="votes"></table>
+<small id="effect"></small></article></main>
+<footer>Each cell holds one of 64 learned 4 × 4 patterns. Its three gain values scale the pattern before adding the cell’s base color. The gray motif preview shows zero at midgray. Opacity and RGB are on a 0–31 scale. Values outside the outline can influence votes at the boundary. Evaluation labels only appear in the support view. Use the separate editor for full generated scenes.</footer>
+<script>
+const D=DATA_HERE;
+const $=k=>document.getElementById(k);
+const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer;
+const links=new Float32Array(bytes(D.links)),canvas=$('view'),ctx=canvas.getContext('2d');
+const rgba=(c,opacity=1)=>'rgba('+c.join(',')+','+opacity+')';
+const colors=['#ad422a','#eca841','#7acdb4','#12645c','#9b9fa0'];
+const clamp=n=>Math.max(0,Math.min(255,Math.round(n)));
+const signs=['SE','S','SW','E','W','NE','N','NW'];
+let P,S,U,L,H,index;
+for(const name of Object.keys(D.words))$('word').add(new Option(name,name));
+function setWord(){
+ const opts=$('pose');opts.replaceChildren();
+ D.words[$('word').value].forEach((_,k)=>opts.add(new Option(k+1,k)));
+ loadPose();
+}
+function loadPose(){
+ P=D.words[$('word').value][+$('pose').value];
+ S=new Int8Array(bytes(P.state));U=new Int8Array(bytes(P.other));L=new Uint16Array(bytes(P.labels));H=new Uint8Array(bytes(P.support));
+ $('bands').innerHTML='<tr><th>Photo</th><th>Low</th><th>Medium</th><th>Fine</th></tr>'+P.ids.map((id,i)=>'<tr><td>'+id+'</td>'+P.shares.map(row=>'<td>'+(100*row[i]).toFixed(1)+'%</td>').join('')+'</tr>').join('');
+ index=0;let best=-1;
+ for(let i=0;i<2304;i++){
+  const score=S[9*i+7]>=16&&S[9*i]!=U[4*i]?Math.abs(S[9*i+4]-U[4*i+1])+Math.abs(S[9*i+5]-U[4*i+2])+Math.abs(S[9*i+6]-U[4*i+3]):-1;
+  if(score>best){best=score;index=i}
+ }
+ show();
+}
+function rgb(i,p,variant){
+ const alt=variant===1,motif=alt?U[4*i]:S[9*i],weight=D.motifs[motif][Math.floor(p/4)][p%4];
+ return [0,1,2].map(c=>clamp((S[9*i+1+c]+(variant===3?0:weight*(alt?U[4*i+1+c]:S[9*i+4+c])))*255/31));
+}
+function show(){
+ const m=$('mode').selectedIndex;
+ const n=P.known.filter(Boolean).length;
+ $('legend').innerHTML=['Actual cell colors and patterns on a neutral field.','The best local match with the neighbor weights set to zero.','Orange marks changed choices. Teal marks unchanged choices.','Base color with all detail gains set to zero.','White is fully opaque. Black is invisible.','Brighter red indicates greater RGB disagreement across the three aligned views.',
+ n?colors.slice(0,4).map((c,j)=>'<i style="background:'+c+'"></i>'+j).join('')+' votes on target. '+n+'/3 labels available.':'No labels for this shape. Gray indicates unknown support.'][m];
+ ctx.fillStyle='#ebeae3';ctx.fillRect(0,0,384,384);
+ for(let i=0;i<2304;i++){
+  const x=i%48*8,y=Math.floor(i/48)*8,alpha=S[9*i+7]/31;
+  if(m===4||m===2||m===5){
+    const bright=255*alpha,v=S[9*i+8]/31;
+    ctx.fillStyle=m===4?rgba([bright,bright,bright]):m===2?rgba(S[9*i]===U[4*i]?[42,112,107]:[218,102,30],alpha):rgba([255*v,32,44],alpha);
+    ctx.fillRect(x,y,8,8);continue;
+  }
+  if(alpha===0||m===6&&alpha<.5)continue;
+  for(let p=0;p<16;p++){
+    const a=x+2*(p%4),b=y+2*Math.floor(p/4);
+    ctx.fillStyle=m===6?colors[H[b/2*192+a/2]]:rgba(rgb(i,p,m),alpha);
+    ctx.fillRect(a,b,2,2);
+  }
+ }
+ const x=index%48,y=Math.floor(index/48);
+ for(const [color,width] of [['black',4],['white',2]]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.strokeRect(8*x-1,8*y-1,10,10)}
+ const start=9*index,b=4*index,winner=S[start],local=U[b];
+ $('where').textContent='Cell ('+x+', '+y+')  ·  '+(L[index]?'Region '+L[index]:'Invisible');
+ $('detail').innerHTML='<b>RGB</b> '+S.slice(start+1,start+4).join(', ')+' &nbsp; <b>Opacity</b> '+S[start+7]+' &nbsp; <b>Dispersion</b> '+S[start+8]+'<br>Local motif '+local+' · gains '+U.slice(b+1,b+4).join(', ')+'<br>Stored motif '+winner+' · gains '+S.slice(start+4,start+7).join(', ');
+ for(let k=0;k<3;k++){
+    const c=$(['before','after','pattern'][k]).getContext('2d');
+    for(let p=0;p<16;p++){
+      c.fillStyle=rgba(k===2?Array(3).fill(clamp(128+40*D.motifs[winner][Math.floor(p/4)][p%4])):rgb(index,p,k===0?1:0));
+      c.fillRect(p%4,Math.floor(p/4),1,1);
+    }
+ }
+ let total=0,html='<tr><th>From</th><th>Motif</th><th>Local</th><th>Stored</th></tr>',k=0;
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   if(!dx&&!dy)continue;
+   const v=y-dy,u=x-dx;
+   if(v>=0&&v<48&&u>=0&&u<48){
+     const motif=U[4*(48*v+u)],s=(motif*8+k)*64;
+     const old=.18*links[s+local],now=.18*links[s+winner];
+     html+='<tr><td>'+signs[k]+'</td><td>'+motif+'</td><td>'+old.toFixed(3)+'</td><td>'+now.toFixed(3)+'</td></tr>';total+=now-old;
+   }
+   k++;
+ }
+ $('votes').innerHTML=html;
+ $('effect').textContent=winner===local?'Both choices agree. Each vote already includes the 0.18 multiplier.':'Neighbors gave the stored pattern a '+total.toFixed(3)+' advantage over the local choice after the 0.18 multiplier. The table omits the original local image scores.';
+}
+$('word').onchange=setWord;$('pose').onchange=loadPose;$('mode').onchange=show;
+$('jump').onclick=()=>{for(let j=0;j<2304;j++){index=(index+1)%2304;if(S[9*index+7]>=16&&S[9*index]!=U[4*index])break}show()};
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect();index=Math.min(47,Math.floor((e.clientX-r.left)*48/r.width))+48*Math.min(47,Math.floor((e.clientY-r.top)*48/r.height));show()};
+canvas.onkeydown=e=>{const n={ArrowRight:1,ArrowLeft:-1,ArrowDown:48,ArrowUp:-48}[e.key];if(n){e.preventDefault();index=(index+n+2304)%2304;show()}};
+setWord();
+</script></html>
