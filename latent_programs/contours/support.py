@@ -66,6 +66,10 @@ def estimate(im, event, mode="fit"):
     center, axes, r, prior = path_shape(pts, w, im.shape[:2])
     if mode == "path":
         return prior
+    return partition(im, center, axes, r, prior)
+
+
+def partition(im, center, axes, r, prior):
     # A hard inner seed, weak path support, a distant border, and no labels.
     mask = np.where((r < 1.2) | (prior > 0.27), cv2.GC_PR_FGD, cv2.GC_PR_BGD).astype(
         "uint8"
