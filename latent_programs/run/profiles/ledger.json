@@ -1,0 +1,33 @@
+{
+ "date_utc":"2026-12-31",
+ "provider":"Runpod",
+ "worker":"cpu5c, 4 vCPU, 8 GB RAM, 5 GB container disk, no persistent volume",
+ "image":"python:3.12-slim",
+ "input":"profiles/solve.py and word-balanced aggregate moments from run/profiles/moments.json",
+ "task":"Ridge fit of shared per-cell occupancy rule from observed shapes",
+ "usd_per_hour":0.14,
+ "solver_timeout_seconds":16,
+ "idle_exit_seconds":285,
+ "workers":[
+  {"created_utc":"14:23:32.031","scheduled_stop_utc":"14:29:03","verified_stop_by_utc":"14:24:07","status":"EXITED","requests":"First execution returned INVALID_ARGUMENT. The same command after a short wait succeeded in 81 ms. The output matched local replay."}
+ ],
+ "shutdown_recheck_utc":"14:33",
+ "estimated_active_compute_usd":0.00137,
+ "combined_scheduled_compute_bound_usd":0.014,
+ "budget":"Account balance and cumulative spend checked against the existing authorization. Estimate covers 35 seconds to verified shutdown of this worker. Actual charges may differ.",
+ "local":"Cloud CPU for the split, statistics, fit application, new poses, image generation and evaluation. No photos, source IDs, term names, individual shapes or test data were sent to the worker.",
+ "protocol":"01bad1a",
+ "split_and_moments":"f272d91",
+ "coefficients":"e2f0edb",
+ "program_and_forecast":"80b6e9d",
+ "scoring":"383fbbf",
+ "predictions_before_evaluation":"37e5f84",
+ "coco_results":"77077e3",
+ "supplemental_rules":"d898bf6",
+ "image_archives":"2c78d35",
+ "supplemental_results":"dd53a57",
+ "edits_and_explorer":"c6ced10",
+ "post_hoc_diagnostic":"1bc7775",
+ "technical_failures":"Sandbox proxy blocked data downloads and Git. Sandboxed Chromium startup failed. Retried with permission. No changes to generation based on test scores.",
+ "human_review":"Deferred due to insufficient visual quality. No new judgments requested."
+}
