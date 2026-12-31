@@ -16,6 +16,8 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 [DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples. The [supervised region model](latent_programs/regions/README.md) scored [0.58589 on GenEval](latent_programs/benchmarks/geneval/regions01/README.md) against a target of 0.75. It recombines quantized COCO training regions. [GenEval 2](latent_programs/benchmarks/geneval2/README.md) scored 39.64 AM and 6.81 GM. Six benchmarks remain unscored. The [expanded vocabulary](latent_programs/regions/EXPANDED.md) is a separate experiment.
 
+The [action experiment](latent_programs/actions/README.md) learns when to place objects near wrists, knees or ankles. Its viewer holds the actor fixed during a verb edit. The body still cannot articulate, and unseen verb–object pairs remain difficult.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.

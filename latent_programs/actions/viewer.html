@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Action rules • Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 3vw;max-width:1240px;background:#f8f7f2;color:#15332e;font:16px/1.45 system-ui,sans-serif}
+h1{font:clamp(31px,4vw,51px)/1.05 Georgia;margin:12px 0}p,h2{margin:0}h2{font-size:18px}small,footer{font-size:14px;color:#53625d}
+nav,.row,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav{margin:22px 0;border-block:1px solid #c4cfc9;padding:16px 0}select,button{font:inherit;background:white;border:1px solid #adc2bb;border-radius:6px;color:inherit;padding:7px 12px;cursor:pointer}
+label{display:flex;align-items:center;gap:8px}input{width:19px;height:19px;accent-color:#12624e}
+article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}canvas{display:block;width:100%;margin:12px 0;border-radius:6px;background:#e1e2dd}
+details{margin-top:15px}summary{cursor:pointer;font-weight:500}pre{font-size:12px;background:#1e3632;color:#daeae3;border-radius:6px;padding:13px;overflow:auto}
+.info{padding:6px 0;font-size:14px;min-height:56px}.entry{border-top:1px solid #d9dfdb;padding:8px 0;display:flex;align-items:center;gap:5px;justify-content:space-between;font-size:14px}
+.entry b{color:#0d654d;font-variant-numeric:tabular-nums}.entry span{overflow-wrap:anywhere}
+footer{border-top:1px solid #becdc7;margin:22px 0;padding-top:16px}a{color:#17634e}a:hover{color:#000}
+#key{margin:0 0 24px}#key strong{color:#0b6655}.legend{display:inline-block;width:12px;height:12px;border-radius:100%;background:#fff68b;border:1px solid #444}
+@media(max-width:810px){article{grid-template-columns:1fr}body{max-width:530px}section{margin-bottom:18px}.controls{justify-content:flex-start}}
+</style>
+<small>HEURISTIC LEARNING　/　ACTION STUDY</small>
+<h1>What does a verb move?</h1>
+<p>Change the verb to move the same object. The second view keeps the original person. The third selects an actor from the new action’s training examples.</p>
+<nav><div class="controls"><label>Object <select id="noun"></select></label><label>Change to <select id="verb"></select></label><label>Seed <select id="seed"><option>0</option><option selected>1</option><option>2</option></select></label></div>
+<label><input id="markers" type="checkbox">Show joints and target center</label></nav>
+<p id="key"></p><article id="cards"></article>
+<footer>Each row below an image shows a learned rule, its body anchor and its share of the placement estimate. Coordinates in the programs are relative to the actor’s longest box side before framing. A box anchor uses a constant offset. Changing the camera framing can move both layers on screen.<br><br>
+These are illustrative outputs from two independent training photographs. The model cannot articulate a fixed body. Occlusions and physical contact can be wrong. The viewer embeds downsampled previews and their programs. Photos carry individual Flickr terms, linked by source ID. Cropped and quantized masks use COCO 2017 annotations under CC BY 4.0 and role labels from <a href="https://github.com/s-gupta/v-coco">Gupta and Malik’s V-COCO</a>.</footer>
+<script>
+const {programs,examples,actors,sources}=__DATA__, $=id=>document.getElementById(id);
+const slot=(p,s)=>p.layers.find(l=>l.slot===s);
+function paint(c,r){
+ const ctx=c.getContext('2d'),img=new Image(),p=r.program,a=slot(p,'actor'),b=slot(p,'object');
+ img.onload=()=>{
+ ctx.drawImage(img,0,0);
+ if(!$('markers').checked)return;
+ function dot(x,y,r,color){
+ ctx.fillStyle=color;ctx.strokeStyle='#10352f';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x*420,y*420,r,0,2*Math.PI);ctx.fill();ctx.stroke()
+ }
+ for(const [x,y,v] of actors[a.annotation.slice(6)].pose)if(v)dot(a.center[0]+(x-.5)*a.size[0],a.center[1]+(y-.5)*a.size[1],4,v===2?'#fff68b':'#fff');
+ dot(...b.center,8,'#ff6e47')
+ };img.src='data:image/jpeg;base64,'+r.jpg
+}
+function link(id){
+ let a=document.createElement('a'), [url,lic]=sources[id];
+ a.href='https://www.flickr.com/photo.gne?id='+url.split('/').pop().split('_')[0];
+ a.rel='noreferrer';a.target='_blank';a.textContent=id;a.title=lic===4?'CC BY 2.0':'No known copyright restrictions';return a
+}
+function show(){
+ const n=$('noun').value,s=$('seed').value,v=$('verb').value,from=examples[n][0];
+ const init=programs[n+'/'+s+'/'+from][0], [locked,fresh]=programs[n+'/'+s+'/'+v];
+ const target=slot(init.program,'object');
+ $('key').textContent=from+' → '+v+'　 /　 Object annotation '+target.annotation+($('markers').checked?'　 /　 Yellow dots are visible joints, white dots are occluded joints and the orange dot is the predicted center.':'');
+ $('cards').replaceChildren();
+ [init,locked,fresh].forEach((item,i)=>{
+  let p=item.program,section=document.createElement('section'),title=document.createElement('h2');
+  title.textContent=['1　Original action','2　Fixed actor','3　Action-specific actor'][i];
+  let c=document.createElement('canvas');c.width=c.height=420;c.setAttribute('aria-label',p.role+' '+n);paint(c,item);
+  const label=document.createElement('p');label.className='info';
+  label.append(p.role+'　 /　 Actor ',link(slot(p,'actor').image),' · Object ',link(slot(p,'object').image));
+  section.append(title,c,label);
+  for(const row of p.placement.parts){
+   let line=document.createElement('div'),name=document.createElement('span'),b=document.createElement('b');
+   line.className='entry';name.append(row.context,document.createElement('br'),row.anchor+' · '+row.count+' links');
+   b.textContent=(100*row.weight).toFixed(1)+'%';line.append(name,b);section.append(line)
+  }
+  const details=document.createElement('details'),summary=document.createElement('summary'),pre=document.createElement('pre');
+  summary.textContent='Inspect program';pre.textContent=JSON.stringify(p,null,2);details.append(summary,pre);section.append(details);$('cards').append(section)
+ })
+}
+function choose(){const verbs=examples[$('noun').value];$('verb').replaceChildren(...verbs.slice(1).map(v=>new Option(v,v)));show()}
+for(const n of Object.keys(examples))$('noun').add(new Option(n,n));
+$('noun').onchange=choose;for(const id of ['markers','seed','verb'])$(id).onchange=show;choose()
+</script></html>
