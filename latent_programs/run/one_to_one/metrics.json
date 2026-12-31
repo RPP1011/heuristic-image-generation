@@ -1,0 +1,32 @@
+{
+  "source": "https://arxiv.org/pdf/2612.12225#page=7",
+  "figure": 3,
+  "row": 6,
+  "column": 9,
+  "pdf_jpeg": "127ccaca24cba38e2b21dd8b0ee6cb60cc563482a6bf86c333ff01ac269f69a3",
+  "pdf_sha256": "3abddc17987d3ac4bbd4412f0ba6f3165915c54bcb4e41a5f297c615a8c48d8b",
+  "target": "545 x 545 full frame downsampled once via Lanczos to 256 x 256",
+  "projection": {
+    "mae": 4.630401611328125,
+    "rmse": 6.814645411893692,
+    "psnr_db": 31.461938348520707,
+    "within_8": 0.764892578125,
+    "p95": 15.0
+  },
+  "exact": {
+    "mae": 4.609354654947917,
+    "rmse": 6.797225954780269,
+    "psnr_db": 31.484169467308554,
+    "within_8": 0.7652740478515625,
+    "p95": 15.0
+  },
+  "cells_improved": 926,
+  "squared_error": 9083738,
+  "decoder_inputs": {
+    "codec.py": "f95b53564d69979d99af252481ce89a1576d56a6c8febf80b2268148236ad964",
+    "confluence/code.py": "f75b40091232b298b4345c8e3cd32a781d309ae99082e98dba61d518333ca095",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e"
+  },
+  "output_sha256": "317d6561f1e8542a2295803874a60dc9dc54702dde4b779200725de0833e28e9",
+  "state_sha256": "90de58dde80e29f6743f76e5ae273252177ed8673fb0faeed5cb20a4b8b3a614"
+}
