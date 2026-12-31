@@ -2,7 +2,7 @@
 
 **Generation complete. No judge score yet.** The harness uses [ELLA revision 3c228f1](https://github.com/TencentQQGYLab/ELLA/tree/3c228f1dc6c4d3cad0a47493816151a419f14db3/dpg_bench) and checks SHA-256 hashes of the prompt mapping, CSV, README, evaluator and launcher. All 1,065 official prompt filenames match CSV item IDs. Thirteen prompt texts differ byte-for-byte from the CSV text field, so only the official prompt files supply generation text. Questions, keywords and dependencies never enter the generator.
 
-The [generation manifest](manifest.json) and [programs](programs.jsonl) cover all 1,065 grids. An independent replay checked 4,260 tiles and every saved RGB grid. All four outputs were empty backgrounds for 460 prompts. There were 1,659 distinct RGB tile hashes. All duplicates and empty images are retained. These observations do not measure DPG-Bench accuracy. The [judge preflight](JUDGE.md) records the public model files and runtime issues.
+The [generation manifest](manifest.json) and [programs](programs.jsonl) cover all 1,065 grids. An independent replay checked 4,260 tiles and every saved RGB grid. All four outputs were empty backgrounds for 460 prompts. There were 1,659 distinct RGB tile hashes. All duplicates and empty images are retained. These observations do not measure DPG-Bench accuracy. The [verified evaluator](JUDGE.md) completed one archived grid on an A40 and reproduced four crop scores from 40 answers. This only checks the environment and transcript. The full benchmark remains unscored.
 
 ## Generation
 
