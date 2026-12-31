@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-four experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Seventy-five experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Glaze](scenes/glaze75/README.md). Inspect a learned shading rule, edit 852 named materials and swap two object colors. Adding missing subjects filled 22 of 40 previously empty images in the broad test.
 
 [Try Fresco](scenes/fresco74/README.md). Inspect and replay individual brushstrokes across an entire scene. Across six finishes, 102 of 192 broad images missed the correct caption every time. The failure analysis separates missing subjects from rendering problems.
 

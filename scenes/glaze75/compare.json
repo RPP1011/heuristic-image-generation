@@ -1,0 +1,66 @@
+{
+  "rate_usd_hour": 0.24,
+  "host": "RTX 2000 Ada 16 GiB, EPYC 7702, 27.2 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "joint": {
+      "n": 24,
+      "median_p95": [
+        449.296,
+        781.707
+      ],
+      "rss": 373354496,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03104
+    },
+    "extend": {
+      "n": 24,
+      "median_p95": [
+        448.976,
+        788.033
+      ],
+      "rss": 374341632,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03164
+    },
+    "neutral": {
+      "n": 24,
+      "median_p95": [
+        439.29,
+        586.816
+      ],
+      "rss": 381849600,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02955
+    },
+    "flat": {
+      "n": 24,
+      "median_p95": [
+        417.499,
+        561.629
+      ],
+      "rss": 375226368,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02826
+    },
+    "glaze": {
+      "n": 24,
+      "median_p95": [
+        444.814,
+        605.348
+      ],
+      "rss": 378478592,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02981
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        976.265,
+        997.693
+      ],
+      "rss": 6548189184,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.06655
+    }
+  }
+}
