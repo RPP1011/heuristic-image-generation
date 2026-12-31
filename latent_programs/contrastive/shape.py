@@ -33,29 +33,31 @@ def fields(root):
     return dict(book)
 
 
-def controls(prompt, seed, fit):
-    bank = MODELS[fit].vocabulary()
+def controls(prompt, seed, fit, *, models=MODELS, meshes=MESHES):
+    bank = models[fit].vocabulary()
     names, _ = parse(prompt, bank)
     for j, w in enumerate(names):
         k, _ = draw(w, seed, names[:j].count(w), bank[w])
         alpha = bank[w][k][0][..., 7]
         solid = np.argwhere(alpha >= 16)
         center = 2 * (solid.min(0) + solid.max(0) + 1)[::-1]
-        yield w, k, np.argwhere(alpha > 0), fields(MESHES[fit])[w][k], center
+        yield w, k, np.argwhere(alpha > 0), fields(meshes[fit])[w][k], center
 
 
-def plan(prompt, seed=23, *, subject=1, fit=2, mix):
+def plan(prompt, seed=23, *, subject=1, fit=2, mix, models=MODELS, meshes=MESHES):
     if fit not in range(3):
         raise ValueError("Choose fit 0, 1 or 2")
-    z = MODELS[fit].plan(prompt, seed)
+    z = models[fit].plan(prompt, seed)
     if not 1 <= subject < len(z["groups"]):
         raise ValueError("Select a subject starting at 1")
-    _, _, sites, nodes, _ = list(controls(prompt, seed, fit))[subject - 1]
+    _, _, sites, nodes, _ = list(
+        controls(prompt, seed, fit, models=models, meshes=meshes)
+    )[subject - 1]
     bend(z["groups"][subject], sites, lattice(nodes, mix))
     return z
 
 
-if __name__ == "__main__":
+def main(planner=plan):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt")
     parser.add_argument("--seed", type=int, default=23)
@@ -65,9 +67,13 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("bent"))
     a = parser.parse_args()
     try:
-        z = plan(a.prompt, a.seed, subject=a.subject, fit=a.fit, mix=a.mix)
+        z = planner(a.prompt, a.seed, subject=a.subject, fit=a.fit, mix=a.mix)
     except ValueError as e:
         parser.error(str(e))
     a.out.mkdir(exist_ok=True, parents=True)
     (a.out / "state.json").write_text(json.dumps(z, separators=(",", ":")) + "\n")
     Image.fromarray(decode(z)).save(a.out / "image.png")
+
+
+if __name__ == "__main__":
+    main()

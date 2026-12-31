@@ -37,29 +37,41 @@ Exclusion removes references that also mention the competing word, when two inde
 </div>"""
 
 
-def write(rows, folder, custom=False):
+def write(
+    rows,
+    folder,
+    custom=False,
+    *,
+    models=MODELS,
+    control=controls,
+    titles=TITLES,
+    gesture=False,
+):
     trace = {
         (k, w): x for k, w, x in json.loads((ROOT / "sources-pools.json").read_bytes())
     }
     ref = {}
+    source_root = models[-1].ROOT
     for phase in ("base", "lessons"):
-        ref.update(json.loads((ROOT / (phase + "-sources.json")).read_bytes()))
+        ref.update(json.loads((source_root / (phase + "-sources.json")).read_bytes()))
     motion = []
     audit = []
     for _, _, prompt, seed, _ in rows:
-        variants = [list(controls(prompt, seed, i)) for i in range(3)]
+        variants = [list(control(prompt, seed, i)) for i in range(3)]
         entry = []
         for subjects in zip(*variants, strict=True):
             word, k, *_ = subjects[-1]
             assert all(row[:2] == (word, k) for row in subjects)
             silhouettes = []
-            for m in MODELS:
+            for m in models:
                 solid = m.vocabulary()[word][k][0][..., 7] >= 16
                 silhouettes.append(b64encode(np.packbits(solid).tobytes()).decode())
             sources = []
-            for uid in ref[word][k]["sources"]:
+            for j, uid in enumerate(ref[word][k]["sources"]):
                 d = trace[uid, word]
                 sources.append([uid, d["rival"], d["target_counts"], d["rival_counts"]])
+                if gesture:
+                    sources[-1].append(ref[word][k]["gesture_area"][j])
             entry.append([word, k, silhouettes, sources])
         audit.append(entry)
         motion.append(
@@ -71,7 +83,7 @@ def write(rows, folder, custom=False):
                 for bank in variants
             ]
         )
-    path = studio.write(rows, folder, custom, labels=TITLES)
+    path = studio.write(rows, folder, custom, labels=titles)
     attach(path, manual=motion, by_fit=True)
     html = path.read_text()
     script = (
@@ -80,8 +92,22 @@ def write(rows, folder, custom=False):
         + ";\n"
         + Path(__file__).with_name("context.js").read_text()
     )
+    note = NOTE
+    if gesture:
+        note = note.replace(
+            "Counts show",
+            "Gesture area uses the spatial refinement only for traces covering less than 6.25% of the photo. An asterisk marks a refinement. Counts show",
+        )
+        script = (
+            script.replace("['Previous','All photos','Exclusion']", json.dumps(titles))
+            .replace("'Subject','Rival']", "'Subject','Rival','Area']")
+            .replace("[key,v,t,r]", "[key,v,t,r,a]")
+            .replace(
+                "summary(r)]", "summary(r), (100*a).toFixed(2)+'%'+(a<1/16?'*':'')]"
+            )
+        )
     for before, after in [
-        ('<output id="diff"></output>', '<output id="diff"></output>' + NOTE),
+        ('<output id="diff"></output>', '<output id="diff"></output>' + note),
         ("const list=$('trial');", script + "\nconst list=$('trial');"),
         (
             "    cases.current=scene;",
@@ -107,13 +133,17 @@ def build(prompts, seed=23, folder=CACHE):
     return studio.build(prompts, seed, folder, planner=programs, writer=write)
 
 
-if __name__ == "__main__":
+def main(make=build):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompts", nargs="+")
     parser.add_argument("--seed", type=int, default=23)
     parser.add_argument("--out", type=Path, default=Path("studio"))
     args = parser.parse_args()
     try:
-        print(build(args.prompts, args.seed, args.out).resolve())
+        print(make(args.prompts, args.seed, args.out).resolve())
     except ValueError as e:
         parser.error(str(e))
+
+
+if __name__ == "__main__":
+    main()

@@ -34,17 +34,17 @@ def field(event, shape):
     return path_shape(*trace(event, "fit"), shape)[2:]
 
 
-def estimate(data, seed, event, other, a, b, *, train=False):
+def estimate(data, seed, event, other, a, b, *, train=False, spatial=False):
     image, indices, x, edges = data
     shape = seed.shape
     r, g = field(event, shape)
     if other is not None:
         distance, hint = field(other, shape)
-        rival = visual(b, indices, x, shape)
+        rival = 0.0 if spatial else visual(b, indices, x, shape)
         contest = hint * np.clip((r - distance + 0.12) * 1.15, 0, 1)
     else:
         rival = contest = 0.0
-    diff = visual(a, indices, x, shape) - rival
+    diff = 0.0 if spatial else visual(a, indices, x, shape) - rival
     # The two terms speak about the same photograph. Only the relative
     # evidence matters. Keep the scale fixed across placebo and real removals.
     logits = np.clip(diff, -2.2, 2.2)
@@ -71,6 +71,8 @@ def estimate(data, seed, event, other, a, b, *, train=False):
         assert result.any() and not result.all()
         return result
 
+    if spatial:
+        return cut(0.0)
     if train:
         return np.stack([cut(logits[0]), cut(logits[2])])
 

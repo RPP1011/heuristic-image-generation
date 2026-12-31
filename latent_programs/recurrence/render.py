@@ -22,20 +22,22 @@ from .data import CACHE
 from .studio import MODELS, encode, programs, write
 
 
-def worker(item, *, planner=programs, targets=None, encoder=encode, metrics=measure):
+def worker(
+    item, *, planner=programs, targets=None, encoder=encode, metrics=measure, start=1
+):
     cv2.setNumThreads(1)
     key, (kind, terms, s) = item
     prompt = " ".join(terms)
     states = planner(prompt, s)
     if kind == "base":
         for plan, z in zip(
-            targets or [m.plan for m in MODELS[1:]], states[1:], strict=True
+            targets or [m.plan for m in MODELS[start:]], states[start:], strict=True
         ):
             assert z == plan(prompt, s, lessons=False)
     files = []
     geometry = []
     for i, z in enumerate(states):
-        if i:
+        if i >= start:
             files.append((png(decode(z)), sum(len(g["parts"]) for g in z["groups"])))
         if kind == "pair":
             stripped = {
@@ -96,8 +98,11 @@ def run(
     labels=LABELS,
     encoder=encode,
     metrics=measure,
+    start=1,
 ):
-    targets = models[1:]
+    if not 1 <= start < len(models):
+        raise ValueError("Expected a prior model and at least one new model")
+    targets = models[start:]
     root = models[-1].ROOT
     job = partial(
         worker,
@@ -105,6 +110,7 @@ def run(
         targets=tuple(m.plan for m in targets),
         encoder=encoder,
         metrics=metrics,
+        start=start,
     )
     for m in targets:
         references(m.ROOT, m.plan)
