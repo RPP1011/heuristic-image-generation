@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape &amp; detail · 80 words</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#1a3438;font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:1130px;margin:0 auto;padding:12px 22px 32px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font:normal clamp(32px,5vw,49px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+h2{font-size:21px;font-weight:630;letter-spacing:-.025em;margin:0}
+nav,.line{border-top:1px solid #b3c5c1;padding-top:12px;margin:14px 0}
+button,select{font:inherit;background:#fff;border:1px solid #acbfba;color:#163941;padding:6px 12px;border-radius:6px;cursor:pointer}
+button:hover,button:focus-visible{background:#e3efe9}small,label,.hint{color:#536965;font-size:14px}
+#word{min-width:162px;font-weight:600}#count{font-variant-numeric:tabular-nums}
+#maps,#photos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}#photos{grid-template-columns:repeat(4,1fr)}
+figure{margin:0;min-width:0}img,canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:5px}
+canvas{cursor:crosshair;image-rendering:pixelated}
+figcaption{font-size:14px;font-weight:570;margin-bottom:6px}.score,output{font-variant-numeric:tabular-nums}
+.score{margin:4px 0;font-size:14px}output{display:block;color:#92512f;font-size:14px;min-height:20px}
+.band{display:inline-block;background:linear-gradient(90deg,#142f37,#3c9288,#f8dfa2);width:110px;height:10px;border-radius:6px;margin:0 6px}
+p{margin:8px 0}#metric{font-size:14px}#metatext{font-size:14px;color:#365a57}
+#dataset{margin-left:8px}#cell{display:inline-block;min-width:136px;font-weight:600}
+@media(max-width:840px){#maps{grid-template-columns:repeat(3,1fr)}#photos{grid-template-columns:repeat(2,1fr)}main{padding:10px 14px}button,select{padding:5px}figcaption{font-size:13px}}
+@media(max-width:450px){.score,output,small{font-size:12px}#maps{gap:6px}#word{min-width:125px}#maps figcaption{min-height:36px}}
+</style>
+<main>
+<header><h1>Shape &amp; detail</h1><small>64 original words &nbsp; / &nbsp; 16 eight-example lessons</small></header>
+<nav><div><button id="back" aria-label="Previous word">←</button> <select id="word" aria-label="Word"></select> <button id="next" aria-label="Next word">→</button></div>
+<div id="count"></div><button id="lesson">First lesson</button></nav>
+<div class="line"><h2>Where will the next object fill its outline?</h2><div><small>0%<span class="band"></span>100%</small></div></div>
+<p class="hint">Each map predicts occupancy in a centered frame. Move over a cell or touch it to compare probabilities across all six methods.</p>
+<div id="maps"></div>
+<div class="line"><span id="cell" aria-live="polite">Center cell</span><div>
+<select id="metric" aria-label="Metric"><option>Probability error ↓</option><option>Soft overlap ↑</option><option>Overlap at 50% ↑</option></select>
+<select id="dataset" aria-label="Evaluation dataset"><option>COCO</option><option>LVIS</option></select>
+</div></div>
+<p id="metatext"></p>
+<div class="line"><h2>Four fixed seeds</h2><select id="fit" aria-label="Generation fit"><option>Earlier fit</option><option>Forecast outlines</option><option selected>Shared detail</option></select></div>
+<div id="photos"></div>
+<p class="hint">These previews show all four generated scenes for this word. The last two fits have identical geometry. The probability map informs uncertain edges. It never replaces the shape with an average.</p>
+<p class="hint">The scores compare each method with normalized outlines of previously unseen instances. Lower probability error is better. Higher overlap is better. Missing labels are left unscored. The images above are recompressed previews. Original PNGs are available in the study archives.</p>
+</main>
+<script>
+const {words,seeds}=@PAYLOAD@
+const $=id=>document.getElementById(id)
+const methods=['All-word prior','Wrong word','Three supports','Earlier shapes','Updated shapes','Learned forecast']
+let current,cells,x=24,y=24
+for(const [i,w] of words.entries())$('word').add(new Option(w.word,i))
+const tiles=methods.map((s,i)=>{
+ const tile=document.createElement('figure')
+ tile.innerHTML='<figcaption>'+s+'</figcaption><canvas width="192" height="192" aria-label="'+s+'"></canvas><div class="score"></div><output></output>'
+ const c=tile.querySelector('canvas')
+ function move(e){
+  const b=c.getBoundingClientRect(),pos=(u,v,k)=>Math.max(0,Math.min(47,Math.floor(48*(u-v)/k)))
+  x=pos(e.clientX,b.left,b.width);y=pos(e.clientY,b.top,b.height);draw()
+ }
+ c.onpointermove=c.onpointerdown=move
+ $('maps').appendChild(tile)
+ return {c,score:tile.querySelector('.score'),val:tile.querySelector('output')}
+})
+function draw(){
+ $('cell').textContent='Cell '+(x+1)+' / '+(y+1)
+ tiles.forEach(({c,val,image},i)=>{
+   const ctx=c.getContext('2d');ctx.putImageData(image,0,0)
+   ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(4*x-.5,4*y-.5,5,5)
+   ctx.strokeStyle='#802b11';ctx.strokeRect(4*x-1.5,4*y-1.5,7,7)
+   val.textContent=(cells[2304*i+48*y+x]/655.35).toFixed(1)+'% occupied'
+ })
+}
+function color(t){
+ const a=t<.5?[20,47,55]:[60,146,136],b=t<.5?[60,146,136]:[248,223,162]
+ return a.map((v,i)=>v+(b[i]-v)*(t<.5?2*t:2*t-1))
+}
+const palette=Array.from({length:256},(_,i)=>color(i/255))
+function scores(){
+ const j=$('metric').selectedIndex,d=$('dataset').selectedIndex,r=current.scores[d]
+ $('metatext').textContent=r?r.instances.toLocaleString('en-US')+' instances in '+r.photos.toLocaleString('en-US')+' photos. Scores are averaged within each photo first.':'No matching category scored in this dataset for “'+current.word+'”.'
+ tiles.forEach(({score},i)=>{score.textContent=r?(j?(100*r.mean[i][j]).toFixed(2)+'% overlap':r.mean[i][j].toFixed(4)+' error'):'Unscored'})
+}
+function scenes(){
+ $('photos').replaceChildren()
+ seeds.forEach((s,i)=>{
+  const tile=document.createElement('figure'),caption=document.createElement('figcaption'),im=new Image()
+  caption.textContent='Seed '+s+' · '+current.ids[i];im.alt=current.word+' seed '+s
+  im.src='data:image/jpeg;base64,'+current.images[$('fit').selectedIndex][i]
+  tile.append(caption,im);$('photos').appendChild(tile)
+ })
+}
+function openWord(i){
+ i=(i+words.length)%words.length;current=words[i];$('word').selectedIndex=i
+ $('count').textContent=(i+1)+' of 80 · '+(i<64?'Original':'Eight examples')
+ const bytes=Uint8Array.from(atob(current.maps),c=>c.charCodeAt(0)),data=new DataView(bytes.buffer)
+ cells=Uint16Array.from({length:6*2304},(_,i)=>data.getUint16(2*i,true))
+ tiles.forEach((tile,k)=>{
+  const im=new ImageData(192,192)
+  for(let v=0;v<192;v++)for(let u=0;u<192;u++){
+   const a=(v*192+u)*4,rgb=palette[cells[2304*k+(v>>2)*48+(u>>2)]>>8]
+   im.data[a]=rgb[0];im.data[a+1]=rgb[1];im.data[a+2]=rgb[2];im.data[a+3]=255
+  }
+  tile.image=im
+ })
+ scores();draw();scenes()
+}
+$('word').onchange=()=>openWord($('word').selectedIndex)
+$('next').onclick=()=>openWord($('word').selectedIndex+1)
+$('back').onclick=()=>openWord($('word').selectedIndex-1)
+$('lesson').onclick=()=>openWord(64)
+$('dataset').onchange=$('metric').onchange=scores
+$('fit').onchange=scenes
+openWord(0)
+</script></html>
