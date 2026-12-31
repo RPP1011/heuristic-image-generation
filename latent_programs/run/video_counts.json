@@ -1,0 +1,338 @@
+{
+ "method": "All surface records enter each frame. Sample first, quartiles and last from the saved traces. Pool foreground pixels of 128x128 native renders. Direct counts all nonzero color weights. n90 counts the largest weights required to reach 90% of the total for one pixel. Reuse the original silhouette and verify every RGB byte before enlargement or video compression.",
+ "shots": {
+  "program": {
+   "model": "panda",
+   "frames": 217,
+   "controls": 3,
+   "camera_yaw": true,
+   "points_per_frame": 9280,
+   "points_in_motion_masks": 6822,
+   "frame_count_x_points": 2013760,
+   "pooled_direct": {
+    "p10": 12.0,
+    "median": 20.0,
+    "p90": 35.0
+   },
+   "pooled_n90": {
+    "p10": 1.0,
+    "median": 3.0,
+    "p90": 6.0
+   },
+   "sampled_frames": [
+    {
+     "frame": 0,
+     "in_lattice": 9280,
+     "in_camera": 9280,
+     "points_touching_foreground": 9277,
+     "foreground_pixels": 1215,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 13.0,
+      "median": 21.0,
+      "p90": 35.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 3.0,
+      "p90": 6.0
+     }
+    },
+    {
+     "frame": 54,
+     "in_lattice": 9280,
+     "in_camera": 9280,
+     "points_touching_foreground": 9279,
+     "foreground_pixels": 1238,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 13.0,
+      "median": 21.0,
+      "p90": 34.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 3.0,
+      "p90": 6.0
+     }
+    },
+    {
+     "frame": 108,
+     "in_lattice": 9280,
+     "in_camera": 9280,
+     "points_touching_foreground": 9275,
+     "foreground_pixels": 1274,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 11.0,
+      "median": 20.0,
+      "p90": 36.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 3.0,
+      "p90": 6.0
+     }
+    },
+    {
+     "frame": 162,
+     "in_lattice": 9280,
+     "in_camera": 9280,
+     "points_touching_foreground": 9276,
+     "foreground_pixels": 1291,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 12.0,
+      "median": 20.0,
+      "p90": 35.0
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 3.0,
+      "p90": 6.0
+     }
+    },
+    {
+     "frame": 216,
+     "in_lattice": 9280,
+     "in_camera": 9280,
+     "points_touching_foreground": 9278,
+     "foreground_pixels": 1316,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 13.0,
+      "median": 19.0,
+      "p90": 33.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 3.0,
+      "p90": 6.0
+     }
+    }
+   ]
+  },
+  "chair": {
+   "model": "foldchair_102255",
+   "frames": 193,
+   "controls": 1,
+   "camera_yaw": true,
+   "points_per_frame": 16384,
+   "points_in_motion_masks": 4978,
+   "frame_count_x_points": 3162112,
+   "pooled_direct": {
+    "p10": 7.0,
+    "median": 16.0,
+    "p90": 33.0
+   },
+   "pooled_n90": {
+    "p10": 2.0,
+    "median": 4.0,
+    "p90": 8.0
+   },
+   "sampled_frames": [
+    {
+     "frame": 0,
+     "in_lattice": 16384,
+     "in_camera": 16384,
+     "points_touching_foreground": 16335,
+     "foreground_pixels": 2162,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 7.0,
+      "median": 20.0,
+      "p90": 41.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 5.0,
+      "p90": 9.0
+     }
+    },
+    {
+     "frame": 48,
+     "in_lattice": 16384,
+     "in_camera": 16384,
+     "points_touching_foreground": 16334,
+     "foreground_pixels": 2409,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 7.0,
+      "median": 17.0,
+      "p90": 36.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 4.0,
+      "p90": 8.0
+     }
+    },
+    {
+     "frame": 96,
+     "in_lattice": 16384,
+     "in_camera": 16384,
+     "points_touching_foreground": 16358,
+     "foreground_pixels": 2805,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 7.0,
+      "median": 15.0,
+      "p90": 30.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 4.0,
+      "p90": 7.0
+     }
+    },
+    {
+     "frame": 144,
+     "in_lattice": 16384,
+     "in_camera": 16384,
+     "points_touching_foreground": 16218,
+     "foreground_pixels": 2885,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 7.0,
+      "median": 15.0,
+      "p90": 27.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 3.0,
+      "p90": 7.0
+     }
+    },
+    {
+     "frame": 192,
+     "in_lattice": 16384,
+     "in_camera": 16384,
+     "points_touching_foreground": 16365,
+     "foreground_pixels": 2459,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 9.0,
+      "median": 17.0,
+      "p90": 34.0
+     },
+     "n90": {
+      "p10": 2.0,
+      "median": 4.0,
+      "p90": 7.200000000000273
+     }
+    }
+   ]
+  },
+  "retarget": {
+   "model": "xarm",
+   "frames": 121,
+   "controls": 3,
+   "camera_yaw": false,
+   "points_per_frame": 6612,
+   "points_in_motion_masks": 4952,
+   "frame_count_x_points": 800052,
+   "pooled_direct": {
+    "p10": 5.0,
+    "median": 9.0,
+    "p90": 18.0
+   },
+   "pooled_n90": {
+    "p10": 1.0,
+    "median": 2.0,
+    "p90": 4.0
+   },
+   "sampled_frames": [
+    {
+     "frame": 0,
+     "in_lattice": 6612,
+     "in_camera": 6612,
+     "points_touching_foreground": 6597,
+     "foreground_pixels": 1803,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 5.0,
+      "median": 9.0,
+      "p90": 18.0
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 4.0
+     }
+    },
+    {
+     "frame": 30,
+     "in_lattice": 6612,
+     "in_camera": 6612,
+     "points_touching_foreground": 6582,
+     "foreground_pixels": 1791,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 5.0,
+      "median": 9.0,
+      "p90": 18.0
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 4.0
+     }
+    },
+    {
+     "frame": 60,
+     "in_lattice": 6612,
+     "in_camera": 6612,
+     "points_touching_foreground": 6591,
+     "foreground_pixels": 1752,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 6.0,
+      "median": 10.0,
+      "p90": 18.0
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 4.0
+     }
+    },
+    {
+     "frame": 90,
+     "in_lattice": 6612,
+     "in_camera": 6612,
+     "points_touching_foreground": 6581,
+     "foreground_pixels": 1816,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 5.0,
+      "median": 9.0,
+      "p90": 17.5
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 4.0
+     }
+    },
+    {
+     "frame": 120,
+     "in_lattice": 6612,
+     "in_camera": 6612,
+     "points_touching_foreground": 6584,
+     "foreground_pixels": 1833,
+     "rgb_exact": true,
+     "direct": {
+      "p10": 5.0,
+      "median": 9.0,
+      "p90": 17.0
+     },
+     "n90": {
+      "p10": 1.0,
+      "median": 2.0,
+      "p90": 4.0
+     }
+    }
+   ]
+  }
+ }
+}

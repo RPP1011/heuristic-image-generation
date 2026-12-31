@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[Short camera tracks](INTERVAL.md) improved geometry and local edits across 144 held-out photo views at fixed scene size. The [frame inspector](../transfer_pose/VIDEO.md#inspect-one-frame) shows how the video demos reuse one surface.
+
 [Moving samples or hiding them](SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.
 
 [When should an edit disappear?](RETURN.md) Adding two bytes of surface direction and testing depth improved successful hide-and-return edits from 7 to 59 of 181 on eight new subjects. Most failures still involve a visible tint on a hidden surface.
