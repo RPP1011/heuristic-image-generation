@@ -19,6 +19,17 @@ EARLIER = (
 
 
 def stage():
+    from knowledge.fetch import get
+
+    path = get(
+        f"shard{SHARD:02}.parquet",
+        Path("shards.txt").read_text().splitlines()[SHARD],
+        768 * 1024**2,
+    )
+    previews(path, CACHE, ROOT, EARLIER)
+
+
+def previews(path, cache, root, earlier):
     import cv2
     import numpy as np
     import orjson
@@ -26,21 +37,16 @@ def stage():
 
     from contours.stage import narratives
     from contours.support import preview
-    from knowledge.fetch import digest, get
+    from knowledge.fetch import digest
     from quality.data import sources
 
     blocked = sources()
-    for name in EARLIER:
+    for name in earlier:
         blocked.update(
             json.loads(Path("run", name, "split.json").read_text())["test_ids"]
         )
-    path = get(
-        f"shard{SHARD:02}.parquet",
-        Path("shards.txt").read_text().splitlines()[SHARD],
-        768 * 1024**2,
-    )
-    ROOT.mkdir(exist_ok=True)
-    CACHE.mkdir(exist_ok=True)
+    root.mkdir(exist_ok=True)
+    cache.mkdir(exist_ok=True)
     cv2.setNumThreads(1)
     ids = set()
     for batch in pq.ParquetFile(path).iter_batches(48, columns=["image_id", "image"]):
@@ -51,8 +57,8 @@ def stage():
             rgb = cv2.imdecode(
                 np.frombuffer(row["image"]["bytes"], np.uint8), cv2.IMREAD_COLOR
             )
-            assert cv2.imwrite(str(CACHE / (k + ".png")), preview(rgb))
-    speech = CACHE / "test.json"
+            assert cv2.imwrite(str(cache / (k + ".png")), preview(rgb))
+    speech = cache / "test.json"
     rows = narratives(ids)
     speech.write_bytes(orjson.dumps(dict(sorted(rows.items()))))
     split = {
@@ -61,7 +67,7 @@ def stage():
         "narrations": digest(speech),
         "narrated": len(rows),
     }
-    (ROOT / "split.json").write_text(json.dumps(split, indent=1) + "\n")
+    (root / "split.json").write_text(json.dumps(split, indent=1) + "\n")
     print(len(ids), len(rows))
 
 
