@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One table, four supports</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#152f39;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:32px 24px 36px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,39px);line-height:1.2;letter-spacing:-.04em;margin:5px 0 9px}h2{font-size:19px;letter-spacing:-.02em}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#056c61}.weak,small{color:#536974}
+.stats{display:flex;gap:24px;flex:none}.stats b{font-size:28px;display:block;line-height:1.2}.stats span{font-size:13px;color:#536974}
+section{background:white;border:1px solid #d6e0df;border-radius:16px;padding:20px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(300px,.9fr) 1.65fr;gap:16px;margin:24px 0 16px}
+button{border:1px solid #bbcdcf;background:#fff;border-radius:8px;cursor:pointer;padding:8px 11px;font:inherit;font-weight:650;color:inherit}
+button:hover{background:#eff6f5}button:focus-visible{outline:3px solid #005db9;outline-offset:2px}
+button[aria-pressed=true]{border-color:#aa4416;color:#94370f;background:#fff1e8;box-shadow:inset 0 0 0 1px #aa4416}
+.graph{text-align:center;margin:16px auto}.graph small{font-size:12px;display:block;font-weight:500;color:inherit}
+.line{height:15px;width:1px;background:#94acb0;margin:auto}
+.children{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:6px}
+.children:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:#94acb0}
+.children button{width:100%;padding:8px 1px;font-size:14px}
+#all{width:100%;font-size:14px}#summary{font-size:14px}
+.bar,figcaption,.result{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.views{display:flex;gap:6px}.views button{font-size:14px;padding:6px 10px}
+.views button[aria-pressed=true]{color:#fff;border-color:#125f58;background:#125f58;box-shadow:none}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+figure{margin:0;min-width:0}img{display:block;width:100%;image-rendering:pixelated;border-radius:10px;aspect-ratio:88/70}
+figcaption{font-size:14px;margin-bottom:7px;font-weight:650}.result{background:#eff6f5;border-radius:10px;padding:12px;color:#134e4e;font-size:14px}
+#note{font-size:14px;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{border-bottom:1px solid #e1eae9;padding:8px 10px}th{font-weight:600;color:#536974;font-size:13px}
+tr.active{background:#fff2e9}td span{font-weight:650}td button{padding:3px 8px;font-size:13px}.scroll{overflow:auto;margin-top:10px}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;color:#095e56;font-weight:650}code{overflow-wrap:anywhere;color:#144c59}details p{margin-top:8px}
+@media(max-width:925px){header{display:block}.stats{margin-top:12px}.stats b{display:inline;font-size:19px;margin-right:4px}.layout{grid-template-columns:1fr}.graph{max-width:430px}}
+@media(max-width:560px){main{padding:19px 10px}section{padding:13px}.stats{gap:10px}.stats span{font-size:12px}.pics{gap:5px}.graph{margin-top:8px}.layout{margin-top:14px}figcaption{font-size:12px}}
+@media(max-width:720px){
+thead{display:none}table,tbody{display:block}
+tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;border-bottom:1px solid #d6e0df;padding:10px}
+td{padding:0;border:0;display:flex;flex-direction:column;align-items:start}
+td:first-child{grid-column:1/3;grid-row:1}td:last-child{grid-column:3;grid-row:1}
+td:nth-child(7){grid-row:2;grid-column:3}
+td[data-k]::before{content:attr(data-k);color:#536974;font-size:11px}
+}
+</style>
+<main>
+<header><div><div class="eyebrow">Shape program · Development table 545</div>
+<h1>One table, four supports</h1><p class="weak">Select one occurrence or every use of the same shape. Orange marks the selection.</p></div>
+<div class="stats" id="stats"></div></header>
+<div class="layout">
+<section><h2>Attachment graph</h2>
+<div class="graph"><div class="eyebrow">Table</div><div class="line"></div>
+<button id="top" data-id="2">Top · 2<small>Type 49 · root</small></button>
+<div class="line"></div><div class="children" id="children"></div></div>
+<button data-id="all" id="all">Select all four uses of type 16</button>
+<p id="summary" class="weak" style="margin-top:14px">The encoder chose 53, 15, 16 and 16 independently. A forced sharing rule chose 16 for all four supports by their combined similarity.</p>
+</section>
+<section><div class="bar"><h2 id="choice"></h2><div class="views" id="views" role="group" aria-label="Camera"></div></div>
+<div class="pics">
+<figure><figcaption>Original pose</figcaption><img id="before" alt="Selected part in the original table"></figure>
+<figure><figcaption id="afterLabel">Rotate −32° around Z</figcaption><img id="after" alt="Table after the selected command"></figure></div>
+<div aria-live="polite"><div class="result" id="counts"></div><p id="note" class="weak"></p></div>
+</section></div>
+<section><div class="bar"><h2>Decoded occurrences</h2><span class="weak">Inclusive cell bounds on a 32 × 32 × 32 grid</span></div>
+<div class="scroll"><table><thead><tr><th>Occurrence</th><th>First choice</th><th>Shared type</th><th>X</th><th>Y</th><th>Z</th><th>Points</th><th>Attachment</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Inspect weights, pivots and program bytes</summary><p id="usage"></p><p id="pivot"></p><p id="raw"></p>
+<p>The graph comes from contact distances. “Top” and “support” describe this example. Each rotation is a manual command at an inferred contact. This offline page shows precomputed model renders for three cameras.</p></details>
+</section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US');
+let key='0',camera=1;
+$('stats').innerHTML=[[new Set(data.records.map(p=>p.type)).size,'types'],[data.records.length,'occurrences'],[20,'bytes']].map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('');
+$('children').innerHTML=data.supports.map(i=>'<div><div class="line"></div><button data-id="'+i+'">Part '+i+'<small>Type 16</small></button></div>').join('');
+$('rows').innerHTML=data.records.map(r=>'<tr id="r'+r.id+'"><td><button data-id="'+r.id+'">'+(r.id===data.root?'Top ':'Support ')+r.id+'</button></td><td>'+r.before+'</td><td><span>'+r.type+'</span></td>'+r.bounds.map(b=>'<td>'+b.join('–')+'</td>').join('')+'<td>'+fmt(r.count)+'</td><td>'+(r.id===data.root?'Root':'Top · '+data.root)+'</td></tr>').join('');
+$('views').innerHTML=data.angles.map(([az,el],j)=>'<button data-cam="'+j+'" aria-label="View '+(j+1)+', azimuth '+az+', elevation '+el+'">View '+(j+1)+'</button>').join('');
+$('usage').textContent='The dictionary has '+data.weights+' learned densities. Type 16 occurs in '+data.examples.parts+' parts across '+data.examples.rows+' training shapes. Its box is longest along Y in '+data.examples.longest_axis_xyz[1]+' cases. This alone cannot identify a table leg.';
+$('raw').innerHTML='Shape program <code>'+data.program+'</code> · Rotation <code>'+data.rotation+'</code>';
+const heads=[...document.querySelectorAll('th')].map(el=>el.textContent);
+document.querySelectorAll('tbody tr').forEach(row=>[...row.cells].forEach((cell,i)=>{if(i)cell.dataset.k=heads[i]}));
+function selected(i){return key==='all'?data.supports.includes(i):key===String(i)}
+function update(){
+ const item=data.render[key],root=key===String(data.root),[az,el]=data.angles[camera];
+ document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===key)));
+ document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.cam)===camera)));
+ data.records.forEach(r=>$('r'+r.id).classList.toggle('active',selected(r.id)));
+ $('choice').textContent=root?'Top 2 · type 49':key==='all'?'All four supports':'Support '+key+' · type 16';
+ $('before').src=item.before[camera];$('after').src=item.after[camera];
+ $('afterLabel').textContent=root?'Fixed root':'Rotate −32° around Z';
+ $('counts').innerHTML='<b>'+fmt(item.selected)+' selected · '+fmt(item.moved)+' moved</b><span>'+fmt(data.points-item.moved)+' fixed</span><span>Camera '+az+'° / '+el+'°</span>';
+ $('note').textContent=root?'The top is the parent. Select a support to inspect its contact rotation.':key==='all'?'Each support rotates around its own original contact. The top stays fixed.':key==='0'&&camera===0?'Support 0 starts behind the table. Choose view 2 to see its original position.':'Only this occurrence rotates. Other uses of type 16 retain their positions.';
+ const active=data.records.filter(r=>selected(r.id)&&r.pivot);
+ $('pivot').textContent=active.length?'Pivots in model coordinates (X, Y, Z) · '+active.map(r=>'Part '+r.id+' ('+r.pivot.join(', ')+')').join(' · '):'The fixed root has no parent pivot.';
+}
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{key=b.dataset.id;update()});
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camera=Number(b.dataset.cam);update()});
+update();
+</script></html>

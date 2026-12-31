@@ -1,0 +1,91 @@
+<style>
+#filters{flex-wrap:wrap;margin-top:16px;gap:12px}
+#filters .segment{align-items:center;flex-wrap:wrap}
+#filters button{padding:7px 13px}
+#evidence{margin-top:14px}
+#gallery{display:grid;grid-template-columns:145px repeat(3,minmax(0,1fr));align-items:center;gap:9px 12px;padding:15px}
+#gallery .panel{aspect-ratio:1.65;overflow:hidden;position:relative;background:#e8e8e8;border-radius:8px}
+#gallery .panel img{position:absolute;display:block;image-rendering:pixelated}
+#gallery .best{outline:2px solid #359786;outline-offset:-2px}
+#gallery .caption{font-size:14px;font-weight:650;line-height:1.4}
+#gallery small{color:var(--muted);font-size:12px;display:block;font-weight:460}
+#gallery .top{text-align:center;letter-spacing:.6px;font-size:12px;font-weight:650;color:var(--muted)}
+#gallery .accent{color:var(--accent)}
+#delta{padding:11px 16px;background:#f2faf7;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#bytes{white-space:normal;font-weight:600;letter-spacing:-.3px}
+#delta b{color:var(--accent)}
+.explain{color:var(--muted);font-size:13px;padding:0 16px 14px}
+#swap{gap:6px}
+main[data-tab="edit"] #evidence, main[data-tab="scores"] :is(.intro,.layout,.tip){display:none}
+#prefill{gap:7px;flex-wrap:wrap}
+main[data-tab="scores"] #prefill{display:none}
+main[data-tab="edit"] #prefill{margin-top:14px}
+@media(min-width:950px){main[data-tab="scores"]{width:min(1160px,100%)}}
+@media(max-width:740px){
+ #gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px}
+ #gallery .empty{display:none} #gallery .caption{grid-column:1/-1}
+ #gallery small{display:inline;margin-left:8px} #gallery .panel{aspect-ratio:1.65}
+ #filters button{font-size:12px;padding:6px 9px}
+}
+</style>
+<div id="filters" class="row between">
+ <div id="swap" class="segment"><button id="scores">View results</button><button id="edit">Edit in 3D</button></div>
+ <div class="segment"><span class="muted">Joint</span><span class="segment" id="choose"></span></div>
+ <div class="segment"><button id="now">Current pose</button><button id="later">Two frames ahead</button></div>
+</div>
+<div id="evidence" class="card">
+ <div class="row between" id="delta"><div id="summary"></div><code id="bytes"></code></div>
+ <div id="gallery"></div>
+ <p class="explain">Each column shows one unseen camera. Overlap is the intersection over union of pixels changed by the command and by the simulator, averaged across cameras. Both models read six RGB views per observed frame after a separate depth calibration. The test images are precomputed and cropped equally within each column.</p>
+</div>
+<div id="prefill" class="row"><button id="prior">Before edit</button><button id="after">Test command</button><span class="muted" id="context"></span></div>
+<!--script-->
+<script>
+document.title="Joint edits · held-out views";
+document.querySelector('h1').textContent="One joint, three views";
+document.querySelector('.intro').textContent='Drag a slider to change the measured pose. Select a letter in the tree to highlight the points each joint carries. Copy JSON to render your own edit in Python.';
+const mainPanel=document.querySelector('main');
+let joint=0,frameId=10,selectedCase;
+encodeProgram=(m,a)=>({model:m.id,frame:frameId,set:Object.fromEntries(a.map((f,i)=>[letter(i),Math.round(f*255)]))});
+function applyPose(key) {
+  pause();
+  amounts=selectedCase[key].map(x=>x/255);
+  selected=joint;mode="rgb";update();
+}
+function showTest(){
+  selectedCase=model.cases.find(c=>c.frame===frameId&&c.control===letter(joint));
+  const c=selectedCase;
+  $("choose").replaceChildren();
+  model.commands.forEach((cmd,i)=>{
+    const b=document.createElement('button');b.textContent=letter(i);b.setAttribute("aria-pressed",i===joint);
+    b.onclick=()=>{joint=i;showTest()};$("choose").appendChild(b)
+  });
+  $("now").setAttribute("aria-pressed",frameId===10);$("later").setAttribute("aria-pressed",frameId===12);
+  $("summary").innerHTML='Set joint <b>'+c.control+'</b> from <b>'+c.before[joint]+'</b> to <b>'+c.value+'</b> of 255';
+  $("bytes").textContent='['+c.before.join(', ')+']  →  ['+c.after.join(', ')+']';
+  $("context").textContent='Joint '+c.control+' · frame '+frameId+' · '+$("bytes").textContent;
+  let grid='<div class="empty"></div>';
+  for(let i=0;i<3;i++)grid+='<div class="top">Camera '+letter(i)+'</div>';
+  for(const [k,title] of [['initial','Before edit'],['add','Independent'],['tree','Hierarchy'],['truth','Target']]){
+    const score=c.scores[k];
+    const line=score?(100*score.change).toFixed(1)+'% overlap':'Simulator';
+    grid+='<div class="caption '+(k==='tree'?'accent':'')+'">'+title+'<small>'+line+'</small></div>';
+    for(const view of c.views){
+      const [side,x,y]=view.crop;
+      grid+='<div class="panel '+(k==='tree'?'best':'')+'"><img alt="'+title+'" style="width:'+12800/side+'%;left:'+(50-100*x/side)+'%;top:'+(50-165*y/side)+'%" src="'+view[k]+'"></div>';
+    }
+  }
+  $("gallery").innerHTML=grid;
+  applyPose('after')
+}
+function showTab(id){
+  pause();mainPanel.dataset.tab=id;
+  for(const k of ['scores','edit'])$(k).setAttribute('aria-pressed',k===id);
+  if(id==='edit'){applyPose('after');requestAnimationFrame(()=>{links();requestDraw()})}
+}
+$("scores").onclick=()=>showTab('scores');$("edit").onclick=()=>showTab('edit');
+$("prior").onclick=()=>applyPose('before');$("after").onclick=()=>applyPose('after');
+$("now").onclick=()=>{frameId=10;showTest()};$("later").onclick=()=>{frameId=12;showTest()};
+$("model").onchange=()=>{joint=0;load();showTest()};
+$("model").value='xarm';load();showTest();showTab('scores');
+</script>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<title>Still studio · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#202e30;font:15px/1.5 system-ui,sans-serif}main{width:min(1060px,95%);margin:34px auto}header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,p{margin:0}h1{letter-spacing:-1.5px;font-size:35px}h2{font-size:15px;font-weight:650}button,select{font:inherit;color:inherit;border:1px solid #c9d1cf;border-radius:8px;background:white;cursor:pointer;padding:8px 12px}button:hover{border-color:#167469}button.primary{background:#11695d;color:#fff;border-color:#11695d}select{font-weight:600;width:100%}small,.hint{color:#526766;font-size:13px}article{display:grid;grid-template-columns:1fr 348px;gap:16px;margin:20px 0}section,aside{background:white;border:1px solid #dde1df;border-radius:16px;overflow:hidden}section{display:flex;flex-direction:column}aside{padding:19px 22px}fieldset{border:0;padding:0;margin:0}fieldset+fieldset{border-top:1px solid #e2e7e6;margin-top:16px;padding-top:16px}label{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:10px;font-size:14px}input[type=range]{width:100%;min-width:72px;accent-color:#117769;cursor:pointer}label span{min-width:49px}output{font:13px monospace;min-width:36px;text-align:right;color:#185750}#scene{display:flex;align-items:center;justify-content:center;background:#e8e8e8;flex:1;min-height:340px;overflow:hidden}canvas{width:min(100%,600px);aspect-ratio:1;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}footer{padding:14px 20px}#part{width:auto;padding:4px 9px;font-size:13px}.swatches{margin-top:14px;display:flex;gap:13px}.swatches button{padding:0;border-radius:50%;width:30px;height:30px;border:2px solid white;box-shadow:0 0 0 1px #d6dfdd}.swatches .on{box-shadow:0 0 0 2px #142d30}details{border-radius:11px;background:#fff;border:1px solid #dde1df;padding:14px 19px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#375554}#notes{margin:14px 0}.group{display:flex;gap:8px}#status{min-height:18px}button:focus-visible,canvas:focus-visible{outline:3px solid #117769} @media(max-width:780px){article{grid-template-columns:1fr}main{margin:14px auto}canvas{width:min(100%,430px)}h1{font-size:28px}#scene{min-height:240px}button{padding:7px 10px}}
+</style>
+<main>
+<header><div><h1>Still studio</h1><p class="hint">Render a new image from learned 3D points and joint controls.</p></div><div class="group"><button id="reset">Reset</button><button id="save" class="primary">Save PNG ↓</button></div></header>
+<article>
+<section><div id="scene"><canvas width="256" height="256" id="view" aria-label="Generated image. Use sliders for camera control."></canvas></div>
+<footer class="row"><strong id="caption"></strong><small>Drag to orbit · 256 × 256</small></footer></section>
+<aside>
+<fieldset><div class="row"><h2>Reference model</h2><small id="count"></small></div><label><select id="models" aria-label="Model"></select></label></fieldset>
+<fieldset><div class="row"><h2>Pose</h2><small>0–255 per control</small></div><div id="pose"></div></fieldset>
+<fieldset><div class="row"><h2>Part color</h2><select id="part" aria-label="Paint group"></select></div><div id="colors" class="swatches"></div></fieldset>
+<fieldset><h2>Camera</h2><div id="camera"></div></fieldset>
+<fieldset><div class="row"><h2>Surface gaps</h2><label style="margin:0"><input type="checkbox" id="fill" checked>Bridge gaps</label></div><p id="status" class="hint"></p></fieldset>
+</aside></article>
+<details><summary>Inspect this render</summary><p id="notes" class="hint"></p><div class="group"><button id="json">Save program ↓</button><button id="open">Load program</button><input type="file" hidden id="file" accept=".json"></div><p id="message" role="alert"></p><pre id="trace"></pre></details>
+<p class="hint" style="margin:15px 0">Each object has its own calibration. Part letters have no semantic labels. Some parts may move together incorrectly or expose missing surfaces. This preview runs locally with no source photos or network requests.</p>
+</main>
+<script>
+"use strict";
+const data=/*data*/[];
+const $=k=>document.getElementById(k), N=256, area=N*N, canvas=$("view"),ctx=canvas.getContext("2d");
+const paints=["original","#16847a","#3278cb","#e4a73e","#da553f","#844ca6","#232d37"];
+let m,points,colors,tags,groups,size,params,program,queued=false;
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x)), letter=i=>"ABCD"[i];
+const vec=()=>new Float64Array(area);
+function sliders(dest,items){
+ $(dest).replaceChildren();
+ for(const [key,title,lo,hi] of items){
+  const label=document.createElement("label");
+  label.innerHTML='<span>'+title+'</span><input id="'+key+'" type="range" min="'+lo+'" max="'+hi+'" value="'+params[key]+'"><output id="'+key+'Out">'+params[key]+'</output>';
+  $(dest).append(label);$(key).oninput=()=>{params[key]=+$(key).value;queue()};
+ }
+}
+function queue(){
+ for(const k in params)if($(k+'Out')){$(k+'Out').value=params[k];$(k).value=params[k]}
+ if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}
+}
+function load(){
+ m=data.find(x=>x.id===$("models").value);
+ let raw=Uint8Array.from(atob(m.cloud),c=>c.charCodeAt(0)),v=new DataView(raw.buffer);
+ size=raw.length/10;points=new Float64Array(size*3);colors=new Uint8Array(size*3);tags=new Uint8Array(size);groups=new Uint8Array(size);
+ for(let i=0;i<size;i++){
+  const c=v.getUint16(10*i+6);
+  for(let j=0;j<3;j++){points[3*i+j]=m.origin[j]+v.getInt16(10*i+2*j,true)*m.radius/32767;colors[3*i+j]=(c>>(10-5*j))&31}
+  tags[i]=raw[10*i+8]>>5;groups[i]=raw[10*i+9];
+ }
+ params={yaw:m.household?34:115,tilt:17,zoom:100,paint:0};
+ $("count").textContent=size.toLocaleString("en-US")+" points";
+ $("part").replaceChildren();
+ sliders("pose",m.commands.map((c,j)=>{params[letter(j)]=j===0?128:70;$("part").add(new Option("Part "+letter(j),j));return [letter(j),"Joint "+letter(j),0,255]}));
+ sliders("camera",[["yaw","Orbit",-180,180],["tilt","Tilt",-80,80],["zoom","Zoom",50,180]]);
+ $("colors").replaceChildren();
+ paints.forEach((color,i)=>{const b=document.createElement("button");b.title=["Original","Teal","Blue","Gold","Red","Purple","Charcoal"][i];b.setAttribute("aria-label",b.title);b.style.background=i?color:"linear-gradient(135deg,white 46%,#8b999d 47% 53%,white 54%)";b.onclick=()=>{params.paint=i;queue()};$("colors").append(b)});
+ $("fill").checked=true;queue();
+}
+function pose(){
+ const p=points.slice();
+ for(const i of m.order){
+  const {rotation,center,shift}=m.commands[i],a=Math.hypot(...rotation),q=params[letter(i)]/255,s=Math.sin(q*a),c=Math.cos(q*a),[u,v,w]=rotation.map(t=>t/(a||1));
+  for(let k=0;k<size;k++)if(groups[k]&(1<<i)){
+   const b=3*k,x=p[b]-center[0],y=p[b+1]-center[1],z=p[b+2]-center[2],dot=(1-c)*(x*u+y*v+z*w);
+   p[b]=x*c+(v*z-w*y)*s+u*dot+center[0]+q*shift[0];
+   p[b+1]=y*c+(w*x-u*z)*s+v*dot+center[1]+q*shift[1];
+   p[b+2]=z*c+(u*y-v*x)*s+w*dot+center[2]+q*shift[2];
+  }
+ }
+ return p;
+}
+function draw(){
+ const p=pose(),a=params.yaw*Math.PI/180,b=params.tilt*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const index=new Int32Array(area).fill(-1),depth=vec().fill(Infinity),q=new Float64Array(3);
+ const project=x=>Math.round(x*128+127.5);
+ const flag=1<<+$("part").value,color=paints[params.paint],paint=[1,3,5].map(j=>parseInt(color.slice(j,j+2),16));
+ [...$("colors").children].forEach((x,i)=>{x.className=i===params.paint?"on":"";x.setAttribute("aria-pressed",i===params.paint)});
+ const target=[ca*cb,sa*cb,sb].map((x,i)=>m.origin[i]+2.3*m.radius*x);
+ const sep=m.cameras.map(c=>Math.hypot(...c.map((x,j)=>x-target[j]))),avg=sep.reduce((u,v)=>u+v,0)/sep.length;
+ let hit=0;
+ for(let i=0;i<size;i++){
+  for(let j=0;j<3;j++)q[j]=project((p[3*i+j]-m.origin[j])/m.radius);
+  if(q[0]<0||q[0]>255||q[1]<0||q[1]>255||q[2]<0||q[2]>255)continue;
+  const x=(q[0]-127.5)/128,y=(q[1]-127.5)/128,z=(q[2]-127.5)/128,r=ca*x+sa*y,d=2.3-r*cb-z*sb;
+  const scale=4.2*params.zoom/d,u=Math.floor(128+scale*(ca*y-sa*x)),v=Math.floor(128-scale*(z*cb-r*sb));
+  if(u<0||u>=N||v<0||v>=N)continue;
+  const j=v*N+u;if(d<depth[j]){if(index[j]<0)hit++;index[j]=i;depth[j]=d}
+ }
+ const nearest=new Int32Array(area).fill(-1),mask=new Uint8Array(area),weight=vec(),channels=[vec(),vec(),vec()];
+ let low=Infinity;
+ for(let j=0;j<area;j++)if(index[j]>=0){
+  low=Math.min(low,depth[j]);
+  for(const k of [j,j-N,j+N,j%N?j-1:-1,j%N<N-1?j+1:-1])if(k>=0&&k<area&&(nearest[k]<0||k===j)){nearest[k]=j;mask[k]=1}
+ }
+ let added=0;
+ if($("fill").checked){
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+   const j=y*N+x;if(nearest[j]>=0)continue;
+   search:for(const s of [2,4,6,8])for(const dir of [1,N,N+1,N-1]){
+    if(dir!==N&&(x<s||x+s>=N)||dir!==1&&(y<s||y+s>=N))continue;
+    const l=nearest[j-s*dir],r=nearest[j+s*dir];
+    if(l>=0&&r>=0&&groups[index[l]]===groups[index[r]]&&Math.abs(depth[l]-depth[r])<.09){mask[j]=1;added++;break search}
+   }
+  }
+ }
+ const kernel=Array.from({length:11},(_,i)=>Math.exp(-((i-5)**2)/3.92));
+ for(let j=0;j<area;j++){
+  const i=index[j];if(i<0)continue;
+  const w=Math.exp(-18*(depth[j]-low)-.5*sep[tags[i]]/avg),dx=j%N,dy=j>>8;
+  const change=params.paint&&(groups[i]&flag),shade=.55+.45*(colors[3*i]+colors[3*i+1]+colors[3*i+2])/93;
+  const c=[0,1,2].map(k=>change?Math.round(paint[k]*shade*31/255)*255/31:colors[3*i+k]*255/31);
+  for(let y=Math.max(0,dy-5);y<=Math.min(N-1,dy+5);y++)for(let x=Math.max(0,dx-5);x<=Math.min(N-1,dx+5);x++){
+   const h=y*N+x;if(!mask[h])continue;
+   const v=w*kernel[x-dx+5]*kernel[y-dy+5];weight[h]+=v;
+   channels[0][h]+=v*c[0];channels[1][h]+=v*c[1];channels[2][h]+=v*c[2];
+  }
+ }
+ const image=ctx.createImageData(N,N);
+ for(let j=0;j<area;j++){
+  for(let k=0;k<3;k++)image.data[4*j+k]=weight[j]?channels[k][j]/weight[j]:232;
+  image.data[4*j+3]=255;
+ }
+ ctx.putImageData(image,0,0);
+ $("caption").textContent=m.name+" · "+m.commands.map((_,i)=>letter(i)+" "+params[letter(i)]).join("  ");
+ $("status").textContent=hit.toLocaleString("en-US")+" occupied pixels · "+added.toLocaleString("en-US")+" gaps bridged";
+ program={model:m.id,bytes:m.commands.map((_,i)=>params[letter(i)]),yaw:params.yaw,tilt:params.tilt,zoom:params.zoom,part:letter(+$("part").value),color,bridge:$("fill").checked};
+ $("json").disabled=false;
+ $("trace").textContent=JSON.stringify({program,order:m.order.map(letter),controls:m.commands.map((c,i)=>({id:letter(i),parent:m.parent[i]<0?null:letter(m.parent[i]),transform:c.code}))},null,2);
+ $("notes").textContent="Coordinates and color are quantized before projection. Each transform stores three rotation values in tenths of a degree and three translation values in thousandths of a scene unit. The browser uses a simplified depth and gap rule. The research scores use the Python renderer.";
+}
+function save(url,file){const a=document.createElement("a");a.href=url;a.download=file;a.click()}
+$("save").onclick=()=>save(canvas.toDataURL(),m.id+".png");
+$("json").onclick=()=>save("data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(program,null,2)),m.id+".json");
+function restore(v){
+ const model=data.find(x=>x.id===v.model);
+ const within=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
+ if(!model||!Array.isArray(v.bytes)||v.bytes.length!==model.commands.length||
+    !v.bytes.every(x=>within(x,0,255))||!within(v.yaw,-180,180)||!within(v.tilt,-80,80)||
+    !within(v.zoom,50,180)||typeof v.bridge!=="boolean"||!paints.includes(v.color)||
+    !model.order.map(letter).includes(v.part))throw Error("Invalid program");
+ $("models").value=v.model;load();
+ Object.assign(params,{yaw:v.yaw,tilt:v.tilt,zoom:v.zoom,paint:paints.indexOf(v.color)});
+ v.bytes.forEach((x,i)=>params[letter(i)]=x);$("part").value="ABCD".indexOf(v.part);
+ $("fill").checked=v.bridge;queue();
+}
+$("open").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f||f.size>16384)throw Error("size");
+  restore(JSON.parse(await f.text()));$("message").textContent="Program loaded.";
+ }catch{$("message").textContent="Choose a JSON program saved by this studio."}
+ e.target.value="";
+};
+$("reset").onclick=load;$("part").onchange=queue;$("fill").onchange=queue;
+for(const obj of data)$("models").add(new Option(obj.name,obj.id));
+$("models").value="foldchair_102255";$("models").onchange=load;
+let start;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,params.yaw,params.tilt]};
+canvas.onpointermove=e=>{if(!start)return;params.yaw=Math.round((start[2]+e.clientX-start[0]+540)%360-180);params.tilt=clamp(Math.round(start[3]+start[1]-e.clientY),-80,80);queue()};
+canvas.onlostpointercapture=()=>{start=null};
+load();
+</script>
+</html>

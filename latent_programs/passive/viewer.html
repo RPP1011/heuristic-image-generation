@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One edit, three views</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f4f6f5;color:#162f35;max-width:1120px;font:15px/1.45 system-ui,sans-serif;padding:26px 28px}
+h1{font-size:clamp(28px,4vw,40px);margin:6px 0 2px;letter-spacing:-1.5px}
+p{margin:4px 0 14px;color:#49616a}
+small, label{font-size:12px;font-weight:650;color:#446468;letter-spacing:.4px}
+.kicker{letter-spacing:1.6px;color:#047663;font-weight:750;font-size:12px}
+section{border:1px solid #d1dedb;border-radius:15px;background:white;margin:12px 0;padding:18px}
+.controls{display:grid;grid-template-columns:1.05fr .85fr 1.6fr 1fr;align-items:end;gap:16px}
+button,select{font:inherit;color:inherit;font-weight:580;background:#f4f8f7;border:1px solid #c9d8d4;padding:9px;border-radius:8px;width:100%;margin-top:5px;cursor:pointer}
+button:hover,select:hover{border-color:#007963}
+button[aria-pressed=true]{background:#046e5d;color:#fff}
+.btns{display:flex;gap:5px}
+.board{display:grid;grid-template-columns:138px repeat(3,minmax(0,1fr));gap:9px 12px;align-items:center;text-align:center}
+figure{aspect-ratio:1.5;background:#e8e8e8;margin:0;position:relative;border-radius:8px;overflow:hidden}
+img{position:absolute;display:block;image-rendering:pixelated}
+figcaption{position:absolute;top:6px;left:6px;background:#fff;color:#074d43;font:600 12px system-ui;padding:3px 6px;border-radius:5px}
+.row{text-align:left;font-size:14px;font-weight:700}
+.row small{display:block;font-size:12px;letter-spacing:0;font-weight:450;margin-top:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:100%;background:#fa007c;margin-right:4px}
+.trace{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.trace b{display:block;font:600 16px/1.6 ui-monospace,monospace}
+footer{font-size:13px;color:#45616a}
+@media(max-width:730px){body{padding:15px 10px}.controls{grid-template-columns:1fr 1fr;gap:10px}section{padding:10px}.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.row{grid-column:1/-1;margin-top:5px}.row small{display:inline;padding-left:6px}.trace{gap:10px}figure{aspect-ratio:1.5}figcaption{font-size:10px;top:auto;bottom:2px;padding:1px 4px}}
+</style>
+<div class="kicker">PASSIVE MOTION &nbsp; / &nbsp; HELD-OUT TESTS</div>
+<h1>One edit, three views</h1>
+<p>Follow the pink region as the robot moves. Each column shows the same instant from a different unseen camera.</p>
+<section class="controls">
+<label>Robot<select id="robot"></select></label>
+<label>Test point<select id="seed"></select></label>
+<label>Selection rule<select id="rule">
+<option value="part">Motion group</option><option value="space">Spatial group</option>
+<option value="query">Distance over time</option><option value="nearest">Nearest points, same count</option>
+</select></label>
+<div><small>Frames ahead</small><div class="btns"><button id="one">+1</button><button id="two">+2</button></div></div>
+</section>
+<section class="board" id="board"></section>
+<section class="trace" id="trace"></section>
+<footer id="note"></footer>
+<script>
+const models=/*DATA*/[], $=id=>document.getElementById(id);
+let ahead=2;
+for(const m of models) $("robot").add(new Option(m.name,m.id));
+function refresh(){
+ const m=models[$("robot").selectedIndex], q=m.requests[$("seed").selectedIndex], method=$("rule").value, v=q.methods[method];
+ $("one").setAttribute('aria-pressed',ahead==1);
+ $("two").setAttribute('aria-pressed',ahead==2);
+ let out='<span></span>'+['A','B','C'].map(c=>'<small>Camera '+c+'</small>').join('');
+ function strip(label,help,data,metric=false){
+  out+='<div class="row">'+label+'<small>'+help+'</small></div>';
+  for(let j=3*(ahead-1);j<3*ahead;j++){
+   const s=v.scores[j], badge=s==null?'Empty':(100*s).toFixed(0)+'% IoU';
+   const [w,x,y]=m.crop[j], style='width:'+12800/w+'%;left:'+(50-100*x/w)+'%;top:'+(50-150*y/w)+'%';
+   out+='<figure><img style="'+style+'" alt="'+(metric?'Edited forecast':label)+' camera '+('ABC'[j%3])+'" src="'+data[j]+'">'+(metric?'<figcaption>'+badge+'</figcaption>':'')+'</figure>';
+  }
+ }
+ strip('Forecast','Original colors',m.frames);
+ strip('<span class="dot"></span>Edited forecast','Visible overlap',v.images,true);
+ strip('Reference','Simulator target',q.reference);
+ $("board").innerHTML=out;
+ const fields=[['Selected anchors',v.anchors+' / 2048'],['Selected points',v.n+' / '+m.samples],['Seed motion group',q.group+' of '+m.groups+' (0-based)'],['Seed step · 12 bytes','['+q.code.join(', ')+']']];
+ $("trace").innerHTML=fields.map(([k,x])=>'<div><small>'+k+'</small><b>'+x+'</b></div>').join('');
+ $("note").textContent='Each test point is chosen near the center of a moving part using reference labels for evaluation. Only the point is passed to the selector. All four rules use the same predicted geometry. IoU compares changed pixels with visible target pixels. The seed step encodes rotation in tenths of a degree, then translation in millimeters. Other points can follow different steps. These are precomputed renders.';
+}
+function reset(){
+ const m=models[$("robot").selectedIndex];$("seed").length=0;
+ m.requests.forEach((q,i)=>$("seed").add(new Option("Point "+(i+1),i)));refresh()
+}
+$("robot").onchange=reset;$("seed").onchange=refresh;$("rule").onchange=refresh;
+$("one").onclick=()=>{ahead=1;refresh()};$("two").onclick=()=>{ahead=2;refresh()};
+if(models.length){$("robot").value='xarm';reset();$("seed").selectedIndex=2;refresh()}
+</script>
+</html>

@@ -1,0 +1,483 @@
+{
+  "held": {
+    "departure_1": {
+      "exact": 2,
+      "correct": 13
+    },
+    "departure_2": {
+      "exact": 2,
+      "correct": 14
+    },
+    "departure_4": {
+      "exact": 3,
+      "correct": 15
+    },
+    "departure_8": {
+      "exact": 3,
+      "correct": 15
+    },
+    "change_1": {
+      "exact": 3,
+      "correct": 15
+    },
+    "change_2": {
+      "exact": 3,
+      "correct": 15
+    },
+    "change_4": {
+      "exact": 3,
+      "correct": 15
+    },
+    "change_8": {
+      "exact": 3,
+      "correct": 15
+    }
+  },
+  "robots": [
+    {
+      "name": "kuka",
+      "truth": [
+        1,
+        2,
+        -1
+      ],
+      "predictions": {
+        "departure_1": [
+          2,
+          -1,
+          1
+        ],
+        "departure_2": [
+          2,
+          -1,
+          1
+        ],
+        "departure_4": [
+          2,
+          -1,
+          1
+        ],
+        "departure_8": [
+          2,
+          -1,
+          1
+        ],
+        "change_1": [
+          2,
+          -1,
+          1
+        ],
+        "change_2": [
+          1,
+          2,
+          -1
+        ],
+        "change_4": [
+          1,
+          2,
+          -1
+        ],
+        "change_8": [
+          1,
+          2,
+          -1
+        ]
+      }
+    },
+    {
+      "name": "a1",
+      "truth": [
+        3,
+        0,
+        -1,
+        -1
+      ],
+      "predictions": {
+        "departure_1": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "departure_2": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "departure_4": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "departure_8": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "change_1": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "change_2": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "change_4": [
+          3,
+          0,
+          -1,
+          -1
+        ],
+        "change_8": [
+          3,
+          0,
+          -1,
+          -1
+        ]
+      }
+    },
+    {
+      "name": "panda",
+      "truth": [
+        -1,
+        0,
+        1
+      ],
+      "predictions": {
+        "departure_1": [
+          2,
+          -1,
+          1
+        ],
+        "departure_2": [
+          2,
+          -1,
+          1
+        ],
+        "departure_4": [
+          1,
+          -1,
+          0
+        ],
+        "departure_8": [
+          1,
+          -1,
+          0
+        ],
+        "change_1": [
+          1,
+          -1,
+          0
+        ],
+        "change_2": [
+          1,
+          -1,
+          0
+        ],
+        "change_4": [
+          1,
+          -1,
+          0
+        ],
+        "change_8": [
+          1,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "xarm",
+      "truth": [
+        2,
+        0,
+        -1
+      ],
+      "predictions": {
+        "departure_1": [
+          -1,
+          0,
+          1
+        ],
+        "departure_2": [
+          -1,
+          0,
+          1
+        ],
+        "departure_4": [
+          -1,
+          0,
+          1
+        ],
+        "departure_8": [
+          -1,
+          0,
+          1
+        ],
+        "change_1": [
+          -1,
+          0,
+          1
+        ],
+        "change_2": [
+          -1,
+          2,
+          0
+        ],
+        "change_4": [
+          -1,
+          2,
+          0
+        ],
+        "change_8": [
+          -1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "name": "aliengo",
+      "truth": [
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "predictions": {
+        "departure_1": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "departure_2": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "departure_4": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "departure_8": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "change_1": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "change_2": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "change_4": [
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "change_8": [
+          -1,
+          0,
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "laikago",
+      "truth": [
+        1,
+        -1,
+        0,
+        -1
+      ],
+      "predictions": {
+        "departure_1": [
+          -1,
+          0,
+          1,
+          -1
+        ],
+        "departure_2": [
+          -1,
+          0,
+          1,
+          -1
+        ],
+        "departure_4": [
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "departure_8": [
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "change_1": [
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "change_2": [
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "change_4": [
+          1,
+          -1,
+          0,
+          -1
+        ],
+        "change_8": [
+          1,
+          -1,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "name": "cheetah",
+      "truth": [
+        -1,
+        -1,
+        1,
+        2
+      ],
+      "predictions": {
+        "departure_1": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "departure_2": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "departure_4": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "departure_8": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "change_1": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "change_2": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "change_4": [
+          -1,
+          -1,
+          1,
+          2
+        ],
+        "change_8": [
+          -1,
+          -1,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "vision",
+      "truth": [
+        3,
+        -1,
+        -1,
+        2
+      ],
+      "predictions": {
+        "departure_1": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "departure_2": [
+          2,
+          -1,
+          -1,
+          2
+        ],
+        "departure_4": [
+          3,
+          -1,
+          3,
+          -1
+        ],
+        "departure_8": [
+          3,
+          -1,
+          3,
+          -1
+        ],
+        "change_1": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "change_2": [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        "change_4": [
+          3,
+          -1,
+          -1,
+          -1
+        ],
+        "change_8": [
+          3,
+          -1,
+          -1,
+          -1
+        ]
+      }
+    }
+  ]
+}

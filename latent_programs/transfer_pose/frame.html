@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single-frame decoder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#19313a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:36px 5%}h1{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:12px 0}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;color:#016c60;font-size:12px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+button{background:transparent;border:1px solid #c1cfcb;padding:9px 14px;color:inherit;font:600 14px system-ui;cursor:pointer;border-radius:6px}
+button:hover{background:#dae6df}button[aria-pressed=true]{color:white;background:#096557;border-color:#096557}
+section{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(320px,1fr);border:1px solid #d4dcd6;border-radius:12px;background:white;overflow:hidden}
+figure{margin:0;background:#e8e8e8;align-content:center;position:relative}canvas{display:block;width:100%;image-rendering:pixelated}figcaption{position:absolute;bottom:12px;left:18px;font-size:13px}
+aside{padding:24px 7%}output,code{font:600 14px ui-monospace,monospace;color:#006c5c}label,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input{width:100%;accent-color:#007665;cursor:pointer;margin:9px 0 16px}
+hr{margin:16px 0;border:none;border-top:1px solid #e0e3df}p{color:#506369;max-width:850px;margin:12px 0}.fine{font-size:14px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+#stats div{border-top:2px solid #bccac4;padding-top:12px;color:#51645f;font-size:14px}strong{font-size:23px;display:block;color:#163940}
+@media(max-width:730px){main{padding:22px 16px}section{grid-template-columns:1fr}canvas{max-width:420px;margin:auto}#stats{grid-template-columns:1fr 1fr}aside{padding:18px}}
+</style>
+<main>
+<div class="eyebrow">Heuristic Learning &nbsp; / &nbsp; Decoder inspection</div>
+<h1>One surface, many poses</h1>
+<p>Pick a frame in any order. The decoder starts from the same rest points every time. Change a control below to try a pose outside the recorded timeline.</p>
+<nav id="models" aria-label="Surface"></nav>
+<section>
+<figure><canvas width="128" height="128" id="image" aria-label="Rendered pose"></canvas><figcaption>128 × 128 &nbsp; / &nbsp; native render</figcaption></figure>
+<aside>
+<label for="frame">Timeline <output id="time"></output></label>
+<input type="range" min="0" step="1" id="frame">
+<footer><button id="prev">← Previous</button><button id="next">Next →</button><button id="reset">Reset pose</button></footer>
+<hr>
+<div id="inputs"></div>
+<div class="eyebrow">Decode order</div><div id="order"></div>
+<p class="fine" id="note"></p>
+</aside>
+</section>
+<div id="stats"></div>
+<p class="fine">Only the timeline supplies timing. The decoder applies the learned motions to the selected points from child to parent, then projects and blends their colors. The camera framing was set once for the shot. No earlier images or hidden frame state are needed.</p>
+</main>
+<script>
+/*DECODER*/
+const data=/*MODELS*/;
+const el=id=>document.getElementById(id), ctx=el('image').getContext('2d');
+let model, state, inputs;
+const letter=i=>'ABCDEF'[i];
+function show() {
+  const {rgb,inside,pixels}=render(model,state);
+  const frame=ctx.createImageData(128,128);
+  for(let i=0;i<128*128;i++) {
+    for(let c=0;c<3;c++)frame.data[4*i+c]=rgb[3*i+c];
+    frame.data[4*i+3]=255;
+  }
+  ctx.putImageData(frame,0,0);
+  const t=Number(el('frame').value);
+  el('time').textContent=t+' / '+(model.length-1);
+  const key=pose(model,t), changed=state.some((v,i)=>v!==key[i]);
+  el('note').textContent=(changed?'Edited pose. ':'Timeline pose. ')+(model.axes.length===1?'One control byte. ':'Three control bytes. ')+'Yaw changes the camera only.';
+  inputs.forEach((input,i)=>{input.value=state[i];el('val'+i).textContent=i?state[i]:state[i].toFixed(1)+'°'});
+  el('stats').innerHTML=[[model.count,'Shared surface points'],[inside,'Points in camera'],[pixels,'Foreground pixels']].map(([n,s])=>'<div><strong>'+n.toLocaleString('en-US')+'</strong>'+s+'</div>').join('');
+}
+function jump(t) {
+  el('frame').value=Math.max(0,Math.min(model.length-1,t));
+  state=pose(model,Number(el('frame').value));
+  show();
+}
+function choose(i) {
+  model=unpack(data[i]);
+  [...el('models').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  el('frame').max=model.length-1;
+  el('inputs').replaceChildren();
+  inputs=Array.from({length:1+model.axes.length},(_,k)=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    input.type='range';input.min=0;input.max=k?255:360;input.step=k?1:.1;
+    label.htmlFor=input.id='control'+k;
+    label.innerHTML=(k?'Control '+letter(k-1):'Camera yaw')+'<output id="val'+k+'"></output>';
+    input.oninput=()=>{state[k]=Number(input.value);show()};
+    el('inputs').append(label,input);return input;
+  });
+  el('order').textContent=model.order.map(letter).join(' → ')+' → camera';
+  jump(Math.floor(model.length/2));
+}
+data.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.name;b.onclick=()=>choose(i);el('models').append(b)});
+el('frame').oninput=e=>jump(Number(e.target.value));
+el('prev').onclick=()=>jump(Number(el('frame').value)-1);
+el('next').onclick=()=>jump(Number(el('frame').value)+1);
+el('reset').onclick=()=>jump(Number(el('frame').value));
+choose(0);
+</script>
+</html>
