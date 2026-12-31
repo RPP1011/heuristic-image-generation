@@ -90,7 +90,7 @@ def selected(e, evaluate):
     return False
 
 
-def stage(names, evaluate=False):
+def stage(names, evaluate=False, selector=selected):
     ROOT.mkdir(parents=True, exist_ok=True)
     index = ROOT / "tail"
     if not index.exists():
@@ -110,7 +110,7 @@ def stage(names, evaluate=False):
             scene, e = path[len(PREFIX) :].split("/", 1)
             if (
                 scene not in names
-                or not selected(e, evaluate)
+                or not selector(e, evaluate)
                 or (not evaluate and "/rgba/" in e)
             ):
                 continue

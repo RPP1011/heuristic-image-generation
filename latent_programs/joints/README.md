@@ -6,6 +6,8 @@
 
 ![Per-object comparison including the utility knife failure](errors.png)
 
+Two follow-ups test [moving regions from calibrated RGB alone](PHOTO.md) and [nested controls for several independently moving parts](../tree/README.md).
+
 ## How much data helped?
 
 Use the [PARIS/SAPIEN subset of the ArtGS archive](https://huggingface.co/datasets/YuLiu/ArtGS-Dataset/tree/a61f7f5b8ce7e95ca8baf0c25952e36e6bed1c00). Develop on a laptop and a sliding drawer. Freeze the method before evaluating the remaining eight objects. Each new object requires its own two-state observations. This tests whether the same inference algorithm works on new objects. It does not predict a joint from a single rest image.
