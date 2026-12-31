@@ -4,6 +4,10 @@
 
 ## Follow-up experiments
 
+- [Articulated object study](../joints/README.md) uses two positions of each object to discover its moving component and transfer a motion command to new views.
+- [Depth ordering](VISIBILITY.md) checks whether a surface will be hidden next frame. [Same-category matching](INSTANCES.md) controls the reference scene and restricts the choice to objects in the same category.
+- [Revised point renderer](RESOLVE.md) compares local depth and color weighting on fixed point clouds.
+
 - [One 3D edit across camera views](TRANSFER.md) includes the command format, per-scene comparisons and replication on eight fresh identities. [The 3D renderer](VIEW3D.md) synthesizes withheld viewpoints using one quantized cloud per scene.
 - [Temporal groups](PERSISTENCE.md) test whether learned neighborhoods improve four-step tracking. [Occlusion prediction](OCCLUDE.md) compares motion with a simpler image-edge control.
 - [Isolating identity](ISOLATE.md) shows how the background can change the result of a color-based retrieval test.

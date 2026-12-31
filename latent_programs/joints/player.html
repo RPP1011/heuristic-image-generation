@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion lab · Part inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0e9;color:#192c2a;font:16px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:30px 4%}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}small,.k{letter-spacing:1.9px;font:600 12px/1.5 monospace;text-transform:uppercase;color:#536967}h1{margin:10px 0;font-size:clamp(29px,4vw,50px);font-weight:520;letter-spacing:-1.7px;line-height:1.2}p{max-width:800px;color:#47605a}button,select{border:1px solid #acbcb5;border-radius:7px;font:inherit;background:#fffdf7;padding:9px 14px;color:inherit;cursor:pointer}select{font-weight:550;min-width:220px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:30px;margin:24px 0}.view{background:#d9e3dc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:6px;flex-wrap:wrap}.bar b{font-weight:500}.bar button{font-size:14px;padding:6px 12px}.bar span{font-size:14px;color:#3a5550}canvas{width:100%;touch-action:none;cursor:grab;aspect-ratio:1.42}canvas:active{cursor:grabbing}.controls{display:flex;flex-direction:column;gap:18px;padding:10px 0}input{accent-color:#007465;cursor:pointer}input[type=range]{width:100%;margin:13px 0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}.row{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}.tint{color:#9c1854}output{font-size:24px;font-weight:600}.controls section{border-top:1px solid #bac7be;padding-top:15px}pre{background:#17332f;border-radius:8px;color:#d4f6dd;padding:14px 12px;font-size:14px}#info{font-size:14px;color:#445e59}footer{border-top:1px solid #bcc8be;padding-top:18px;font-size:14px;color:#50635e}footer a{color:#005f53}@media(max-width:800px){.layout{grid-template-columns:1fr;gap:8px}main{padding:20px 4%}.bar{padding:12px}.controls{gap:12px}h1{font-size:32px}header{align-items:flex-start}}
+</style></head><body><main><header><div><small>Motion lab &nbsp; / &nbsp; PARIS · SAPIEN</small><h1>What moves together?</h1></div><select id="model" aria-label="Object"></select></header>
+<p>Drag to turn the object. Move the slider to apply a transform inferred from two observed positions. Pink marks the samples selected by the solver.</p>
+<div class="layout"><div class="view"><div class="bar"><b id="split"></b><span id="count"></span></div><canvas id="plot" width="1080" height="760" aria-label="Rotatable 3D point model"></canvas><div class="bar"><span>Drag to orbit · Scroll to zoom</span><button id="home">Reset view</button></div></div>
+<div class="controls"><div><label for="amount" class="row"><strong>Motion applied</strong><output id="percent"></output></label><input id="amount" type="range" min="0" max="100" value="55"><div class="row"><button id="rest">Start</button><button id="mid">Halfway</button><button id="end">Fitted pose</button></div></div>
+<label class="tint"><input id="highlight" type="checkbox" checked>Highlight moving part</label>
+<section><div class="k">12-byte transform</div><pre id="code"></pre><div id="info"></div></section>
+<section><div class="k">Evaluation · 12 views per state</div><div class="row">Moving part IoU <output id="iou"></output></div><div class="row">3D error <output id="error"></output></div><div id="warning"></div></section></div></div>
+<footer>The viewer draws measured points in depth order. The evaluation uses the separate image decoder and scores the final pose. Intermediate positions are interpolations. Missing surfaces appear as holes. <a href="https://github.com/RPP1011/Heuristic-Learning/tree/latent-programs/latent_programs/joints">Methods and limitations</a></footer></main>
+<script>
+const models=__MODELS__;
+const el=id=>document.getElementById(id), sel=el("model"),canvas=el("plot"),ctx=canvas.getContext("2d"), slider=el("amount"), names=["USB drive","Utility knife","Folding chair","Refrigerator","Oven","Scissors","Stapler","Washer","Laptop","Drawer"];
+let model,P,yaw,pitch,zoom,drag;
+models.forEach((m,i)=>sel.add(new Option(names[i],i)));sel.value=2;
+function reset(){yaw=.65; pitch=sel.value==5?1.05:.35;zoom=1;paint()}
+function load(){
+model=models[sel.value];P=Uint8Array.from(atob(model.cloud),x=>x.charCodeAt(0));el("split").textContent=model.state+" · "+model.id.split("_")[1];el("count").textContent=model.n.toLocaleString()+" / "+(P.length/6).toLocaleString()+" points move";
+let s=model.scores,code=model.code;
+el("code").textContent="rot  ["+code.slice(0,3).join(", ")+"]\nxyz  ["+code.slice(3).join(", ")+"]";
+el("info").textContent="Rotation vector in tenths of a degree. Translation in thousandths of a scene unit. The moving set stays fixed across poses.";
+el("iou").textContent=(100*s.active_iou).toFixed(1)+"%";el("error").textContent=s.joint.toFixed(3);
+el("warning").textContent=s.joint>s.still?"Failure · Moving the predicted part increased error.":"Leaving the object still gives "+s.still.toFixed(3)+" scene units of error.";
+reset()}
+function paint(){
+const m=model,k=slider.value/100;el("percent").textContent=slider.value+"%";
+const a=m.code.slice(0,3),n=Math.hypot(...a),[u,v,w]=a.map(x=>x/(n||1)),ang=n*k*Math.PI/1800,c=Math.cos(ang),s=Math.sin(ang),o=m.origin,h=m.center,t=m.shift,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),d=m.radius/128,scale=zoom*600/m.radius;
+let points=[];
+for(let j=0;j<P.length;j+=6){
+let x=(P[j]-127.5)*d,y=(P[j+1]-127.5)*d,z=(P[j+2]-127.5)*d,col=P[j+3]*256+P[j+4],moving=col>=32768;
+if(moving){
+let X=x+o[0]-h[0], Y=y+o[1]-h[1], Z=z+o[2]-h[2],g=(1-c)*(X*u+Y*v+Z*w);
+x=X*c+(v*Z-w*Y)*s+u*g+h[0]+k*t[0]-o[0];y=Y*c+(w*X-u*Z)*s+v*g+h[1]+k*t[1]-o[1];z=Z*c+(u*Y-v*X)*s+w*g+h[2]+k*t[2]-o[2]}
+let b=cy*y+sy*x,depth=b*cp-z*sp;
+points.push([depth,540+(cy*x-sy*y)*scale,380-(b*sp+z*cp)*scale,col])}
+points.sort((a,b)=>b[0]-a[0]);ctx.clearRect(0,0,1080,760);
+let mark=el("highlight").checked, size=4.6*zoom;
+for(let [depth,x,y,col] of points){
+let g=255/31*Math.min(1.1,1-depth*.42/m.radius);
+ctx.fillStyle=mark&&col>=32768?"rgb("+Math.round(27*g)+",32,122)":"rgb("+[((col>>10)&31)*g,((col>>5)&31)*g,(col&31)*g].map(Math.round).join(",")+")";ctx.fillRect(x-size,y-size,2*size,2*size)}}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012; pitch=Math.max(-1.56,Math.min(1.56,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY]; paint()};canvas.onlostpointercapture=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(2.7,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));paint()};
+sel.onchange=load;slider.oninput=paint;el("highlight").oninput=paint;el("home").onclick=reset;
+["rest","mid","end"].forEach((id,i)=>el(id).onclick=()=>{slider.value=i*50;paint()});load()
+</script></body></html>

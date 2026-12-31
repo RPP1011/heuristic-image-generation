@@ -13,6 +13,7 @@ ROOT = Path("cache/motion")
 
 
 SHA256 = {
+    "movi_e-test.tfrecord-00005-of-00064": "1e08973195a99e12fe67eed337e80da9cc44a8334f33c3c2aa7742a7ae6bfb2a",
     "movi_e-test.tfrecord-00003-of-00064": "92bff5d7482eb7a4044b9d9090c71eb95d2dc2d28ed7440428cfd7c635ece45f",
     "movi_e-test.tfrecord-00004-of-00064": "bc148390346fd8fc156c04c8753d195f2f815d4a5c458e4ec6eddb08546f2b67",
     "movi_e-train.tfrecord-00000-of-01024": "0b6162e86425a9247ad114612369a6318dfd373ffc87c3217dc7a88a0109c21e",

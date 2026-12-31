@@ -36,6 +36,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
 
+[Moving part discovery](latent_programs/joints/README.md) turns calibrated depth observations into a movable point set and a 12-byte command. The comparison includes 2, 4, 8 and 12 views per position, a failure on a utility knife and an offline 3D inspector.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
