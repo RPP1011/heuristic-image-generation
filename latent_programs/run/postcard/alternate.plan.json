@@ -1,0 +1,62 @@
+{
+  "prompt": "A vintage travel poster titled 'Cape Lumen' at sunset, with a red-striped lighthouse on the right, a sailboat on the left, and three gulls.",
+  "seed": 24,
+  "explicit": {
+    "title": "Cape Lumen",
+    "time": "sunset",
+    "landmark": "lighthouse",
+    "landmark_color": "red",
+    "landmark_side": "right",
+    "boats": 1,
+    "boats_side": "left",
+    "gulls": 3
+  },
+  "unparsed": [],
+  "defaults": {
+    "boats_color": "white",
+    "gulls_color": "black"
+  },
+  "resolved": {
+    "time": "sunset",
+    "title": "Cape Lumen",
+    "landmark": "lighthouse",
+    "landmark_color": "red",
+    "boats": 1,
+    "gulls": 3,
+    "boats_color": "white",
+    "gulls_color": "black",
+    "landmark_side": "right",
+    "boats_side": "left"
+  },
+  "rules": {
+    "landmark": "Stand on the raised shore. A lighthouse includes a keeper\u2019s house.",
+    "boats": "Anchor the hulls on open water opposite the headland. More distant boats appear smaller.",
+    "lighting": "Place the disk over the open water and center its reflection below it.",
+    "style": "Use a paper border, distant islands, clouds and foreground plants. Set any title in uppercase."
+  },
+  "geometry": {
+    "horizon": 159,
+    "shore_tip": 124,
+    "landmark_base": [
+      194,
+      157
+    ],
+    "landmark_scale": 1.011,
+    "light_disk": [
+      79,
+      113,
+      24
+    ],
+    "boats": [
+      [
+        57,
+        216,
+        1.25
+      ]
+    ],
+    "flock": [
+      114,
+      80
+    ]
+  }
+}

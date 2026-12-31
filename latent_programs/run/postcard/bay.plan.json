@@ -1,0 +1,67 @@
+{
+  "prompt": "A moonlit travel poster titled 'Starling Bay' with a cottage on the left, two sailboats on the right and no gulls.",
+  "seed": 2,
+  "explicit": {
+    "title": "Starling Bay",
+    "time": "night",
+    "landmark": "cottage",
+    "landmark_side": "left",
+    "boats": 2,
+    "boats_side": "right",
+    "gulls": 0
+  },
+  "unparsed": [],
+  "defaults": {
+    "landmark_color": "red",
+    "boats_color": "white",
+    "gulls_color": "black"
+  },
+  "resolved": {
+    "time": "night",
+    "title": "Starling Bay",
+    "landmark": "cottage",
+    "landmark_color": "red",
+    "boats": 2,
+    "gulls": 0,
+    "boats_color": "white",
+    "gulls_color": "black",
+    "landmark_side": "left",
+    "boats_side": "right"
+  },
+  "rules": {
+    "landmark": "Stand on the raised shore. A lighthouse includes a keeper\u2019s house.",
+    "boats": "Anchor the hulls on open water opposite the headland. More distant boats appear smaller.",
+    "lighting": "Place the disk over the open water and center its reflection below it.",
+    "style": "Use a paper border, distant islands, clouds and foreground plants. Set any title in uppercase."
+  },
+  "geometry": {
+    "horizon": 148,
+    "shore_tip": 129,
+    "landmark_base": [
+      69,
+      140
+    ],
+    "landmark_scale": 1.681,
+    "light_disk": [
+      170,
+      93,
+      17
+    ],
+    "boats": [
+      [
+        198,
+        203,
+        1.22
+      ],
+      [
+        151,
+        171,
+        0.34
+      ]
+    ],
+    "flock": [
+      142,
+      68
+    ]
+  }
+}
