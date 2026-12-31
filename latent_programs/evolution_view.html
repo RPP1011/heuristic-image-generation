@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual vocabulary · Run 04</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#192929;font:15px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:32px 22px}header,section{padding:24px;background:white;border:1px solid #d6ded8;margin-bottom:18px;border-radius:16px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-1.5px}h2{letter-spacing:-.7px;font-size:23px}p{max-width:830px;color:#445655}
+.kicker,small{font:600 12px/1.5 ui-monospace,monospace;color:#11685e;letter-spacing:1.1px}.kicker{text-transform:uppercase}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:#f2f5f2;border-radius:7px;border:1px solid #c8d6d2;padding:6px;cursor:pointer}
+button:hover,select:hover{background:#e1f5ed}button.on{outline:3px solid #137466}
+canvas{width:100%;display:block;image-rendering:pixelated;border-radius:4px}
+.tile{font:13px ui-monospace,monospace;text-align:center;min-width:0;padding:4px;border:0}
+.tile canvas,figure canvas{margin-bottom:5px}.ranks{display:grid;grid-template-columns:115px repeat(10,1fr);gap:9px;align-items:center;margin:14px 0}
+.label{font-size:14px;font-weight:650}.label span{font-size:13px;display:block;color:#536564;font-weight:400}
+#details{margin-top:22px;border-top:1px solid #dde6e2;padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#large{width:136px}#children{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-width:250px}#children button{display:flex;align-items:center;gap:6px;font-size:12px}#children canvas{width:44px;margin:0}
+#uses,.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;font-size:13px;color:#445655}
+#series{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}#series canvas{width:72px}
+#atlas{padding:24px;background:white;border-radius:16px}#atlas h2{margin-bottom:2px}
+#chain{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:20px 0 14px}
+#chain button{background:transparent;text-align:left;padding:0}#chain b{font:600 14px system-ui}
+#chain span{display:block;margin-top:4px;color:#465956;font:14px system-ui}
+#chain canvas{margin-bottom:10px}#chain button:hover{outline:3px solid #14846a}
+@media(max-width:780px){main{padding:8px}header,section,#atlas{padding:14px}.ranks{grid-template-columns:repeat(5,1fr);gap:5px}.label{grid-column:1/-1}.label span{display:inline;margin-left:10px}#details{grid-template-columns:1fr}.frames,#chain{grid-template-columns:1fr 1fr}#series canvas{width:100%}#children{max-width:100%}.row{gap:7px}#large{width:110px}}
+</style>
+<main>
+<section id="atlas"><div class="kicker">Vocabulary study &nbsp; / &nbsp; COCO &nbsp; · &nbsp; 4,952 validation photographs</div>
+<h1>One gradient, four scales</h1>
+<p>Each larger tile reuses four copies of the one to its left. Learned offsets and gains make the transition from dark to light smoother as the tile grows.</p>
+<div id="chain"></div>
+<p>Each tile shows one normalized pattern, enlarged for comparison. Counts show direct use in the full tree before feedback. Nested uses are excluded.</p>
+</section>
+<section><div class="wrap"><h2>Most used patterns</h2><div class="row"><select id="scale" aria-label="Generation"></select><select id="pick" aria-label="Pattern ID"></select></div></div>
+<p>Select a tile to inspect its components. The percentages show the share of validation pixels covered by non-flat tiles at each scale. The remaining pixels use color alone.</p>
+<div id="ranks"></div>
+<div id="details"><div><h3 id="name"></h3><div class="row"><div id="large"></div><div id="children"></div></div>
+<p id="explain"></p></div>
+<div><h3 id="useLabel">Validation examples</h3><div id="uses"></div><p id="context"></p></div></div>
+</section>
+<section><div class="wrap"><h2>Where feedback helped</h2><select id="role" aria-label="Correction ID"></select></div>
+<p>The first 4 × 4 pattern describes the patch. The second corrects the error left behind. Three rounds of feedback gave this correction its own vocabulary. The same ID can now have a different effect in each slot.</p>
+<div id="series"></div></section>
+<section id="photos" hidden><div class="wrap"><h2>Reconstruction at a fixed budget</h2><select id="scene" aria-label="Validation photo"></select></div>
+<p>First four validation images in file order. Select a stage for the third panel. All compressed versions have a ceiling of 27,648 bits per image including their share of any new dictionary.</p>
+<div class="row"><select id="stage" aria-label="Stage"></select></div><br><div id="frames" class="frames"></div></section>
+<section><h2>Did the hierarchy help?</h2><p>The original codec scored 26.861 dB. Adaptive allocation reached 27.864 dB. Larger learned tiles reached 28.114 dB, matching resized old tiles. Three feedback rounds reached <b>28.248 dB</b>. Resizing the old tiles and learning just the correction patterns reached <b>28.244 dB</b>.</p><p>Higher is better for reconstruction. In a separate test, the learned tiles predicted missing quadrants less accurately than resized patterns at every scale. The size progression and four-child structure were supplied.</p></section>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),tiles=data.tiles.map(x=>atob(x)),res=data.residual.map(x=>atob(x));
+function draw(bytes,s,idx=0,rgb=false){
+ const c=document.createElement('canvas');c.width=c.height=s;const ctx=c.getContext('2d'),v=ctx.createImageData(s,s);
+ for(let i=0;i<s*s;i++){
+  for(let k=0;k<3;k++)v.data[4*i+k]=bytes.charCodeAt(rgb?3*i+k:idx*s*s+i);
+  v.data[4*i+3]=255
+ }ctx.putImageData(v,0,0);return c
+}
+function figure(c,t){const f=document.createElement('figure');f.append(c,t);return f}
+function tile(j,id,title,extra=''){
+ const b=document.createElement('button');b.className='tile';b.id='k'+j+'_'+id+extra;
+ const t=document.createElement('div');t.innerHTML=title;b.append(draw(tiles[j],4<<j,id),t);b.onclick=()=>show(j,id);return b
+}
+const fmt=n=>n.toLocaleString('en-US');
+for(let j=0;j<4;j++){
+ const s=4<<j,freq=data.usage[j],id=[101,235,86,117][j],rank=freq.map((x,i)=>i).sort((a,b)=>freq[b]-freq[a]);
+ el('scale').add(new Option('G'+j+' · '+s+' px',j));
+ const row=document.createElement('div');row.className='ranks';
+ row.innerHTML='<div class="label">G'+j+' · '+s+' × '+s+'<span>'+(freq.reduce((a,b)=>a+b)*s*s*100/(4952*128*128)).toFixed(2)+'% of pixels</span></div>';
+ for(const i of rank.slice(0,10))row.append(tile(j,i,'#'+i));
+ el('ranks').append(row);
+ const b=tile(j,id,'<b>G'+j+' &nbsp; '+s+' × '+s+' &nbsp; #'+id+'</b><span>'+fmt(freq[id])+' direct uses</span>','chain');
+ b.onclick=()=>{show(j,id);el('details').scrollIntoView({block:'center'})};el('chain').append(b)
+}
+for(let i=0;i<256;i++)for(const k of ['role','pick'])el(k).add(new Option((k=='role'?'Correction ':'')+'#'+i,i));
+function show(j,id){
+ el('scale').value=j;el('pick').value=id;
+ document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));el('k'+j+'_'+id)?.classList.add('on');
+ el('name').textContent='G'+j+' · #'+id+'  /  '+fmt(data.usage[j][id])+' direct uses';
+ el('large').replaceChildren(draw(tiles[j],4<<j,id));el('children').replaceChildren();
+ if(j)data.rules[j][id].forEach(([i,o,g],k)=>el('children').append(tile(j-1,i,'#'+i+'<br>'+(o-128)+' / '+g,'child'+k)));
+ el('explain').textContent=j?'Select a child to go down one level. Numbers under the ID give brightness offset and gain before normalizing the parent.':'A 4 × 4 pattern from the original dictionary. The panel below shows its use as a correction.';
+ el('uses').replaceChildren();const examples=data.patches?.['g'+j+'_'+id];
+ el('useLabel').textContent=examples?'Validation examples':'Use across the hierarchy';
+ if(examples){
+  examples.forEach(x=>el('uses').append(draw(atob(x),4<<j,0,true)));
+  el('context').textContent='First distinct photographs that used this tile directly. Color and contrast come from the photo. Examples are stored for the ten most used IDs per scale.'
+ }else{
+  const parents=j===3?[]:data.rules[j+1].map((q,i)=>q.some(a=>a[0]===id&&a[2])?i:-1).filter(i=>i>=0);
+  parents.slice(0,4).forEach(i=>el('uses').append(tile(j+1,i,'#'+i,'parent')));
+  el('context').textContent=j===3?'This is the largest scale. No larger patterns were fitted.':parents.length+' parent patterns use this ID with nonzero gain. Up to four are shown.'
+ }
+ if(!j){el('role').value=id;series()}
+}
+function series(){el('series').replaceChildren(...res.map((b,i)=>figure(draw(b,4,+el('role').value),i?'Revision '+i:'Shared pattern')))}
+el('role').onchange=series;el('pick').onchange=el('scale').onchange=()=>show(+el('scale').value,+el('pick').value);
+el('role').value=101;series();show(1,235);
+if(data.scenes){
+ el('photos').hidden=false;data.scenes.forEach(([id],i)=>el('scene').add(new Option('COCO '+id,i)));
+ const names={g0:'Adaptive 4 × 4',g1:'Up to 8 × 8',g2:'Up to 16 × 16',g3:'Up to 32 × 32',r1:'Revision 1',r2:'Revision 2'};
+ for(const k in names)el('stage').add(new Option(names[k],k));el('stage').value='g3';
+ function photos(){const d=data.scenes[+el('scene').value][1],key=el('stage').value;
+ el('frames').replaceChildren(...['source','original',key,'r3'].map((k,i)=>figure(draw(atob(d[k]),128,0,true),['Source','Original codec',names[key],'Revision 3'][i])))}
+ el('scene').onchange=el('stage').onchange=photos;photos()
+}
+</script></html>

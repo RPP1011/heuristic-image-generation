@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relative position · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#20313a;font:16px/1.5 system-ui,sans-serif}main{max-width:1090px;margin:auto;padding:32px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em}h2{letter-spacing:-.03em}p{font-size:15px;color:#42585b}small,.tag,figcaption{font:bold 13px/1.6 monospace;letter-spacing:.05em;color:#087061;text-transform:uppercase}header,nav,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}button,select{font:inherit;padding:8px;border-radius:6px;border:1px solid #b9c8c3;background:white;color:inherit;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true]{background:#08695a;color:white}nav{margin:22px 0 14px;flex-wrap:nowrap}nav select{min-width:0;flex:1}.views{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}img{width:100%;display:block;aspect-ratio:1;border-radius:8px;margin:6px 0}figcaption{display:flex;justify-content:space-between}article{background:#e2ece5;border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:4px;border-bottom:1px solid #c5d7cd}td+td{text-align:right;font-variant-numeric:tabular-nums}aside{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}footer{border-top:1px solid #cdd7d1;padding-top:16px}footer p{font-size:14px;margin:5px 0}#state{font:14px monospace}#title{overflow-wrap:anywhere}.note{max-width:76ch;margin-top:8px}#edit{font-weight:600}
+@media(max-width:680px){main{padding:16px}.views{grid-template-columns:1fr 1fr;gap:9px}.views figure:last-child{grid-column:1/-1;max-width:320px;margin:auto}article{grid-template-columns:1fr}figcaption{font-size:11px;flex-wrap:wrap}}
+</style>
+<main>
+<header><div><small>Heuristic Learning &nbsp; / &nbsp; relation transfer</small><h1>Where do the objects go?</h1></div>
+<select id="filter" aria-label="Filter results"><option value="all">All layouts</option><option value="better">Improved</option><option value="worse">Regressed</option><option value="explicit">Explicit direction</option></select></header>
+<p class="note">Each caption contains a pair held out of relation fitting. The same two cutouts appear in every column. Change the spatial constraint to see what the decoder can do with them.</p>
+<nav><button id="prev" aria-label="Previous case">←</button><select id="pick" aria-label="Caption case"></select><button id="next" aria-label="Next case">→</button></nav>
+<div class="line"><h2 id="title"></h2><span id="state"></span></div>
+<div class="views"><figure><figcaption>Previous <span id="old"></span></figcaption><img id="previous" alt="Original layout"></figure><figure><figcaption>Learned <span id="new"></span></figcaption><img id="learned" alt="Predicted layout"></figure><figure><figcaption>Manual edit <span id="command"></span></figcaption><img id="edited" alt="Hand-selected geometric constraint"></figure></div>
+<div class="line"><span id="edit"></span><aside id="buttons"></aside></div>
+<p id="caveat"></p>
+<article><section><small>Inside the prediction</small><h2 id="template"></h2><p id="details"></p><p class="note">The compiler averages 24 geometric templates with learned probabilities. Explicit directions and collision limits then adjust the positions. The manual edit is separate.</p></section><section><h3>What favored the leading template?</h3><table><tbody id="terms"></tbody></table><p class="note">Contributions to the log odds against the runner-up. Positive values favor the leader. These values precede layout constraints.</p></section></article>
+<footer><p><b>Reading the numbers</b> · Lower error means closer agreement with annotated geometry in one photo. It averages absolute errors for horizontal distance, signed vertical offset and log size ratio. It cannot measure realism, pose or physical contact.</p><p>195 eligible two-layer trials out of 342 withheld pair observations. The images are precomputed 264 px previews. Labels show shortened parser output. COCO 2017 training annotations © COCO Consortium, CC BY 4.0. Photos retain their original rights. Private research preview.</p></footer>
+</main>
+<script>
+const rows=/*DATA*/null, el=i=>document.getElementById(i), pick=el("pick");
+let mode='dock';
+for(const name of ['dock','left','right','above','below']){
+ const b=document.createElement('button'); b.textContent=name==='dock'?'Rest on':name[0].toUpperCase()+name.slice(1);
+ b.onclick=()=>{mode=name;draw()}; b.dataset.name=name;el('buttons').append(b)
+}
+function draw(){
+ const r=rows[+pick.value],e=r.edge;
+ el('title').textContent=r.name; el('state').textContent='COCO #'+r.id+' · '+(pick.selectedIndex+1)+' / '+pick.options.length;
+ el('old').textContent=r.scores.original.toFixed(3);el('new').textContent=r.scores.learned.toFixed(3);
+ for(let k of ['previous','learned'])el(k).src=r.views[k];
+ el('edited').src=r.views[mode];el('command').textContent=mode==='dock'?'Rest on':mode;
+ el('edit').textContent='Place '+r.labels[0]+' relative to '+r.labels[1];
+ for(let b of el('buttons').children)b.setAttribute('aria-pressed',String(b.dataset.name===mode));
+ el('caveat').textContent=mode==='dock'?'Rest on uses the visible silhouettes to align the two cutouts. It assumes the second object can support the first.':'The arrow of the relationship goes from the first noun to the second. The edit preserves both appearance codes.';
+ el('template').textContent='Template '+e.template+' vs '+e.runner;
+ el('details').textContent='The leading template has '+(100*e.probability).toFixed(1)+'% probability. The mean prediction puts the first object at '+Math.exp(e.mean[2]).toFixed(2)+'× the longest side of the second.'+(e.hard?' Explicit constraint applied · '+e.hard+'.':'');
+ el('terms').replaceChildren();
+ for(let [k,v] of Object.entries(e.contributions)){let row=el('terms').insertRow();row.insertCell().textContent=k;row.insertCell().textContent=(v>0?'+':'')+v.toFixed(3)}
+}
+function fill(){pick.replaceChildren();rows.forEach((r,i)=>{
+ const d=r.scores.original-r.scores.learned,k=el('filter').value;
+ if(k==='all'||(k==='better'&&d>0)||(k==='worse'&&d<0)||(k==='explicit'&&r.edge.hard))pick.add(new Option((i+1)+'  /  '+r.name,i))
+});if(el('filter').value==='all')pick.value='23';draw()}
+pick.onchange=draw;el('filter').onchange=fill;
+for(const [name,step] of [['prev',-1],['next',1]])el(name).onclick=()=>{pick.selectedIndex=(pick.selectedIndex+step+pick.length)%pick.length;draw()};
+fill();
+</script>
+</html>

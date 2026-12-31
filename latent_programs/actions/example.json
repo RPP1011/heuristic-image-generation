@@ -1,0 +1,234 @@
+{
+  "original": {
+    "version": "interaction-1",
+    "resolution": 1024,
+    "background": 213,
+    "seed": 1,
+    "layers": [
+      {
+        "annotation": "actor-475889",
+        "image": 191093,
+        "label": "person",
+        "slot": "actor",
+        "color": null,
+        "flip": false,
+        "center": [
+          0.5030218736512387,
+          0.5
+        ],
+        "size": [
+          0.45499999999999996,
+          0.84
+        ]
+      },
+      {
+        "annotation": 1458898,
+        "image": 499168,
+        "label": "sports ball",
+        "slot": "object",
+        "color": null,
+        "flip": false,
+        "center": [
+          0.29889820191253724,
+          0.11634968113154315
+        ],
+        "size": [
+          0.05884015112755182,
+          0.05025929575478385
+        ]
+      }
+    ],
+    "role": "throw/obj",
+    "mode": "combined",
+    "actor_in_role_library": true,
+    "placement": {
+      "parts": [
+        {
+          "context": "throw/obj",
+          "weight": 0.19672131147540983,
+          "count": 119,
+          "anchor": "outer wrists",
+          "gain": 1.0,
+          "landmark": [
+            -0.19481718704964823,
+            -0.409806
+          ],
+          "offset": [
+            -0.048719025619487544,
+            -0.027365085282878177
+          ],
+          "scale": 0.15362939585211902,
+          "center": [
+            -0.24353621266913578,
+            -0.4371710852828782
+          ]
+        },
+        {
+          "context": "sports ball",
+          "weight": 0.19672131147540983,
+          "count": 448,
+          "anchor": "higher wrists",
+          "gain": 1.5,
+          "landmark": [
+            -0.19481718704964823,
+            -0.409806
+          ],
+          "offset": [
+            -0.0013597644573304368,
+            0.16015935928516703
+          ],
+          "scale": 0.07640860662906704,
+          "center": [
+            -0.2935855450318028,
+            -0.45454964071483295
+          ]
+        },
+        {
+          "context": "throw/obj/sports ball",
+          "weight": 0.6065573770491803,
+          "count": 37,
+          "anchor": "higher wrists",
+          "gain": 1.0,
+          "landmark": [
+            -0.19481718704964823,
+            -0.409806
+          ],
+          "offset": [
+            -0.03160998986268543,
+            -0.053968920621587535
+          ],
+          "scale": 0.052787547218965745,
+          "center": [
+            -0.22642717691233366,
+            -0.46377492062158754
+          ]
+        }
+      ],
+      "relative_center": [
+        -0.24300437111750178,
+        -0.45672657008149625
+      ],
+      "size_ratio": 0.07004779896137121
+    }
+  },
+  "edited_ball_cells": 1452,
+  "changed_tint_pixels": 2266,
+  "position_edit": [
+    0.24,
+    0.895
+  ],
+  "changed_position_pixels": 21819,
+  "outside_position_support": 0,
+  "new_actor": {
+    "version": "interaction-1",
+    "resolution": 1024,
+    "background": 213,
+    "seed": 1,
+    "layers": [
+      {
+        "annotation": "actor-497112",
+        "image": 316012,
+        "label": "person",
+        "slot": "actor",
+        "color": null,
+        "flip": false,
+        "center": [
+          0.5124388493750809,
+          0.5
+        ],
+        "size": [
+          0.5599999999999999,
+          0.84
+        ]
+      },
+      {
+        "annotation": 1458898,
+        "image": 499168,
+        "label": "sports ball",
+        "slot": "object",
+        "color": null,
+        "flip": false,
+        "center": [
+          0.26466984324729725,
+          0.4873683527995302
+        ],
+        "size": [
+          0.1142173852447563,
+          0.09756068322989603
+        ]
+      }
+    ],
+    "role": "kick/obj",
+    "mode": "combined",
+    "actor_in_role_library": true,
+    "placement": {
+      "parts": [
+        {
+          "context": "kick/obj",
+          "weight": 0.17910447761194032,
+          "count": 54,
+          "anchor": "higher knees",
+          "gain": 1.5,
+          "landmark": [
+            -0.19965848233123087,
+            -0.10117880000000001
+          ],
+          "offset": [
+            0.022935158853837748,
+            0.12801318268342085
+          ],
+          "scale": 0.1541935331536462,
+          "center": [
+            -0.2765525646430086,
+            -0.02375501731657917
+          ]
+        },
+        {
+          "context": "sports ball",
+          "weight": 0.17910447761194032,
+          "count": 448,
+          "anchor": "higher wrists",
+          "gain": 1.5,
+          "landmark": [
+            -0.2519899800479246,
+            -0.09016170000000001
+          ],
+          "offset": [
+            -0.0013597644573304368,
+            0.16015935928516703
+          ],
+          "scale": 0.07640860662906704,
+          "center": [
+            -0.37934473452921735,
+            0.024916809285167013
+          ]
+        },
+        {
+          "context": "kick/obj/sports ball",
+          "weight": 0.6417910447761194,
+          "count": 54,
+          "anchor": "higher knees",
+          "gain": 1.5,
+          "landmark": [
+            -0.19965848233123087,
+            -0.10117880000000001
+          ],
+          "offset": [
+            0.022935158853837748,
+            0.12801318268342085
+          ],
+          "scale": 0.1541935331536462,
+          "center": [
+            -0.2765525646430086,
+            -0.02375501731657917
+          ]
+        }
+      ],
+      "relative_center": [
+        -0.29496310253307584,
+        -0.015037675238654478
+      ],
+      "size_ratio": 0.13597307767232894
+    }
+  }
+}

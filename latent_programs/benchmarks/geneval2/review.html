@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenEval 2 · Every question</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;max-width:1180px;margin:0 auto;padding:3vw;background:#f8f7f2;color:#132f2b}
+h1,h2,p{margin:0}h1{font:clamp(30px,4vw,52px)/1.2 Georgia}h2{font-size:clamp(20px,2vw,27px);margin:6px 0 22px;font-weight:550;line-height:1.35}
+header,nav,.row,.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}small,footer{color:#4a625f;font-size:14px}
+.scores{font-size:24px;font-weight:600;color:#085747}nav{border-block:1px solid #b5c4bd;margin:22px 0;padding:16px 0}
+button,select,input{font:inherit;color:inherit;background:white;padding:8px;border:1px solid #b0c0bb;border-radius:6px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{background:#e7f3e9}button:disabled{opacity:.4}
+article{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:34px}
+#image{width:100%;border-radius:6px;display:block;margin-bottom:10px}details{margin:18px 0}pre{background:#1a332e;color:#eaf4ed;font-size:13px;overflow:auto;padding:14px;border-radius:6px}
+#questions{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid #d4dcd8;display:grid;grid-template-columns:1fr 90px;gap:16px}
+li b{display:block;text-align:right;font-variant-numeric:tabular-nums}meter{width:100%;height:13px}
+footer{border-top:1px solid #b5c4bd;margin-top:30px;padding-top:14px}#links{overflow-wrap:anywhere}a{color:#155b50}
+@media(max-width:720px){body{padding:5vw}article{grid-template-columns:1fr;gap:14px}.inline{justify-content:flex-start}#image{max-width:396px}li{grid-template-columns:1fr 67px}}
+</style>
+<header><div><small>HEURISTIC LEARNING　/　REGION ATLAS 01</small><h1>What did the judge see?</h1></div><div><small>GenEval 2　·　800 prompts　·　6,012 questions</small><p class="scores" id="total"></p></div></header>
+<nav><div class="inline"><input type="search" id="search" placeholder="Find a prompt" size="17" aria-label="Find a prompt"><select id="degree" aria-label="Number of concepts"><option value="">All prompt sizes</option></select><select id="state" aria-label="Layers"><option value="">All images</option><option value="empty">Empty backgrounds</option><option value="rendered">Object layers</option></select><select id="sort" aria-label="Sort"><option value="id">Original order</option><option value="asc">Lowest GM</option><option value="desc">Highest GM</option></select></div><div class="inline"><button id="back" aria-label="Previous">←</button><span id="pos"></span><button id="forward" aria-label="Next">→</button></div></nav>
+<main><small id="meta"></small><h2 id="prompt"></h2><article><div><img id="image" alt=""><small id="layers"></small><details><summary>Inspect the program</summary><pre id="program"></pre></details></div>
+<section><div class="row" style="margin-bottom:14px"><strong>Official questions</strong><strong id="single"></strong></div><ul id="questions"></ul></section></article></main>
+<footer>Qwen3-VL-8B-Instruct is the external judge. Each question shows its reference answer and the score assigned to that answer, multiplied by 100. AM averages question scores within each prompt. GM uses their geometric mean, so a single near-zero result can lower it sharply. Overall scores give every prompt equal weight. The preview shows a reduced copy of the 1024 px image.<br><a href="https://github.com/facebookresearch/GenEval2">GenEval 2 prompts and questions</a> · <a href="https://cocodataset.org/#termsofuse">COCO source terms</a> · Edited training regions use COCO 2017 annotations under CC BY 4.0. See the region index for photo IDs and licenses.</footer>
+<script>
+const {scores,data}=__PAYLOAD__, $=id=>document.getElementById(id), fmt=n=>n.toFixed(2), pair=(a,g)=>'AM '+fmt(a)+'　 GM '+fmt(g);
+$('total').textContent=pair(scores.overall.soft_tifa_am,scores.overall.soft_tifa_gm);
+for(let i=3;i<=10;i++)$('degree').add(new Option(i+' concepts',i));
+let pos=0,rows=data;
+function filter(){
+ const q=$('search').value.toLowerCase(),n=$('degree').value,s=$('state').value,order=$('sort').value;
+ rows=data.filter(r=>r.text.toLowerCase().includes(q)&&(!n||+n===r.n)&&(!s||Boolean(r.program.layers.length)===(s==='rendered')));
+ if(order!=='id')rows.sort((a,b)=>(order==='asc'?1:-1)*(a.gm-b.gm));
+ pos=0;show()
+}
+function show(){
+ $('back').disabled=!pos;$('forward').disabled=pos+1>=rows.length;
+ $('pos').textContent=rows.length?(pos+1)+' / '+rows.length:'No matches';
+ document.querySelector('main').hidden=!rows.length;if(!rows.length)return;
+ const r=rows[pos];$('prompt').textContent=r.text;$('meta').textContent='PROMPT '+String(r.id).padStart(3,'0')+'　/　'+r.n+' CONCEPTS';
+ $('image').src='data:image/jpeg;base64,'+r.thumb;$('image').alt=r.text;
+ $('layers').textContent=r.program.layers.length? r.program.layers.map(l=>[l.color,l.label].filter(Boolean).join(' ')).join('　·　'):'No supported objects were drawn';
+ $('single').textContent=pair(r.am,r.gm);$('program').textContent=JSON.stringify(r.program,null,2);
+ $('questions').replaceChildren();
+ for(const [k,q,a,v] of r.qa){
+ const li=document.createElement('li'),box=document.createElement('div'),t=document.createElement('small'),right=document.createElement('div'),val=document.createElement('b'),bar=document.createElement('meter');
+ t.textContent=k+'　·　Reference answer　'+a;box.append(q,document.createElement('br'),t);
+ val.textContent=fmt(100*v);bar.min=0;bar.max=1;bar.value=v;bar.low=.3;bar.high=.7;bar.optimum=1;bar.setAttribute('aria-label','Question score');
+ right.append(val,bar);li.append(box,right);$('questions').append(li)
+ }}
+for(const id of ['sort','search','degree','state'])$(id).oninput=filter;
+$('back').onclick=()=>{pos--;show()};$('forward').onclick=()=>{pos++;show()};show()
+</script></html>

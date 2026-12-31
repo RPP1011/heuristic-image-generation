@@ -1,0 +1,164 @@
+{
+  "overall": {
+    "baseline": {
+      "scenes": 240,
+      "exact": 97,
+      "targets": 400,
+      "hits": 224,
+      "tint_mae": 1.4758521468387336
+    },
+    "framed": {
+      "scenes": 240,
+      "exact": 116,
+      "targets": 400,
+      "hits": 262,
+      "tint_mae": 1.5226378059167305
+    },
+    "exact_delta": 0.07916666666666666,
+    "interval": [
+      0.0375,
+      0.125
+    ],
+    "wins": [
+      1,
+      13,
+      38,
+      42,
+      45,
+      58,
+      61,
+      66,
+      68,
+      72,
+      76,
+      88,
+      99,
+      122,
+      139,
+      143,
+      150,
+      151,
+      160,
+      197,
+      224,
+      227,
+      228,
+      236,
+      237
+    ],
+    "losses": [
+      21,
+      65,
+      80,
+      133,
+      166,
+      213
+    ]
+  },
+  "single": {
+    "baseline": {
+      "scenes": 80,
+      "exact": 50,
+      "targets": 80,
+      "hits": 50,
+      "tint_mae": null
+    },
+    "framed": {
+      "scenes": 80,
+      "exact": 59,
+      "targets": 80,
+      "hits": 59,
+      "tint_mae": null
+    },
+    "exact_delta": 0.1125,
+    "interval": [
+      0.025,
+      0.2
+    ],
+    "wins": [
+      1,
+      13,
+      38,
+      42,
+      45,
+      58,
+      61,
+      66,
+      68,
+      72,
+      76
+    ],
+    "losses": [
+      21,
+      65
+    ]
+  },
+  "pair": {
+    "baseline": {
+      "scenes": 80,
+      "exact": 37,
+      "targets": 160,
+      "hits": 112,
+      "tint_mae": null
+    },
+    "framed": {
+      "scenes": 80,
+      "exact": 42,
+      "targets": 160,
+      "hits": 122,
+      "tint_mae": null
+    },
+    "exact_delta": 0.0625,
+    "interval": [
+      -0.0125,
+      0.1375
+    ],
+    "wins": [
+      88,
+      99,
+      122,
+      139,
+      143,
+      150,
+      151
+    ],
+    "losses": [
+      80,
+      133
+    ]
+  },
+  "tinted": {
+    "baseline": {
+      "scenes": 80,
+      "exact": 10,
+      "targets": 160,
+      "hits": 62,
+      "tint_mae": 1.4758521468387336
+    },
+    "framed": {
+      "scenes": 80,
+      "exact": 15,
+      "targets": 160,
+      "hits": 81,
+      "tint_mae": 1.5226378059167305
+    },
+    "exact_delta": 0.0625,
+    "interval": [
+      -0.0125,
+      0.1375
+    ],
+    "wins": [
+      160,
+      197,
+      224,
+      227,
+      228,
+      236,
+      237
+    ],
+    "losses": [
+      166,
+      213
+    ]
+  }
+}

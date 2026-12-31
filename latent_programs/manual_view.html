@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual decoder test · COCO 7816</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#192b33;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:20px}section{background:white;padding:24px;margin-bottom:16px;border:1px solid #d7e1de;border-radius:14px}
+h1,h2,p{margin:0 0 9px}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-1px}h2{font-size:20px}
+p{color:#47606a;max-width:850px}small{font:600 12px/1.5 ui-monospace,monospace;color:#08715f;letter-spacing:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button{border:1px solid #bacfc9;border-radius:6px;background:#eff6f3;color:#1a3539;padding:6px 10px;font:inherit;cursor:pointer}
+button:hover{background:#d1ebe1}button.active{background:#046753;color:white}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 12px}
+figure{margin:0;font-size:13px;color:#4b5c61}strong{color:#172d31;display:block;font-size:15px}
+canvas{width:100%;image-rendering:pixelated;display:block;border-radius:4px}figure canvas{margin-bottom:8px}
+#custom{position:relative}#custom:before{content:'';position:absolute;top:50%;left:50%;width:50%;height:50%;outline:3px solid #099c82;outline-offset:-2px}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+input{width:100%;accent-color:#057863}output{font-weight:bold;color:#006655}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+#tiles button{padding:1px;min-width:0;border:0;font:11px monospace}
+#tiles button.active{outline:3px solid #008969}
+code{font-size:14px;overflow-wrap:anywhere;display:block;color:#055746}
+@media(max-width:730px){main{padding:6px}section{padding:12px}.frames{grid-template-columns:1fr 1fr}.ctrl{grid-template-columns:1fr;gap:4px}#tiles{grid-template-columns:repeat(8,1fr)}}
+</style>
+<main><section id="result">
+<small>MANUAL DECODER TEST &nbsp; / &nbsp; COCO 7816 &nbsp; / &nbsp; 16 × 16</small>
+<h1>Can a single tile fix the missing corner?</h1>
+<p>The predictor extended a dark edge too far. The manual edit gives the bright surface more room and keeps a narrow dark edge along the right. Every version uses the same 117 bits.</p>
+<div class="frames">
+<figure><div id="ref"></div><strong>Original patch</strong>Target shown for reference</figure>
+<figure><div id="auto"></div><strong>Predicted corner</strong><span id="autoText"></span></figure>
+<figure><div id="custom"></div><strong id="title">Manual edit</strong><span id="customText"></span></figure>
+<figure><div id="best"></div><strong>Best single tile</strong><span id="bestText"></span></figure>
+</div>
+<p>RMSE measures error in the outlined 8 × 8 region. The other 192 pixels are unchanged across decodes. Both the manual choice and the exhaustive search used the target.</p></section>
+<section><h2>Write the bottom-right code</h2>
+<div class="ctrl"><label>Brightness level &nbsp; <output id="qVal"></output><input id="q" type="range" min="0" max="31"></label>
+<label>Pattern ID &nbsp; <output id="keyVal"></output><input id="key" type="range" min="0" max="255"></label>
+<label>Contrast index &nbsp; <output id="gVal"></output><input id="g" type="range" min="0" max="15"></label></div>
+<div class="row"><button id="predicted">Use prediction</button><button id="manual">Manual preset</button><button id="observed">Encode known target</button><button id="bestBtn">Best single tile</button><button id="export">Export JSON</button></div>
+<code id="code"></code><p>The decoder multiplies the selected pattern by its gain, adds the grey level, then clips to the display range. The preset uses a hand-selected ID from the joint model. Encoding with the target visible also reaches the best possible code here.</p></section>
+<section><h2>Choose a learned pattern</h2><p>These are all 256 learned 8 × 8 templates, shown at a common contrast. Select any one to replace only the outlined region.</p><div id="tiles"></div></section></main>
+<script>
+const D=/*DATA*/null,$=id=>document.getElementById(id);
+function canvas(a){let c=document.createElement('canvas'),n=Math.sqrt(a.length);c.width=c.height=n;let ctx=c.getContext('2d'),im=ctx.createImageData(n,n);
+ a.forEach((x,i)=>im.data.set([x,x,x,255],i*4));ctx.putImageData(im,0,0);return c}
+function render(leaf){
+ const leaves=[...D.context,leaf],image=Array(256),bin=(x,n)=>x.toString(2).padStart(n,'0');let bits='0',se=0;
+ leaves.forEach(([q,k,g],j)=>{
+ bits+='11'+bin(q,5).repeat(3)+bin(k,8)+bin(g,4);
+ D.dictionary[k].forEach((v,i)=>{
+ const idx=(Math.floor(j/2)*8+Math.floor(i/8))*16+(j%2)*8+i%8;
+ const y=Math.max(0,Math.min(255,q*255/31+D.gains[g]*v));image[idx]=y;
+ if(j===3)se+=(y-D.target[idx])**2
+ })});return {leaves,image,bits,error:Math.sqrt(se/64)}
+}
+function fill(id,leaf){const r=render(leaf);$(id).replaceChildren(canvas(r.image));$(id+'Text').textContent='#'+leaf[1]+' · '+r.error.toFixed(2)+' RMSE';return r}
+const knobs=['q','key','g'];let current;
+function update(label='Your edit'){
+ const leaf=knobs.map(k=>+$(k).value);current=fill('custom',leaf);$('title').textContent=label;
+ knobs.forEach((k,i)=>$(k+'Val').textContent=leaf[i]);$('gVal').textContent+=' (gain '+D.gains[leaf[2]]+')';
+ $('code').textContent='[brightness, pattern, contrast] = ['+leaf.join(', ')+']   ·   '+current.bits.slice(-29);
+ document.querySelectorAll('#tiles button').forEach((b,i)=>b.classList.toggle('active',i===leaf[1]))
+}
+function use(k,label){D.cases[k].leaf.forEach((v,i)=>$(knobs[i]).value=v);update(label)}
+D.dictionary.forEach((v,i)=>{const b=document.createElement('button');b.append(canvas(v.map(x=>128+53*x)),i);b.onclick=()=>{$('key').value=i;update();$('result').scrollIntoView()};$('tiles').append(b)});
+knobs.forEach(k=>$(k).oninput=()=>update());
+$('predicted').onclick=()=>use('predicted','Prediction');$('manual').onclick=()=>use('manual','Manual edit');$('observed').onclick=()=>use('observed','Known target');$('bestBtn').onclick=()=>use('best','Best single tile');
+$('export').onclick=()=>{const a=document.createElement('a');a.download='manual-code.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({arm:'joint',seed:410,side:16,leaves:current.leaves,bits:current.bits},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('ref').append(canvas(D.target));fill('auto',D.cases.predicted.leaf);fill('best',D.cases.best.leaf);use('manual','Manual edit')
+</script></html>

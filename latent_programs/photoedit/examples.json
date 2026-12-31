@@ -1,0 +1,434 @@
+[
+  {
+    "photos": [
+      95899,
+      343315
+    ],
+    "commands": [
+      {
+        "version": "photo-tint-1",
+        "command": "Turn the red stop sign blue.",
+        "query": {
+          "source": "red",
+          "noun": "stop sign",
+          "target": "blue"
+        },
+        "source_sha256": "89164317d3bb14bc3170c55ba0346b80f4f74bfd15bba1f9a612d9faf833a468",
+        "selector": "relative",
+        "proposal": {
+          "noun": "stop sign",
+          "color": "red",
+          "status": "selected",
+          "candidates": [
+            {
+              "box_xyxy": [
+                459,
+                65,
+                482,
+                117
+              ],
+              "pixels": 637,
+              "match": 0.5092928112097843,
+              "strength": 0.9683151841163635,
+              "score": 0.23767116648973963,
+              "mean_match": 0.49604485543390126,
+              "best_label": "fire hydrant",
+              "rank": 39,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                19,
+                38,
+                222,
+                153
+              ],
+              "pixels": 6646,
+              "match": 0.2611263939615354,
+              "strength": 0.9550058841705322,
+              "score": 0.22112551917040418,
+              "mean_match": 0.30410609801427535,
+              "best_label": "hair drier",
+              "rank": 62,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                196,
+                176,
+                219,
+                218
+              ],
+              "pixels": 311,
+              "match": 0.24113493100009617,
+              "strength": 0.7102363109588623,
+              "score": 0.12432486550062222,
+              "mean_match": 0.2445867565303117,
+              "best_label": "person",
+              "rank": 44,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                8,
+                204,
+                59,
+                217
+              ],
+              "pixels": 102,
+              "match": 0.15045994839800617,
+              "strength": 0.8236504197120667,
+              "score": 0.07617818172710956,
+              "mean_match": 0.1413897344554425,
+              "best_label": "fork",
+              "rank": 30,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                66,
+                166,
+                150,
+                218
+              ],
+              "pixels": 259,
+              "match": 0.06310752753919983,
+              "strength": 0.7924814224243164,
+              "score": 0.054252627035358526,
+              "mean_match": 0.07692880935287168,
+              "best_label": "airplane",
+              "rank": 70,
+              "border_contacts": 0
+            }
+          ]
+        },
+        "cells": 57,
+        "sample": {
+          "yx": [
+            22,
+            115
+          ],
+          "before": [
+            19,
+            8,
+            8,
+            223,
+            9
+          ],
+          "after": [
+            2,
+            9,
+            25,
+            223,
+            9
+          ]
+        },
+        "status": "edited"
+      },
+      {
+        "version": "photo-tint-1",
+        "command": "Turn the red fire hydrant blue.",
+        "query": {
+          "source": "red",
+          "noun": "fire hydrant",
+          "target": "blue"
+        },
+        "source_sha256": "89164317d3bb14bc3170c55ba0346b80f4f74bfd15bba1f9a612d9faf833a468",
+        "selector": "relative",
+        "proposal": {
+          "noun": "fire hydrant",
+          "color": "red",
+          "status": "selected",
+          "candidates": [
+            {
+              "box_xyxy": [
+                459,
+                65,
+                482,
+                117
+              ],
+              "pixels": 637,
+              "match": 0.7481578224393645,
+              "strength": 0.9683151841163635,
+              "score": 0.6274108858829236,
+              "mean_match": 0.49604485543390126,
+              "best_label": "fire hydrant",
+              "rank": 1,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                196,
+                176,
+                219,
+                218
+              ],
+              "pixels": 311,
+              "match": 0.2825033196438636,
+              "strength": 0.7102363109588623,
+              "score": 0.17283785729237475,
+              "mean_match": 0.2445867565303117,
+              "best_label": "person",
+              "rank": 19,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                19,
+                38,
+                222,
+                153
+              ],
+              "pixels": 6646,
+              "match": 0.22052292577502894,
+              "strength": 0.9550058841705322,
+              "score": 0.15699229041219961,
+              "mean_match": 0.30410609801427535,
+              "best_label": "hair drier",
+              "rank": 77,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                66,
+                166,
+                150,
+                218
+              ],
+              "pixels": 259,
+              "match": 0.05929130976390503,
+              "strength": 0.7924814224243164,
+              "score": 0.050817036581974936,
+              "mean_match": 0.07692880935287168,
+              "best_label": "airplane",
+              "rank": 74,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                8,
+                204,
+                59,
+                217
+              ],
+              "pixels": 102,
+              "match": 0.08123532640027376,
+              "strength": 0.8236504197120667,
+              "score": 0.03069780565043659,
+              "mean_match": 0.1413897344554425,
+              "best_label": "fork",
+              "rank": 77,
+              "border_contacts": 0
+            }
+          ]
+        },
+        "cells": 57,
+        "sample": {
+          "yx": [
+            22,
+            115
+          ],
+          "before": [
+            19,
+            8,
+            8,
+            223,
+            9
+          ],
+          "after": [
+            2,
+            9,
+            25,
+            223,
+            9
+          ]
+        },
+        "status": "edited"
+      }
+    ]
+  },
+  {
+    "photos": [
+      297343,
+      343315
+    ],
+    "commands": [
+      {
+        "version": "photo-tint-1",
+        "command": "Turn the red stop sign blue.",
+        "query": {
+          "source": "red",
+          "noun": "stop sign",
+          "target": "blue"
+        },
+        "source_sha256": "f9938baa863eee9bb3d736bc082892784c9e3252db48d04648e022d76c824721",
+        "selector": "relative",
+        "proposal": {
+          "noun": "stop sign",
+          "color": "red",
+          "status": "selected",
+          "candidates": [
+            {
+              "box_xyxy": [
+                32,
+                106,
+                100,
+                174
+              ],
+              "pixels": 2897,
+              "match": 0.7501921653747559,
+              "strength": 0.9443681240081787,
+              "score": 0.5832311623964248,
+              "mean_match": 0.6411171216123801,
+              "best_label": "bowl",
+              "rank": 12,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                459,
+                65,
+                482,
+                117
+              ],
+              "pixels": 637,
+              "match": 0.5092928112097843,
+              "strength": 0.9683151841163635,
+              "score": 0.23767116648973963,
+              "mean_match": 0.49604485543390126,
+              "best_label": "fire hydrant",
+              "rank": 39,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                183,
+                49,
+                248,
+                84
+              ],
+              "pixels": 110,
+              "match": 0.04111284930481975,
+              "strength": 0.41176193952560425,
+              "score": 0.033121752327531444,
+              "mean_match": 0.07005890386748437,
+              "best_label": "baseball bat",
+              "rank": 74,
+              "border_contacts": 0
+            }
+          ]
+        },
+        "cells": 229,
+        "sample": {
+          "yx": [
+            34,
+            23
+          ],
+          "before": [
+            26,
+            6,
+            2,
+            94,
+            1
+          ],
+          "after": [
+            3,
+            10,
+            26,
+            94,
+            1
+          ]
+        },
+        "status": "edited"
+      },
+      {
+        "version": "photo-tint-1",
+        "command": "Turn the red fire hydrant blue.",
+        "query": {
+          "source": "red",
+          "noun": "fire hydrant",
+          "target": "blue"
+        },
+        "source_sha256": "f9938baa863eee9bb3d736bc082892784c9e3252db48d04648e022d76c824721",
+        "selector": "relative",
+        "proposal": {
+          "noun": "fire hydrant",
+          "color": "red",
+          "status": "selected",
+          "candidates": [
+            {
+              "box_xyxy": [
+                459,
+                65,
+                482,
+                117
+              ],
+              "pixels": 637,
+              "match": 0.7481578224393645,
+              "strength": 0.9683151841163635,
+              "score": 0.6274108858829236,
+              "mean_match": 0.49604485543390126,
+              "best_label": "fire hydrant",
+              "rank": 1,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                32,
+                106,
+                100,
+                174
+              ],
+              "pixels": 2897,
+              "match": 0.5825306880857387,
+              "strength": 0.9443681240081787,
+              "score": 0.3058732403759717,
+              "mean_match": 0.6411171216123801,
+              "best_label": "bowl",
+              "rank": 62,
+              "border_contacts": 0
+            },
+            {
+              "box_xyxy": [
+                183,
+                49,
+                248,
+                84
+              ],
+              "pixels": 110,
+              "match": 0.04009090204032373,
+              "strength": 0.41176193952560425,
+              "score": 0.03246919270328026,
+              "mean_match": 0.07005890386748437,
+              "best_label": "baseball bat",
+              "rank": 76,
+              "border_contacts": 0
+            }
+          ]
+        },
+        "cells": 57,
+        "sample": {
+          "yx": [
+            22,
+            115
+          ],
+          "before": [
+            19,
+            8,
+            8,
+            223,
+            9
+          ],
+          "after": [
+            2,
+            9,
+            25,
+            223,
+            9
+          ]
+        },
+        "status": "edited"
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recognition and framing</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;background:#f7f6ef;color:#173830;font:16px/1.48 system-ui,sans-serif;padding:3vw}
+header,nav,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small{font:600 12px/1.6 monospace;letter-spacing:.06em;text-transform:uppercase;color:#3f695f}
+h1{font:normal clamp(32px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:20px 0}
+nav{justify-content:flex-start;border-block:1px solid #bdcabe;padding:15px 0}
+button,select{padding:8px 10px;border:1px solid #91aa9b;background:#fffefa;font-size:15px;color:inherit;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover{background:#19483a;color:white}input{accent-color:#156556}figure{margin:0;min-width:0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+figcaption{margin:8px 0;font-weight:600}.picture{position:relative}svg,img{display:block;width:100%;border-radius:5px}svg{position:absolute;inset:0}
+.pass{color:#046955}.miss{color:#a13a24}summary{cursor:pointer}pre{padding:10px;overflow:auto;background:white;max-height:320px}details{margin:14px 0}
+@media(max-width:660px){main{grid-template-columns:1fr}body{padding:20px}}
+</style>
+<header>Heuristic Learning / Development study <span id="count"></span></header>
+<h1 id="subject"></h1>
+<nav>
+<select id="filter" aria-label="Outcome"><option value="all">All draws</option><option value="gain">Gained</option><option value="loss">Lost</option><option value="both">Both passed</option><option value="neither">Both missed</option></select>
+<button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
+<select id="scene" aria-label="Scene"></select>
+<label><input type="checkbox" id="boxes"> Show detections</label>
+</nav>
+<main></main>
+<p>The external detector checks class and count inside the generated layout. It does not check that the layout follows the prompt, or grade color or realism. Boxes show detections of requested classes at confidence 0.50 or above. The smaller subject can be easier to detect while leaving too much empty space.</p>
+<small>Original 97 / 240 &nbsp; · &nbsp; Revised 116 / 240 &nbsp; · &nbsp; 25 gains &nbsp; · &nbsp; 6 losses</small>
+<script>
+const data=/*VIEWS*/null;
+const $=id=>document.getElementById(id), select=$('scene'), filter=$('filter');
+const variants=['baseline','framed'];
+const status=({baseline:a,framed:b})=>a.exact?(b.exact?'both':'loss'):(b.exact?'gain':'neither');
+const subject=x=>x.baseline.text.slice(21);
+let rows;
+function reset(){
+ rows=data.filter(r=>filter.value==='all'||filter.value===status(r));
+ select.replaceChildren(...rows.map((r,i)=>new Option(r.baseline.id+' · '+subject(r),i)));
+ render(0)
+}
+function render(i){
+ i=(+i+rows.length)%rows.length;select.value=i;
+ const pair=rows[i];$('count').textContent=(i+1)+' of '+rows.length;
+ $('subject').textContent=subject(pair);
+ const main=document.querySelector('main');main.replaceChildren();
+ for(const key of variants){
+ const r=pair[key], fig=document.createElement('figure');
+ fig.innerHTML='<figcaption><span></span><b></b></figcaption><div class="picture"><img><svg viewBox="0 0 640 640"></svg></div><details><summary>Inspect program and scores</summary><pre></pre></details>';
+ const img=fig.querySelector('img');img.src=r.src;img.alt=subject(pair)+' / '+key;
+ fig.querySelector('span').textContent=key==='baseline'?'Original':'Revised framing and shading';
+ const result=fig.querySelector('b');result.className=r.exact?'pass':'miss';result.textContent=(r.exact?'Pass':'Miss')+' · '+r.hits.filter(Boolean).length+' / '+r.hits.length;
+ const {src,...doc}=r;fig.querySelector('pre').textContent=JSON.stringify(doc,null,2);
+ if($('boxes').checked)for(const [name,conf,[l,t,x,y]] of r.detections){
+ const svg=fig.querySelector('svg'),make=e=>document.createElementNS('http://www.w3.org/2000/svg',e);
+ const rect=make('rect');for(const [k,v] of Object.entries({x:l,y:t,width:x-l,height:y-t,fill:'none',stroke:'#32ffb6','stroke-width':3}))rect.setAttribute(k,v);
+ const tag=make('text');tag.setAttribute('x',Math.min(462,l));tag.setAttribute('y',Math.max(24,t-8));tag.setAttribute('style','font: bold 19px system-ui;fill:white;paint-order:stroke;stroke:#172a23;stroke-width:5px');
+ tag.textContent=name+' '+conf.toFixed(2);svg.append(rect,tag);
+ }
+ main.append(fig)
+ }
+}
+$('boxes').onchange=select.onchange=()=>render(select.value);
+$('prev').onclick=()=>render(+select.value-1);$('next').onclick=()=>render(+select.value+1);
+filter.onchange=reset;reset();render(58);
+</script></html>

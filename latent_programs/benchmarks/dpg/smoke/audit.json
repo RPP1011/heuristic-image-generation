@@ -1,0 +1,23 @@
+{
+  "grids": 1,
+  "scored": 1,
+  "skipped_for_missing_parent": [],
+  "answers": 40,
+  "score_on_scored_grids": 0,
+  "smoke_only": true,
+  "checkpoint": "d4017fd3d07468f4bd07a55c5c87ebee72876452",
+  "command": [
+    "/work/cache/dpg/venv/bin/python",
+    "dpg_bench/compute_dpg_bench.py",
+    "--image-root-path",
+    "/work/cache/dpg/smoke/images",
+    "--resolution",
+    "1024",
+    "--pic-num",
+    "4",
+    "--vqa-model",
+    "mplug",
+    "--res-path",
+    "/work/cache/dpg/smoke/results.txt"
+  ]
+}

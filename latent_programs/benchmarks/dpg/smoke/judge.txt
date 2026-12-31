@@ -1,0 +1,36 @@
+2026-12-31 01:58:20,904 - modelscope - INFO - PyTorch version 2.1.2 Found.
+2026-12-31 01:58:20,905 - modelscope - INFO - Loading ast index from /root/.cache/modelscope/ast_indexer
+2026-12-31 01:58:21,020 - modelscope - INFO - Loading done! Current index file version is 1.13.3, with md5 0dffe7500ed0b9a185ecd81fe77f3b94 and a total number of 972 components indexed
+/work/cache/dpg/venv/lib/python3.8/site-packages/aliyunsdkcore/auth/algorithm/sha_hmac256.py:20: CryptographyDeprecationWarning: Python 3.8 is no longer supported by the Python core team and support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.8.
+  from cryptography.hazmat.backends import default_backend
+2026-12-31 01:58:21 | INFO | fairseq.tasks.text_to_speech | Please install tensorboardX: pip install tensorboardX
+2026-12-31 01:58:22,604 - modelscope - INFO - initiate model from damo/mplug_visual-question-answering_coco_large_en
+2026-12-31 01:58:22,604 - modelscope - INFO - initiate model from location damo/mplug_visual-question-answering_coco_large_en.
+2026-12-31 01:58:22,605 - modelscope - INFO - initialize model from damo/mplug_visual-question-answering_coco_large_en
+/work/cache/dpg/venv/lib/python3.8/site-packages/transformers/tokenization_utils_base.py:1930: FutureWarning: Calling BertTokenizer.from_pretrained() with the path to a single file or url is deprecated and won't be possible anymore in v5. Use a model identifier or the path to a directory instead.
+  warnings.warn(
+load checkpoint from damo/mplug_visual-question-answering_coco_large_en/pytorch_model.bin
+<All keys matched successfully>
+Start to conduct evaluation of images
+  0%|          | 0/1 [00:00<?, ?it/s]/work/cache/dpg/venv/lib/python3.8/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/work/cache/dpg/venv/lib/python3.8/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+100%|██████████| 1/1 [00:08<00:00,  8.75s/it]
+100%|██████████| 1/1 [00:08<00:00,  8.75s/it]
+Model: images
+L1 category scores:
+	attribute: 25.0
+	other: 0.0
+	entity: 0.0
+	relation: 100.0
+L2 category scores:
+	attribute - color: 0.0
+	attribute - shape: 100.0
+	attribute - texture: 0.0
+	entity - whole: 0.0
+	other - count: 0.0
+	relation - spatial: 100.0
+Image path: /work/cache/dpg/smoke/images
+Save results to: /work/cache/dpg/smoke/results.txt
+DPG-Bench score: 0.0

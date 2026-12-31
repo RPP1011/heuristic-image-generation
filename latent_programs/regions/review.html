@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Region atlas · GenEval</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:3.5vw;background:#f7f6f1;color:#1b2826;font:16px/1.5 system-ui,sans-serif}
+header,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}h1,h2,p{margin:0}
+h1{font:normal clamp(31px,4vw,52px)/1.12 Georgia}h2{font-size:clamp(18px,2.4vw,28px);font-weight:550;margin:.6rem 0 1rem}
+small,.hint,footer{color:#51635e;font-size:14px}strong{font-variant-numeric:tabular-nums}#score{font-size:30px}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #b7c3ba;border-radius:7px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}
+button:disabled{opacity:.5}button:hover{border-color:#147454}nav{padding:16px 0 24px;border-top:1px solid #cad1c9;margin-top:20px}
+#shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px}
+.card{padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;font-size:14px}
+.card[aria-pressed=true]{outline:3px solid #156759;outline-offset:2px}
+.card img{width:100%;height:auto;aspect-ratio:1;display:block}.card div{padding:.65rem}.card span{display:block;white-space:pre-line;color:#8e3526;margin-top:.3rem}
+.pass{color:#09624c}.fail{color:#953f26}pre{overflow:auto;margin:0;background:#172f2d;color:#d2ebde;padding:17px;border-radius:8px;font:14px/1.45 monospace}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{color:#146150}footer{margin-top:25px;border-top:1px solid #cad1c9;padding-top:14px}
+#sources p{padding:.7rem 0;overflow-wrap:anywhere}#sources{overflow-wrap:anywhere}
+@media(max-width:760px){#shots{grid-template-columns:1fr 1fr}aside{grid-template-columns:1fr}nav{justify-content:flex-start}header{align-items:flex-start}}
+</style>
+<header><div><small>HEURISTIC LEARNING　 /　 REGION ATLAS 01</small><h1>What did the model draw?</h1></div>
+<div><small>GenEval · macro mean</small><p><strong id="score"></strong>　 /　0.75 target</p></div></header>
+<p class="hint">553 prompts · 2,212 images · 256 px previews of verified 1,024 px outputs. Select an image to inspect its program.</p>
+<nav><div class="flex"><select id="tag" aria-label="Task"><option value="">All tasks</option></select>
+<select id="filter" aria-label="Outcome"><option value="">All outcomes</option><option value="0">None passed</option><option value="mix">Mixed</option><option value="4">All passed</option></select>
+<input id="query" type="search" placeholder="Find a prompt" aria-label="Search prompts" size="16"></div>
+<div class="flex"><button id="prev" aria-label="Previous prompt">←</button><span id="pos"></span><button id="next" aria-label="Next prompt">→</button></div></nav>
+<main><small id="meta"></small><h2 id="promptText"></h2><div id="shots"></div>
+<aside><pre id="code"></pre><div id="sources"></div></aside></main>
+<footer>Training masks and labels from COCO 2017, © COCO Consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Regions are cropped, quantized, resized and sometimes recolored or flipped. Photos carry individual terms. Detector and color judgments are fallible. This file contains no live model.</footer>
+<script>
+const data=__RUN__;
+const el=id=>document.getElementById(id), nameOf=t=>t.replaceAll('_',' ');
+let filtered=data.groups,index=0;
+el('score').textContent=data.scores.macro.toFixed(4);
+for(const [t,m] of Object.entries(data.scores.tasks))el('tag').add(new Option(nameOf(t)+' · '+(100*m).toFixed(1)+'%',t));
+function filter(){
+  const tag=el('tag').value,q=el('query').value.toLowerCase(),f=el('filter').value;
+  filtered=data.groups.filter(g=>{
+    const n=g.shots.filter(s=>s.ok).length;
+    return (!tag||g.tag===tag)&&g.text.toLowerCase().includes(q)&&(!f||(f==='mix'?n>0&&n<4:+f===n))
+  });index=0;show()
+}
+function inspect(k){
+  const s=filtered[index].shots[k];
+  [...el('shots').children].forEach((node,i)=>node.setAttribute('aria-pressed',String(i===k)));
+  el('code').textContent=JSON.stringify(s.program,null,2);
+  const panel=el('sources');panel.replaceChildren();
+  const title=document.createElement('strong');title.textContent='Seed '+s.program.seed+' · source regions';panel.append(title);
+  for(const layer of s.program.layers){
+    const src=data.sources[layer.annotation],p=document.createElement('p'),a=document.createElement('a');
+    a.textContent=layer.label+' · COCO '+src.id;a.href='https://www.flickr.com/photo.gne?id='+src.flickr_url.split('/').pop().split('_')[0];a.target='_blank';a.rel='noreferrer';
+    p.append(a,document.createElement('br'),'Annotation '+layer.annotation+' · '+(src.license===4?'CC BY 2.0':'No known copyright restrictions'));panel.append(p)
+  }
+  const hash=document.createElement('small');hash.textContent='Full RGB SHA-256 · '+s.hash;panel.append(hash)
+}
+function show(){
+  el('pos').textContent=filtered.length?(index+1)+' / '+filtered.length:'No matches';
+  el('prev').disabled=index===0;el('next').disabled=index+1>=filtered.length;
+  document.querySelector('main').hidden=!filtered.length;if(!filtered.length)return;
+  const g=filtered[index];el('meta').textContent='PROMPT '+String(g.id).padStart(5,'0')+'　 /　'+nameOf(g.tag).toUpperCase();
+  el('promptText').textContent=g.text;el('shots').replaceChildren();
+  g.shots.forEach((s,i)=>{
+    let b=document.createElement('button'),img=new Image(),div=document.createElement('div'),label=document.createElement('strong');
+    b.className='card';img.src='data:image/jpeg;base64,'+s.image;img.alt=g.text+' · seed '+s.program.seed;
+    label.textContent='Seed '+s.program.seed+' · '+(s.ok?'Pass':'Fail');label.className=s.ok?'pass':'fail';div.append(label);
+    if(!s.ok){let reason=document.createElement('span');reason.textContent=s.reason;div.append(reason)}
+    b.append(img,div);b.onclick=()=>inspect(i);el('shots').append(b)
+  });inspect(0)
+}
+for(let id of ['tag','query','filter'])el(id).oninput=filter;
+el('prev').onclick=()=>{index--;show()};el('next').onclick=()=>{index++;show()};show();
+</script></html>

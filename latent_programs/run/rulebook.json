@@ -1,0 +1,854 @@
+{
+  "1": [
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 1,
+      "rank": 6.08733511125599,
+      "training_count": 393998,
+      "matches": 252393,
+      "source_support": 74282,
+      "fit_probability": 0.6405946223077275,
+      "marginal": 0.16812596817991288,
+      "test_count": 3744,
+      "test_matches": 2423,
+      "hit": {
+        "source": 136,
+        "cells": [
+          146,
+          147,
+          178,
+          179
+        ],
+        "code": [
+          [
+            18,
+            17,
+            15,
+            6,
+            6
+          ],
+          [
+            16,
+            15,
+            13,
+            125,
+            8
+          ],
+          [
+            18,
+            17,
+            15,
+            6,
+            7
+          ],
+          [
+            17,
+            16,
+            14,
+            125,
+            8
+          ]
+        ]
+      },
+      "miss": {
+        "source": 136,
+        "cells": [
+          964,
+          965,
+          996,
+          997
+        ],
+        "code": [
+          [
+            11,
+            8,
+            3,
+            255,
+            6
+          ],
+          [
+            9,
+            6,
+            1,
+            206,
+            3
+          ],
+          [
+            9,
+            7,
+            3,
+            255,
+            7
+          ],
+          [
+            8,
+            5,
+            1,
+            250,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 3,
+      "rank": 6.0852781753896386,
+      "training_count": 394485,
+      "matches": 252393,
+      "source_support": 74282,
+      "fit_probability": 0.6398037948210958,
+      "marginal": 0.1675400687268523,
+      "test_count": 3744,
+      "test_matches": 2423
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 0,
+      "rank": 6.009459614942154,
+      "training_count": 379397,
+      "matches": 242126,
+      "source_support": 71983,
+      "fit_probability": 0.638186385237627,
+      "marginal": 0.17039095737679688,
+      "test_count": 3534,
+      "test_matches": 2265
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 2,
+      "rank": 5.989348964812195,
+      "training_count": 380781,
+      "matches": 242126,
+      "source_support": 71983,
+      "fit_probability": 0.6358668105814103,
+      "marginal": 0.1697689732888654,
+      "test_count": 3580,
+      "test_matches": 2265
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 2,
+      "rank": 5.948799375524127,
+      "training_count": 418964,
+      "matches": 252393,
+      "source_support": 74282,
+      "fit_probability": 0.6024216877822438,
+      "marginal": 0.14289677404984216,
+      "test_count": 3927,
+      "test_matches": 2423
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 0,
+      "rank": 5.904428387837302,
+      "training_count": 420998,
+      "matches": 252393,
+      "source_support": 74282,
+      "fit_probability": 0.5995111615732142,
+      "marginal": 0.14358432606578259,
+      "test_count": 4038,
+      "test_matches": 2423
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 3,
+      "rank": 5.867621782517751,
+      "training_count": 403784,
+      "matches": 242126,
+      "source_support": 71983,
+      "fit_probability": 0.5996423830562875,
+      "marginal": 0.14509234791095885,
+      "test_count": 3735,
+      "test_matches": 2265
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 1,
+      "rank": 5.825211699614846,
+      "training_count": 405602,
+      "matches": 242126,
+      "source_support": 71983,
+      "fit_probability": 0.5969546501249994,
+      "marginal": 0.14584700681801155,
+      "test_count": 3746,
+      "test_matches": 2265
+    },
+    {
+      "rule": [
+        6,
+        6,
+        2,
+        2
+      ],
+      "slot": 3,
+      "rank": 5.696973224651526,
+      "training_count": 58654,
+      "matches": 39876,
+      "source_support": 24052,
+      "fit_probability": 0.679851331537491,
+      "marginal": 0.16097428514151374,
+      "test_count": 588,
+      "test_matches": 397
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 1,
+      "rank": 5.5898016331745,
+      "training_count": 237733,
+      "matches": 145369,
+      "source_support": 60998,
+      "fit_probability": 0.6114801058330144,
+      "marginal": 0.1599215533807577,
+      "test_count": 2301,
+      "test_matches": 1391
+    },
+    {
+      "rule": [
+        5,
+        5,
+        2,
+        2
+      ],
+      "slot": 2,
+      "rank": 5.464412760280642,
+      "training_count": 245355,
+      "matches": 147524,
+      "source_support": 61950,
+      "fit_probability": 0.6012675510994273,
+      "marginal": 0.16096071796678674,
+      "test_count": 2255,
+      "test_matches": 1368
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 0,
+      "rank": 5.432021839629272,
+      "training_count": 243112,
+      "matches": 145369,
+      "source_support": 60998,
+      "fit_probability": 0.5979507387541545,
+      "marginal": 0.15992973418462292,
+      "test_count": 2275,
+      "test_matches": 1391
+    }
+  ],
+  "2": [
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 1,
+      "rank": 4.092381322557011,
+      "training_count": 256975,
+      "matches": 127411,
+      "source_support": 49433,
+      "fit_probability": 0.4958108765444109,
+      "marginal": 0.16728334943424064,
+      "test_count": 2419,
+      "test_matches": 1249,
+      "hit": {
+        "source": 136,
+        "cells": [
+          177,
+          179,
+          241,
+          243
+        ],
+        "code": [
+          [
+            21,
+            21,
+            24,
+            69,
+            9
+          ],
+          [
+            17,
+            16,
+            14,
+            125,
+            8
+          ],
+          [
+            21,
+            21,
+            22,
+            186,
+            8
+          ],
+          [
+            18,
+            16,
+            15,
+            125,
+            7
+          ]
+        ]
+      },
+      "miss": {
+        "source": 136,
+        "cells": [
+          396,
+          398,
+          460,
+          462
+        ],
+        "code": [
+          [
+            6,
+            6,
+            6,
+            224,
+            6
+          ],
+          [
+            10,
+            8,
+            7,
+            122,
+            6
+          ],
+          [
+            5,
+            4,
+            3,
+            168,
+            5
+          ],
+          [
+            10,
+            8,
+            6,
+            184,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 3,
+      "rank": 4.0646329312411185,
+      "training_count": 258809,
+      "matches": 127411,
+      "source_support": 49433,
+      "fit_probability": 0.4922974085136143,
+      "marginal": 0.16618363944712466,
+      "test_count": 2490,
+      "test_matches": 1249
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 2,
+      "rank": 4.061302634003897,
+      "training_count": 260611,
+      "matches": 129281,
+      "source_support": 49108,
+      "fit_probability": 0.49606885357870545,
+      "marginal": 0.17040357587556668,
+      "test_count": 2378,
+      "test_matches": 1184
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 0,
+      "rank": 4.041309195554727,
+      "training_count": 260844,
+      "matches": 129281,
+      "source_support": 49108,
+      "fit_probability": 0.49562573798898957,
+      "marginal": 0.17158690247698455,
+      "test_count": 2380,
+      "test_matches": 1184
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 0,
+      "rank": 4.015270892124523,
+      "training_count": 274981,
+      "matches": 127411,
+      "source_support": 49433,
+      "fit_probability": 0.46334474018204896,
+      "marginal": 0.14275043135035018,
+      "test_count": 2619,
+      "test_matches": 1249
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 3,
+      "rank": 4.014575127254913,
+      "training_count": 277430,
+      "matches": 129281,
+      "source_support": 49108,
+      "fit_probability": 0.46599502577226687,
+      "marginal": 0.14568303226438378,
+      "test_count": 2549,
+      "test_matches": 1184
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 1,
+      "rank": 3.996255007450907,
+      "training_count": 277437,
+      "matches": 129281,
+      "source_support": 49108,
+      "fit_probability": 0.46598326827351794,
+      "marginal": 0.14713362901347465,
+      "test_count": 2515,
+      "test_matches": 1184
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 2,
+      "rank": 3.996153753757996,
+      "training_count": 276815,
+      "matches": 127411,
+      "source_support": 49433,
+      "fit_probability": 0.46027491284793093,
+      "marginal": 0.14137624429875553,
+      "test_count": 2627,
+      "test_matches": 1249
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 1,
+      "rank": 3.9169040896858935,
+      "training_count": 170210,
+      "matches": 82446,
+      "source_support": 39237,
+      "fit_probability": 0.4843781211444686,
+      "marginal": 0.15918334822216829,
+      "test_count": 1693,
+      "test_matches": 879
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 0,
+      "rank": 3.8686086742972687,
+      "training_count": 171679,
+      "matches": 82446,
+      "source_support": 39237,
+      "fit_probability": 0.480233458955376,
+      "marginal": 0.15927732477937825,
+      "test_count": 1756,
+      "test_matches": 879
+    },
+    {
+      "rule": [
+        5,
+        5,
+        2,
+        2
+      ],
+      "slot": 2,
+      "rank": 3.809446969443551,
+      "training_count": 185417,
+      "matches": 88018,
+      "source_support": 41137,
+      "fit_probability": 0.47470296682612706,
+      "marginal": 0.16066080711571654,
+      "test_count": 1719,
+      "test_matches": 871
+    },
+    {
+      "rule": [
+        5,
+        5,
+        2,
+        2
+      ],
+      "slot": 3,
+      "rank": 3.7867536551965895,
+      "training_count": 186133,
+      "matches": 88018,
+      "source_support": 41137,
+      "fit_probability": 0.4728769213411915,
+      "marginal": 0.16080469976148382,
+      "test_count": 1753,
+      "test_matches": 871
+    }
+  ],
+  "4": [
+    {
+      "rule": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "slot": 0,
+      "rank": 2.4808194716532053,
+      "training_count": 56562,
+      "matches": 20734,
+      "source_support": 13700,
+      "fit_probability": 0.36657119620946926,
+      "marginal": 0.1398697014302531,
+      "test_count": 573,
+      "test_matches": 221,
+      "hit": {
+        "source": 14954,
+        "cells": [
+          81,
+          85,
+          209,
+          213
+        ],
+        "code": [
+          [
+            11,
+            11,
+            10,
+            101,
+            2
+          ],
+          [
+            10,
+            10,
+            10,
+            197,
+            1
+          ],
+          [
+            17,
+            17,
+            18,
+            101,
+            4
+          ],
+          [
+            14,
+            14,
+            14,
+            40,
+            4
+          ]
+        ]
+      },
+      "miss": {
+        "source": 136,
+        "cells": [
+          17,
+          21,
+          145,
+          149
+        ],
+        "code": [
+          [
+            5,
+            5,
+            3,
+            79,
+            6
+          ],
+          [
+            4,
+            3,
+            3,
+            181,
+            2
+          ],
+          [
+            21,
+            20,
+            21,
+            20,
+            9
+          ],
+          [
+            20,
+            18,
+            17,
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "rule": [
+        5,
+        5,
+        0,
+        5
+      ],
+      "slot": 1,
+      "rank": 2.477627071342618,
+      "training_count": 67956,
+      "matches": 24617,
+      "source_support": 15888,
+      "fit_probability": 0.3622491023603508,
+      "marginal": 0.13957368533601294,
+      "test_count": 643,
+      "test_matches": 242
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 3,
+      "rank": 2.4672657406181613,
+      "training_count": 175854,
+      "matches": 64651,
+      "source_support": 30810,
+      "fit_probability": 0.36764020153081534,
+      "marginal": 0.16335263451832505,
+      "test_count": 1757,
+      "test_matches": 683
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 2,
+      "rank": 2.454439850544837,
+      "training_count": 193601,
+      "matches": 72265,
+      "source_support": 32741,
+      "fit_probability": 0.3732677000635327,
+      "marginal": 0.17164714748693588,
+      "test_count": 1840,
+      "test_matches": 703
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 0,
+      "rank": 2.4507204871022092,
+      "training_count": 188376,
+      "matches": 64651,
+      "source_support": 30810,
+      "fit_probability": 0.34320189408417207,
+      "marginal": 0.1414334088356382,
+      "test_count": 1857,
+      "test_matches": 683
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 3,
+      "rank": 2.4483568746502726,
+      "training_count": 208681,
+      "matches": 72265,
+      "source_support": 32741,
+      "fit_probability": 0.34629410439857966,
+      "marginal": 0.1464048515248213,
+      "test_count": 1975,
+      "test_matches": 703
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 1,
+      "rank": 2.446980014905036,
+      "training_count": 123366,
+      "matches": 45275,
+      "source_support": 24089,
+      "fit_probability": 0.3669973898805181,
+      "marginal": 0.15826268573670804,
+      "test_count": 1141,
+      "test_matches": 432
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 1,
+      "rank": 2.4416604089538567,
+      "training_count": 175679,
+      "matches": 64651,
+      "source_support": 30810,
+      "fit_probability": 0.3680064208015756,
+      "marginal": 0.1658222865364373,
+      "test_count": 1756,
+      "test_matches": 683
+    },
+    {
+      "rule": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "slot": 0,
+      "rank": 2.4375891488040997,
+      "training_count": 123663,
+      "matches": 45275,
+      "source_support": 24089,
+      "fit_probability": 0.36611597648447797,
+      "marginal": 0.15822498302755245,
+      "test_count": 1168,
+      "test_matches": 432
+    },
+    {
+      "rule": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "slot": 1,
+      "rank": 2.434778906417368,
+      "training_count": 207281,
+      "matches": 72265,
+      "source_support": 32741,
+      "fit_probability": 0.3486330150858014,
+      "marginal": 0.14974299458334978,
+      "test_count": 1907,
+      "test_matches": 703
+    },
+    {
+      "rule": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "slot": 2,
+      "rank": 2.428276923952684,
+      "training_count": 191229,
+      "matches": 64651,
+      "source_support": 30810,
+      "fit_probability": 0.338081567126325,
+      "marginal": 0.1384079740399408,
+      "test_count": 1916,
+      "test_matches": 683
+    },
+    {
+      "rule": [
+        5,
+        5,
+        2,
+        2
+      ],
+      "slot": 2,
+      "rank": 2.422577085331175,
+      "training_count": 156706,
+      "matches": 57002,
+      "source_support": 27467,
+      "fit_probability": 0.3637512284149937,
+      "marginal": 0.16123073601252327,
+      "test_count": 1466,
+      "test_matches": 567
+    }
+  ]
+}

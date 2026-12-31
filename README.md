@@ -1,8 +1,44 @@
 # Heuristic image generation
 
-Three experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
+Four experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
 
 ![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
+
+The [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. The [composition experiment](latent_programs/COMPOSITIONS.md) tests how well groups of four cells transfer across images. The text sampler produces coarse color and texture studies.
+
+[Recursive rule discovery](latent_programs/GENERATORS.md) tests whether short programs can infer missing visual rules. The offline explorer traces each vote and compares the result with independent COCO photos.
+
+[Vocabulary revision](latent_programs/EVOLUTION.md) follows a learned gradient through four scales and tests which changes improved reconstruction at a fixed storage budget.
+
+[Training for prediction](latent_programs/PREDICTION.md) compares reconstruction alone with masked prediction, cross-scale prediction and both together.
+
+[Decoder-only programming](latent_programs/OBJECTS.md) shows how to construct six objects by hand. The strictest test produces a sailboat using only pattern IDs.
+
+[DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples. The [supervised region model](latent_programs/regions/README.md) scored [0.58589 on GenEval](latent_programs/benchmarks/geneval/regions01/README.md) against a target of 0.75. It recombines quantized COCO training regions. [GenEval 2](latent_programs/benchmarks/geneval2/README.md) scored 39.64 AM and 6.81 GM. Six benchmarks remain unscored. The [expanded vocabulary](latent_programs/regions/EXPANDED.md) is a separate experiment.
+
+The [action experiment](latent_programs/actions/README.md) learns when to place objects near wrists, knees or ankles. Its viewer holds the actor fixed during a verb edit. The [pose editor](latent_programs/articulation/README.md) adds direct joint control while preserving the same texture codes. An automatic kick still puts the ball near the knee in the example.
+
+The [photo editor](latent_programs/photoedit/README.md) tests whether changing an object name redirects a color edit in a supplied photograph. Its paired trials include successful edits and failures.
+
+The [framing and color study](latent_programs/clarity/README.md) compared 1,600 development renders on Runpod. A smaller subject size and local shading improved detection on fresh draws. The gallery also shows why detections can miss incorrect spatial relations. The scored model remains unchanged.
+
+[Visual context discovery](latent_programs/scenery/README.md) found groups associated with snow, fields and surf without using words during clustering. Scrambling tile positions preserved almost all the caption signal. Inspect the signed tile contributions, mixed groups and editing failures in this separate development experiment.
+
+[Learning spatial relationships](latent_programs/relations/README.md) tests a separate model with 94 object pairs withheld from relation fitting. It learns 24 geometric templates using human boxes, then predicts their mixture from text. The viewer compares 195 automatic layouts with their predecessors and allows direct edits to one relationship.
+
+[Latent space and region editing](latent_programs/branches/README.md) separates decoder fidelity, region selection and edit stability on 1,942 held-out photos. Try a signed color edit on your own image, save its region tree and undo it. The optional second detail pattern improves reconstruction at a higher storage cost.
+
+## How large is the model?
+
+| Implementation | Files on disk | Unpacked numerical arrays | Example regions |
+|---|---:|---:|---:|
+| Scored region generator or development photo editor | 3.01 MB | 6.72 MB | 640 |
+| Pose editor | 3.87 MB | 8.18 MB | 783 |
+| Expanded vocabulary | 22.21 MB | 55.64 MB | 5,427 |
+
+Each row includes the base files once. The two extensions are separate. The shared pattern dictionary contains 256 patterns with 16 float32 values each, or 16 KiB of numerical data. Most of the base model consists of compressed example grids and masks. There are 957,456 grid cells, including padding. A neural parameter count would omit this memory.
+
+The [exact byte inventory](latent_programs/run/model_size.json) includes file hashes. MB denotes 1,000,000 bytes. File sizes count the dictionary, indices, fitted rules where applicable and private appearance banks. Array sizes exclude JSON, Python object overhead, temporary images and working memory. Neither column includes executable code, training data, dependencies or external judges. To reproduce these figures after materializing all three banks, run `python model_size.py` in `latent_programs/`.
 
 ## Run the interactive demos
 
@@ -18,6 +54,11 @@ python build_demos.py
 | [Fashion-MNIST](atelier/README.md) | `atelier/fashion_lab.html` | 28 × 28 grayscale sampler, training loop and model selection |
 | [Color shoes](shoe_generator/README.md) | `shoe_generator/shoe_lab.html` | 64 × 64 generator, accepted checkpoints and inspectable patch refinements |
 | [Feature controls](shoe_disentanglement/README.md) | `shoe_disentanglement/shoe_controls.html` | Interactive solver, C++ renderer, calibration and evaluation code, raw measurements |
+| [Visual programs](latent_programs/README.md) | `latent_programs/inspector.html` | 128 × 128 codec, dictionary, attention map and four-dataset training run |
+| [Visual rules](latent_programs/GENERATORS.md) | `latent_programs/rule_explorer.html` | Explore 4,096 generated rules, compare hidden cases and export JSON |
+| [Vocabulary revision](latent_programs/EVOLUTION.md) | `latent_programs/evolution.html` | Trace 1,024 patterns and inspect three correction updates |
+| [Learning to predict](latent_programs/PREDICTION.md) | `latent_programs/prediction.html` | Compare matched patterns, replay masks and recover fine detail |
+| [Objects from scratch](latent_programs/OBJECTS.md) | `latent_programs/objects.html` | Inspect hand-written programs, combine edits and export codes |
 
 Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
 

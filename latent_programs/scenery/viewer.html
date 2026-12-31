@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual groups · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#192e31;font:16px/1.42 system-ui,sans-serif}main{max-width:1190px;margin:auto;padding:34px 26px}header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;border-bottom:1px solid #c9d4cd;padding-bottom:22px}small,.k{font:600 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase;color:#096d62}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.05em}h2{font-size:27px;line-height:1.25;letter-spacing:-.035em;margin:5px 0 12px}h3{font-size:17px}p{color:#475a5d;font-size:15px;max-width:70ch}button,select{border:1px solid #a4b4ae;border-radius:6px;font:inherit;padding:8px;background:#fff;color:inherit;cursor:pointer}button:hover{background:#dfece4}select{max-width:100%}nav{display:flex;gap:6px;max-width:100%}.layout{display:grid;grid-template-columns:2fr 1fr;gap:34px;margin:25px 0}section,aside{min-width:0}.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 10px}figure{margin:0}img{width:100%;display:block;aspect-ratio:1/1;border-radius:5px}figcaption,#source{font:12px monospace;color:#526561;margin-top:6px}.tile{position:relative}.map{display:none;position:absolute;inset:0;grid-template-columns:repeat(8,1fr);background:#06141677;color:white;font:bold clamp(9px,1vw,12px) monospace;text-shadow:0 1px 3px black}.show .map{display:grid}.detail{display:none;margin-top:5px}.show .detail{display:block}.map span{display:grid;place-items:center;outline:1px solid #ffffff38}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 8px}label{font-size:14px;cursor:pointer}input{accent-color:#077365}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:5px 0;border-bottom:1px solid #d4d9d5}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#546}aside{background:#e3ece6;padding:18px;border-radius:10px;align-self:start}aside img{margin-top:10px}aside select{font-size:14px}.note{font-size:13px;margin-top:10px}footer{border-top:1px solid #ccd6cd;padding-top:16px;display:flex;flex-wrap:wrap;gap:20px}footer p{flex:1;min-width:250px;font-size:14px}b{color:#163a39}
+@media(max-width:790px){.layout{grid-template-columns:1fr}.photos{grid-template-columns:repeat(2,1fr)}main{padding:20px 14px}aside img{max-width:336px}td,th{font-size:12px}#pick{min-width:0}}
+</style>
+<main>
+<header><div><small>Heuristic Learning &nbsp; / &nbsp; COCO 2017</small><h1>Inside 24 visual groups</h1><p>17,837 photos shaped the groups. Captions supplied words afterward.</p></div>
+<nav><button id="prev" aria-label="Previous group">←</button><select id="pick" aria-label="Visual group"></select><button id="next" aria-label="Next group">→</button></nav></header>
+<div class="layout">
+<section>
+<div class="k" id="number"></div>
+<h2 id="title"></h2><p id="caption"></p>
+<div id="photos" class="photos"></div>
+<div class="line"><h3>Eight random held-out photos</h3><label><input type="checkbox" id="overlay"> Show tile IDs</label></div>
+<p class="note">Each number identifies one of 48 recurring color and texture patterns. Teal tiles favor the winning group over its nearest rival. Rust tiles favor the rival. Hover over a tile for its signed contribution. Each photo’s margin also includes a constant from the two group centers. Images are decoded from the compressed grids.</p>
+<div class="line"><h3>How often did the words appear?</h3></div>
+<table><thead><tr><th>Word</th><th>Fit group</th><th>Held-out group</th><th>All held-out</th></tr></thead><tbody id="counts"></tbody></table>
+</section>
+<aside>
+<div class="k">Editing trial &nbsp; / &nbsp; training photos</div>
+<h2>Keep the same dog</h2><p>Switch groups above to change the setting. Each group has three backgrounds.</p>
+<img id="dog" alt="Selected background and optional dog">
+<div id="source"></div>
+<div class="line"><select id="plate" aria-label="Background"><option value="0">Scene 1</option><option value="1" selected>Scene 2</option><option value="2">Scene 3</option></select>
+<select id="mode" aria-label="Placement"><option value="placed">Fit to scene</option><option value="fixed">Lock position</option><option value="empty">Hide dog</option></select></div>
+<p class="note">Dog mask DOG_ID stays fixed. Placement can follow a removed object’s footprint. Brightness and contact shadow adapt locally. Look for floating paws, leftover objects and repeated textures.</p>
+<p class="note">These are precomputed renders. The masks and object names in this trial came from human annotations.</p>
+</aside></div>
+<footer><p><b>What counts as a match?</b> Any of the five words in any caption for one photo. Each photo counts once. Across 1,942 held-out photos, 41.1% matched versus 14.7% expected by chance.</p><p><b>Why inspect failures?</b> Shuffling tile positions still gave 40.9%. Group 19 mixes bathrooms and skateboarding. A visual group can capture shared appearance across unrelated subjects.</p><p><b>Sources</b> COCO 2017 train photos, shown by image ID. COCO Consortium annotations, CC BY 4.0. Photos retain their original rights. Private offline research preview.</p></footer>
+</main>
+<script>
+const rows=/*DATA*/null;
+const el=id=>document.getElementById(id), pick=el('pick');
+rows.forEach((r,i)=>pick.add(new Option(String(i).padStart(2,'0')+'   /   '+r.words.slice(0,2).join(' · '),i)));
+pick.value='3';
+function updateDog(){
+ const v=rows[+pick.value].options[+el('plate').value];
+ el('dog').src=v[el('mode').value];el('source').textContent='Background #'+v.photo;
+}
+function draw(){
+ const r=rows[+pick.value];
+ el('number').textContent='Group '+pick.value.padStart(2,'0')+'   /   '+r.train_n+' fit photos';
+ el('title').textContent=r.words.join(' · ');
+ el('caption').textContent=r.hits+' of '+r.test_n+' held-out photos matched ('+(100*r.rate).toFixed(1)+'%). Random assignment would give '+r.expected_hits.toFixed(1)+' matches on average.';
+ el('photos').innerHTML=r.examples.map(e=>'<figure><div class="tile"><img alt="COCO photo '+e.photo+'" src="'+e.src+'"><div class="map">'+e.tiles.map((i,j)=>{const v=e.contributions[j];return '<span title="Tile '+i+' · '+v.toFixed(5)+' vs group '+e.runner+'" style="background:rgba('+(v>0?'0,131,115':'195,65,20')+','+Math.min(0.86,Math.abs(v)*130)+')">'+i+'</span>'}).join('')+'</div></div><figcaption>#'+e.photo+'<div class="detail">vs '+e.runner+' · Δ '+e.margin.toFixed(3)+'<br>constant '+e.bias.toFixed(3)+'</div></figcaption></figure>').join('');
+ el('counts').innerHTML=r.words.map(w=>{let a=r.stats[w];return '<tr><td>'+w+'</td><td>'+a.train_hits+' / '+r.train_n+'</td><td>'+a.hits+' / '+r.test_n+'</td><td>'+a.test_df+' / 1942</td></tr>'}).join('');
+ updateDog();
+}
+el('overlay').onchange=()=>el('photos').classList.toggle('show',el('overlay').checked);
+pick.onchange=draw;el('mode').onchange=el('plate').onchange=updateDog;
+el('prev').onclick=()=>{pick.value=(+pick.value+23)%24;draw()};
+el('next').onclick=()=>{pick.value=(+pick.value+1)%24;draw()};
+draw();
+</script>
+</html>

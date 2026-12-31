@@ -1,0 +1,81 @@
+{
+  "judge": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "shards": [
+    {
+      "start": 0,
+      "end_exclusive": 365,
+      "questions": 2006,
+      "command": [
+        "/opt/conda/bin/python",
+        "-u",
+        "cache/geneval2/evaluation.py",
+        "--benchmark_data",
+        "cache/geneval2/official/job0/input.jsonl",
+        "--image_filepath_data",
+        "cache/geneval2/image_paths.json",
+        "--method",
+        "soft_tifa_gm",
+        "--output_file",
+        "cache/geneval2/official/job0/scores.json"
+      ],
+      "official_gm": 11.619325492671091,
+      "input_sha256": "28564042373cefa9414649c2806fd62948937e5d9701986ebc1ef88ea52daeb2",
+      "scores_sha256": "86d65bbec80a081c0e785fed4dfabfc5c92eae97d9e0450067f327bb4b19d20c"
+    },
+    {
+      "start": 365,
+      "end_exclusive": 602,
+      "questions": 2003,
+      "command": [
+        "/opt/conda/bin/python",
+        "-u",
+        "cache/geneval2/evaluation.py",
+        "--benchmark_data",
+        "cache/geneval2/official/job1/input.jsonl",
+        "--image_filepath_data",
+        "cache/geneval2/image_paths.json",
+        "--method",
+        "soft_tifa_gm",
+        "--output_file",
+        "cache/geneval2/official/job1/scores.json"
+      ],
+      "official_gm": 4.200414713694714,
+      "input_sha256": "92a533a7e7111ba6fd6d7a8580c46732489945bc6d2e31fbe0cb2d9dbd28215a",
+      "scores_sha256": "89190771c6209409c5ea7cc9876f2ffd9507bf7fc0a48861a88ec14539429fca"
+    },
+    {
+      "start": 602,
+      "end_exclusive": 800,
+      "questions": 2003,
+      "command": [
+        "/opt/conda/bin/python",
+        "-u",
+        "cache/geneval2/evaluation.py",
+        "--benchmark_data",
+        "cache/geneval2/official/job2/input.jsonl",
+        "--image_filepath_data",
+        "cache/geneval2/image_paths.json",
+        "--method",
+        "soft_tifa_gm",
+        "--output_file",
+        "cache/geneval2/official/job2/scores.json"
+      ],
+      "official_gm": 1.0779328668421282,
+      "input_sha256": "64694e58001116a490c1fdf3dfed4ae35edaecf15a9c4ff55615cae1f1a10d58",
+      "scores_sha256": "cd7cc34f99483abc6eda134a4623d52def9da5ce0e3ab9f42d00fa79ffe9b105"
+    }
+  ],
+  "start": 1798677533.514978,
+  "programs_sha256": "03ff1ab4db281eabebf18b9403410dbc89604781a07a80c539ce12e30f1e38ea",
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "end": 1798678013.923469,
+  "scores_sha256": "51a2216207d655e373dc658f2f600be70d25bcb2f0e712b495fbc68b6d782eb6",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "hourly_usd": 4.39,
+  "worker_start_utc": "2026-12-31T00:32:15.128Z",
+  "confirmed_stopped_utc": "2026-12-31T00:47:38Z"
+}
