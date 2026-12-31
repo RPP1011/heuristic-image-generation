@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from .anchor import unpack
+
 
 @dataclass(frozen=True)
 class Command:
@@ -39,6 +41,12 @@ class Scene:
         return path + "0", path + "1"
 
     def select(self, path):
+        if path.startswith("!"):
+            point, budget = unpack(path)
+            if budget > len(self.base):
+                raise ValueError("too many samples")
+            delta = self.base[:, :3].astype(int) - point
+            return np.argsort((delta * delta).sum(1), kind="stable")[:budget]
         if path.startswith("@"):
             anchor, budget = map(int, path[1:].split("/"))
             if not 0 <= anchor < len(self.base) or not 1 <= budget <= len(self.base):

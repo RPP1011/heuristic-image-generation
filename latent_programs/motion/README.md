@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[**One click or two?**](ANCHOR.md) On eight new uCO3D subjects a simulated second correspondence reduced tint error from 10.37 to 3.52 pixels. An automatic patch matcher failed. The same quantized codes support [direct replay](anchor_replay.py) of an address in four new views.
+
 **Use a fixed tracker and store the measured displacement.** On 16 fresh MOVi-E clips a two-frame, zero-training rule reduced moving-object prediction error by 27.8%. A separate learned switch among six simpler forecasts gave a negligible gain on the development set. The most useful next experiment is to group reliable tracks into parts and carry the same edit through a disappearance and return.
 
 ## Follow-up experiments

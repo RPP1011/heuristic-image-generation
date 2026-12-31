@@ -57,7 +57,9 @@ def projection(points, cam, radius):
     uv, z = cam.project(points)
     keep = (z > 0) & (uv >= 1).all(1) & (uv < 127).all(1)
     buf = np.full((128, 128), np.inf, "f")
-    x, y = np.rint(uv).astype(int).clip(0, 127).T
+    # Reject distant projections before casting. Behind-camera coordinates can
+    # be much larger than int64 and are never valid buffer indices.
+    x, y = np.rint(np.where(keep[:, None], uv, 0)).astype(int).T
     np.minimum.at(buf, (y[keep], x[keep]), z[keep])
     near = cv2.erode(buf, np.ones((3, 3), np.uint8))
     return uv, keep & (z - near[y, x] < 0.015 * radius)

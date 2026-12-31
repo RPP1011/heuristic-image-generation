@@ -34,6 +34,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Motion and edit transfer](latent_programs/motion/README.md) tests which parts of a motion forecast need training. A fixed two-frame tracker beat the original forecast on 14 of 16 fresh clips. A two-byte motion code routed 56.7% of visible edits to the correct next cell.
 
+[Locating a photo edit across views](latent_programs/motion/ANCHOR.md) tests 48 clicks on eight new uCO3D scenes. Simulating a second matching pixel cut tint error from 10.37 to 3.52 pixels. Automatic patch matching failed to reproduce the gain.
+
 [Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
 
 [20-byte shape programs](latent_programs/assembly/README.md) generate stills without an input image and test edits on unseen objects. Learned regions beat a fixed grid but trailed a linear code. [Checking for detached parts](latent_programs/assembly/CONTACT.md) reduced fragmentation in generated images. [Adaptive height cuts](latent_programs/assembly/REPLICATION.md) improved edit overlap on fresh identities.
