@@ -6,6 +6,8 @@
 
 ![Error by object and renderer](results.png)
 
+The [unseen-object follow-up](../assembly/README.md) freezes this renderer and learns a quantized shape vocabulary across 2,048 identities. It includes a reference-free sampler and an edit replay tool.
+
 ## Why isolate rendering?
 
 A wrong pose, a wrong set of points attached to a part and a poor projection of a correctly posed surface can look similar. Holding the first two fixed lets us measure the last. None of the improvements here count as new discoveries of entities, semantics or structure. The model still needs an object-specific calibration. A meaningful test of a reusable part would withhold the target part's own observations, hold the decoder fixed and measure how well a program learned from other identities predicts its shape, attachments and appearance across views.

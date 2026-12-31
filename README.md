@@ -36,6 +36,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
 
+[20-byte shape programs](latent_programs/assembly/README.md) generate stills without an input image and test edits on unseen objects. Learned regions beat a fixed grid but trailed a linear code.
+
 [Still image generation](latent_programs/stills/README.md) isolates renderer errors with the latent codes held fixed. The offline studio exports images and editable programs for 18 calibrated subjects.
 
 [Editing learned part hierarchies](latent_programs/transfer_pose/README.md) uses three or four bytes to pose each calibrated robot. Three RGB views selected by camera direction retained 67.3% change-region IoU compared with 67.4% using all six. The offline editor lets you inspect each command and its forecast. The [video command](latent_programs/transfer_pose/VIDEO.md) renders a sequence of joint values to MP4.
