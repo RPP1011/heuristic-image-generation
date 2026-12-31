@@ -20,6 +20,8 @@ The [action experiment](latent_programs/actions/README.md) learns when to place 
 
 The [photo editor](latent_programs/photoedit/README.md) tests whether changing an object name redirects a color edit in a supplied photograph. Its paired trials include successful edits and failures.
 
+The [framing and color study](latent_programs/clarity/README.md) compared 1,600 development renders on Runpod. A smaller subject size and local shading improved detection on fresh draws. The gallery also shows why detections can miss incorrect spatial relations. The scored model remains unchanged.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
