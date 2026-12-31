@@ -20,7 +20,7 @@ from .fit import XY, register, view
 from .generate import ROOT, draw, plan, vocabulary
 
 
-def check(item, phase, root, lexicon, planner, observe):
+def check(item, phase, root, lexicon, planner, observe, registration=register):
     cv2.setNumThreads(1)
     word, observations, cases = item
     modes = lexicon()[word]
@@ -39,7 +39,7 @@ def check(item, phase, root, lexicon, planner, observe):
                     if uid not in sources:
                         sources[uid] = observe(inputs[uid])
                     group.append((sources[uid], flip))
-                aligned = register(group)[0]
+                aligned = registration(group)[0]
                 unaligned = np.stack(
                     [
                         sample.rgb[:, ::-1] if flip else sample.rgb
@@ -67,7 +67,9 @@ def check(item, phase, root, lexicon, planner, observe):
     return rows
 
 
-def run(root=ROOT, lexicon=vocabulary, planner=plan, observe=view):
+def run(
+    root=ROOT, lexicon=vocabulary, planner=plan, observe=view, registration=register
+):
     members = defaultdict(list)
     for key, (kind, terms, seed) in tasks().items():
         for i, word in enumerate(terms[::2]):
@@ -85,6 +87,7 @@ def run(root=ROOT, lexicon=vocabulary, planner=plan, observe=view):
                     lexicon=lexicon,
                     planner=planner,
                     observe=observe,
+                    registration=registration,
                 ),
                 items,
             ):

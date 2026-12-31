@@ -125,8 +125,8 @@ def material(views, signed, ids):
     return image.clip(0, 255).astype("f"), shares[:, 1:]
 
 
-def pool(group):
-    views, signed, outside = register(group)
+def pool(group, registration=register):
+    views, signed, outside = registration(group)
     distance = average(signed.clip(-13, 13))
     alpha = np.clip(0.5 + distance / 4, 0, 1)
     assert (alpha >= 0.5).any()
