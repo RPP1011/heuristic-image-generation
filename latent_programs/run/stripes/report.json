@@ -1,0 +1,75 @@
+{
+  "groups": 23,
+  "base_surfaces": 23,
+  "coat_regions": 123,
+  "state_bytes": {
+    "soft": 56448,
+    "scene": 78481
+  },
+  "edits": {
+    "raise": {
+      "patch": {
+        "groups/neck/turn_deg": 10
+      },
+      "changed_pixels": 9052,
+      "changed_outside_affected_cells": 0,
+      "checked_descendants": [
+        "mane",
+        "eye",
+        "muzzle",
+        "near_ear",
+        "far_ear"
+      ]
+    },
+    "leg": {
+      "patch": {
+        "groups/near_hind_lower/turn_deg": -12
+      },
+      "changed_pixels": 1128,
+      "changed_outside_affected_cells": 0,
+      "checked_descendants": [
+        "near_hind_hoof"
+      ]
+    },
+    "hide": {
+      "patch": {
+        "surfaces/barrel_band_04/depth": 0
+      },
+      "changed_pixels": 854,
+      "changed_outside_affected_cells": 0,
+      "checked_descendants": []
+    }
+  },
+  "sha256": {
+    "tabby/program.py": "1a950cf2a33b746a03acaec940279a39fe020d5608e3fa7233288939b92cbdfb",
+    "sill/program.py": "1f3e7a1dbc0f46395379966102276fda105107487100193c42892369100689c7",
+    "codec.py": "f95b53564d69979d99af252481ce89a1576d56a6c8febf80b2268148236ad964",
+    "confluence/code.py": "f75b40091232b298b4345c8e3cd32a781d309ae99082e98dba61d518333ca095",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+    "run/stripes/scene.json": "f88d6280f56ef90fed7fbac7bd5b6114bc4211639d8b7cf8f6d76a18cf3f7a34",
+    "run/stripes/zebra.png": "18275314477ec9436cdcea947045ef6491342db4d0c0fdeb2a95a70ece1a2df0"
+  },
+  "same_view": {
+    "animal_pixels": 23250,
+    "soft": {
+      "full_mae": 24.832616806030273,
+      "animal_mae": 34.83094024658203,
+      "field_mae": 19.335264205932617
+    },
+    "outlined_before_codec": {
+      "full_mae": 19.84507179260254,
+      "animal_mae": 18.55713653564453,
+      "field_mae": 20.553213119506836
+    },
+    "outlined": {
+      "full_mae": 19.877349853515625,
+      "animal_mae": 20.81397819519043,
+      "field_mae": 19.36236572265625
+    },
+    "photo_through_codec_only": {
+      "full_mae": 10.823806762695312,
+      "animal_mae": 12.824946403503418,
+      "field_mae": 9.723525047302246
+    }
+  }
+}

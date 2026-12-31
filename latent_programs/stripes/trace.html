@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From scene to decoder</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f5f5ee;color:#1e302c;margin:0 auto;padding:2.6vw 5vw 32px;max-width:1040px}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:0}p{margin:.55em 0 1.3em;max-width:74ch}
+header,section,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}nav{gap:5px}
+button{font:inherit;padding:6px 15px;border:1px solid #b7c5bd;background:white;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#144d40;color:#fff}
+figure{flex:1;min-width:0;margin:0}figcaption{font-weight:600;margin-bottom:8px;font-size:clamp(13px,2vw,18px)}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;cursor:crosshair}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px;border-top:1px solid #b7c5bd;padding-top:14px}
+small{color:#425951;font-size:14px}code{font-size:15px;background:#e2e9e3;border-radius:4px;padding:2px 5px}output{overflow-wrap:anywhere;display:block;margin-top:6px}
+@media(max-width:640px){aside{grid-template-columns:1fr}section{gap:7px}body{font-size:15px}}
+</style>
+<header><h1>Where the image takes shape</h1><nav><button id="zebra">Zebra</button><button id="cat">Tabby</button></nav></header>
+<p>The scene program has already drawn the animal on the left. The codec compresses the colors and detail in each 4 × 4 block. Select a block in either image to follow it.</p>
+<section>
+<figure><figcaption>1 &nbsp; Before compression</figcaption><canvas width="256" height="256" aria-label="Rendered scene" tabindex="0"></canvas></figure>
+<figure><figcaption>2 &nbsp; Decoder output</figcaption><canvas width="256" height="256" aria-label="Decoded image" tabindex="0"></canvas></figure>
+</section>
+<aside>
+<div><strong>Visible surfaces in the scene</strong><output id="parts"></output><small>Counts give the 64 spatial samples used to form 16 pixels. These names stay in the scene program.</small></div>
+<div><strong>Actual decoder input</strong><output id="token"></output><small id="explain"></small></div>
+</aside>
+<small>Use the arrow keys on either image to move one block. The left view displays the continuous RGB values rounded to the nearest byte. The encoder uses the unrounded values. Both views are saved from Python.</small>
+<script>
+const data=/*EXAMPLES*/,views=[...document.querySelectorAll('canvas')];
+let state,x,y,ids,frames,version=0;
+function choose(name) {
+ const at=++version;
+ for(const b of document.querySelectorAll("button")) b.setAttribute("aria-pressed",String(b.textContent===name));
+ state=data[name];ids=atob(state.owners);[x,y]=name==="Zebra"?[29,28]:[43,41];
+ frames=[state.before,state.after].map(url=>{let im=new Image();im.src=url;return im});
+ Promise.all(frames.map(im=>im.decode())).then(()=>{if(at===version)draw()});
+}
+function draw(){
+ if(frames.some(im=>!im.naturalWidth))return;
+ for(let i=0;i<2;i++){
+  let ctx=views[i].getContext("2d");ctx.drawImage(frames[i],0,0);
+  ctx.strokeStyle="#17342d";ctx.lineWidth=2;ctx.strokeRect(x*4-1,y*4-1,6,6);
+  ctx.strokeStyle="#ffdb59";ctx.lineWidth=1;ctx.strokeRect(x*4-.5,y*4-.5,5,5);
+ }
+ let c=new Map();
+ for(let r=y*8;r<y*8+8;r++)for(let j=x*8;j<x*8+8;j++){
+    let k=state.names[ids.charCodeAt(r*512+j)];c.set(k,1+(c.get(k)||0));
+ }
+ document.querySelector("#parts").textContent=[...c.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+" ("+n+"/64)").join(" · ");
+ const t=state.tokens[y][x];
+ document.querySelector("#token").innerHTML="<code>tokens["+y+"]["+x+"] = ["+t.join(", ")+"]</code>";
+ document.querySelector("#explain").textContent="The first three values give the base RGB levels out of 31. The decoder adds pattern "+t[3]+" from the shared codebook at gain "+data.gain[t[4]]+" (index "+t[4]+").";
+}
+function limit(a){return Math.min(63,Math.max(0,a))}
+views.forEach(v=>{
+ v.onclick=e=>{let b=v.getBoundingClientRect();x=limit(Math.floor((e.clientX-b.left)*64/b.width));y=limit(Math.floor((e.clientY-b.top)*64/b.height));draw()};
+ v.onkeydown=e=>{let d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();x=limit(x+d[0]);y=limit(y+d[1]);draw()};
+});
+document.querySelector("#zebra").onclick=()=>choose("Zebra");
+document.querySelector("#cat").onclick=()=>choose("Tabby");
+choose("Zebra");
+</script>
+</html>
