@@ -17,19 +17,7 @@ OUT = Path("run/contours")
 TEST = ROOT / "shard06.parquet"
 
 
-def stage():
-    CACHE.mkdir(exist_ok=True, parents=True)
-    OUT.mkdir(exist_ok=True, parents=True)
-    get(TEST.name, Path("shards.txt").read_text().splitlines()[6], 768 * 1024**2)
-    train = sources()
-    held = set()
-    for batch in pq.ParquetFile(TEST).iter_batches(40, columns=["image_id", "image"]):
-        for row in batch.to_pylist():
-            key = str(row["image_id"])
-            assert key not in held and key not in train
-            held.add(key)
-            (CACHE / (key + ".jpg")).write_bytes(row["image"]["bytes"])
-    ids = train | held
+def narratives(ids):
     seen = defaultdict(list)
     for f in range(4):
         with (ROOT / f"ln{f}.jsonl").open("rb") as stream:
@@ -60,6 +48,22 @@ def stage():
                 ]
                 seen[str(record["image_id"])].append([text, paths])
         print(f, len(seen), flush=True)
+    return seen
+
+
+def stage():
+    CACHE.mkdir(exist_ok=True, parents=True)
+    OUT.mkdir(exist_ok=True, parents=True)
+    get(TEST.name, Path("shards.txt").read_text().splitlines()[6], 768 * 1024**2)
+    train = sources()
+    held = set()
+    for batch in pq.ParquetFile(TEST).iter_batches(40, columns=["image_id", "image"]):
+        for row in batch.to_pylist():
+            key = str(row["image_id"])
+            assert key not in held and key not in train
+            held.add(key)
+            (CACHE / (key + ".jpg")).write_bytes(row["image"]["bytes"])
+    seen = narratives(train | held)
     assert set(seen) >= train
     folders = {
         "fit": set(targets()["train"]),
