@@ -13,14 +13,24 @@ from .shape import MODELS
 from .shape import plan as bend
 
 
-def plan(prompt, seed=23, *, fit=2, subject=1, mix=None, whole=False):
-    pairs, relation = parse(prompt, MODELS[fit].vocabulary())
+def plan(
+    prompt,
+    seed=23,
+    *,
+    fit=2,
+    subject=1,
+    mix=None,
+    whole=False,
+    models=MODELS,
+    warp=bend,
+):
+    pairs, relation = parse(prompt, models[fit].vocabulary())
     words = [w for w, _ in pairs]
     bare = (" " + relation + " ").join(words) if relation else words[0]
-    z = MODELS[fit].plan(bare, seed)
+    z = models[fit].plan(bare, seed)
     apply(z, pairs, whole=whole)
     if mix is not None:
-        other = bend(bare, seed, subject=subject, fit=fit, mix=mix)
+        other = warp(bare, seed, subject=subject, fit=fit, mix=mix)
         for cell, target in zip(
             z["groups"][subject]["parts"],
             other["groups"][subject]["parts"],
@@ -30,7 +40,7 @@ def plan(prompt, seed=23, *, fit=2, subject=1, mix=None, whole=False):
     return z
 
 
-def main():
+def main(planner=plan):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("prompt")
     p.add_argument("--seed", type=int, default=23)
@@ -41,7 +51,7 @@ def main():
     p.add_argument("--out", type=Path, default=Path("drawing"))
     args = p.parse_args()
     try:
-        z = plan(
+        z = planner(
             args.prompt,
             args.seed,
             fit=args.fit,

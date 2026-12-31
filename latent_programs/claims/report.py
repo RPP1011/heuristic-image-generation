@@ -21,13 +21,15 @@ from .data import ROOT
 from .studio import MODELS, TITLES
 
 
-def overview(arcs, inputs, title, k):
+def overview(
+    arcs, inputs, title, k, *, folder=ROOT, caption="Previous, new region, new group"
+):
     n = 156
     page, pen = sheet(
         1040,
         80 + 8 * 200,
         title,
-        "Each triplet runs left to right   /   Previous, new region, new group.",
+        "Each triplet runs left to right   /   " + caption + ".",
     )
     for j, (key, text) in enumerate(inputs):
         x = 24 + 508 * (j % 2)
@@ -38,36 +40,46 @@ def overview(arcs, inputs, title, k):
             page.paste(
                 p.resize((n, n), Image.Resampling.LANCZOS), (x + (n + 5) * i, y + 23)
             )
-    page.save(ROOT / f"subjects-{k}.png")
+    page.save(folder / f"subjects-{k}.png")
 
 
-def run():
+def run(
+    models=MODELS,
+    labels=TITLES,
+    title="Which word explains the surface?",
+    caption="Previous, new region, new group",
+):
     cv2.setNumThreads(1)
-    title = "Which word explains the surface?"
-    compare(title + "   /   First six scenes", [m.ROOT for m in MODELS], TITLES, ROOT)
-    pairs(ROOT, MODELS, TITLES, title)
+    folder = models[-1].ROOT
+    compare(title + "   /   First six scenes", [m.ROOT for m in models], labels, folder)
+    pairs(folder, models, labels, title)
     out = {}
-    for old, new in itertools.pairwise(MODELS):
+    for old, new in itertools.pairwise(models):
         out[str(new.ROOT)] = {
             "fields": LABELS,
             "groups": collect(new.ROOT, old.ROOT),
             "outline": changes(old, new),
         }
         galleries(new.ROOT, old.ROOT)
-    (ROOT / "report.json").write_text(json.dumps(out, indent=1) + "\n")
+    (folder / "report.json").write_text(json.dumps(out, indent=1) + "\n")
     ids = {(tuple(t), s): key for key, (_, t, s) in tasks().items()}
     seed = SET["seeds"][0]
     items = [(ids[(w,), seed], w) for w in SET["words"] + list(SET["lessons"])]
     with ExitStack() as stack:
-        arcs = [stack.enter_context(ZipFile(m.ROOT / "images.zip")) for m in MODELS]
+        arcs = [stack.enter_context(ZipFile(m.ROOT / "images.zip")) for m in models]
         for i in range(5):
             heading = (
                 f"Original terms   /   {i + 1} of 4" if i != 4 else "All 16 new terms"
             )
             overview(
-                arcs, items[i * 16 : (i + 1) * 16], heading + f"    •    Seed {seed}", i
+                arcs,
+                items[i * 16 : (i + 1) * 16],
+                heading + f"    •    Seed {seed}",
+                i,
+                folder=folder,
+                caption=caption,
             )
-    lessons(folder=ROOT, title=title)
+    lessons(folder=folder, title=title)
 
 
 if __name__ == "__main__":
