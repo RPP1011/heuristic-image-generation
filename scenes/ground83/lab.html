@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground · Layer lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f3ec;color:#153a37;max-width:980px;padding:22px;font:16px/1.5 system-ui}
+header{font:700 13px system-ui;letter-spacing:.18em;border-bottom:1px solid #bdc7bc;padding-bottom:12px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin:24px 0}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #a7b5ae;border-radius:7px;padding:9px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:#095049}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}img{display:block;width:100%;aspect-ratio:1;border-radius:10px}
+p,summary{margin:.6em 0}summary{cursor:pointer}h1{font:600 31px/1.2 Georgia;margin:4px 0 20px}
+small,#credits{overflow-wrap:anywhere;color:#466261;white-space:pre-line}
+@media(max-width:720px){main{display:block}body{padding:14px}h1{margin-top:15px;font-size:24px}}
+</style>
+<header>GROUND &nbsp; / &nbsp; LAYER LAB</header>
+<nav><select id="pick" aria-label="Select scene"></select><button id="next">Next →</button><button id="seed">Seed A</button></nav>
+<main><img id="pic" alt="Selected render"><section><h1 id="heading"></h1><p id="mode"></p>
+<nav><button id="fix" aria-pressed="true">Repair surface</button><button id="show" aria-pressed="true">Show object</button></nav>
+<p id="note"></p><small id="info"></small><p>Hide the object to see what was already on the surface. Toggle repair to compare the same source, pose and placement with and without filling the annotated regions.</p>
+<small>These previews come from four 1024 px renders per seed. Use the portable Python examples for full resolution and further edits.</small>
+</section></main>
+<details><summary>Credits and sources</summary><div id="credits"></div></details>
+<script>
+const rows=PAYLOAD,el=k=>document.getElementById(k)
+let i=0,j=0,fix=true,show=true
+rows.filter((_,k)=>!(k%2)).forEach((r,n)=>el('pick').add(new Option(r.title,n)))
+function update(){
+ const q=rows[2*i+j],m=Number(fix)+''+Number(show)
+ el('pick').value=i
+ el('seed').textContent=j?'Seed B':'Seed A'
+ el('heading').textContent=q.title
+ el('pic').src='data:image/webp;base64,'+q.pics[m]
+ el('fix').setAttribute('aria-pressed',fix);el('show').setAttribute('aria-pressed',show)
+ el('mode').textContent=(fix&&q.changed?'Repair enabled':'Source texture')+' · Object '+(show?'visible':'hidden')
+ el('note').textContent=q.changed?(q.hashes['00']===q.hashes['10']?'The mask produced no pixel change here.':'A repair mask was available for this surface.'):'No qualifying repair mask for this surface. The two texture settings are identical.'
+ let t=q.masks.find(x=>x[0]===q.index),names=t?t[1].flatMap(r=>r?r[1].map(a=>a[0]):[]):[]
+ el('info').textContent='Program '+q.key+' · Seed '+q.seed+'\n'+q.guest+' / '+q.host+' · Sources '+q.sources.join(' + ')+(names.length?'\nNeighbor labels · '+[...new Set(names)].join(', '):'')
+ el('credits').textContent='COCO and LVIS annotations CC BY 4.0 · Photo adaptations CC BY-SA 2.0\n'+q.credits.map(c=>[c.title,c.author,c.license,c.url].join(' · ')).join('\n')
+}
+el('pick').onchange=e=>{i=Number(e.target.value);update()}
+el('next').onclick=()=>{i=(i+1)%16;update()}
+el('seed').onclick=()=>{j^=1;update()}
+el('fix').onclick=()=>{fix=!fix;update()}
+el('show').onclick=()=>{show=!show;update()}
+update()
+</script></html>

@@ -1,0 +1,66 @@
+{
+  "rate_usd_hour": 0.89,
+  "host": "NVIDIA RTX 4090 24 GB, AMD Ryzen 9 7950X, 13.6 CPU quota, 61 GB host RAM quota",
+  "timing": {
+    "consensus": {
+      "n": 24,
+      "median_p95": [
+        288.505,
+        414.446
+      ],
+      "rss": 468512768,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07458
+    },
+    "resolve": {
+      "n": 24,
+      "median_p95": [
+        286.484,
+        401.028
+      ],
+      "rss": 468152320,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07186
+    },
+    "clean": {
+      "n": 24,
+      "median_p95": [
+        307.861,
+        463.494
+      ],
+      "rss": 468635648,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07738
+    },
+    "place": {
+      "n": 24,
+      "median_p95": [
+        284.766,
+        404.952
+      ],
+      "rss": 467677184,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07238
+    },
+    "ground": {
+      "n": 24,
+      "median_p95": [
+        294.125,
+        399.434
+      ],
+      "rss": 469110784,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07617
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        250.104,
+        257.576
+      ],
+      "rss": 6540128256,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.06468
+    }
+  }
+}
