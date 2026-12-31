@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind comparison · 96 prompts</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.45 system-ui,sans-serif;background:#f5f3ec;color:#193c39;max-width:1180px;margin:auto;padding:1.5vw 2vw}
+header,nav,.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+button{background:white;color:inherit;font:inherit;padding:8px 14px;border:1px solid #8aaba6;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.45;cursor:auto}button[aria-pressed=true],#next{background:#115c53;color:white}
+h1{font-size:clamp(19px,2vw,25px);font-weight:550;margin:14px 0}h2{font-size:17px;margin:0 0 6px}
+section,.images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section{margin:12px 0 18px}.images{gap:5px}img{width:100%;display:block;border-radius:5px}
+small{color:#4c6563}#rubric{max-width:780px;margin:0 auto}
+.bar{padding:6px;border-top:1px solid #c3cfca}footer{margin-top:18px}
+dialog{padding:5px;border:none;border-radius:8px;max-width:96vw;max-height:96vh}dialog img{width:auto;max-width:94vw;max-height:92vh}
+@media(max-width:700px){.images{grid-template-columns:1fr}.bar{font-size:14px}.bar button{padding:7px 10px}section{gap:6px}}
+</style>
+<header><b id="counter"></b><nav><button id="save">Save ratings</button><button id="resume">Load ratings</button><input hidden id="file" type="file" accept=".json"></nav></header>
+<h1 id="caption"></h1>
+<small>Each side shows two seeds. Open any image to inspect it. Compare both seeds against the prompt. Each question is independent.</small>
+<section><div><h2>A</h2><div class="images" id="a"></div></div><div><h2>B</h2><div class="images" id="b"></div></div></section>
+<div id="rubric"></div>
+<footer><nav><button id="back">Previous</button><small id="done" role="status"></small><button id="next">Next prompt</button></nav>
+<p><small>REVIEW_SIZE · Offline · Save ratings before closing this page. No answers are transmitted. Model assignments vary across prompts. Attribution is included in the archive.</small></p></footer>
+<dialog id="zoom"><img alt="Enlarged image"></dialog>
+<script>
+const rows=REVIEW_DATA, $=s=>document.getElementById(s);
+const criteria=['Visual quality and coherence','Prompt details and subject identity','Composition and spatial accuracy','Variation that preserves the prompt'];
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const session={version:1,size:'REVIEW_SIZE',order:shuffle(rows.map((_,i)=>i)),side:[],votes:rows.map(()=>[null,null,null,null])};
+for(let g=0;g<2;g++)session.side.push(...shuffle(Array.from({length:48},(_,i)=>i%2)));
+let pos=0;
+const complete=v=>v.every(a=>a!==null);
+function update(){
+ const i=session.order[pos],votes=session.votes[i];
+ $('counter').textContent='Image review · '+(pos+1)+' / '+rows.length;
+ $('caption').textContent=rows[i][0];
+ for(const [side,id] of ['a','b'].entries()){
+   $(id).replaceChildren(...rows[i][1+(session.side[i]^side)].map((src,j)=>{
+    const im=new Image();im.alt=id.toUpperCase()+' · seed '+(j+1);im.src=src;
+    im.tabIndex=0;im.onclick=()=>{$('zoom').firstChild.src=src;$('zoom').showModal()};
+    im.onkeydown=e=>{if(e.key==='Enter')im.click()};return im;
+   }))
+ }
+ $('rubric').replaceChildren(...criteria.map((criterion,k)=>{
+   const line=document.createElement('div'),nav=document.createElement('nav');
+   line.className='bar';line.textContent=criterion;line.append(nav);
+   for(const [code,name] of ['A','Tie','B','Unsure'].entries()){
+     const b=document.createElement('button');b.textContent=name;
+     b.setAttribute('aria-pressed',votes[k]===code);
+     b.onclick=()=>{votes[k]=code;update();$('rubric').children[k].querySelectorAll('button')[code].focus()};
+     nav.append(b)
+   }
+   return line
+ }));
+ $('done').textContent=session.votes.filter(complete).length+' rated';
+ $('back').disabled=!pos;$('next').disabled=!complete(votes);
+ $('next').textContent=pos===rows.length-1?'Save and finish':'Next prompt'
+}
+$('back').onclick=()=>{if(pos>0)pos--;update()};
+$('next').onclick=()=>{if(pos===rows.length-1){$('save').click();return}pos++;update()};
+$('zoom').onclick=()=>$('zoom').close();
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(session)],{type:'application/json'}));
+ a.download='ratings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+$('resume').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ try{
+ const s=JSON.parse(await $('file').files[0].text());
+ if(s.version!==1||s.size!==session.size||s.side.length!==96||s.votes.length!==96||s.order.length!==96||
+   rows.some((_,i)=>!s.order.includes(i)||![0,1].includes(s.side[i])||s.votes[i].length!==4||
+     !s.votes[i].every(x=>[0,1,2,3,null].includes(x))))throw Error();
+ for(const k of ['order','side','votes'])session[k]=s[k];
+ pos=session.order.findIndex(i=>!complete(session.votes[i]));if(pos<0)pos=95;update()
+ }catch(e){$('done').textContent='Check the ratings file and review size.'}
+};
+update();
+</script></html>
