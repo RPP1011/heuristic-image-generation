@@ -112,6 +112,7 @@ def run():
     (ROOT / "counts.json").write_text(json.dumps(counts, indent=1) + "\n")
     # Integer-word indices only on the worker. No image, label, caption or ID.
     words = sorted(d)
+    (ROOT / "words.json").write_text(json.dumps(words) + "\n")
     encoded = [
         [
             words.index(a),

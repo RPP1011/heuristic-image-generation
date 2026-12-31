@@ -1,6 +1,7 @@
 """Build an editable side-by-side scale experiment for arbitrary supported pairs."""
 
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -54,8 +55,25 @@ def jobs(prompts, seed):
 
 
 def build(folder=CACHE, prompts=(), seed=23):
-    rows = [encode(job, planner=compact) for job in jobs(prompts, seed)]
-    export(compact, folder, rows=rows)
+    return export_layouts(
+        folder,
+        prompts,
+        seed,
+        planner=compact,
+        title="Compare object sizes",
+        choices={
+            "prior": "Earlier",
+            "opposite": "Opposite",
+            "transfer": "Gesture size",
+        },
+        default="transfer",
+        hint="scene.radii.map(v=>(v/4096).toFixed(3)).join(' and ')+' training pointer radii in fractions of the shorter side.'",
+    )
+
+
+def export_layouts(folder, prompts, seed, *, planner, title, choices, default, hint):
+    rows = [encode(job, planner=planner) for job in jobs(prompts, seed)]
+    export(planner, folder, rows=rows)
     path = folder / "scenes.html"
     page = path.read_text()
 
@@ -64,7 +82,7 @@ def build(folder=CACHE, prompts=(), seed=23):
         assert page.count(old) == 1, old
         page = page.replace(old, new)
 
-    replace("Explore shape and light", "Compare object sizes")
+    replace("Explore shape and light", title)
     replace(
         "All 520 frozen scenes in the new study.",
         "Your selected pairs." if prompts else "All 100 pairs in both directions.",
@@ -76,29 +94,34 @@ def build(folder=CACHE, prompts=(), seed=23):
     replace(">6000)", ">8704)")
     replace(
         '<small id="number"></small>',
-        """<small id="number"></small>
+        f"""<small id="number"></small>
 <fieldset id="layouts" style="border:1px solid #adc2b6;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px">
 <legend>Set position and size</legend>
-<button id="prior">Earlier</button>
-<button id="opposite">Opposite</button>
-<button id="transfer">Gesture size</button>
+{"".join(f'<button id="{key}">{label}</button>' for key, label in choices.items())}
 </fieldset>
 <small id="spans"></small>
-<small>Start with Gesture size. Switching resets both subject positions and sizes. Part edits and rotations stay in place.</small>""",
+<small>Start with {choices[default]}. Highlighted settings match both subjects’ positions and sizes. Switching keeps part edits and rotations.</small>""",
     )
     replace(
         "function draw(){",
         """function draw(){
  $('layouts').disabled=$('case').value!=='current';
- $('spans').textContent=$('layouts').disabled?'':spanText;""",
+ $('spans').textContent=$('layouts').disabled?'':spanText;
+ for(const [key,frames] of Object.entries(layouts)){
+   const match=!$('layouts').disabled && frames.every((f,i)=>
+     Object.entries(f).every(([k,v])=>z.groups[1+i][k]===v));
+   $(key).classList.toggle('on',match);
+   $(key).setAttribute('aria-pressed',String(match));
+ }""",
     )
     replace(
         "    cases.current=scene;",
-        """    layouts=scene.frames;
-    spanText='Training pointer radii in prompt order are '+scene.radii.map(v=>(v/4096).toFixed(3)).join(' and ')+' of the shorter side.';
+        f"""    layouts=scene.frames;
+    spanText={hint};
     delete scene.frames;
     delete scene.radii;
-    applyLayout(scene,'transfer');
+    delete scene.shift;
+    applyLayout(scene,{json.dumps(default)});
     cases.current=scene;""",
     )
     replace(
@@ -107,10 +130,10 @@ def build(folder=CACHE, prompts=(), seed=23):
 function applyLayout(state,name){
  layouts[name].forEach((frame,i)=>Object.assign(state.groups[1+i],frame));
 }
-for(const key of ['prior','opposite','transfer']){
+for(const key of CHOICES){
  $(key).onclick=()=>{historyStep();applyLayout(z,key);ui();};
 }
-selectTrial(0);""",
+selectTrial(0);""".replace("CHOICES", json.dumps(list(choices))),
     )
     if len(rows) == 1:
         for key in ("prev", "next"):
