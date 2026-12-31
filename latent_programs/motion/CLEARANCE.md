@@ -91,3 +91,5 @@ python -m unittest transfer_pose.test_video
 ```
 
 Open `cache/motion/clearance/inspect.html` offline. The seven examples include a central and a strongly supported gain, an ambiguous reference, losses and failures. Changing the cutoff there is exploratory. The simulation replay is `cache/motion/shield/6_00_10_appearance.png`. The run used cached source data and parallel CPU inference. **No training, no new Runpod spend and no benchmark reruns.**
+
+[Follow-up with moving points](CROSSING.md) tests whether local motion predicts blockers, improves held-out images and keeps edits on the same object.

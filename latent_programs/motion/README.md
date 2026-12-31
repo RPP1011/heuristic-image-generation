@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[One byte of motion per point](CROSSING.md) reduced RGB image error by 10.9% across 16 new MOVi-E scenes. The decoder replays compact scene files and exposes point velocities. Grouped edits still drift off target.
+
 [When an edit goes out of view](CLEARANCE.md) follows the same 64 points through a camera turn. More photo edits disappeared and returned correctly, but visible hits fell and moving blockers remain unresolved.
 
 [Short camera tracks](INTERVAL.md) improved geometry and local edits across 144 held-out photo views at fixed scene size. The [frame inspector](../transfer_pose/VIDEO.md#inspect-one-frame) shows how the video demos reuse one surface.
