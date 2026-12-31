@@ -57,10 +57,7 @@ def estimate(g, w, k, key, count, ctx, items):
     return p, t, nodes
 
 
-def term(job):
-    cv2.setNumThreads(1)
-    w, records, items, old, traces, contexts, base = job
-
+def observations(w, records, items, base):
     @lru_cache(maxsize=96)
     def scene(uid):
         priority, rep, contrast, gap, structure = records[uid]
@@ -80,6 +77,13 @@ def term(job):
     pool = [scene(uid) for uid in candidates(records)]
     if not base:
         assert len(pool) == 8 and set(records) == set(SET["lessons"][w])
+    return pool, scene
+
+
+def term(job):
+    cv2.setNumThreads(1)
+    w, records, items, old, traces, contexts, base = job
+    pool, scene = observations(w, records, items, base)
     out = []
     for i, (previous, alternative, ctx, t) in enumerate(
         zip(old, group(pool), contexts, traces, strict=True)
