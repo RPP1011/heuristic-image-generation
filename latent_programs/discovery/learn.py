@@ -138,11 +138,12 @@ def coupled(a, b, pa, pb, flip):
 
 
 def quantize(rgb, mask, links, bank):
+    n = rgb.shape[0] // 4
     blocks = (
         (rgb * 31 / 255)
-        .reshape(N, 4, N, 4, 3)
+        .reshape(n, 4, n, 4, 3)
         .transpose(0, 2, 1, 3, 4)
-        .reshape(N, N, 16, 3)
+        .reshape(n, n, 16, 3)
     )
     dc = blocks.mean(2)
     residual = blocks - dc[:, :, None]
@@ -153,12 +154,12 @@ def quantize(rgb, mask, links, bank):
     for k, (y, x) in enumerate(
         (y, x) for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y
     ):
-        s = np.s_[max(y, 0) : N + min(y, 0), max(x, 0) : N + min(x, 0)]
-        p = np.s_[max(-y, 0) : N - max(y, 0), max(-x, 0) : N - max(x, 0)]
+        s = np.s_[max(y, 0) : n + min(y, 0), max(x, 0) : n + min(x, 0)]
+        p = np.s_[max(-y, 0) : n - max(y, 0), max(-x, 0) : n - max(x, 0)]
         evidence[s] += links[winners[p], k]
     labels = (raw + 0.18 * evidence).argmax(2)
     gain = np.einsum("yxkc,yxk->yxc", residual, bank[labels]) / 16
-    alpha = mask.reshape(N, 4, N, 4).mean((1, 3)) * 31
+    alpha = mask.reshape(n, 4, n, 4).mean((1, 3)) * 31
     return np.rint(
         np.concatenate([labels[..., None], dc, gain, alpha[..., None]], 2)
     ).astype("int8")
