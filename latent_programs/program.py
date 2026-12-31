@@ -1,6 +1,7 @@
 """Numpy-only inference for the learned grammar and editable image programs."""
 
 import re
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
@@ -160,14 +161,19 @@ class Model:
     def decode(self, code):
         return render(code[None], self.book)[0].round().astype(np.uint8)
 
+    @cached_property
+    def _pointer(self):
+        """Load the optional pointer weights once per model, on first use."""
+        with np.load(self.folder / "ground.npz") as f:
+            return {w: i for i, w in enumerate(f["names"])}, f["weight"]
+
     def ground(self, code, phrase):
         """A word heatmap is statistical evidence, not an object segmentation."""
-        with np.load(self.folder / "ground.npz") as f:
-            lookup = {w: i for i, w in enumerate(f["names"])}
-            found = [w for w in tokens(phrase) if w in lookup]
-            if not found:
-                raise ValueError("No trained pointer terms in the phrase")
-            pos, col = f["weight"][[lookup[w] for w in found]].sum(0)
+        lookup, weights = self._pointer
+        found = [w for w in tokens(phrase) if w in lookup]
+        if not found:
+            raise ValueError("No trained pointer terms in the phrase")
+        pos, col = weights[[lookup[w] for w in found]].sum(0)
         c = code[..., :3] // 8
         return (
             pos.reshape(8, 8).repeat(4, 0).repeat(4, 1)

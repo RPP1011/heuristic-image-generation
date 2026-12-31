@@ -8,6 +8,8 @@ A person should be able to inspect an embedding, understand what its values mean
 
 **Current status.** We can program individual visual primitives, rotate selected parts of a shape and control the pose of a calibrated robot. We cannot yet write a general object such as a giraffe as a set of meaningful, reusable controls and reliably render it. The experiments below use separate representations.
 
+The [word learning pilot](latent_programs/knowledge/README.md) follows 2,260 words through prediction, revision and local edits. It finds a small signal for object location across 80 categories. The existing locator remains stronger. Reliable learning of new words and generation of recognizable objects remain open.
+
 [Agent guide](AGENTS.md) · [Inspect the existing codes](latent_programs/SLOTS.md) · [Experiment archive](EXPERIMENTS.md) · [Offline demos](EXPERIMENTS.md#run-the-interactive-demos)
 
 ## What should a programmer be able to do?

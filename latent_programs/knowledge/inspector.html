@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a word predict? · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#152e30;font:16px/1.45 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 4%}
+header,nav,.line,.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:14px;font-size:14px}header b{letter-spacing:2px}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:30px 0 12px}
+p,.small{color:#506467;font-size:14px}.intro{font-size:17px;max-width:770px}
+nav{margin:24px 0 18px;flex-wrap:wrap;justify-content:flex-start}input,button,select{border:1px solid #9cb0ad;border-radius:6px;background:white;color:inherit;padding:10px;font:inherit;min-width:0}
+button{cursor:pointer}button:hover{background:#cdeae0}input{width:200px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1aa60}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{padding:22px;background:#fffefa;border:1px solid #d8ded8;border-radius:10px;min-width:0}
+h2{font-size:19px;font-weight:620;letter-spacing:-.35px;margin-bottom:6px}.term{font:normal 32px Georgia;overflow-wrap:anywhere}
+.line{margin:18px 0 12px;flex-wrap:wrap}.small{font-variant-numeric:tabular-nums}
+#heat{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:17px 0 12px}
+#heat div{text-align:center;padding:13px 0;border-radius:3px;font-size:14px;font-variant-numeric:tabular-nums}
+#palette{display:flex;gap:6px;margin:14px 0}#palette span{flex:1;text-align:center;font-size:13px}
+#palette i{display:block;height:28px;border-radius:3px;border:1px solid #002f351f;margin-bottom:4px}
+.row{margin-top:10px;font-size:14px}.bar{height:10px;background:#e8ece9;border-radius:2px;margin:4px 0 12px}.bar div{height:100%;border-radius:2px;background:#087e72}
+#category{max-width:45%}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:8px 2px;border-bottom:1px solid #dae1dd}th:first-child,td:first-child{text-align:left}
+footer{margin:22px 0;font-size:13px;color:#506467}#status{color:#905428}.tag{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:650;color:#087366}
+@media(max-width:770px){.grid{grid-template-columns:1fr}main{padding:20px 14px}article{padding:16px}nav{gap:6px}header{font-size:12px}input{flex:1}#heat div{font-size:13px}th,td{font-size:13px}}
+</style>
+<main>
+<header><b>HEURISTIC LEARNING</b><span>Knowledge pilot 01</span></header>
+<h1>What does a word predict?</h1>
+<p class="intro">Explore what people pointed at while speaking. Compare predictions before and after new evidence, then check whether the word helps locate an object without a pointer.</p>
+<nav><label for="word">Word</label><input id="word" list="terms" autocomplete="off" value="sky"><datalist id="terms"></datalist><button id="back" aria-label="Previous word">←</button><button id="next" aria-label="Next word">→</button><button id="example">Random word</button><span class="small" id="status" aria-live="polite"></span></nav>
+<div class="line"><strong class="term" id="title"></strong><span class="small" id="count"></span></div>
+<div class="grid">
+<article>
+<span class="tag">01 &nbsp; Prediction</span>
+<h2>Where did the narrator point?</h2>
+<p>Each square represents part of the image. The model sees the word alone. Darker squares have higher probability.</p>
+<div id="heat"></div>
+<h2>Likely colors</h2><p>The five most probable color bins at the pointer.</p>
+<div id="palette"></div>
+</article>
+<article>
+<span class="tag">02 &nbsp; Revision</span>
+<h2>What changed after more observations?</h2>
+<p>Average prediction cost in bits on separate examples. Lower is better. History uses only the previous observed value.</p>
+<div class="line"><label for="corpus">Evaluation set</label><select id="corpus"><option value="coco">COCO</option><option value="open">Open Images</option><option value="ovis">OVIS video</option></select></div>
+<table><thead><tr><th>Property</th><th>Cases</th><th>History</th><th>Before</th><th>After</th></tr></thead><tbody id="loss"></tbody></table>
+<p id="note"></p><div class="line"><h2>Fixed-region word swap</h2></div><p id="swap"></p>
+</article>
+<article>
+<span class="tag">03 &nbsp; Independent test</span>
+<div class="line"><h2>Object location</h2><select id="category" aria-label="Object category"></select></div>
+<p id="caption"></p><div id="bars"></div>
+</article>
+<article>
+<span class="tag">04 &nbsp; Interpreting the result</span>
+<h2>What counts as evidence?</h2>
+<p>A narrator often keeps pointing at the same place. The history control tests how much that explains. The independent test removes that cue and asks whether a word ranks cells inside a labeled object above those outside it.</p>
+<div class="line"><h2>What remains unresolved?</h2></div>
+<p>The learner sees recurring word, color and position associations. Those can describe the surroundings. It cannot yet reliably identify object boundaries or draw an unfamiliar object from the word alone.</p>
+<div class="line"><h2>How to read the splits</h2></div>
+<p>Reserved words were hidden during rule selection and revealed afterward. Revision added a separate batch of observations. Tests kept whole photos and videos apart from both learning stages.</p>
+</article></div>
+<footer>Offline research artifact · COCO 2017 and Localized Narratives · Video Localized Narratives with OVIS · Open Images · WordNet noun index for evaluation. No source images or captions are embedded.</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),words=Object.keys(data.terms),pct=x=>(x*100).toFixed(1)+'%';
+const names={place:'Location',color:'Color',detail:'Detail',direction:'Direction',motion:'Motion'};
+let index=0;
+for(const w of words)el('terms').append(new Option(w,w));
+el('category').add(new Option('All categories',''));
+for(const w of Object.keys(data.categories))el('category').add(new Option(w,w));
+function bars(){
+ const k=el('category').value,d=k?data.categories[k]:data.overall;
+ el('caption').textContent=(k?d.n+' image questions for '+k:'Equal weight across 80 categories')+'. A score of 50% means chance.';
+ el('bars').innerHTML=[['program','Fitted program'],['word_only','Simple word counts'],['existing','Existing model · more data'],['position','Position alone'],['appearance','Appearance alone'],['shuffle','Shuffled words']].map(([key,label])=>'<div class="row">'+label+'<b>'+pct(d[key])+'</b></div><div class="bar"><div style="width:'+pct(d[key])+'"></div></div>').join('');
+}
+function show(w){
+ const d=Object.hasOwn(data.terms,w) ? data.terms[w] : undefined;
+ if(!d){el('status').textContent='No exact match. Showing '+words[index]+'.';return;}
+ index=words.indexOf(w);el('word').value=w;el('title').textContent=w;
+ el('status').textContent=(index+1).toLocaleString()+' / '+words.length.toLocaleString();
+ el('count').textContent=d.n.toLocaleString()+' observations · '+(d.reserved?'Reserved during rule selection':'Outside reserved split');
+ const max=Math.max(...d.location);
+ el('heat').innerHTML=d.location.map(x=>'<div style="background:rgba(0,103,96,'+(x/max).toFixed(3)+');color:'+(x/max>.56?'white':'#102623')+'">'+pct(x)+'</div>').join('');
+ el('palette').innerHTML=d.colors.map(([k,p])=>{const rgb=[k>>4,(k>>2)&3,k&3].map(n=>32+n*64).join(',');return '<span><i style="background:rgb('+rgb+')"></i>'+pct(p)+'</span>';}).join('');
+ const scores=d.scores[el('corpus').value]||{};
+ el('loss').innerHTML=Object.entries(scores).map(([field,[n,b,a,h]])=>'<tr><td>'+names[field]+'</td><td>'+n+'</td><td>'+h.toFixed(2)+'</td><td>'+b.toFixed(2)+'</td><td style="color:'+(a<=b?'#076954':'#9d431e')+'">'+a.toFixed(2)+'</td></tr>').join('');
+ el('note').textContent=Object.keys(scores).length?'Small samples can give unstable estimates.':'No scored noun observations for this word in the selected set.';
+ el('swap').textContent='Substituting “'+d.substitute+'” changed '+d.pixels+' of 16,384 pixels. The seed and selected cells stayed fixed.';
+ el('category').value=data.categories[w]?w:'';bars();
+}
+el('word').oninput=e=>show(e.target.value.toLowerCase().trim());
+el('word').onfocus=e=>e.target.select();
+el('category').onchange=bars;
+el('corpus').onchange=()=>show(words[index]);
+el('back').onclick=()=>show(words[(index+words.length-1)%words.length]);
+el('next').onclick=()=>show(words[(index+1)%words.length]);
+el('example').onclick=()=>show(words[Math.floor(Math.random()*words.length)]);
+show('sky');
+</script>
+</html>

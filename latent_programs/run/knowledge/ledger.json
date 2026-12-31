@@ -1,0 +1,81 @@
+{
+  "base_commit": "6387e3331180700b2c84c4cfaf88a8828992208a",
+  "protocol": "knowledge/PROTOCOL.md",
+  "pilot": 1,
+  "decision": "Keep the existing locator. Leave the pilot experimental.",
+  "findings": [
+    {
+      "test": "Novel word acquisition",
+      "result": "First-exposure intervals span zero across all fields."
+    },
+    {
+      "test": "Shared predecessor",
+      "result": "Zero fitted votes in every field."
+    },
+    {
+      "test": "Revision",
+      "result": "Some improvements on transfer and motion. The motion result still trails the history control."
+    },
+    {
+      "test": "COCO mask ranking",
+      "result": "Small improvement over simple counts. The existing locator trained with more data scored higher."
+    },
+    {
+      "test": "View transfer",
+      "result": "Permuted terms did better on detail."
+    },
+    {
+      "test": "Generation",
+      "result": "Exact localized replay. Most substitutions had no visible effect."
+    }
+  ],
+  "fit": {
+    "platform": "Runpod CPU",
+    "vcpus": 4,
+    "ram_gib": 8,
+    "container_gb": 5,
+    "python": "3.12-slim",
+    "input": "run/knowledge/statistics.json",
+    "input_bytes": 5122,
+    "timeout_seconds": 12,
+    "container_lifetime_limit_seconds": 420,
+    "created_utc": "2026-12-31T08:11:04Z",
+    "stop_requested_utc": "2026-12-31T08:11:40Z",
+    "verified_status": "EXITED",
+    "listed_usd_hour": 0.14,
+    "compute_estimate_usd": 0.0014,
+    "cost_basis": "Approximate time to stop request at list rate. Excludes storage and any billing increments. No settled charge available at verification."
+  },
+  "local_pointer_timing": {
+    "method": "python3 -m knowledge.time_ground",
+    "before": {
+      "calls": 562,
+      "seconds": 2.2490280379997785,
+      "sha256": "1c3b381dfe60e5fbb91f7fd4f9a6ed2d870b3389ab1e8555d4189e3d4f2b9051"
+    },
+    "after": {
+      "calls": 562,
+      "seconds": 0.02993056200011779,
+      "sha256": "1c3b381dfe60e5fbb91f7fd4f9a6ed2d870b3389ab1e8555d4189e3d4f2b9051"
+    },
+    "all_grounding_scores_identical": true
+  },
+  "sha256": {
+    "knowledge/fit.py": "6ddc47952e7d7b69e0e655c8c63f23ff67605d2bce219af4a19bfd1096314b39",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+    "run/branch_affinity.npz": "dbe229800d8293b795a69aa7650e6ce3b023477ef73fc04ef477ef2f636164d7",
+    "run/grammar.npz": "75397f33d494f2a72780697d7a7aafcc77c90016377c41c90d1b54c3e23a8687",
+    "run/ground.npz": "59e66c9f218721120bf7599ce7f7b5053634a555cb13633f4daccadf1b4502c0",
+    "run/knowledge/acquisition.json": "e23d3ced54134c3e99ce4f659438ce0548c2b0e2a7732450326e976e02091636",
+    "run/knowledge/grounding.json": "41e8ed454d333c75b1d2f9fcc75db3e9ac818fa170c49a0c9c579ace12c2a878",
+    "run/knowledge/interventions.json": "bd687c573141765bcdb1e828dfea88165b9d5843be0f7a01033e48374d73bed6",
+    "run/knowledge/manifest.json": "5b65f2bf2224c8831e3f18e6ec994620536458b5cd07790f3c1e5473ba27d4c6",
+    "run/knowledge/memory.npz": "74f65acd392a44ded9bb6893ca9e49803625ba68b6c3b384320cb7160e9347bd",
+    "run/knowledge/program.json": "7014c5adc58fded3e30d99376e7dc925440d2cfc87b535f5cab5584cfca10090",
+    "run/knowledge/statistics.json": "d8dcc671ac59113e8e1ff821a6eef3d515c5a839f6fb708f7c413897b9b7a097",
+    "run/knowledge/study.json": "329d67758739db429ed8af3f446e6ec05795ae781abeba9ff126b0fdf1e24939",
+    "run/knowledge/swaps.png": "79c489bd5f4ce38d414b2b711af78f1076a5a060797bff642bfa0c02b24f3539",
+    "run/knowledge/terms.jsonl": "3acb4289ed04f69085f4d647ed3c5b577d3e4e9f9fee135dad505d6a85e92f57",
+    "run/knowledge/views.json": "db495b2efe8d6b283fcf351428a4cf4857c45e4e627625e4866569df6fe4e0d9"
+  }
+}

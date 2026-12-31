@@ -1,5 +1,6 @@
 import io
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -64,6 +65,15 @@ class TestProgram(unittest.TestCase):
             m.edit(self.code, "zzqqzz", np.ones((32, 32), bool))
         a, _ = m.edit(self.code, "blue", np.eye(32, dtype=bool))
         self.assertTrue(np.array_equal(a[0, 1], self.code[0, 1]))
+
+    def test_pointer_loader(self):
+        with patch("program.np.load", wraps=np.load) as load:
+            heat = self.m.ground(self.code, "sky")
+            self.m.ground(self.code, "sky road")
+            np.testing.assert_array_equal(heat, self.m.ground(self.code, "sky"))
+            with self.assertRaises(ValueError):
+                self.m.ground(self.code, "zzqqzz")
+            load.assert_called_once_with(self.m.folder / "ground.npz")
 
     def test_mask_uses_transparency(self):
         # Opaque dark pixels can have the same luminance as transparent ones.

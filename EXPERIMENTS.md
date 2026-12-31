@@ -4,6 +4,10 @@
 
 The studies below use different models and supervision. Each report describes its own inputs, tests and limitations.
 
+## Learning from narrated photos and video
+
+[What does a word predict?](latent_programs/knowledge/README.md) tests 2,260 words using timed pointing, video and a separate multiview check. The fixed program scored 0.640 AUC across 80 categories, compared with 0.634 for simple word counts and 0.687 for the existing locator trained on more data. New-word acquisition remained inconclusive. The [protocol](latent_programs/knowledge/PROTOCOL.md) and [results](latent_programs/run/knowledge/) include failed edits and controls. Run `python3 -m knowledge.inspect_words` from `latent_programs/` to build the offline inspector.
+
 ## Early editors and visual programs
 
 ![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
