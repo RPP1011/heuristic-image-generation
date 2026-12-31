@@ -22,7 +22,7 @@ from .data import CACHE
 from .studio import MODELS, encode, programs, write
 
 
-def worker(item, *, planner=programs, targets=None):
+def worker(item, *, planner=programs, targets=None, encoder=encode, metrics=measure):
     cv2.setNumThreads(1)
     key, (kind, terms, s) = item
     prompt = " ".join(terms)
@@ -51,10 +51,10 @@ def worker(item, *, planner=programs, targets=None):
                     "without_xy": hashlib.sha256(
                         json.dumps(stripped, separators=(",", ":")).encode()
                     ).hexdigest(),
-                    "values": measure(z, terms[1]),
+                    "values": metrics(z, terms[1]),
                 }
             )
-    return key, files, geometry, encode(item, states)
+    return key, files, geometry, encoder(item, states)
 
 
 LABELS = ("previous", "fixed", "regrouped")
@@ -87,10 +87,25 @@ def summarize(records, labels=LABELS):
     }
 
 
-def run(*, models=MODELS, planner=programs, writer=write, cache=CACHE, labels=LABELS):
+def run(
+    *,
+    models=MODELS,
+    planner=programs,
+    writer=write,
+    cache=CACHE,
+    labels=LABELS,
+    encoder=encode,
+    metrics=measure,
+):
     targets = models[1:]
     root = models[-1].ROOT
-    job = partial(worker, planner=planner, targets=tuple(m.plan for m in targets))
+    job = partial(
+        worker,
+        planner=planner,
+        targets=tuple(m.plan for m in targets),
+        encoder=encoder,
+        metrics=metrics,
+    )
     for m in targets:
         references(m.ROOT, m.plan)
     suite = tasks()
