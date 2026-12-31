@@ -27,6 +27,7 @@ from .predict import METHODS
 from .render import LABELS
 from .score import measure, polygon, summarize
 from .solve import solve
+from .spread import report as spread
 from .studio import geometry, programs
 
 
@@ -152,6 +153,14 @@ class TestProfiles(unittest.TestCase):
                         self.assertEqual(len(set(a["sources"])), 3)
                         self.assertEqual(a["mirror"], b["mirror"])
                         self.assertGreater(a["min_weight"], 0)
+
+    def test_spread(self):
+        r = spread()
+        self.assertEqual(read(ROOT / "spread.json"), r)
+        for entry in r["decomposition"].values():
+            for scores in entry["rows"].values():
+                a, b, c = np.array(scores).T
+                np.testing.assert_allclose(a - b, c, atol=1e-10)
 
     def test_manual(self):
         z = manual()
