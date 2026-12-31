@@ -150,7 +150,11 @@ def decode(z):
         raise ValueError("Side must be divisible by four")
     canvas = np.full((n, n, 3), [check(v, 0, 31) for v in z["background"]], np.float32)
     bank, book = basis()
-    for group in z["groups"]:
+    for index, group in enumerate(z["groups"]):
+        if index == 1 and "surface" in z:
+            from .lighting import apply
+
+            apply(canvas, z)
         layer = np.zeros((n, n, 4), np.float32) if group.get("join") else None
         for node in group["parts"]:
             paint(
