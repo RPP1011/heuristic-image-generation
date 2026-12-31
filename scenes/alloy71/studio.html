@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alloy · Image formation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:30px 22px 60px;max-width:1150px;font:16px/1.45 system-ui;background:#f6f4ed;color:#172e36}
+header,small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#26655e}
+h1{font:clamp(34px,5vw,56px)/1.1 Georgia;margin:10px 0}h2{font:normal 26px/1.2 Georgia;margin:0 0 10px}
+nav,.line{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}
+button,select{background:#fffdf7;color:inherit;border:1px solid #b1bbb5;border-radius:6px;cursor:pointer;padding:8px 14px;font:inherit;max-width:100%;min-width:0}
+button[aria-pressed=true],button:hover{background:#174943;color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #cd4c20}select{flex:1}
+main{display:grid;grid-template-columns:1fr 1fr;gap:32px}section,figure{min-width:0}figure{margin:0}img{display:block;width:100%;aspect-ratio:1;border-radius:6px}
+p{margin:10px 0 16px;max-width:830px}.muted{font-size:14px;color:#54645d}
+#swipe{position:relative}#front{position:absolute;top:0;left:0}#cut{position:absolute;width:2px;top:0;bottom:0;background:#fff;box-shadow:0 0 5px #142f34}
+input{accent-color:#174943;width:100%;cursor:pointer}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0}
+#choices button{padding:4px 4px 8px;font-size:14px}#choices img{margin-bottom:5px}
+#scene{border:1px solid #c5c8bb}pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+details{margin-top:24px;border-top:1px solid #b2c3b9;padding-top:10px}
+summary{cursor:pointer}.a,.b{padding:2px 5px;border-radius:4px;color:white}.a{background:#096a71}.b{background:#aa3f22}
+@media(max-width:700px){main{grid-template-columns:1fr}body{padding:20px 14px}button{padding:8px 10px}select{flex-basis:100%}}
+</style>
+<header>71 &nbsp; / &nbsp; Image formation</header>
+<h1>From two sources to one scene</h1>
+<p>Drag the divider to compare a fused surface on the right with an aligned input, a color blend or the edge weights on the left. Then see how placement and depth change the whole image.</p>
+<nav><select id="pick" aria-label="Object"></select><button id="prev">Previous</button><button id="next">Next</button></nav>
+<main><section>
+<h2>Inside the outline</h2>
+<figure id="swipe"><img id="back" alt="Fused surface"><img id="front" alt="Comparison"><div id="cut"></div></figure>
+<input type="range" min="0" max="100" id="wipe" value="50" aria-label="Comparison divider">
+<div id="choices"></div>
+<div id="evidence"></div>
+<p class="muted">In the weights view, teal favors <span class="a">A</span> and rust favors <span class="b">B</span>. These weights guide changes in brightness and color between adjacent pixels. The solver uses the whole field to reconstruct the surface.</p>
+</section><section>
+<h2>On the canvas</h2>
+<img id="scene" alt="Finished scene"><div id="modes" class="line"></div>
+<div id="description"></div><p id="layout" class="muted"></p><pre id="cli"></pre>
+</section></main>
+<details><summary>Sources, credits and preview limits</summary><pre id="credits"></pre>
+<p class="muted">The surface previews use the 192-pixel working grid before rotation, lighting, tint and paper finish. The scene previews are reduced from the original 1024-pixel outputs. COCO and LVIS annotations CC BY 4.0. Adapted art CC BY-SA 2.0.</p></details>
+<script>
+const data=PAYLOAD,$=id=>document.getElementById(id),src=v=>'data:image/webp;base64,'+v,sel=$('pick');
+let overlay=3,mode=1;
+const labels=['Source A','Source B','Mean','Weights'],modes=['Original layout','Refitted','Depth check'];
+data.items.forEach((q,i)=>sel.add(new Option(q.name+' · '+q.file+' · layer '+q.layer,i)));
+labels.forEach((t,i)=>{let b=document.createElement('button'),im=new Image();im.alt='';b.append(im,t);b.onclick=()=>{overlay=i;show()};$('choices').append(b)});
+modes.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{mode=i;show()};$('modes').append(b)});
+function clip(){let x=$('wipe').value;$('front').style.clipPath='inset(0 '+(100-x)+'% 0 0)';$('cut').style.left=x+'%'}
+function show(){
+ let q=data.items[sel.selectedIndex],p=data.scenes[q.file];
+ if(mode===2&&!p.depth)mode=1;
+ $('front').src=src(q.panels[overlay]);$('front').alt=labels[overlay];$('back').src=src(q.panels[4]);$('scene').src=src(p.views[mode]);
+ Array.from($('choices').children).forEach((b,i)=>{b.firstChild.src=src(q.panels[i]);b.setAttribute('aria-pressed',i===overlay)});
+ Array.from($('modes').children).forEach((b,i)=>{b.hidden=i===2&&!p.depth;b.setAttribute('aria-pressed',i===mode)});
+ $('evidence').textContent='Source A received '+q.ownership+'% of the total edge weight. The shape weight was '+q.shape+'%.';
+ $('description').textContent=p.text;
+ $('layout').textContent=mode===2?'Back to front · '+p.depth.end.join(' → ')+' · Maximum hidden area · '+Math.round(Math.max(...p.depth.before)*100)+'% to '+Math.round(Math.max(...p.depth.after)*100)+'%.':mode===1?p.layout:'Same object surfaces before refitting their positions and sizes.';
+ $('cli').textContent='python draw.py --replay '+q.file+(mode===2?' --depth':mode===0?' --restore-layout':'')+' --out scene.png';
+ $('credits').textContent=q.credit;clip()
+}
+sel.onchange=show;$('wipe').oninput=clip;
+$('prev').onclick=()=>{sel.selectedIndex=(sel.selectedIndex+data.items.length-1)%data.items.length;show()};
+$('next').onclick=()=>{sel.selectedIndex=(sel.selectedIndex+1)%data.items.length;show()};
+show()
+</script></html>
