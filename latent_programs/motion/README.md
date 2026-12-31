@@ -4,6 +4,8 @@
 
 ## Follow-up experiments
 
+- [Still image generation](../stills/README.md) compares six renderers on fixed part programs and tests an RGB stereo revision on uCO3D.
+
 - [Passive motion](../passive/README.md) compares temporal and spatial grouping while multiple joints move together. [Depth weighting](FRONT.md) measures edit spill and missing foreground on quantized articulated points.
 
 - [Articulated object study](../joints/README.md) uses two positions of each object to discover its moving component and transfer a motion command to new views.
