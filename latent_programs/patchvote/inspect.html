@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives decoding? · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ef;color:#153b33;margin:0 auto;padding:26px 28px 64px;max-width:1124px;font:15px/1.5 system-ui,sans-serif}header,.row,.options{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{font:700 12px monospace;letter-spacing:.12em;padding-bottom:13px;border-bottom:1px solid #bccfc6}h1,h2{font:normal clamp(32px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:24px 0 10px}h2{font-size:31px}p{margin:6px 0 18px;color:#46645a;max-width:90ch}label{font-weight:600;display:grid;gap:4px;font-size:13px}select,button{font:inherit;font-size:15px;font-weight:400;color:inherit;background:white;padding:8px 12px;border:1px solid #96b1a4;border-radius:5px;min-height:40px;max-width:100%}select{padding-right:26px}button{cursor:pointer}button:hover{background:#e2f2ea}.row{align-items:end}#choose{flex:1;min-width:210px}.options{margin:18px 0 14px}.options label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px}input{accent-color:#0f6152;width:17px;height:17px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}canvas{width:100%;height:auto;display:block;aspect-ratio:1;margin:8px 0;background:#eee}.card{font-size:14px}b{font-weight:650}.rank{font-size:17px;font-weight:650}.muted,small{color:#4c675e;font-size:13px}.note{background:#e4efe9;border-left:3px solid #176457;padding:12px 16px;margin:18px 0 28px;max-width:none}.split{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #bccfc6}table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}th,td{vertical-align:top;text-align:left;font-size:14px;border-bottom:1px solid #d2ddd6;padding:8px 16px 8px 0}th:first-child{min-width:160px}.scroll{overflow-x:auto}td{white-space:nowrap}td strong{display:block}td small{font-size:12px}.extra{margin-top:20px}details{border-top:1px solid #bccfc6;padding:14px 0;margin-top:18px}summary{cursor:pointer;font-weight:650}a{color:#156659}
+@media(max-width:790px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:16px}.row label{flex:1;min-width:135px}#choose{flex-basis:100%}.card b{font-size:13px}.rank{font-size:15px}th:first-child{min-width:110px}}
+</style>
+<header>HEURISTIC LEARNING <span>DECODED LAYERS &nbsp; / &nbsp; OFFLINE</span></header>
+<h1>What survives decoding?</h1>
+<p>Remove the subjects, remove their setting, then break up their surface patterns. Compare the same locations in all four images. The first six prompts are shown in their original test order.</p>
+<div class="row">
+<label id="choose">Prompt and seed<select id="trial"></select></label>
+<label>Generator<select id="fit"></select></label>
+<label>Read at<select id="role"></select></label>
+<button id="next">Next →</button>
+</div>
+<div class="options"><strong id="loc"></strong><label><input id="windows" type="checkbox">Show both scoring windows</label></div>
+<div class="grid" id="cards"></div>
+<p class="note" id="note"></p>
+<div class="split"><h2>All 520 trials</h2><label>Measure<select id="metric">
+<option value="all">320 singles · all words</option>
+<option value="base">256 singles · original words</option>
+<option value="lessons">64 singles · added words</option>
+<option value="pairs">200 pairs · both directions</option>
+</select></label></div>
+<p id="explain"></p>
+<div class="scroll"><table id="outcomes"></table></div>
+<p id="effect" class="extra"></p>
+<details><summary>How the comparison works</summary>
+<p class="extra">Each subject has a center in the scene program. We give that location to a feature extractor that measures color, edges and texture in two squares. It sees the pixels inside the squares. It receives no word, mask or part label. At the edge of the frame the window uses reflected pixels.</p>
+<p>The reference for each word is the average of its pointed patches from three separate photo sets, totaling 7,261 observations. The score is the average similarity to those examples. Scores are signed and have no probability interpretation. The closest words show what this particular score favors. The new test photos were left out.</p>
+<p>The gray view keeps both subjects in pair scenes. Shuffling moves color, local motif and contrast together between cells of one subject. Positions and opacity stay fixed. The score can respond to color, context and scale, even if the object is unrecognizable.</p>
+<p>Intervals use 4,000 bootstrap samples of words or reversal pairs. Values inside the table are percentages. The two pictures for a reversal always stay together.</p>
+</details>
+<script>
+const d=/*DATA*/;
+const el=id=>document.getElementById(id);
+function options(id,values,index=0){el(id).replaceChildren(...values.map((v,i)=>new Option(v,i)));el(id).selectedIndex=index}
+options("trial",d.examples.map((r,i)=>(i+1)+" / "+r.label+" · "+r.seed));
+options("fit",d.methods,2);
+const number=n=>n.toFixed(3),pct=n=>(100*n).toFixed(1)+"%";
+let revision=0;
+function render(reset=false){
+ const tick=++revision,r=d.examples[+el("trial").value],j=+el("fit").value;
+ if(reset)options("role",r.terms);
+ const k=+el("role").value,w=r.terms[k],wi=d.words.indexOf(w),[x,y]=r.centers[k][j],scores=r.scores[k][j];
+ el("loc").textContent="Requested word · "+w+"     /     cell ("+x+", "+y+") on a 32 × 32 grid";
+ const views=[];
+ el("cards").replaceChildren(...d.layers.map((name,i)=>{
+   const a=scores[i],s=a[wi],ids=a.map((_,v)=>v).sort((m,n)=>a[n]-a[m]),rank=1+a.filter(v=>v>s).length;
+   const top=ids.slice(0,3).map(v=>d.words[v]).join(" · ");
+   const card=document.createElement("div");
+   card.className="card";
+   card.innerHTML="<b>"+name+"</b><canvas width=256 height=256></canvas><div class=rank>"+w+" · "+rank+" of 80</div><div class=muted>Similarity "+number(s)+"</div><div style='margin-top:10px'><small>Closest words</small><br>"+top+"</div>";
+   const canvas=card.querySelector("canvas");
+   canvas.setAttribute("aria-label",r.label+", "+name);
+   views.push(canvas);
+   return card
+ }));
+ const im=new Image();
+ im.onload=()=>{
+   if(tick!==revision)return;
+   views.forEach((canvas,i)=>{
+     const ctx=canvas.getContext("2d");
+     ctx.drawImage(im,256*i,0,256,256,0,0,256,256);
+     if(el("windows").checked){
+       const u=8*x+4,v=8*y+4;
+       for(const width of [3,1]){
+         ctx.lineWidth=width;ctx.strokeStyle=width===3?"#12352F":"#FFED9B";
+         for(const size of [.29,.61])ctx.strokeRect(u-size*128,v-size*128,size*256,size*256);
+         ctx.beginPath();ctx.moveTo(u-5,v);ctx.lineTo(u+5,v);ctx.moveTo(u,v-5);ctx.lineTo(u,v+5);ctx.stroke()
+       }
+     }
+   });el("cards").dataset.ready=tick
+ };
+ im.src="data:image/png;base64,"+r.images[j];
+ if(r.terms.length===1){
+   el("note").textContent="The rank compares the requested word with 79 alternatives at this location. A high rank can come from a familiar texture or setting. It does not establish that the subject is recognizable."
+ }else{
+   const [a,b]=r.terms.map(w=>d.words.indexOf(w)),[u,v]=r.scores.map(row=>row[j]);
+   const wins=u.map((s,i)=>{
+     const right=Math.fround(s[a]+v[i][b]),wrong=Math.fround(s[b]+v[i][a]);
+     return right===wrong?"tie":right>wrong?"correct":"swapped"
+   });
+   el("note").textContent="Given both words, compare the sum of scores at the two intended locations with the sum after exchanging the names. From left to right the decisions are "+wins.join(", ")+"."
+ }
+}
+function summary(){
+ const name=el("metric").value,g=d.report[name],pair=name==="pairs";
+ el("explain").textContent=pair?"How often did the two words score higher at their intended locations than after an exchange? Chance is 50%. Each reversal pair counts once.":"How often did the requested word outrank a different word? Chance is 50%. Each word counts once across four seeds. The second row gives the stricter first-place result out of all 80 words.";
+ let h="<thead><tr><th>Generator</th>"+d.layers.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>";
+ for(const [j,title] of d.methods.entries()){
+   for(const m of (pair?[0]:[0,1])){
+     h+="<tr><th>"+(m?"<small>First place</small>":title)+"</th>";
+     for(const [a,b,c] of g.means[j].map(r=>r[m]))h+="<td><strong>"+pct(a)+"</strong><small>"+pct(b)+" – "+pct(c)+"</small></td>";
+     h+="</tr>"
+   }
+ }
+ el("outcomes").innerHTML=h+"</tbody>";
+ const text=a=>a.map(x=>(100*x).toFixed(1));
+ const [a,b,c]=text(g.subjects_minus_permuted[+el("fit").value][0]);
+ el("effect").textContent="For "+d.methods[+el("fit").value]+", preserving the arrangement of material on gray changes "+(pair?"assignment":"relative rank")+" by "+a+" percentage points compared with shuffling it. The paired 95% interval runs from "+b+" to "+c+" points."
+}
+el("next").onclick=()=>{el("trial").selectedIndex=(el("trial").selectedIndex+1)%d.examples.length;render(true)};
+el("trial").onchange=()=>render(true);
+el("fit").onchange=()=>{render();summary()};
+el("role").onchange=el("windows").onchange=()=>render();
+el("metric").onchange=summary;
+render(true);summary()
+</script>
+</html>
