@@ -16,7 +16,7 @@ from .fusion import registered
 from .studio import MODELS
 
 
-def run(model):
+def run(model, *, observe=view):
     root = model.ROOT
     members = defaultdict(list)
     for key, (_, terms, seed) in tasks().items():
@@ -44,7 +44,7 @@ def run(model):
                     root=root,
                     lexicon=model.vocabulary,
                     planner=model.plan,
-                    observe=view,
+                    observe=observe,
                     registration=registered,
                 ),
                 items,

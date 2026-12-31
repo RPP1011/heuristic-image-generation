@@ -1,0 +1,10 @@
+"""Compare each experimental subject with its original and registered inputs."""
+
+from consensus.audit import run
+
+from .fit import observe
+from .shape import MODELS
+
+if __name__ == "__main__":
+    for model in MODELS[1:]:
+        run(model, observe=observe)

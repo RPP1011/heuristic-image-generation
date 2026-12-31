@@ -27,14 +27,14 @@ from .data import CACHE, FIXED, MODELS, ROOT
 from .fusion import Q, fuse, geometry, silhouette, triangles
 
 
-def pose(g, mask, filename, original, ctx):
+def pose(g, mask, filename, original, ctx, *, folder=CACHE, encoder=encode):
     (aligned, signed, _), maps, nodes, dense = geometry(g)
     alpha = silhouette(signed)
     assert alpha.max() >= 0.5
     ids = regions(aligned, alpha)
     image, q = fuse(aligned)
     variation = np.sqrt(average((aligned - average(aligned)) ** 2).mean(2))
-    params = encode(image, alpha, variation)
+    params = encoder(image, alpha, variation)
     assert np.array_equal(ids > 0, params[..., 7] > 0)
     inside = (params[..., 7] >= 16).repeat(4, 0).repeat(4, 1)
     assert inside.any()
@@ -90,7 +90,7 @@ def pose(g, mask, filename, original, ctx):
                 for (v, flip), m in zip(g, maps, strict=True)
             ]
         )
-        np.savez_compressed(CACHE / "maps" / filename, sites=sites, coeff=coeff)
+        np.savez_compressed(folder / "maps" / filename, sites=sites, coeff=coeff)
         trace.update(
             file=filename,
             hash=fingerprint(sites, coeff),
