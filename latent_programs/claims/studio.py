@@ -39,17 +39,17 @@ def write(rows, folder, custom=False):
             assert all(t[:2] == (w, k) for t in subjects)
             silhouettes = []
             sources = []
-            for m, data in zip(MODELS, photos, strict=True):
+            for i, (m, data) in enumerate(zip(MODELS, photos, strict=True)):
                 solid = m.vocabulary()[w][k][0][..., 7] >= 16
                 silhouettes.append(b64encode(np.packbits(solid).tobytes()).decode())
                 record = data[w][k]
                 # For the baseline, show what the new rule would withhold
                 # from those same inputs. The baseline itself has no removals.
-                info_row = photos[max(1, m)][w][k]
+                info_row = photos[max(1, i)][w][k]
                 assert record["sources"] == info_row["sources"]
                 sources.append(
                     [
-                        [p, claim[2], claim[3] if m else 0.0, claim[4]]
+                        [p, claim[2], claim[3] if i else 0.0, claim[4]]
                         for p, claim in zip(
                             record["sources"], info_row["claims"], strict=True
                         )
