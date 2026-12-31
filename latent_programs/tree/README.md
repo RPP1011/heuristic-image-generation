@@ -8,6 +8,8 @@ A parent movement carries every part below it. A child movement leaves its ances
 
 ![Per-robot errors in millimeters](errors.png)
 
+A [follow-up on passive motion](../passive/README.md) removes isolated controls. The [revised renderer](../motion/FRONT.md) is available with `python -m tree.replay` by adding `--renderer front`. The original renderer remains the default for reproducing the results below.
+
 ## What went in
 
 The two-position [ArtGS study](../joints/README.md) could only test a single moving group. Here [capture.py](capture.py) uses the existing URDF assets packaged with [PyBullet 3.2.7](https://pypi.org/project/pybullet/3.2.7/) to vary several joints independently. The simulator provides observations and evaluation targets. The learned generator receives no URDFs, link dimensions, action angles, joint types, semantic labels or meshes.

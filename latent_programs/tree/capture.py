@@ -87,7 +87,7 @@ def render(target, distance, idx, test=False):
     )
 
 
-def generate(name, probe=False, rgb=False):
+def setup(name):
     p.resetSimulation()
     if name in ARMS:
         path, base, ids, deltas = ARMS[name]
@@ -117,6 +117,12 @@ def generate(name, probe=False, rgb=False):
         ):
             p.resetJointState(robot, int(j), v)
 
+    return robot, joints, set_pose, focus, distance
+
+
+def generate(name, probe=False, rgb=False):
+    robot, joints, set_pose, focus, distance = setup(name)
+    k = len(joints)
     if rgb:
         views = []
         for action in np.vstack([np.zeros(k), np.eye(k)]):

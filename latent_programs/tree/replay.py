@@ -26,7 +26,7 @@ def orbit(origin, radius, yaw):
     return camera(pose, 164.0, 128)
 
 
-def interpret(command, yaw=30, highlight=None):
+def interpret(command, yaw=30, highlight=None, renderer="original"):
     ident = command["model"]
     name = ident.removesuffix("_probe")
     if name not in DEV + HELD:
@@ -54,7 +54,14 @@ def interpret(command, yaw=30, highlight=None):
         counts=model["masks"].sum(1).tolist(),
         order=np.argsort(-levels(model["parent"]), kind="stable").tolist(),
     )
-    image, _ = draw(posed, encoding, orbit(*encoding[:2], yaw))
+    if renderer == "front":
+        from motion.front import draw as render
+    elif renderer == "original":
+        render = draw
+    else:
+        raise ValueError("Unknown renderer")
+    trace["renderer"] = renderer
+    image, _ = render(posed, encoding, orbit(*encoding[:2], yaw))
     return image, trace
 
 
@@ -63,8 +70,9 @@ if __name__ == "__main__":
     parser.add_argument("command", type=json.loads)
     parser.add_argument("--yaw", type=float, default=30)
     parser.add_argument("--highlight")
+    parser.add_argument("--renderer", choices=("original", "front"), default="original")
     args = parser.parse_args()
-    frame, details = interpret(args.command, args.yaw, args.highlight)
+    frame, details = interpret(args.command, args.yaw, args.highlight, args.renderer)
     Image.fromarray(frame).save(ROOT / "replay.png")
     (ROOT / "replay.json").write_text(json.dumps(details, indent=2) + "\n")
     print(ROOT / "replay.png", ROOT / "replay.json")

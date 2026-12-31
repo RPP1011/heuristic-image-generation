@@ -4,6 +4,8 @@
 
 ## Follow-up experiments
 
+- [Passive motion](../passive/README.md) compares temporal and spatial grouping while multiple joints move together. [Depth weighting](FRONT.md) measures edit spill and missing foreground on quantized articulated points.
+
 - [Articulated object study](../joints/README.md) uses two positions of each object to discover its moving component and transfer a motion command to new views.
 - [Depth ordering](VISIBILITY.md) checks whether a surface will be hidden next frame. [Same-category matching](INSTANCES.md) controls the reference scene and restricts the choice to objects in the same category.
 - [Revised point renderer](RESOLVE.md) compares local depth and color weighting on fixed point clouds.
