@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-nine experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eighty experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Figure](scenes/figure80/README.md). Inspect and edit the skeleton, five fitted outlines and lighting behind each person. A controlled test separates body shape from shading and measures where better recognition still fails to capture the caption.
 
 [Try Context](scenes/context79/README.md). Follow a caption from an inferred object and pose to the final image. A masked-word test measures what the program can infer. A visual comparison tracks object recognition through five rendering stages and the final scene.
 
