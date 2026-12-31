@@ -82,17 +82,35 @@ def _bytes(image):
     return np.rint(image.clip(0, 255)).astype(np.uint8)
 
 
-def draw(cloud, origin, radius, cameras, target, selections, tint=(20, -18, 6)):
+def draw(
+    cloud, origin, radius, cameras, target, selections, tint=(20, -18, 6), *, gain=None
+):
     """Return the resolve baseline and one independent image per selection.
 
     Each selection contains original integer point indices. Duplicate IDs
     receive one saturated RGB5 addition. Points outside the camera have no
     effect. A camera missing the entire cloud raises ValueError as in resolve.
+    Optional nonnegative per-code gains are applied to base and edits alike.
     """
     tint = np.asarray(tint, dtype=float)
     if tint.shape != (3,) or not np.isfinite(tint).all():
         raise ValueError("Expected three finite RGB5 offsets")
     keep, xy, codes, weight, pix = _prepare(cloud, origin, radius, cameras, target)
+    if gain is not None:
+        gain = np.asarray(gain, dtype="f")
+        if (
+            gain.shape != (len(cloud),)
+            or not np.isfinite(gain).all()
+            or (gain < 0).any()
+        ):
+            raise ValueError("Expected finite nonnegative gain per code")
+        weight = weight * gain[keep]
+        if not weight.any():
+            raise ValueError("All projected weights suppressed")
+        rgb = codes.astype("f") * (255 / 31)
+        pix = resolve._splat(
+            xy, np.column_stack([rgb, np.ones_like(weight)]) * weight[:, None]
+        )
     raw = resolve._interpolate(pix, 1.35, 0.0002)
     baseline = cv2.bilateralFilter(raw.astype("f"), 7, 60, 2)
     base = _bytes(baseline)

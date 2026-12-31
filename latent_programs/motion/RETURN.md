@@ -54,6 +54,8 @@ The [episode audit](return_checks.py) counts the first failure in each pair. Of 
 
 The next test should give corroborated foreground surfaces an independent veto and compare that with the same orientation rule at matched visible recall. Check the veto on partially visible neighborhoods before applying it to whole parts.
 
+[Moving samples or hiding them](SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.
+
 ## Reproduce
 
 Use Python 3.12 and DejaVu Sans. Follow the [uCO3D terms](https://github.com/facebookresearch/uco3d) for the [pinned preview](https://huggingface.co/datasets/facebook/uco3d/tree/56f6662a6aada86f8da7a6087330ba46e7e48dd3). The chart uses the public measurements alone. Videos, clouds, scene codes and example photo renders stay in the local cache.

@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[Moving samples or hiding them](SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.
+
 [When should an edit disappear?](RETURN.md) Adding two bytes of surface direction and testing depth improved successful hide-and-return edits from 7 to 59 of 181 on eight new subjects. Most failures still involve a visible tint on a hidden surface.
 
 [**Use short tracks for a single click**](ORBIT.md) compares the same renderer on 12 more subjects. Pooling 29 local tracks reduced error by 31% versus the stereo rule and 13% versus tracking one point. The second-view recommendation failed to beat simpler choices.
