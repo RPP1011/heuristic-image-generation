@@ -54,6 +54,8 @@ Run `node --test tests/*.test.mjs` with Node 20 or newer. The [browser guide](la
 
 ## Research
 
+[Shared curves and learned poses](latent_programs/posebank/README.md) packs 64 sketch subjects into 13,888 bytes. Each additional saved pose takes three bytes. For 30 of 52 evaluation subjects, blind models correctly named two opposite poses and both passed the stricter geometry checks. The motion controls capture differences between drawings, including style. [Build the offline pose lab](latent_programs/posebank/README.md#try-a-pose) to inspect and edit them.
+
 [Learning parts before averaging](latent_programs/partfirst/README.md) produced recognizable sketches from collections of examples. A model given no word list named 36 of 52 subjects from a nine-drawing consensus. It named 44 when the fitter also had pen boundaries and one drawing provided the layout. The [photo results](latent_programs/partfirst/photos/README.md) remain weak. [Build an offline explorer](latent_programs/partfirst/README.md#try-the-programs) to inspect, drag and export the components. This research vocabulary is separate from the live poster maker.
 
 The longer-term goal is to learn editable structure that transfers across examples and viewpoints. In an [80-word experiment](latent_programs/partstudy/README.md), the automatically fitted parts could be edited locally, but a single shared silhouette matched their average performance on other photos.

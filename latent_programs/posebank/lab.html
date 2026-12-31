@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing room · Shared curves</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#536869;--line:#cdd9d4;--teal:#08695b;--accent:#d75728}
+body{margin:0 auto;background:#f5f5ee;color:var(--ink);font:15px/1.52 system-ui,sans-serif;max-width:1110px;padding:25px 4vw}
+h1{margin:0 0 6px;font:normal clamp(35px,5vw,57px)/1.1 Georgia,serif;letter-spacing:-.045em}
+p{margin:0 0 15px;color:var(--muted)}
+header,.row,.actions,.value{display:flex;align-items:center;gap:8px}
+header,.value{justify-content:space-between}
+header{margin-bottom:23px}
+small,.cap{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:30px}
+.artboard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;display:grid;place-items:center;padding:4%}
+#art{display:block;width:100%;aspect-ratio:1}
+button,select{border-radius:8px;font:inherit;padding:9px 13px;cursor:pointer;border:1px solid #aec3b9;color:inherit;background:transparent}
+button:hover,select:hover,summary:hover{color:var(--teal);background:#e0ece7}
+select{flex:1;min-width:0;background:white}
+#subject{font-size:19px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent)}
+#shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+#shots button{background:white;color:var(--muted);padding:5px 3px;font-size:12px;border:1px solid var(--line)}
+#shots canvas{display:block;width:100%;margin-bottom:4px}
+#shots button[aria-pressed=true]{outline:2px solid var(--teal);color:var(--teal);font-weight:700}
+#shots button:hover{border-color:var(--teal)}
+.value{font-weight:600;margin:10px 0 3px}
+output,code,pre{font:14px ui-monospace,monospace}
+output{color:var(--teal)}
+input[type=range]{width:100%;margin:10px 0;accent-color:var(--teal);cursor:pointer}
+#info{margin-top:8px;font-size:13px}
+.box{margin:17px 0 13px;padding:15px 16px;background:#e2ece4;border-radius:12px}
+.box p{font-size:13px;margin:4px 0 0}
+#hex{font-size:20px;font-weight:bold;letter-spacing:.05em}
+.actions{flex-wrap:wrap;margin:10px 0 14px}
+.actions button{font-size:14px;padding:9px 12px}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+details{border-top:1px solid var(--line);margin-top:10px}
+#parts{max-width:100%}
+#note{font-size:13px;margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:260px;overflow:auto;background:white;padding:12px;border-radius:9px}
+footer{padding:17px 0;border-top:1px solid var(--line);margin-top:23px;font-size:13px;color:var(--muted)}
+a{color:var(--teal)}
+@media(max-width:740px){body{padding:16px 5vw}main{grid-template-columns:100%;gap:16px}header{margin-bottom:14px;flex-wrap:wrap}header span{white-space:nowrap}#art{width:min(100%,38vh)}#stats{font-size:11px}.artboard{padding:2%}#shots canvas{max-height:70px;object-fit:contain}.actions{gap:6px}.actions button{font-size:13px;padding:8px}}
+</style>
+<header><span class="cap">Drawing room</span><span id="stats"></span></header>
+<main>
+<section>
+<div class="artboard"><canvas id="art" aria-label="Generated drawing"></canvas></div>
+<div id="shots" aria-label="Five reference settings"></div>
+</section>
+<section>
+<h1>Shared curves</h1>
+<p>Move two controls to recombine changes learned from different drawings. Each subject has its own controls.</p>
+<div class="row"><select id="subject" aria-label="Subject"></select><button id="prev" aria-label="Previous subject">←</button><button id="next" aria-label="Next subject">→</button></div>
+<p id="info"></p>
+<label class="value" for="a">Direction A <output id="ax"></output></label>
+<input type="range" min="-127" max="127" value="0" id="a">
+<label class="value" for="b">Direction B <output id="bx"></output></label>
+<input type="range" min="-127" max="127" value="0" id="b">
+<div class="box"><div class="value" style="margin:0"><span>3-byte pose</span><code id="hex"></code></div>
+<p id="explain"></p></div>
+<div class="actions"><button class="primary" id="save">Save pose</button><button id="load">Load pose</button><button id="png">PNG</button><button id="scene">Scene JSON</button><input type="file" hidden id="file" accept=".pose"></div>
+<details id="inspect"><summary>Inspect the shared geometry</summary>
+<div class="row"><select id="parts" aria-label="Highlight a path"></select><button id="bank">Save bank</button></div>
+<p id="note"></p><pre id="data"></pre>
+</details>
+</section>
+</main>
+<footer><b>Offline experiment.</b> The model stores each curve once and binds it to many paths. The three-byte file works with this specific bank. PNG and scene exports contain expanded drawings. The controls capture drawing style as well as pose. Seven subjects use experimental automatic cuts. Adapted from <a href="https://github.com/googlecreativelab/quickdraw-dataset">Google Quick, Draw!</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+<script id="packed" type="application/octet-stream">__BANK__</script>
+<script id="split" type="application/json">__SPLIT__</script>
+<script type="importmap">__IMPORTS__</script>
+<script type="module">import "posebank/lab.mjs"</script>
+</html>
