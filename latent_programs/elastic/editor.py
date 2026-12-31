@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def attach(path, *, manual=None):
+def attach(path, *, manual=None, by_fit=False):
     page = path.read_text()
 
     def replace(a, b):
@@ -11,7 +11,9 @@ def attach(path, *, manual=None):
         assert page.count(a) == 1, a
         page = page.replace(a, b)
 
-    if manual is None:
+    if by_fit:
+        replace("Explore the learned shapes", "Compare learned boundaries")
+    elif manual is None:
         replace("Explore the learned shapes", "Bend a learned shape")
     else:
         replace(
@@ -28,7 +30,7 @@ def attach(path, *, manual=None):
         replace("1+n*Number($('fit').value)", "1+n*Math.min(1,Number($('fit').value))")
         expansion = "expandBends(scene);"
     else:
-        # These scenes share the same ordered cells across all three materials.
+        # Material variants may share fields. Otherwise index them by fit.
         # Begin unbent and edit only on request.
         import json
 
@@ -39,6 +41,8 @@ def attach(path, *, manual=None):
             + script
         )
         expansion = "expandBends(scene, motions[index]);"
+        if by_fit:
+            expansion = "expandBends(scene, motions[index][Number($('fit').value)]);"
     replace(
         "    cases.current=scene;", "    " + expansion + "\n    cases.current=scene;"
     )

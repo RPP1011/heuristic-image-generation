@@ -32,8 +32,10 @@ def view(record):
     return observe(record, lambda im, e: np.load(path(record[0], e[0])))
 
 
-def record(group, mask, stem, draws, prior, *, cache=CACHE):
+def record(group, mask, stem, draws, prior, *, cache=CACHE, capture=None):
     aligned, maps = register(group, return_maps=True)
+    if capture is not None:
+        capture(maps)
     shares = []
 
     def surface(x, s, ids):

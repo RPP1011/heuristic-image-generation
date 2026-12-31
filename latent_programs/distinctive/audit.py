@@ -15,7 +15,7 @@ from recurrence.fit import view
 from . import fixed, generate
 
 
-def run(model):
+def run(model, *, observer=view):
     root = model.ROOT
     members = defaultdict(list)
     for key, (kind, terms, seed) in tasks().items():
@@ -40,7 +40,7 @@ def run(model):
                     root=root,
                     lexicon=model.vocabulary,
                     planner=model.plan,
-                    observe=view,
+                    observe=observer,
                 ),
                 items,
             ):

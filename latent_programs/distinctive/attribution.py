@@ -24,7 +24,7 @@ def trace_ids(maps):
     }
 
 
-def read(maps, labels):
+def read(maps, labels, *, cache=CACHE):
     records = {}
     for w, info in maps.items():
         if "file" not in info["previous"][0]:
@@ -33,7 +33,7 @@ def read(maps, labels):
         for method, traces in info.items():
             rows = data[method] = []
             for t in traces:
-                with np.load(CACHE / "maps" / t["file"]) as f:
+                with np.load(cache / "maps" / t["file"]) as f:
                     sites, ids, shares = f["sites"], f["labels"], f["shares"]
                 assert digest(sites, ids, shares) == t["hash"]
                 assert sites.shape == (3, t["pixels"]) and ids.min() > 0
@@ -49,10 +49,10 @@ def read(maps, labels):
     return records
 
 
-def summarize(records, panel, complete=False):
+def summarize(records, panel, complete=False, *, methods=METHODS):
     by_method = {}
     counts = {}
-    for method in METHODS:
+    for method in methods:
         by_term = {}
         n = 0
         for word, data in records.items():
@@ -73,7 +73,7 @@ def summarize(records, panel, complete=False):
             "appearances": n,
             "means": interval(np.stack(list(by_term.values()))),
         }
-    for a, b in comparisons():
+    for a, b in comparisons(methods):
         common = sorted(by_method[a].keys() & by_method[b].keys())
         diff = np.stack([by_method[b][w] - by_method[a][w] for w in common])
         limits = interval(diff)
@@ -85,15 +85,12 @@ def summarize(records, panel, complete=False):
     return counts
 
 
-def comparisons():
-    return [
-        ("previous", "generic"),
-        ("generic", "distinctive"),
-        ("previous", "distinctive"),
-    ]
+def comparisons(methods=METHODS):
+    a, b, c = methods
+    return [(a, b), (b, c), (a, c)]
 
 
-def detail(maps):
+def detail(maps, *, methods=METHODS):
     result = {
         "dimensions": ["registration", "scale", "measure", "interval"],
         "registration": ["raw", "aligned"],
@@ -101,7 +98,7 @@ def detail(maps):
         "measure": ["cosine", "energy"],
     }
     rows = defaultdict(dict)
-    for method in METHODS:
+    for method in methods:
         count = total = 0
         for w, info in maps.items():
             total += len(info[method])
@@ -115,7 +112,7 @@ def detail(maps):
             "terms": len(rows[method]),
             "means": interval(np.stack(list(rows[method].values()))),
         }
-    for a, b in comparisons():
+    for a, b in comparisons(methods):
         common = sorted(rows[a].keys() & rows[b].keys())
         delta = interval(np.stack([rows[b][w] - rows[a][w] for w in common]))
         result[b + "-" + a] = {
@@ -126,12 +123,14 @@ def detail(maps):
     return result
 
 
-def report(records, maps):
+def report(records, maps, *, methods=METHODS):
     return {
         "fields": COLUMNS,
-        **{p: summarize(records, p) for p in PANELS},
-        "all_three_matched": {p: summarize(records, p, True) for p in PANELS},
-        "detail": detail(maps),
+        **{p: summarize(records, p, methods=methods) for p in PANELS},
+        "all_three_matched": {
+            p: summarize(records, p, True, methods=methods) for p in PANELS
+        },
+        "detail": detail(maps, methods=methods),
     }
 
 

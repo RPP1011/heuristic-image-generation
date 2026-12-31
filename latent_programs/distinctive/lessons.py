@@ -11,7 +11,7 @@ from discovery.review import SET, tasks
 from .data import ROOT
 
 
-def run():
+def run(*, folder=ROOT, title="Distinctive observations"):
     bg = "#f7f7f2"
     ink = "#163c3a"
     paper = Image.new("RGB", (1728, 2134), bg)
@@ -23,7 +23,7 @@ def run():
         )
         draw.text((x, y), words, fill=color, font=font)
 
-    text(34, 21, "Eight examples per word   /   Distinctive observations", 35, True)
+    text(34, 21, "Eight examples per word   /   " + title, 35, True)
     text(
         35,
         76,
@@ -31,11 +31,14 @@ def run():
         21,
     )
     lookup = {(t[0], s): k for k, (kind, t, s) in tasks().items() if kind == "novel"}
-    edits = json.loads((ROOT / "edits.json").read_bytes())
+    edits = json.loads((folder / "edits.json").read_bytes())
     for col in range(3):
         for j, s in enumerate(SET["seeds"]):
             text(36 + col * 564 + j * 134, 126, str(s), 18, True)
-    with ZipFile(ROOT / "images.zip") as source, ZipFile(ROOT / "edited.zip") as edited:
+    with (
+        ZipFile(folder / "images.zip") as source,
+        ZipFile(folder / "edited.zip") as edited,
+    ):
         for i, word in enumerate(SET["lessons"]):
             x = 36 + (i % 3) * 564
             y = 168 + (i // 3) * 322
@@ -75,7 +78,7 @@ def run():
         "is recognizable or the region corresponds to a persistent physical part.",
         19,
     )
-    paper.save(ROOT / "lessons.png")
+    paper.save(folder / "lessons.png")
 
 
 if __name__ == "__main__":
