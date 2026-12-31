@@ -34,6 +34,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Motion and edit transfer](latent_programs/motion/README.md) tests which parts of a motion forecast need training. A fixed two-frame tracker beat the original forecast on 14 of 16 fresh clips. A two-byte motion code routed 56.7% of visible edits to the correct next cell.
 
+[When an edit goes out of view](latent_programs/motion/CLEARANCE.md) follows the same 64 points through a camera turn. More photo edits disappeared and returned correctly, but visible hits fell and moving blockers remain unresolved.
+
 [Short camera tracks](latent_programs/motion/INTERVAL.md) improved geometry and local edits across 144 held-out photo views at fixed scene size. The [frame inspector](latent_programs/transfer_pose/VIDEO.md#inspect-one-frame) shows how the video demos reuse one surface.
 
 [Moving samples or hiding them](latent_programs/motion/SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.

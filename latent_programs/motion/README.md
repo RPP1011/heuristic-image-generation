@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[When an edit goes out of view](CLEARANCE.md) follows the same 64 points through a camera turn. More photo edits disappeared and returned correctly, but visible hits fell and moving blockers remain unresolved.
+
 [Short camera tracks](INTERVAL.md) improved geometry and local edits across 144 held-out photo views at fixed scene size. The [frame inspector](../transfer_pose/VIDEO.md#inspect-one-frame) shows how the video demos reuse one surface.
 
 [Moving samples or hiding them](SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.

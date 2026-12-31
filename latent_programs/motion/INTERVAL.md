@@ -82,3 +82,5 @@ python -m unittest discover -s motion -t .
 ```
 
 The local gallery is `cache/motion/interval_views/gallery.png`. This round reused cached media and ran CPU inference and evaluation. No model training or additional Runpod spending.
+
+[Follow-up on hidden surfaces](CLEARANCE.md) evaluates the same tracked codes on another 144 photo views and tests visibility changes in MOVi-E.

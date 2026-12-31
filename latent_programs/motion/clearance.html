@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the edit go?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:3vw 4vw;max-width:1190px;background:#f8f8f3;color:#182f39;font:16px/1.47 system-ui,sans-serif}
+small,code,output{font:600 14px ui-monospace,monospace}
+small{color:#08685c;letter-spacing:.14em;font-size:12px}
+h1{font:normal clamp(32px,4.6vw,50px)/1.13 Georgia,serif;margin:.4em 0 .25em}
+p{color:#546874;margin:.5em 0 1.4em}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0}
+label{display:grid;gap:5px;flex:1;font-size:14px;font-weight:600}
+select,button{background:white;color:inherit;border:1px solid #bbc9c7;font:inherit;border-radius:7px;padding:10px;cursor:pointer}
+button{font-size:14px;align-self:end}
+input{width:100%;accent-color:#076758;min-height:30px}
+output{color:#076758;margin-left:6px}
+section{display:grid;grid-template-columns:repeat(3,1fr) 1.7fr;gap:13px;align-items:start;padding:18px 0;border-top:1px solid #c8d3d0}
+figure{margin:0}
+figcaption{font-size:14px;margin-bottom:6px;font-weight:600}
+figure div{position:relative;overflow:hidden}
+img{display:block;width:100%;image-rendering:pixelated}
+i{position:absolute;border:2px solid #ffe47e;box-shadow:0 0 0 1px #162530;border-radius:50%;width:12.5%;aspect-ratio:1;transform:translate(-50%,-50%)}
+aside{padding-left:14px}
+aside h2{font-size:21px;margin:6px 0 13px}
+dl{display:grid;grid-template-columns:auto auto;gap:6px;margin:0;font-size:14px}
+dd{margin:0;text-align:right;font-family:ui-monospace,monospace}
+.ok{color:#08685c}.bad{color:#ad4429}
+details{border-block:1px solid #c8d3d0;padding:13px 0}
+summary{cursor:pointer}
+details code{display:block;margin:12px 0;line-height:1.7}
+footer{font-size:14px;color:#546874;margin:17px 0}
+@media(max-width:780px){section{grid-template-columns:repeat(3,1fr);gap:7px}aside{grid-column:1/-1;padding:0}dl{grid-template-columns:1fr auto}figcaption{font-size:12px}nav{gap:10px}label{flex-basis:47%}select{width:100%;max-width:90vw}h2{font-size:18px}}
+</style>
+<small>HEURISTIC LEARNING　/　VISIBILITY</small>
+<h1>Where did the edit go?</h1>
+<p>Follow one tint across two camera views. The first view should hide it. The next should bring it back inside the ring.</p>
+<nav>
+<label>Example<select id="pick"></select></label>
+<label>Visibility rule<select id="method">
+<option value="combined">Relative mass + radius</option><option value="previous">Previous rule</option>
+<option value="radius">Add radius only</option><option value="absolute">Absolute mass + radius</option>
+<option value="relative">Add relative mass only</option>
+</select></label>
+<label><span>Show when score ≥ <output id="value"></output></span><input type="range" id="cut" min="-4" max="4" step=".01"></label>
+<button id="reset">Reset cutoff</button>
+</nav>
+<main id="rows" aria-live="polite"></main>
+<details><summary id="title"></summary><code id="ids"></code></details>
+<footer>Each panel switches between two saved renders of the same 64 points. Orange shows the RGB change. The ring marks the reference projection within an eight-pixel radius. A hidden view passes if the peak change anywhere is below eight summed RGB levels. A returning view passes if the peak inside the ring reaches eight.</footer>
+<footer>The combined score adds twice the normalized distance from the scene center and 0.6 × log((1 + source mass) / (1 + query mass)) to the previous score. Mass counts nearby points along the ray to each camera. Numbers are rounded for display.</footer>
+<footer>Gain and loss compare the combined rule with the previous rule at their fixed cutoffs. Photo examples favor strong tints and distinct scenes. Central and strong gains maximize the number of reference samples more than 3% of the scene radius in front, among central clicks and all clicks respectively. Both require at least three such samples. The ambiguous gain on the book fails this stricter check. The full evaluation includes weak and missing tints.</footer>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const pick=el('pick'),method=el('method'),cut=el('cut');
+data.examples.forEach((e,i)=>pick.add(new Option(e.case+'  ·  '+e.key,i)));
+const fmt=x=>x.toFixed(2);
+function render(){
+  const e=data.examples[+pick.value],rule=method.value;
+  el('value').textContent=fmt(+cut.value);
+  el('title').textContent='Command '+e.code+'   /   Click '+e.query+'   /   Inspect 64 fixed point IDs';
+  el('ids').textContent=e.ids.join(', ');
+  el('rows').innerHTML=e.frames.map((f,i)=>{
+    const score=f.scores[rule],show=score>=+cut.value;
+    const delta=show?(i?f.local:f.peak):0;
+    const good=i?delta>=8:delta<8;
+    const im=(title,url,ring)=>'<figure><figcaption>'+title+'</figcaption><div><img alt="'+title+'" src="'+url+'">'+(ring?'<i style="left:'+((f.xy[0]+.5)/1.28)+'%;top:'+((f.xy[1]+.5)/1.28)+'%"></i>':'')+'</div></figure>';
+    const stat=(label,v)=>'<dt>'+label+'</dt><dd>'+v+'</dd>';
+    return '<section>'+im('Reference',f.photo,true)+im('Decoded',show?f.edit:f.base,false)+im('Tint effect',show?f.heat:f.blank,true)+
+      '<aside><small>FRAME '+f.frame+'　/　'+(i?'VISIBLE':'HIDDEN')+'</small><h2 class="'+(good?'ok':'bad')+'">'+(show?'Shown':'Suppressed')+' · '+(good?'Pass':'Miss')+'</h2><dl>'+
+      stat('Source / query mass',fmt(f.source_mass)+' / '+fmt(f.query_mass))+stat('Previous score',fmt(f.scores.previous))+stat('Normalized distance',fmt(f.distance))+stat('Selected score',fmt(score))+stat(i?'Peak inside ring':'Peak anywhere',delta)+'</dl></aside></section>';
+  }).join('');
+}
+function reset(){cut.value=data.cuts[method.value];render()}
+pick.onchange=render;method.onchange=reset;el('reset').onclick=reset;cut.oninput=render;reset();
+</script>
+</html>
