@@ -1,0 +1,42 @@
+{
+  "groups": 17,
+  "surfaces": 31,
+  "markings": 234,
+  "edits": {
+    "head": {
+      "pixels_changed": 3794,
+      "unchanged_tail_pixels_in_full_cells": 1648
+    },
+    "body": {
+      "pixels_changed": 16608,
+      "translated_interior_pixels": 10640,
+      "nonmatching_interior_pixels": 0,
+      "lighting_changes_beyond_both_footprints": 2859
+    },
+    "tail": {
+      "pixels_changed": 2502,
+      "changes_outside_tail_blocks": 0
+    }
+  },
+  "digest": {
+    "codec.py": "f95b53564d69979d99af252481ce89a1576d56a6c8febf80b2268148236ad964",
+    "confluence/code.py": "f75b40091232b298b4345c8e3cd32a781d309ae99082e98dba61d518333ca095",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+    "run/tabby/scene.json": "5bd7fd322bc02fab2e67c19c61062f6b405e4cd20f3731f860e46923e7c95663",
+    "run/tabby/tabby.png": "8cafd3b260eb7c483aa1ca05df393819624038ec4c2ed95c4b83256748ff8d74"
+  },
+  "same_view": {
+    "no_marks": {
+      "mae": 15.486663818359375,
+      "psnr_db": 20.880273414777744
+    },
+    "no_grain": {
+      "mae": 12.519999186197916,
+      "psnr_db": 22.91293016183971
+    },
+    "tabby": {
+      "mae": 13.037556966145834,
+      "psnr_db": 22.59093835078073
+    }
+  }
+}
