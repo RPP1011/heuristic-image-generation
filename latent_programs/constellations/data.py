@@ -4,9 +4,6 @@ import json
 import tarfile
 from pathlib import Path
 
-from transport.data import DIGEST, archive
-from transport.data import ROOT as EARLIER
-
 ROOT = Path("run/constellations")
 CACHE = Path("cache/constellations")
 ALIGNED = ROOT / "aligned"
@@ -21,6 +18,8 @@ def stage():
     from knowledge.fetch import digest
     from quality.data import CACHE as PHOTOS
     from quality.data import sources
+    from transport.data import DIGEST, archive
+    from transport.data import ROOT as EARLIER
 
     CACHE.mkdir(exist_ok=True)
     ROOT.mkdir(exist_ok=True)
