@@ -1,6 +1,7 @@
 """Show every scene, including failures. Keep trials in the original order."""
 
 import io
+import itertools
 import json
 from contextlib import ExitStack
 from zipfile import ZipFile
@@ -46,7 +47,7 @@ def run():
     compare(title + "   /   First six scenes", [m.ROOT for m in MODELS], TITLES, ROOT)
     pairs(ROOT, MODELS, TITLES, title)
     out = {}
-    for old, new in zip(MODELS[:2], MODELS[1:], strict=True):
+    for old, new in itertools.pairwise(MODELS):
         out[str(new.ROOT)] = {
             "fields": LABELS,
             "groups": collect(new.ROOT, old.ROOT),

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What went into the subject?</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:990px;margin:auto;padding:24px;color:#163e38;background:#f8f6f0;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;margin:0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0}
+header{color:#397068;font-size:12px;letter-spacing:.14em;font-weight:700}
+nav,#legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+select,button{border:1px solid #bbcbc4;background:white;color:inherit;padding:9px;font:inherit;border-radius:5px}
+button{cursor:pointer;background:#124b41;color:white}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{background:white;padding:14px;border:1px solid #dedfd7;border-radius:10px}
+#legend span{font-size:14px;display:flex;align-items:center;gap:5px}
+i{display:inline-block;width:15px;height:15px;border-radius:3px}
+img{display:block;margin:auto;max-width:100%;height:auto}
+.trace{image-rendering:pixelated;margin:10px auto}
+small,footer,#meta{font-size:14px;color:#47615a}
+small{display:block}
+footer{margin-top:14px}
+strong{font-size:15px}
+@media(max-width:710px){#grid{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}h2,article div{grid-column:span 2}h2{margin:0}body{padding:12px}}
+</style>
+<header>HEURISTIC LEARNING &nbsp; / &nbsp; SOURCE AUDIT</header>
+<h1>What went into the subject?</h1>
+<p>Compare the original image with a smoother mesh using the same photos, then see what happens when the model can also change photos.</p>
+<nav>
+<label>Subject <select id="term"></select></label>
+<label>Seed <select id="seed"></select></label>
+<button id="prev">Previous</button><button id="next">Next</button>
+<label>Map <select id="mode"><option>All sources</option><option>Source 1</option><option>Source 2</option><option>Source 3</option></select></label>
+</nav>
+<p id="meta" aria-live="polite"></p>
+<div id="legend"></div>
+<main id="grid"></main>
+<footer>
+<p>The maps show the shape before placement. Each vote means the corresponding site in one photo falls on the requested category. Missing labels give no votes. Gray marks a shape with no available label for the selected view. Counts below always cover all three sources.</p>
+<p>These evaluation labels never enter generation. They can combine several objects of one kind. Even three votes can refer to different parts. A candidate meets the strict test if it covers at least 75% of the category, at least 75% of its area belongs to that category and at most 10% falls on other categories.</p>
+</footer>
+<script>
+const data=DATA_HERE, titles=TITLES_HERE;
+const byId=id=>document.getElementById(id);
+const word=byId('term'),seed=byId('seed'),mode=byId('mode');
+const names=Object.keys(data),colors=['#ad422a','#eca841','#7acdb4','#12645c','#9b9fa0'];
+for(const w of names) word.add(new Option(w,w));
+for(const r of data[names[0]]) seed.add(new Option(r.seed,r.seed));
+function render(){
+ const w=word.value,t=data[w][seed.selectedIndex],p=t.pool;
+ let detail=p?p[2]+' of '+p[0]+' candidate regions meet the strict test. '+p[1]+' lack a label.':'Eight teaching photos. No comparable labels are available.';
+ byId('meta').textContent='Trial '+t.key+' · Pose '+t.pose+' · '+detail;
+ const j=mode.selectedIndex;
+ let legend=j?['Off target','','','On target','Unknown']:['0 votes','1 vote','2 votes','3 votes','Unknown'];
+ byId('legend').innerHTML=legend.map((x,i)=>x?'<span><i style="background:'+colors[i]+'"></i>'+x+'</span>':'').join('');
+ byId('grid').replaceChildren(...t.rows.map((r,i)=>{
+   let node=document.createElement('article');
+   let n=r.known.filter(Boolean).length;
+   let summary=n>=2?r.stats[0]+'% with at least two votes':'Fewer than two labels';
+   let more=n===3?r.stats[1]+'% with all three votes':n+' of 3 labels available';
+   let source=j?'Photo '+r.ids[j-1]+(r.known[j-1]?'':' · unknown'):'Photos '+r.ids.join(' / ');
+   node.innerHTML='<h2>'+titles[i]+'</h2><img width="256" height="256" alt="Generated '+w+'" src="data:image/png;base64,'+r.scene+'"><img class="trace" width="192" height="192" alt="Source support map" src="data:image/png;base64,'+(r.images[j]||r.images[0])+'"><div><strong>'+summary+'</strong><small>'+more+'</small><small>'+source+'</small></div>';
+   return node;
+ }));
+}
+for(const node of [word,seed,mode])node.onchange=render;
+function change(delta){word.selectedIndex=(word.selectedIndex+names.length+delta)%names.length;render()}
+byId('prev').onclick=()=>change(-1);
+byId('next').onclick=()=>change(1);
+render();
+</script>
+</html>
