@@ -1,0 +1,14 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_runpod_worker": "Status EXITED verified again at 16:28 UTC along with balance and seven-day billing. No other workers changed.",
+ "compute": "Local cloud CPU for fixed RGB descriptors, nonparametric indexing, patch matching, evaluation and verification. No shared training.",
+ "data": "Same 3052 estimated training regions and three prior disjoint COCO 2017 train development panels as the boundary study. Annotations used to evaluate frozen outputs only.",
+ "prior_upper_bounds": "646021e",
+ "protocol": "0fa9c2c",
+ "code_and_frozen_forecasts": "a14a56f",
+ "results_and_inspector": "433a7a7",
+ "outcome": "Passed the distance-banded ranking test on all three sets. Failed the equal-budget expansion test on all three sets. No generator adopted the forced expansion. Quality still below the threshold for human annotation.",
+ "checks": "Five new tests passed, including exact replay of 10568 growth decisions for each rule, reconstruction of every table and ranking checks against explicit comparisons. The first score test started before its input was available and was repeated once the evaluations finished. Chromium needed an approved sandbox retry. The offline test supplied its own HTML in memory and compared all cells on six maps for each of nine cases. It also checked the narrow layout."
+}
