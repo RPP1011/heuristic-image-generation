@@ -1,0 +1,14 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_runpod_worker": "Verified EXITED at 16:50 UTC, with a balance and seven-day billing check. No changes to other workers.",
+ "compute": "Local CPU. Signed graph cuts on existing evidence and inference of quantized poses and mesh controls from the same triples. No shared training.",
+ "data": "COCO 2017 train RGB, Localized Narratives, existing 3052 inferred regions and the three established development panels. Masks used only for retrospective scoring.",
+ "protocol": "34726a0",
+ "code_forecasts_and_poses": "57e83cc",
+ "results_and_tests": "a75e44a",
+ "checks": "Six additional tests passed. Replayed region and edge comparisons from per-observation values, retained original triples, mesh orientation tests, edits, all PNG hashes and 32 unsupported attempts. Offline Chromium checked five cases in all three conditions and a separate custom pair with both subjects bent, undone and replayed. Maximum mean RGB error approximately 0.073 or less in byte units.",
+ "browser_sha256": "7aac09efd21f5b04ac223c5c51cf6a04e7256bbe6cee9070ef4e87c26c4d46b6",
+ "outcome": "Missed-boundary direction gain against local evidence was inconclusive on panel 14. All three full localization tests failed. Target share and competitor share failed their joint criterion. All 520 images and deterministic edits retained. No change to the default generator. Below the minimum for annotation."
+}
