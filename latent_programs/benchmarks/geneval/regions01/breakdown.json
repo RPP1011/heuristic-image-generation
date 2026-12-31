@@ -1,0 +1,60 @@
+{
+  "unique_rgb": 2209,
+  "distinct_annotations": 473,
+  "empty_programs": 0,
+  "prompts_by_passing_seed_count": {
+    "0": 100,
+    "1": 86,
+    "2": 94,
+    "3": 85,
+    "4": 188
+  },
+  "by_task": {
+    "color_attr": {
+      "total": 400,
+      "prompt_count": 100,
+      "accuracy": 0.2575,
+      "pass": 103,
+      "missing_detection": 288,
+      "other_failure": 9
+    },
+    "colors": {
+      "total": 376,
+      "prompt_count": 94,
+      "accuracy": 0.5824468085106383,
+      "pass": 219,
+      "missing_detection": 145,
+      "other_failure": 12
+    },
+    "counting": {
+      "total": 320,
+      "prompt_count": 80,
+      "accuracy": 0.5125,
+      "pass": 164,
+      "missing_detection": 149,
+      "other_failure": 7
+    },
+    "position": {
+      "total": 400,
+      "prompt_count": 100,
+      "accuracy": 0.6525,
+      "pass": 261,
+      "missing_detection": 133,
+      "other_failure": 6
+    },
+    "single_object": {
+      "total": 320,
+      "prompt_count": 80,
+      "accuracy": 0.84375,
+      "missing_detection": 50,
+      "pass": 270
+    },
+    "two_object": {
+      "total": 396,
+      "prompt_count": 99,
+      "accuracy": 0.6666666666666666,
+      "pass": 264,
+      "missing_detection": 132
+    }
+  }
+}

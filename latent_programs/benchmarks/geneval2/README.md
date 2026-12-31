@@ -25,3 +25,16 @@ The official Soft-TIFA AM and GM branches write the same per-question probabilit
 ## Saved outputs
 
 The [programs and RGB digests](programs.jsonl) cover 800 of 800 prompts. Of these, 148 programs have zero layers and only the background. Each PNG was opened and checked against its generated RGB bytes. Program log SHA-256 was `03ff1ab4db281eabebf18b9403410dbc89604781a07a80c539ce12e30f1e38ea`. The image path JSON digest was `5866f46aaa2f0a2ecad8d08b647d21c2fe1436ac15eebeb02ce90f3e8e3f0d5a`. This is a generation record only.
+
+An independent program replay matched all 800 logged PNGs byte for byte in RGB. The external [Qwen3-VL-8B-Instruct judge](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/tree/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b) is public and has 8,767,123,696 BF16 parameters. To pin it without changing the upstream evaluator, use a fresh cache for the judge. The snapshot downloaded from the default branch must resolve to the revision below. Set offline mode before launching evaluation so the branch pointer cannot advance.
+
+```sh
+export HF_HOME="$PWD/cache/geneval2/hf"
+python - <<'PY'
+from pathlib import Path
+from huggingface_hub import snapshot_download
+snapshot = snapshot_download("Qwen/Qwen3-VL-8B-Instruct")
+assert Path(snapshot).name == "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+PY
+export HF_HUB_OFFLINE=1
+```

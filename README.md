@@ -14,7 +14,7 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 [Decoder-only programming](latent_programs/OBJECTS.md) shows how to construct six objects by hand. The strictest test produces a sailboat using only pattern IDs.
 
-[DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples.
+[DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples. The [supervised region model](latent_programs/regions/README.md) scored [0.58589 on GenEval](latent_programs/benchmarks/geneval/regions01/README.md) against a target of 0.75. It recombines quantized COCO training regions. Seven benchmarks remain unscored.
 
 ## Run the interactive demos
 
