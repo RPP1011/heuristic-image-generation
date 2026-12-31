@@ -1,0 +1,2722 @@
+{
+ "bridge": [
+  {
+   "sources": [
+    "57415",
+    "12509",
+    "29525"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 7,
+   "area": 0.22705650329589844,
+   "min_weight": 0.14751423390186846,
+   "max_weight": 0.6150451350612085,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 3.738226890563965,
+   "confidence": [
+    0.6427207589149475,
+    0.8017688393592834
+   ],
+   "shift": 8.833930015563965
+  },
+  {
+   "sources": [
+    "11320",
+    "57415",
+    "40143"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.2398906797170639,
+   "min_weight": 0.09703916764229518,
+   "max_weight": 0.7852362772797455,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 3.8165037631988525,
+   "confidence": [
+    0.7915017604827881,
+    0.7018399834632874
+   ],
+   "shift": 10.520731925964355
+  },
+  {
+   "sources": [
+    "40143",
+    "29525",
+    "57415"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 5,
+   "area": 0.18509596586227417,
+   "min_weight": 0.19765244616060013,
+   "max_weight": 0.5202432442518261,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.055264472961426,
+   "confidence": [
+    0.8221694231033325,
+    0.8080212473869324
+   ],
+   "shift": 10.169864654541016
+  },
+  {
+   "sources": [
+    "12509",
+    "57415",
+    "29525"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.22992271184921265,
+   "min_weight": 0.14997617915045466,
+   "max_weight": 0.6617621090307503,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.6589083671569824,
+   "confidence": [
+    0.6452661156654358,
+    0.7163893580436707
+   ],
+   "shift": 9.277830123901367
+  },
+  {
+   "sources": [
+    "29525",
+    "57415",
+    "40143"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 6,
+   "area": 0.1913379281759262,
+   "min_weight": 0.1297885430537126,
+   "max_weight": 0.53363747224302,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 2,
+   "phase_shift": 3.9602389335632324,
+   "confidence": [
+    0.8057277202606201,
+    0.8226036429405212
+   ],
+   "shift": 9.816017150878906
+  },
+  {
+   "sources": [
+    "35145",
+    "11320",
+    "57415"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 8,
+   "area": 0.34852948784828186,
+   "min_weight": 0.08775812251145718,
+   "max_weight": 0.7116890432761868,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.887953042984009,
+   "confidence": [
+    0.6545308232307434,
+    0.8043290972709656
+   ],
+   "shift": 10.914610862731934
+  }
+ ],
+ "camera": [
+  {
+   "sources": [
+    "3917",
+    "24391",
+    "29041"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 5,
+   "area": 0.247600719332695,
+   "min_weight": 0.09947597217075894,
+   "max_weight": 0.7159748533268427,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.3546528816223145,
+   "confidence": [
+    0.7650384306907654,
+    0.7255300283432007
+   ],
+   "shift": 12.05988597869873
+  },
+  {
+   "sources": [
+    "24391",
+    "29041",
+    "3917"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 9,
+   "area": 0.2723391354084015,
+   "min_weight": 0.09635923907923793,
+   "max_weight": 0.7011622125602414,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.1502251625061035,
+   "confidence": [
+    0.7891358137130737,
+    0.7799301147460938
+   ],
+   "shift": 11.920530319213867
+  },
+  {
+   "sources": [
+    "29041",
+    "24391",
+    "3917"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 6,
+   "area": 0.2748887836933136,
+   "min_weight": 0.11326942089271642,
+   "max_weight": 0.541483676019209,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.099891185760498,
+   "confidence": [
+    0.8132757544517517,
+    0.7431920766830444
+   ],
+   "shift": 12.719525337219238
+  },
+  {
+   "sources": [
+    "17272",
+    "24391",
+    "9712"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 14,
+   "area": 0.4553908705711365,
+   "min_weight": 0.15606407402293404,
+   "max_weight": 0.6286526127195722,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.824432373046875,
+   "confidence": [
+    0.8252876996994019,
+    0.7957249283790588
+   ],
+   "shift": 10.911559104919434
+  },
+  {
+   "sources": [
+    "9712",
+    "24391",
+    "3917"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 7,
+   "area": 0.3142782747745514,
+   "min_weight": 0.08580972967239522,
+   "max_weight": 0.5681850323418349,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.182888507843018,
+   "confidence": [
+    0.8402275443077087,
+    0.8092925548553467
+   ],
+   "shift": 9.67725944519043
+  },
+  {
+   "sources": [
+    "41094",
+    "24391",
+    "29041"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 10,
+   "area": 0.27538129687309265,
+   "min_weight": 0.15725167276508806,
+   "max_weight": 0.5898896701209105,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.129140377044678,
+   "confidence": [
+    0.7386703491210938,
+    0.7260134220123291
+   ],
+   "shift": 9.656902313232422
+  }
+ ],
+ "fence": [
+  {
+   "sources": [
+    "81004",
+    "22113",
+    "86125"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 7,
+   "area": 0.2730420231819153,
+   "min_weight": 0.12563189503952765,
+   "max_weight": 0.6292887604029297,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.7679855823516846,
+   "confidence": [
+    0.8826109170913696,
+    0.8002485036849976
+   ],
+   "shift": 7.683907985687256
+  },
+  {
+   "sources": [
+    "37119",
+    "22113",
+    "81004"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 9,
+   "area": 0.4175322353839874,
+   "min_weight": 0.10139496064752052,
+   "max_weight": 0.6309088318141821,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.722749948501587,
+   "confidence": [
+    0.8191767930984497,
+    0.8166472315788269
+   ],
+   "shift": 9.501848220825195
+  },
+  {
+   "sources": [
+    "17376",
+    "24242",
+    "22113"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 9,
+   "area": 0.41473162174224854,
+   "min_weight": 0.16105957345492,
+   "max_weight": 0.5017565233172718,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.7567124366760254,
+   "confidence": [
+    0.8063427805900574,
+    0.8025908470153809
+   ],
+   "shift": 9.58152961730957
+  },
+  {
+   "sources": [
+    "22113",
+    "81004",
+    "37119"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 6,
+   "area": 0.39118319749832153,
+   "min_weight": 0.11773675689091151,
+   "max_weight": 0.6053890569435243,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.6615545749664307,
+   "confidence": [
+    0.8635681867599487,
+    0.825688898563385
+   ],
+   "shift": 8.633238792419434
+  },
+  {
+   "sources": [
+    "24242",
+    "17376",
+    "22113"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 14,
+   "area": 0.41591256856918335,
+   "min_weight": 0.1174577353686934,
+   "max_weight": 0.6258704304521183,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.83825945854187,
+   "confidence": [
+    0.7851558923721313,
+    0.8284580707550049
+   ],
+   "shift": 8.797821044921875
+  },
+  {
+   "sources": [
+    "18530",
+    "81004",
+    "37119"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 6,
+   "area": 0.30164986848831177,
+   "min_weight": 0.1651446078635733,
+   "max_weight": 0.5894125826423394,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.8807852268218994,
+   "confidence": [
+    0.7650468349456787,
+    0.754577100276947
+   ],
+   "shift": 12.77168083190918
+  }
+ ],
+ "flower": [
+  {
+   "sources": [
+    "72583",
+    "54425",
+    "66064"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.4688430428504944,
+   "min_weight": 0.15793543204608682,
+   "max_weight": 0.5823341468538072,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.161579608917236,
+   "confidence": [
+    0.7871184349060059,
+    0.7798922657966614
+   ],
+   "shift": 10.314251899719238
+  },
+  {
+   "sources": [
+    "27267",
+    "1347",
+    "66064"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 10,
+   "area": 0.20604684948921204,
+   "min_weight": 0.15746754459378265,
+   "max_weight": 0.5748473815142345,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.630758047103882,
+   "confidence": [
+    0.7125956416130066,
+    0.8538927435874939
+   ],
+   "shift": 9.50731086730957
+  },
+  {
+   "sources": [
+    "66064",
+    "72583",
+    "54425"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 13,
+   "area": 0.45833122730255127,
+   "min_weight": 0.10567425491199914,
+   "max_weight": 0.685741596092342,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.039455413818359,
+   "confidence": [
+    0.7584301829338074,
+    0.8370643258094788
+   ],
+   "shift": 10.261982917785645
+  },
+  {
+   "sources": [
+    "54425",
+    "72583",
+    "66064"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 13,
+   "area": 0.448735773563385,
+   "min_weight": 0.1472629263072934,
+   "max_weight": 0.5859212061845689,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.967581033706665,
+   "confidence": [
+    0.7964619398117065,
+    0.7900277972221375
+   ],
+   "shift": 10.587671279907227
+  },
+  {
+   "sources": [
+    "77222",
+    "72583",
+    "66064"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 10,
+   "area": 0.44901978969573975,
+   "min_weight": 0.09846844958020498,
+   "max_weight": 0.5535845258927455,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.0537872314453125,
+   "confidence": [
+    0.7338891625404358,
+    0.8079880475997925
+   ],
+   "shift": 11.003759384155273
+  },
+  {
+   "sources": [
+    "1347",
+    "27267",
+    "72583"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 11,
+   "area": 0.29770001769065857,
+   "min_weight": 0.09067612944160486,
+   "max_weight": 0.596691919007843,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.0216217041015625,
+   "confidence": [
+    0.7558377385139465,
+    0.6987964510917664
+   ],
+   "shift": 11.827717781066895
+  }
+ ],
+ "guitar": [
+  {
+   "sources": [
+    "6190",
+    "18401",
+    "31616"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 14,
+   "area": 0.33987411856651306,
+   "min_weight": 0.08606936415202666,
+   "max_weight": 0.6626025613474062,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.123070240020752,
+   "confidence": [
+    0.8413193821907043,
+    0.8615187406539917
+   ],
+   "shift": 10.775079727172852
+  },
+  {
+   "sources": [
+    "20046",
+    "6190",
+    "18942"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 15,
+   "area": 0.3971858620643616,
+   "min_weight": 0.10682103128406178,
+   "max_weight": 0.6950963749662955,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.495250701904297,
+   "confidence": [
+    0.7752673625946045,
+    0.7782653570175171
+   ],
+   "shift": 11.038854598999023
+  },
+  {
+   "sources": [
+    "81743",
+    "55527",
+    "6190"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.38498491048812866,
+   "min_weight": 0.11797659077747834,
+   "max_weight": 0.6158689573421762,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.224080562591553,
+   "confidence": [
+    0.7848502993583679,
+    0.8134493231773376
+   ],
+   "shift": 9.711576461791992
+  },
+  {
+   "sources": [
+    "55527",
+    "81743",
+    "18942"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 7,
+   "area": 0.4016744792461395,
+   "min_weight": 0.08362211966798208,
+   "max_weight": 0.5359496568610921,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.998384714126587,
+   "confidence": [
+    0.736460268497467,
+    0.7487891316413879
+   ],
+   "shift": 9.07356071472168
+  },
+  {
+   "sources": [
+    "18401",
+    "6190",
+    "81743"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 13,
+   "area": 0.3860574960708618,
+   "min_weight": 0.14223685268513214,
+   "max_weight": 0.6779620876566792,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.904663562774658,
+   "confidence": [
+    0.827185869216919,
+    0.8959324955940247
+   ],
+   "shift": 12.222328186035156
+  },
+  {
+   "sources": [
+    "31616",
+    "6190",
+    "18401"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.2975260317325592,
+   "min_weight": 0.14363136535387727,
+   "max_weight": 0.6719654023745145,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.368651390075684,
+   "confidence": [
+    0.8723068237304688,
+    0.8548972010612488
+   ],
+   "shift": 10.635918617248535
+  }
+ ],
+ "hat": [
+  {
+   "sources": [
+    "13529",
+    "51100",
+    "33871"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.36877426505088806,
+   "min_weight": 0.18564799428884696,
+   "max_weight": 0.5400191628884874,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.979631185531616,
+   "confidence": [
+    0.8617498874664307,
+    0.7626890540122986
+   ],
+   "shift": 11.54230785369873
+  },
+  {
+   "sources": [
+    "64409",
+    "13529",
+    "33871"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 9,
+   "area": 0.3083484470844269,
+   "min_weight": 0.10958651560380817,
+   "max_weight": 0.6704439290946429,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.9392123222351074,
+   "confidence": [
+    0.7874574661254883,
+    0.7635533809661865
+   ],
+   "shift": 8.724488258361816
+  },
+  {
+   "sources": [
+    "43704",
+    "13529",
+    "33871"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 9,
+   "area": 0.3612977862358093,
+   "min_weight": 0.1031976762597108,
+   "max_weight": 0.6170748776529024,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.217337131500244,
+   "confidence": [
+    0.6965293884277344,
+    0.7799921035766602
+   ],
+   "shift": 13.530872344970703
+  },
+  {
+   "sources": [
+    "51100",
+    "13529",
+    "33871"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.4043666124343872,
+   "min_weight": 0.11225785218287249,
+   "max_weight": 0.6722546358481962,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.840245008468628,
+   "confidence": [
+    0.8310531377792358,
+    0.6942546367645264
+   ],
+   "shift": 10.276683807373047
+  },
+  {
+   "sources": [
+    "84157",
+    "13529",
+    "43704"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 7,
+   "area": 0.2355758100748062,
+   "min_weight": 0.18389145977170815,
+   "max_weight": 0.5393622281289099,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 4.044304847717285,
+   "confidence": [
+    0.6508116126060486,
+    0.7525536417961121
+   ],
+   "shift": 14.057953834533691
+  },
+  {
+   "sources": [
+    "19129",
+    "13529",
+    "64409"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 5,
+   "area": 0.2408556193113327,
+   "min_weight": 0.11465802481098532,
+   "max_weight": 0.6235948291464446,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 4.202418804168701,
+   "confidence": [
+    0.7719466686248779,
+    0.663935124874115
+   ],
+   "shift": 9.67880916595459
+  }
+ ],
+ "helmet": [
+  {
+   "sources": [
+    "43444",
+    "77814",
+    "4711"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.29243993759155273,
+   "min_weight": 0.09732575126271423,
+   "max_weight": 0.663328330924358,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.6889965534210205,
+   "confidence": [
+    0.7277311086654663,
+    0.8229804635047913
+   ],
+   "shift": 13.623319625854492
+  },
+  {
+   "sources": [
+    "36911",
+    "72075",
+    "43444"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 12,
+   "area": 0.4695907235145569,
+   "min_weight": 0.0875448154102587,
+   "max_weight": 0.6737469000791481,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.126674175262451,
+   "confidence": [
+    0.8644383549690247,
+    0.8026807904243469
+   ],
+   "shift": 11.854201316833496
+  },
+  {
+   "sources": [
+    "77814",
+    "43444",
+    "4711"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 11,
+   "area": 0.28698402643203735,
+   "min_weight": 0.08913630703466117,
+   "max_weight": 0.6667385372080799,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 3.9660630226135254,
+   "confidence": [
+    0.7754133939743042,
+    0.7359948754310608
+   ],
+   "shift": 15.602547645568848
+  },
+  {
+   "sources": [
+    "72075",
+    "36911",
+    "43444"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 17,
+   "area": 0.4639585316181183,
+   "min_weight": 0.11349753357397373,
+   "max_weight": 0.6220018027385095,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 4.083673477172852,
+   "confidence": [
+    0.8451926708221436,
+    0.8327603936195374
+   ],
+   "shift": 10.675932884216309
+  },
+  {
+   "sources": [
+    "4711",
+    "43444",
+    "77814"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.32038867473602295,
+   "min_weight": 0.10299441470508734,
+   "max_weight": 0.7181131807422632,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.988614797592163,
+   "confidence": [
+    0.8252440690994263,
+    0.7302899956703186
+   ],
+   "shift": 12.378772735595703
+  },
+  {
+   "sources": [
+    "44127",
+    "77814",
+    "43444"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 8,
+   "area": 0.23357248306274414,
+   "min_weight": 0.08217155454350504,
+   "max_weight": 0.6349332688493432,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 2,
+   "phase_shift": 4.095145225524902,
+   "confidence": [
+    0.8311570286750793,
+    0.7700455188751221
+   ],
+   "shift": 9.905928611755371
+  }
+ ],
+ "lamp": [
+  {
+   "sources": [
+    "35004",
+    "73020",
+    "48150"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 13,
+   "area": 0.3852943181991577,
+   "min_weight": 0.10676788006143703,
+   "max_weight": 0.6089848144395951,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.7782113552093506,
+   "confidence": [
+    0.7068639397621155,
+    0.8496933579444885
+   ],
+   "shift": 10.851387977600098
+  },
+  {
+   "sources": [
+    "27151",
+    "35004",
+    "48150"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 14,
+   "area": 0.4297372102737427,
+   "min_weight": 0.10321267408873955,
+   "max_weight": 0.6942784179429558,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.075934410095215,
+   "confidence": [
+    0.7238566279411316,
+    0.812531054019928
+   ],
+   "shift": 12.505277633666992
+  },
+  {
+   "sources": [
+    "15952",
+    "35004",
+    "73020"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 12,
+   "area": 0.5081707239151001,
+   "min_weight": 0.12953904813146228,
+   "max_weight": 0.6907405903631081,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.029613494873047,
+   "confidence": [
+    0.7159059047698975,
+    0.7634382843971252
+   ],
+   "shift": 9.780988693237305
+  },
+  {
+   "sources": [
+    "84454",
+    "35004",
+    "28229"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 11,
+   "area": 0.2782902717590332,
+   "min_weight": 0.10081135628936486,
+   "max_weight": 0.603440858546232,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.217783451080322,
+   "confidence": [
+    0.6732969284057617,
+    0.7130194902420044
+   ],
+   "shift": 13.986242294311523
+  },
+  {
+   "sources": [
+    "73020",
+    "35004",
+    "15952"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 13,
+   "area": 0.4545477628707886,
+   "min_weight": 0.08715487888048136,
+   "max_weight": 0.6558736737008574,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.05208158493042,
+   "confidence": [
+    0.7758094668388367,
+    0.812773585319519
+   ],
+   "shift": 9.682694435119629
+  },
+  {
+   "sources": [
+    "48150",
+    "35004",
+    "27151"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 14,
+   "area": 0.4432781934738159,
+   "min_weight": 0.11753353902497723,
+   "max_weight": 0.6685802746145237,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 2,
+   "phase_shift": 3.805230140686035,
+   "confidence": [
+    0.8473814725875854,
+    0.7723561525344849
+   ],
+   "shift": 10.784889221191406
+  }
+ ],
+ "mountain": [
+  {
+   "sources": [
+    "36500",
+    "39814",
+    "20570"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.21428850293159485,
+   "min_weight": 0.09009853828447434,
+   "max_weight": 0.7287347738002344,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.100432395935059,
+   "confidence": [
+    0.8143433332443237,
+    0.7020236253738403
+   ],
+   "shift": 11.385181427001953
+  },
+  {
+   "sources": [
+    "26529",
+    "63014",
+    "36500"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 9,
+   "area": 0.3205986022949219,
+   "min_weight": 0.09497631323801903,
+   "max_weight": 0.7409813268500172,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.8964974880218506,
+   "confidence": [
+    0.7602010369300842,
+    0.819686233997345
+   ],
+   "shift": 9.335187911987305
+  },
+  {
+   "sources": [
+    "39814",
+    "36500",
+    "20570"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 6,
+   "area": 0.22588974237442017,
+   "min_weight": 0.1313394677609517,
+   "max_weight": 0.5482337699190041,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.266592979431152,
+   "confidence": [
+    0.8223831653594971,
+    0.8192174434661865
+   ],
+   "shift": 10.642241477966309
+  },
+  {
+   "sources": [
+    "63014",
+    "26529",
+    "36500"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.33298778533935547,
+   "min_weight": 0.07480470542418606,
+   "max_weight": 0.7160987246973569,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.8372340202331543,
+   "confidence": [
+    0.6665165424346924,
+    0.6485803127288818
+   ],
+   "shift": 11.698661804199219
+  },
+  {
+   "sources": [
+    "20570",
+    "36500",
+    "39814"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 13,
+   "area": 0.23164711892604828,
+   "min_weight": 0.08716919533347095,
+   "max_weight": 0.5636438099347949,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 4.219618797302246,
+   "confidence": [
+    0.709231436252594,
+    0.8050743937492371
+   ],
+   "shift": 12.465173721313477
+  },
+  {
+   "sources": [
+    "25322",
+    "36500",
+    "39814"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 9,
+   "area": 0.21560537815093994,
+   "min_weight": 0.09644012302145209,
+   "max_weight": 0.6993995906903686,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.292065620422363,
+   "confidence": [
+    0.8035089373588562,
+    0.7819035649299622
+   ],
+   "shift": 11.278736114501953
+  }
+ ],
+ "phone": [
+  {
+   "sources": [
+    "47904",
+    "57091",
+    "85322"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 14,
+   "area": 0.41176849603652954,
+   "min_weight": 0.11112444431094304,
+   "max_weight": 0.615763564464425,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.030179500579834,
+   "confidence": [
+    0.8301005959510803,
+    0.8227360844612122
+   ],
+   "shift": 13.031001091003418
+  },
+  {
+   "sources": [
+    "57091",
+    "47904",
+    "69559"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 12,
+   "area": 0.36620405316352844,
+   "min_weight": 0.07351567139448083,
+   "max_weight": 0.6555495248574634,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.431049346923828,
+   "confidence": [
+    0.8355246782302856,
+    0.7958335280418396
+   ],
+   "shift": 10.98636531829834
+  },
+  {
+   "sources": [
+    "5652",
+    "69559",
+    "47904"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 12,
+   "area": 0.3308197557926178,
+   "min_weight": 0.10830984724467564,
+   "max_weight": 0.6569520415436372,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.8942458629608154,
+   "confidence": [
+    0.8240765333175659,
+    0.8416340947151184
+   ],
+   "shift": 7.749209403991699
+  },
+  {
+   "sources": [
+    "85322",
+    "47904",
+    "57091"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 12,
+   "area": 0.3871302306652069,
+   "min_weight": 0.11797796861311899,
+   "max_weight": 0.5801934564370443,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.059473514556885,
+   "confidence": [
+    0.8095290660858154,
+    0.8433905839920044
+   ],
+   "shift": 12.843273162841797
+  },
+  {
+   "sources": [
+    "7103",
+    "5652",
+    "85322"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 11,
+   "area": 0.30586665868759155,
+   "min_weight": 0.14913700134186372,
+   "max_weight": 0.6561308727863652,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.343869209289551,
+   "confidence": [
+    0.7391823530197144,
+    0.7271130084991455
+   ],
+   "shift": 12.88663101196289
+  },
+  {
+   "sources": [
+    "387",
+    "47904",
+    "85322"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 20,
+   "area": 0.44622713327407837,
+   "min_weight": 0.09342675868023426,
+   "max_weight": 0.5864150798748266,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.608969688415527,
+   "confidence": [
+    0.7431557774543762,
+    0.7748202681541443
+   ],
+   "shift": 14.128983497619629
+  }
+ ],
+ "plate": [
+  {
+   "sources": [
+    "68300",
+    "80819",
+    "84273"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 11,
+   "area": 0.5160889625549316,
+   "min_weight": 0.11911034870741011,
+   "max_weight": 0.7135196512638831,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.9873971939086914,
+   "confidence": [
+    0.8155874609947205,
+    0.9016053676605225
+   ],
+   "shift": 12.03624439239502
+  },
+  {
+   "sources": [
+    "84273",
+    "80819",
+    "142"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 13,
+   "area": 0.42674699425697327,
+   "min_weight": 0.16675502114345125,
+   "max_weight": 0.5290242259936153,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.135295391082764,
+   "confidence": [
+    0.817630410194397,
+    0.8714461922645569
+   ],
+   "shift": 10.635103225708008
+  },
+  {
+   "sources": [
+    "80819",
+    "84273",
+    "68300"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 17,
+   "area": 0.48298317193984985,
+   "min_weight": 0.1529083350002801,
+   "max_weight": 0.6168318713968166,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.145932674407959,
+   "confidence": [
+    0.8240358829498291,
+    0.8225220441818237
+   ],
+   "shift": 11.12588882446289
+  },
+  {
+   "sources": [
+    "7740",
+    "84273",
+    "142"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 15,
+   "area": 0.31168583035469055,
+   "min_weight": 0.1402073594275652,
+   "max_weight": 0.6165372340211539,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.9243032932281494,
+   "confidence": [
+    0.7900658845901489,
+    0.7401111125946045
+   ],
+   "shift": 9.643305778503418
+  },
+  {
+   "sources": [
+    "142",
+    "84273",
+    "68300"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 16,
+   "area": 0.4376015067100525,
+   "min_weight": 0.14457754051508004,
+   "max_weight": 0.5242492190155111,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.059540748596191,
+   "confidence": [
+    0.84975665807724,
+    0.9135739803314209
+   ],
+   "shift": 8.851600646972656
+  },
+  {
+   "sources": [
+    "74002",
+    "84273",
+    "142"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 10,
+   "area": 0.38322246074676514,
+   "min_weight": 0.1447163528730174,
+   "max_weight": 0.599410177042847,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 4.233315944671631,
+   "confidence": [
+    0.8100264668464661,
+    0.8877203464508057
+   ],
+   "shift": 10.292105674743652
+  }
+ ],
+ "racket": [
+  {
+   "sources": [
+    "71815",
+    "19714",
+    "46155"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 9,
+   "area": 0.2407168745994568,
+   "min_weight": 0.10396517060781814,
+   "max_weight": 0.6405969349866244,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.23696231842041,
+   "confidence": [
+    0.728415846824646,
+    0.812523365020752
+   ],
+   "shift": 14.113880157470703
+  },
+  {
+   "sources": [
+    "53695",
+    "48289",
+    "19714"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.33282196521759033,
+   "min_weight": 0.07303610901758417,
+   "max_weight": 0.6901476525767569,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.9192004203796387,
+   "confidence": [
+    0.7658041715621948,
+    0.6880468726158142
+   ],
+   "shift": 13.750377655029297
+  },
+  {
+   "sources": [
+    "19714",
+    "71815",
+    "52208"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.19996915757656097,
+   "min_weight": 0.13034300124921902,
+   "max_weight": 0.576698419022567,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 2.9728221893310547,
+   "confidence": [
+    0.6801447868347168,
+    0.6421924829483032
+   ],
+   "shift": 11.314366340637207
+  },
+  {
+   "sources": [
+    "46155",
+    "71815",
+    "76742"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 9,
+   "area": 0.28523507714271545,
+   "min_weight": 0.20225218777797938,
+   "max_weight": 0.5258654425204631,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.4925241470336914,
+   "confidence": [
+    0.806904137134552,
+    0.7759063243865967
+   ],
+   "shift": 11.957512855529785
+  },
+  {
+   "sources": [
+    "48289",
+    "53695",
+    "71815"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 9,
+   "area": 0.36733102798461914,
+   "min_weight": 0.07959547860542864,
+   "max_weight": 0.6594294230619709,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 4.21806526184082,
+   "confidence": [
+    0.7821910977363586,
+    0.7536700367927551
+   ],
+   "shift": 12.009675025939941
+  },
+  {
+   "sources": [
+    "52208",
+    "19714",
+    "71815"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 6,
+   "area": 0.2199743539094925,
+   "min_weight": 0.10739778609490096,
+   "max_weight": 0.7691601839118705,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.2911760807037354,
+   "confidence": [
+    0.6777646541595459,
+    0.7502071857452393
+   ],
+   "shift": 10.218021392822266
+  }
+ ],
+ "river": [
+  {
+   "sources": [
+    "84683",
+    "7455",
+    "6719"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.19080765545368195,
+   "min_weight": 0.1562587275203833,
+   "max_weight": 0.6129536416316943,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.6799395084381104,
+   "confidence": [
+    0.8192532062530518,
+    0.7763329148292542
+   ],
+   "shift": 9.017277717590332
+  },
+  {
+   "sources": [
+    "75932",
+    "20157",
+    "84683"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 12,
+   "area": 0.36114680767059326,
+   "min_weight": 0.11124852597002304,
+   "max_weight": 0.738157976547241,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 4.040180683135986,
+   "confidence": [
+    0.719671905040741,
+    0.7376652359962463
+   ],
+   "shift": 11.86100959777832
+  },
+  {
+   "sources": [
+    "7455",
+    "84683",
+    "75932"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 8,
+   "area": 0.24798615276813507,
+   "min_weight": 0.10089711766100004,
+   "max_weight": 0.6210879788292827,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.976126194000244,
+   "confidence": [
+    0.839314877986908,
+    0.7601578235626221
+   ],
+   "shift": 11.934864044189453
+  },
+  {
+   "sources": [
+    "3365",
+    "75932",
+    "84683"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 12,
+   "area": 0.36974573135375977,
+   "min_weight": 0.09653412346105038,
+   "max_weight": 0.6777417050657726,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.4989278316497803,
+   "confidence": [
+    0.7635138034820557,
+    0.7273514866828918
+   ],
+   "shift": 11.17955493927002
+  },
+  {
+   "sources": [
+    "20157",
+    "75932",
+    "84683"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.3739895522594452,
+   "min_weight": 0.11405484504568784,
+   "max_weight": 0.6332462573499649,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 3.984138250350952,
+   "confidence": [
+    0.7289236783981323,
+    0.7411180138587952
+   ],
+   "shift": 11.150439262390137
+  },
+  {
+   "sources": [
+    "6719",
+    "84683",
+    "7455"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 10,
+   "area": 0.18469953536987305,
+   "min_weight": 0.1672315528774998,
+   "max_weight": 0.6383365396781997,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.9880123138427734,
+   "confidence": [
+    0.808440089225769,
+    0.7880725860595703
+   ],
+   "shift": 11.023588180541992
+  }
+ ],
+ "shoe": [
+  {
+   "sources": [
+    "29639",
+    "29839",
+    "68005"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 9,
+   "area": 0.33143350481987,
+   "min_weight": 0.11876291245850998,
+   "max_weight": 0.7087622356403595,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.86928653717041,
+   "confidence": [
+    0.7412106990814209,
+    0.6772375106811523
+   ],
+   "shift": 11.871427536010742
+  },
+  {
+   "sources": [
+    "29839",
+    "29639",
+    "68005"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.35063716769218445,
+   "min_weight": 0.10200884732237445,
+   "max_weight": 0.6982974571458404,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.8449649810791016,
+   "confidence": [
+    0.6970988512039185,
+    0.766103982925415
+   ],
+   "shift": 11.734431266784668
+  },
+  {
+   "sources": [
+    "70913",
+    "29639",
+    "29839"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 10,
+   "area": 0.3038373589515686,
+   "min_weight": 0.10101641140133384,
+   "max_weight": 0.626624783659384,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 2,
+   "phase_shift": 3.9592092037200928,
+   "confidence": [
+    0.861692488193512,
+    0.703291654586792
+   ],
+   "shift": 11.381468772888184
+  },
+  {
+   "sources": [
+    "47684",
+    "29839",
+    "29639"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 17,
+   "area": 0.4634057581424713,
+   "min_weight": 0.0774952565478566,
+   "max_weight": 0.6929170656016657,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.9350836277008057,
+   "confidence": [
+    0.8210957050323486,
+    0.817645788192749
+   ],
+   "shift": 10.04178237915039
+  },
+  {
+   "sources": [
+    "25907",
+    "29839",
+    "29639"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 18,
+   "area": 0.40707463026046753,
+   "min_weight": 0.09462016003035961,
+   "max_weight": 0.718715755815198,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 4.044524669647217,
+   "confidence": [
+    0.7071038484573364,
+    0.7798418402671814
+   ],
+   "shift": 9.393501281738281
+  },
+  {
+   "sources": [
+    "68005",
+    "29639",
+    "29839"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.29879117012023926,
+   "min_weight": 0.13318155227366807,
+   "max_weight": 0.5371311763135381,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.8680710792541504,
+   "confidence": [
+    0.7417869567871094,
+    0.7945465445518494
+   ],
+   "shift": 10.472297668457031
+  }
+ ],
+ "tower": [
+  {
+   "sources": [
+    "2276",
+    "45768",
+    "23929"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 7,
+   "area": 0.3903707265853882,
+   "min_weight": 0.09185382378944931,
+   "max_weight": 0.6343679492310603,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.737122058868408,
+   "confidence": [
+    0.8350648880004883,
+    0.7828059196472168
+   ],
+   "shift": 10.843363761901855
+  },
+  {
+   "sources": [
+    "45768",
+    "2276",
+    "23929"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 13,
+   "area": 0.41840049624443054,
+   "min_weight": 0.09851177045417528,
+   "max_weight": 0.638709922401632,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.6985666751861572,
+   "confidence": [
+    0.8559609651565552,
+    0.8084703087806702
+   ],
+   "shift": 11.47552490234375
+  },
+  {
+   "sources": [
+    "69873",
+    "45768",
+    "23929"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.4746977984905243,
+   "min_weight": 0.16648380695752635,
+   "max_weight": 0.5594048291039686,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.8365702629089355,
+   "confidence": [
+    0.7656182050704956,
+    0.8080092668533325
+   ],
+   "shift": 12.438908576965332
+  },
+  {
+   "sources": [
+    "23929",
+    "2276",
+    "45768"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 12,
+   "area": 0.36699560284614563,
+   "min_weight": 0.1335014563987298,
+   "max_weight": 0.5702172567930782,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.79986834526062,
+   "confidence": [
+    0.8018779158592224,
+    0.7976849675178528
+   ],
+   "shift": 9.487931251525879
+  },
+  {
+   "sources": [
+    "38488",
+    "23929",
+    "2276"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 12,
+   "area": 0.3113698363304138,
+   "min_weight": 0.14142727224143958,
+   "max_weight": 0.6084848807382833,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.682401657104492,
+   "confidence": [
+    0.7128580808639526,
+    0.686430811882019
+   ],
+   "shift": 10.16126823425293
+  },
+  {
+   "sources": [
+    "3149",
+    "45768",
+    "69873"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 15,
+   "area": 0.5533654093742371,
+   "min_weight": 0.09660613518589871,
+   "max_weight": 0.646079537816191,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.7568554878234863,
+   "confidence": [
+    0.7383617758750916,
+    0.7259394526481628
+   ],
+   "shift": 10.263090133666992
+  }
+ ],
+ "tree": [
+  {
+   "sources": [
+    "82375",
+    "80401",
+    "12678"
+   ],
+   "mirror": [
+    false,
+    false,
+    false
+   ],
+   "regions": 7,
+   "area": 0.17855359613895416,
+   "min_weight": 0.07352180023852468,
+   "max_weight": 0.5729604095359557,
+   "facing": [
+    false,
+    false,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.758297920227051,
+   "confidence": [
+    0.8308785557746887,
+    0.7977312803268433
+   ],
+   "shift": 10.906463623046875
+  },
+  {
+   "sources": [
+    "43308",
+    "45634",
+    "12678"
+   ],
+   "mirror": [
+    false,
+    true,
+    true
+   ],
+   "regions": 11,
+   "area": 0.3542076349258423,
+   "min_weight": 0.13962936528389122,
+   "max_weight": 0.6362588251161703,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 0,
+   "phase_shift": 3.521291494369507,
+   "confidence": [
+    0.7988371253013611,
+    0.8183456063270569
+   ],
+   "shift": 9.879676818847656
+  },
+  {
+   "sources": [
+    "47589",
+    "43308",
+    "75344"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 11,
+   "area": 0.49270281195640564,
+   "min_weight": 0.14680100731665716,
+   "max_weight": 0.623014739344365,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.5634617805480957,
+   "confidence": [
+    0.763874351978302,
+    0.7864978313446045
+   ],
+   "shift": 10.50346851348877
+  },
+  {
+   "sources": [
+    "80401",
+    "82375",
+    "12678"
+   ],
+   "mirror": [
+    false,
+    false,
+    true
+   ],
+   "regions": 8,
+   "area": 0.16746105253696442,
+   "min_weight": 0.10489350168035638,
+   "max_weight": 0.6063988633009073,
+   "facing": [
+    false,
+    false,
+    false
+   ],
+   "turns": 1,
+   "phase_shift": 3.99422287940979,
+   "confidence": [
+    0.8189536333084106,
+    0.7807099223136902
+   ],
+   "shift": 9.443440437316895
+  },
+  {
+   "sources": [
+    "45634",
+    "43308",
+    "12678"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 10,
+   "area": 0.34588468074798584,
+   "min_weight": 0.14185839842024286,
+   "max_weight": 0.6153027876768038,
+   "facing": [
+    false,
+    true,
+    false
+   ],
+   "turns": 0,
+   "phase_shift": 3.665182590484619,
+   "confidence": [
+    0.811944305896759,
+    0.7532156705856323
+   ],
+   "shift": 13.129380226135254
+  },
+  {
+   "sources": [
+    "12678",
+    "43308",
+    "82375"
+   ],
+   "mirror": [
+    false,
+    true,
+    false
+   ],
+   "regions": 8,
+   "area": 0.2887493968009949,
+   "min_weight": 0.0947795253033393,
+   "max_weight": 0.5559897561674404,
+   "facing": [
+    false,
+    true,
+    true
+   ],
+   "turns": 1,
+   "phase_shift": 3.8439743518829346,
+   "confidence": [
+    0.8387446403503418,
+    0.7816359996795654
+   ],
+   "shift": 10.050464630126953
+  }
+ ]
+}
