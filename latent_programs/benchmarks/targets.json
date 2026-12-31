@@ -1,0 +1,19 @@
+{
+  "reference": "DreamLite2",
+  "source": "https://arxiv.org/abs/2612.12225v3",
+  "table": 1,
+  "variant": "base",
+  "direction": "higher",
+  "generation": {
+    "GenEval": 0.75,
+    "GenEval2": 66.3,
+    "DPG-Bench": 85.1,
+    "Qwen-Image-Bench": 46.0
+  },
+  "editing_and_mixed": {
+    "ImgEdit-Bench": 4.05,
+    "GEdit-Bench": 7.40,
+    "REDEdit-Bench": 3.29,
+    "MoI-Bench": 0.72
+  }
+}

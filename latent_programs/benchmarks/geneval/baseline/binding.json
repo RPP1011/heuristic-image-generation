@@ -1,0 +1,132 @@
+{
+  "color assignment": {
+    "prompts": [
+      "a red bus to the left of a yellow car",
+      "a yellow bus to the left of a red car"
+    ],
+    "recognized": [
+      [
+        "bus",
+        "car",
+        "left",
+        "of",
+        "red",
+        "the",
+        "to",
+        "yellow"
+      ],
+      [
+        "bus",
+        "car",
+        "left",
+        "of",
+        "red",
+        "the",
+        "to",
+        "yellow"
+      ]
+    ],
+    "layout_total_variation": 0.0,
+    "identical_outputs": 4
+  },
+  "spatial order": {
+    "prompts": [
+      "a dog above a chair",
+      "a chair above a dog"
+    ],
+    "recognized": [
+      [
+        "above",
+        "chair",
+        "dog"
+      ],
+      [
+        "above",
+        "chair",
+        "dog"
+      ]
+    ],
+    "layout_total_variation": 0.0,
+    "identical_outputs": 4
+  },
+  "agent and patient": {
+    "prompts": [
+      "a cat chasing a dog",
+      "a dog chasing a cat"
+    ],
+    "recognized": [
+      [
+        "cat",
+        "dog"
+      ],
+      [
+        "cat",
+        "dog"
+      ]
+    ],
+    "layout_total_variation": 0.0,
+    "identical_outputs": 4
+  },
+  "quantity assignment": {
+    "prompts": [
+      "one bottle and three cups",
+      "three bottles and one cup"
+    ],
+    "recognized": [
+      [
+        "and",
+        "bottle",
+        "cups",
+        "one",
+        "three"
+      ],
+      [
+        "and",
+        "bottles",
+        "cup",
+        "one",
+        "three"
+      ]
+    ],
+    "layout_total_variation": 0.3558340954307051,
+    "identical_outputs": 0
+  },
+  "color change": {
+    "prompts": [
+      "a red car",
+      "a blue car"
+    ],
+    "recognized": [
+      [
+        "car",
+        "red"
+      ],
+      [
+        "blue",
+        "car"
+      ]
+    ],
+    "layout_total_variation": 0.18069564658884202,
+    "identical_outputs": 0
+  },
+  "noun change": {
+    "prompts": [
+      "a horse in a field",
+      "a bird in a field"
+    ],
+    "recognized": [
+      [
+        "field",
+        "horse",
+        "in"
+      ],
+      [
+        "bird",
+        "field",
+        "in"
+      ]
+    ],
+    "layout_total_variation": 0.3879773160840153,
+    "identical_outputs": 0
+  }
+}

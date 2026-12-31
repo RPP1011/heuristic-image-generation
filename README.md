@@ -14,6 +14,8 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 [Decoder-only programming](latent_programs/OBJECTS.md) shows how to construct six objects by hand. The strictest test produces a sailboat using only pattern IDs.
 
+[DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.

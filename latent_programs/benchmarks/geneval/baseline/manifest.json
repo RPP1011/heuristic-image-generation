@@ -1,0 +1,30 @@
+{
+  "metadata_url": "https://raw.githubusercontent.com/djghosh13/geneval/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/evaluation_metadata.jsonl",
+  "metadata_sha256": "5c48e0813e812e3c373fa5c8ed07a8f0a483be30272b4427b0559c8048e67c13",
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "prompts": 553,
+  "images": 2212,
+  "by_task": {
+    "single_object": 320,
+    "two_object": 396,
+    "counting": 320,
+    "colors": 376,
+    "position": 400,
+    "color_attr": 400
+  },
+  "sha256_rgb": "2f56c48c5c5c8356dd1008b2f368479de8a36c774c62941458c95c35d277b4ac",
+  "files": {
+    "program.py": "9ba0539d8592ab7252abed10966f9d3af20cadde6e055d2f5ff78628e4e867e4",
+    "codec.py": "f95b53564d69979d99af252481ce89a1576d56a6c8febf80b2268148236ad964",
+    "run/book.npy": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+    "run/grammar.npz": "75397f33d494f2a72780697d7a7aafcc77c90016377c41c90d1b54c3e23a8687"
+  },
+  "numpy": "1.23.5",
+  "pillow": "9.5.0",
+  "judge": "not run by this script"
+}
