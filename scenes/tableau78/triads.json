@@ -1,0 +1,54 @@
+{
+  "total": 1513,
+  "matched": 1494,
+  "labels_first": {
+    "mae": 0.514666,
+    "all_close": 87,
+    "log_size": 0.646955
+  },
+  "labels_medoid": {
+    "mae": 0.474615,
+    "all_close": 130,
+    "log_size": 0.569636
+  },
+  "caption_first": {
+    "mae": 0.538096,
+    "all_close": 89,
+    "log_size": 0.622445
+  },
+  "caption_medoid": {
+    "mae": 0.45939,
+    "all_close": 155,
+    "log_size": 0.527308
+  },
+  "shuffled_first": {
+    "mae": 0.599661,
+    "all_close": 61,
+    "log_size": 0.725053
+  },
+  "shuffled_medoid": {
+    "mae": 0.490672,
+    "all_close": 100,
+    "log_size": 0.591497
+  },
+  "caption_minus_labels_first": [
+    0.02343,
+    0.010533,
+    0.036102
+  ],
+  "caption_minus_labels_medoid": [
+    -0.015226,
+    -0.023684,
+    -0.006964
+  ],
+  "caption_minus_shuffled_first": [
+    -0.061565,
+    -0.076461,
+    -0.046769
+  ],
+  "caption_minus_shuffled_medoid": [
+    -0.031282,
+    -0.040104,
+    -0.022086
+  ]
+}

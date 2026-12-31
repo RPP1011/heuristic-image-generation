@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Seventy-eight experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Tableau](scenes/tableau78/README.md). Inspect how a caption retrieves whole layouts from 99,384 scenes. The three-object test shows where text improves placement. The image benchmark shows how often the renderer still misses the subject.
 
 [Try Weave](scenes/weave77/README.md). Inspect how several photographs contribute to one generated object. A learned shape model improved held-out silhouette overlap, but the 12-pixel patch audit shows how much source detail survives.
 
