@@ -10,7 +10,7 @@ import numpy as np
 from assemblies.relations import dictionary
 from codec import encode, render
 
-from .tiles import tile_grid
+from .tiles import joined_tiles, tile_grid
 
 SQUARE = np.array([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], np.float32)
 ORDER = ("x", "y", "angle", "width", "height")
@@ -146,7 +146,7 @@ def paint(canvas, group, node, common, bank, layer=None):
         block[..., 3:] += alpha
 
 
-def raster(z):
+def raster(z, *, batch=True):
     n = check(z["side"], 16, 512)
     if n % 4:
         raise ValueError("Side must be divisible by four")
@@ -158,6 +158,8 @@ def raster(z):
 
             apply(canvas, z)
         if tile_grid(canvas, group, z["shared"], bank):
+            continue
+        if batch and joined_tiles(canvas, group, z["shared"], bank, SQUARE, matrix):
             continue
         layer = np.zeros((n, n, 4), np.float32) if group.get("join") else None
         for node in group["parts"]:
