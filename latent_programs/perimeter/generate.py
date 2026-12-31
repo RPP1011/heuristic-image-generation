@@ -11,9 +11,11 @@ import numpy as np
 from confluence.generate import constraints as original
 from confluence.generate import save
 from confluence.joint import vocabulary as prior
-from harmonics.generate import solve_program, upgrade
+from harmonics.generate import solve_program as original_solve
+from harmonics.generate import upgrade
 
 from .data import MODES, ROOT
+from .light import attach, condition, reference
 
 
 @lru_cache(8)
@@ -39,9 +41,16 @@ def vocabulary(mode="leader", lessons=True):
 
 
 def constraints(prompt, seed=23, lessons=True, *, mode="leader"):
-    p, m = original(prompt, seed, lessons, lexicon=vocabulary(mode, lessons))
+    vocab = vocabulary("leader" if mode == "relit" else mode, lessons)
+    p, m = original(prompt, seed, lessons, lexicon=vocab)
+    if mode == "relit":
+        p = attach(p, reference(m, vocab))
     p = upgrade(p, m, seed, lessons)
     return {**p, "method": "linked"}, {**m, "encoder": mode}
+
+
+def solve_program(p):
+    return original_solve(condition(p))
 
 
 def plan(prompt, seed=23, lessons=True, *, mode="leader"):
@@ -52,7 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prompt", nargs="?")
     parser.add_argument("--seed", type=int, default=23)
-    parser.add_argument("--mode", choices=MODES, default="leader")
+    parser.add_argument("--mode", choices=(*MODES, "relit"), default="leader")
     parser.add_argument("--out", type=Path, default=Path("drawing"))
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--state", type=Path)
