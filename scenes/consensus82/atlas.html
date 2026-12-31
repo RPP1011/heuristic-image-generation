@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consensus · Source library</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;width:min(1160px,96%);padding:24px 10px 80px;background:#f5f2ea;color:#14312f}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #194d4d;letter-spacing:1px;font-size:13px}h1{font:clamp(30px,5vw,48px)/1.1 Georgia;margin:27px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:24px 0 12px}select,button{background:#fffef8;border:1px solid #899c97;border-radius:5px;color:inherit;font:inherit;max-width:100%;padding:8px 12px;cursor:pointer}select{flex:1}button:hover{background:#e5ede8}
+#stats{color:#2b5957;margin:12px 0;font-weight:600}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}article{display:grid;gap:4px;background:#fffefa;border-radius:8px;padding:12px;align-content:start;min-width:0}
+p{max-width:76ch}img{width:100%;display:block;border-radius:4px;margin-bottom:5px}small,summary{font-size:13px;color:#39544e}summary{cursor:pointer}details{overflow-wrap:anywhere;font-size:12px}figure{margin:1px 0 4px}
+label{display:flex;justify-content:space-between;gap:6px;font-size:14px}meter{display:block;width:100%;height:9px;appearance:none;border:0;background:#eeeae0}meter::-webkit-meter-bar{background:#eeeae0;border:0;border-radius:0}
+meter::-webkit-meter-optimum-value{background:#266662}.det meter::-webkit-meter-optimum-value{background:#b35c30}
+@media(max-width:540px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}article{padding:7px}label,small{font-size:12px}#sort{flex-basis:100%}header{font-size:11px}}
+</style>
+<header><b>CONSENSUS &nbsp; / &nbsp; 82</b><span>OBJECT LIBRARY</span></header>
+<h1>Which examples look typical?</h1>
+<p>Compare the generator’s class percentile in green with an independent detector’s confidence in rust. The generator uses the green score for choosing textures. A large gap is a useful place to look for unusual shapes, missing parts or a misleading background.</p>
+<nav><button id="prev" aria-label="Previous class">←</button><select id="cls" aria-label="Object class"></select><button id="next" aria-label="Next class">→</button><select id="sort" aria-label="Sort order"><option value="p">Class percentile</option><option value="d">Detector confidence</option><option value="gap">Largest disagreement</option><option value="n">Most used</option></select></nav>
+<div id="stats"></div><main></main>
+<p>Uses count both source slots in Consensus across 288 broad and two-category renders. The detector sees the isolated object on gray. Its score and the class percentile measure different quantities. The listed competitor is the strongest other class in the non-neural model.</p>
+<p>COCO annotations CC BY 4.0. Photo adaptations CC BY-SA 2.0. Expand an image’s credit for the source and license.</p>
+<script>
+const rows=PAYLOAD, $=s=>document.querySelector(s), c=$('#cls'), order=$('#sort');
+const pct=x=>Math.round(100*x)+'%';
+for(let k of Object.keys(rows).sort())c.add(new Option(k,k));
+c.value='bicycle';
+function render(){
+ const root=$('main'),list=rows[c.value].slice().sort((a,b)=>b[order.value]-a[order.value]);
+ root.replaceChildren();
+ $('#stats').textContent=list.length+' sources · '+list.filter(v=>v.d>=.5).length+' detected · '+list.reduce((s,v)=>s+v.n,0)+' uses';
+ for(let v of list){
+ const card=document.createElement('article');root.append(card);
+ const add=(el,tag,s)=>{const t=document.createElement(tag);t.textContent=s;el.append(t);return t};
+ const img=new Image();img.src='data:image/webp;base64,'+v.src;img.alt=c.value+' '+v.id;card.append(img);
+ add(card,'b','#'+v.id+' · '+v.n+(v.n===1?' use':' uses'));
+ for(let [word,value] of [['Percentile',v.p],['Detector',v.d]]){
+ let bar=add(card,'figure','');if(word==='Detector')bar.className='det';
+ let line=add(bar,'label',word);add(line,'span',pct(value));let g=add(bar,'meter','');g.value=value;g.setAttribute('aria-label',word)
+ }
+ add(card,'small','Rank '+v.rank+' of 79 · rival '+v.alt);
+ let more=add(card,'details','');add(more,'summary','Photo credit');add(more,'div',v.credit)
+ }
+}
+c.onchange=render;order.onchange=render;
+for(let [id,dir] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{c.selectedIndex=(c.selectedIndex+dir+c.length)%c.length;render()};
+render();
+</script></html>

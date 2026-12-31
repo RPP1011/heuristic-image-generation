@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Eighty-one experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eighty-two experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Consensus](scenes/consensus82/README.md). Explore 1,617 source objects and trace a selected pair through deformation, texture mixing and placement. See where a clearer outline helps and where the finished scene loses the advantage.
 
 [Try Enact](scenes/enact81/README.md). Change one word in a prompt and inspect how the skeleton or object positions respond. A separate test compares the chosen poses against 342 annotated examples.
 
