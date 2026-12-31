@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Write an image prompt or create a coastal travel poster in your browser.">
+  <title>Postcard Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3H7q-2 0-2 2v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2m6-18h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v9q0 2 2 2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(13 12 12)"/><path d="M9 7h.1m-2 8h.1M12 12h.1M17 9h.1m-2 8h.1" stroke-width="2.6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v15m0-15Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 40" width="43" height="39" aria-hidden="true">
+        <path fill="#e36940" d="M6 21a16 16 0 0 1 32 0Z"/>
+        <path fill="none" stroke="#145650" stroke-width="3.6" stroke-linecap="round" d="M3 24q5-4 10 0t10 0t10 0t8 0M6 30q4-3 9 0t9 0t9 0t5 0M13 36q5 2 10 0t8 0"/>
+      </svg>
+      Postcard Studio
+    </div>
+    <nav aria-label="Tools">
+      <a href="#poster" id="posters">Poster maker</a>
+      <a href="#prompts" id="prompts">Prompt lab</a>
+    </nav>
+    <span class="local"><span></span> On device</span>
+    <button class="dark" id="save" disabled><svg><use href="#download"/></svg><span>Download PNG</span></button>
+  </header>
+  <main>
+    <aside>
+      <form id="controls">
+        <section id="posterInput">
+          <div class="row">
+            <label for="prompt">Scene prompt</label>
+            <button class="link" id="guide" type="button"><svg><use href="#book"/></svg>Prompt guide</button>
+          </div>
+          <textarea id="prompt" rows="5" required maxlength="1200" spellcheck="false"></textarea>
+          <h2>Examples</h2>
+          <div id="examples"></div>
+        </section>
+        <section id="labInput" hidden>
+          <div class="row"><label for="idea">Starting idea</label></div>
+          <textarea id="idea" rows="3" maxlength="1200" placeholder="Leave blank for a random subject">A red bicycle</textarea>
+          <p>Try a subject, finish a phrase like “a vase on”, or link two subjects with “and” or “___”. Leave it blank for a random subject.</p>
+          <h2>Examples</h2>
+          <div id="starters"></div>
+        </section>
+        <div class="settings">
+          <div><label for="seed">Seed</label>
+            <div class="field"><input type="number" step="1" id="seed" required value="2">
+              <button type="button" id="random" aria-label="Randomize seed" title="Randomize seed"><svg><use href="#dice"/></svg></button>
+            </div>
+          </div>
+          <div id="dimensions"><label for="size">Resolution</label>
+            <select id="size" aria-label="Resolution in pixels">
+              <option value="256">256 × 256</option><option value="512">512 × 512</option>
+              <option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option>
+            </select>
+          </div>
+        </div>
+        <label id="codecOption"><input id="codec" type="checkbox"> Use 4 × 4 token codec</label>
+        <button id="make" class="primary"><span>Generate poster</span><svg><use href="#arrow"/></svg></button>
+        <p role="alert" id="error" hidden></p>
+        <p role="status" id="notes" hidden></p>
+      </form>
+      <div class="foot" id="context"></div>
+    </aside>
+    <section id="stage" aria-label="Generated poster">
+      <div class="art">
+        <div id="sheet"><canvas id="image" width="1024" height="1024" role="img" aria-label="Generating coastal poster"></canvas></div>
+        <div class="meta">
+          <span id="caption" aria-live="polite"></span>
+          <button id="inspect" class="link" disabled><svg><use href="#braces"/></svg>Scene JSON</button>
+          <button id="zoom" title="Enlarge poster" aria-label="Enlarge poster" disabled><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="written" aria-label="Generated prompt" hidden>
+      <article>
+        <div class="row">
+          <h2>Generated prompt</h2>
+          <button id="copyPrompt" class="link"><svg><use href="#copy"/></svg><span>Copy prompt</span></button>
+        </div>
+        <p id="completion" aria-live="polite"></p>
+        <div class="row" id="picks"><h2>Scene suggestions</h2><span>Source images</span></div>
+        <div id="candidates"></div>
+        <p id="evidence"></p>
+      </article>
+    </section>
+  </main>
+  <dialog id="guideDialog">
+    <div class="row"><h1>Prompt guide</h1><button aria-label="Close guide" data-dismiss><svg><use href="#close"/></svg></button></div>
+    <p>This maker draws square coastal travel posters. Put a title in quotes after “titled” or “called”.</p>
+    <dl>
+      <dt>Land</dt><dd>One lighthouse or cottage, on the left or right.</dd>
+      <dt>Water</dt><dd>Up to three sailboats, opposite the headland.</dd>
+      <dt>Sky</dt><dd>Up to five gulls. Choose dawn, day, sunset or night.</dd>
+      <dt>Color</dt><dd>Red, orange, yellow, green, teal, blue, white or black before the subject.</dd>
+      <dt>Seed</dt><dd>Change it to vary the composition. Keep it to compare a single edit.</dd>
+      <dt>Codec</dt><dd>Optional compression. Each 4 × 4 block uses one of 256 detail patterns. Leave it off for a direct render.</dd>
+    </dl>
+    <p>Use Prompt lab to write prompts for other subjects. Both tools run locally in this tab.</p>
+  </dialog>
+  <dialog id="editor">
+    <div class="row"><h1>Scene JSON</h1><button data-dismiss aria-label="Close editor"><svg><use href="#close"/></svg></button></div>
+    <p>Edit a group's <code>shift</code> or <code>turn_deg</code>, a surface's <code>tone</code> or the title. Generating from the prompt again resets manual edits.</p>
+    <div class="row"><label for="source">View</label><select id="source"><option value="scene">Scene</option><option value="plan">Original plan</option><option value="tokens">Token grid</option></select></div>
+    <textarea id="json" wrap="off" spellcheck="false" aria-label="JSON"></textarea>
+    <p id="editError" role="alert" hidden></p>
+    <div class="row"><button id="export" class="link"><svg><use href="#download"/></svg>Save JSON</button><button id="apply" class="dark">Render edits</button></div>
+  </dialog>
+  <dialog id="enlarged"><button data-dismiss aria-label="Close poster"><svg><use href="#close"/></svg></button><img alt="Enlarged generated poster"></dialog>
+  <script type="module" src="./studio.mjs"></script>
+</body>
+</html>
