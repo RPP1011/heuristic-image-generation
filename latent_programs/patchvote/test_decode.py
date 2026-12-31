@@ -58,3 +58,13 @@ class TestLayers(unittest.TestCase):
             readout.ranks(np.ones(80), 12), [0.5, 1 / 80, 5 / 80]
         )
         self.assertEqual(readout.evaluate(), read(ROOT / "readout.json"))
+
+    def test_calibration(self):
+        from .calibration import summarize
+
+        for d in read(ROOT / "calibration.json").values():
+            self.assertEqual(set(d["missing"]), set(decode.WORDS) - set(d["rows"]))
+            self.assertEqual(
+                summarize(d["rows"]),
+                {k: v for k, v in d.items() if k not in ("rows", "missing")},
+            )
