@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relief · Vector study</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#163938;font:16px/1.48 system-ui;max-width:1230px;margin:3vw auto;padding:0 16px}
+h1{font:normal clamp(26px,4vw,48px)/1.1 Georgia;margin:18px 0 26px;overflow-wrap:anywhere}h2{font:normal 29px Georgia;margin:6px 0}
+select,button{min-width:0;background:#fffdf8;border:1px solid #acb8af;border-radius:7px;color:#193735;font:inherit;padding:9px 11px}button{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#194440}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}#pick{flex:1;min-width:125px}main{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}img{width:100%;border-radius:4px;display:block;margin:5px 0}small{display:block;color:#526765}section{display:grid;grid-template-columns:minmax(220px,34%) auto;gap:4vw;border-top:1px solid #acb8af;margin:24px 0;padding-top:22px}canvas{background:#ece9df;width:100%;border-radius:8px}label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}input{accent-color:#ad4026;min-width:0}pre,footer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#layer{max-width:100%}
+@media(max-width:760px){main{grid-template-columns:repeat(2,1fr)}section{grid-template-columns:1fr}nav #pick{flex-basis:100%;order:2}}
+</style>
+<b>RELIEF &nbsp; / &nbsp; SETNAME</b>
+<nav><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></nav>
+<h1></h1><main></main>
+<p>These are 192 px previews of 1024 px renders. Rank is the position of this prompt among all prompts in this set according to OpenCLIP. Raster uses a source photo. The other four methods start from polygons.</p>
+<section><canvas width="576" height="576"></canvas><div>
+<h2>Inside the object</h2><select id="layer" aria-label="Object"></select>
+<label>Tonal layers <input type="range" min="0" max="5" value="5" id="levels"><output id="count"></output></label>
+<label>Stroke strength <input type="range" min="0" max="100" value="85" id="strength"></label>
+<label><input type="checkbox" id="edge"> Show contour edges</label>
+<p id="notes"></p><small>Interactive sketch of the first source in normalized coordinates. Colors are raw. The Python renderer adds lighting, tint, texture and placement. Relief also warps the geometry.</small></div></section>
+<footer>COCO and LVIS annotations CC BY 4.0. Traced, deformed and shaded photographic material CC BY-SA 2.0. <details><summary>Source credits</summary><pre></pre></details></footer>
+<script>
+const data=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick'), layer=el('layer'), titles=['Raster','Clay','Print','Relief','Etch'];
+let j=0;
+data.rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r.text,i)));
+function trace(){
+ const ctx=document.querySelector('canvas').getContext('2d');ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,192,192);
+ const obj=data.assets[layer.value];el('count').textContent=el('levels').value;
+ if(!obj){el('notes').textContent='No foreground recognized.';return}
+ const rgb=c=>'rgb('+[...c].reverse().join(',')+')';
+ function path(polys){const p=new Path2D();for(let v of polys){p.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)p.lineTo(v[i],v[i+1]);p.closePath()}return p}
+ ctx.save();ctx.clip(path(obj.outline),'evenodd');
+ ctx.fillStyle=rgb(Number(el('levels').value)?obj.palette[0]:obj.clay);ctx.fillRect(0,0,192,192);
+ for(let n=0;n<Number(el('levels').value);n++){
+   let p=path(obj.marks[n]);ctx.fillStyle=rgb(obj.palette[n+1]);ctx.fill(p,'evenodd');
+   if(el('edge').checked){ctx.strokeStyle='#e7572b';ctx.lineWidth=.45;ctx.stroke(p)}
+ }
+ for(let [v,w,points] of [...obj.ink].reverse()){
+   let p=path([points]);ctx.fillStyle=ctx.strokeStyle=v<0?'#111':'#fff';ctx.globalAlpha=Math.abs(v)*Number(el('strength').value)/14000;
+   ctx.lineWidth=w*.7;ctx.fill(p);ctx.stroke(p)
+ }
+ ctx.restore();el('notes').textContent='Object '+layer.value+' · '+obj.outline.length+' outline paths · '+obj.marks.flat().length+' tonal paths · '+obj.ink.length+' strokes'
+}
+function show(){
+ let r=data.rows[Number(pick.value)], t=r.versions[j];
+ document.querySelector('h1').textContent=r.text;
+ for(let [k,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',j===k);
+ const main=document.querySelector('main');main.replaceChildren();
+ for(let [i,[src,rank]] of t.pics.entries()){
+   let d=document.createElement('div'),im=new Image(),s=document.createElement('small');im.src='data:image/webp;base64,'+src;im.alt=titles[i]+' image';
+   s.textContent='Rank '+rank+' of '+data.rows.length;d.append(titles[i],im,s);main.append(d)
+ }
+ layer.replaceChildren();for(let [id,name] of t.layers)layer.add(new Option(name,id));
+ trace()
+}
+el('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+data.rows.length-1)%data.rows.length;show()};
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%data.rows.length;show()};
+el('a').onclick=()=>{j=0;show()};el('b').onclick=()=>{j=1;show()};pick.onchange=show;layer.onchange=trace;
+for(let id of ['levels','strength','edge'])el(id).oninput=trace;
+document.querySelector('pre').textContent=data.credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');
+show()
+</script></html>
