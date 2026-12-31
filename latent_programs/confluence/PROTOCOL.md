@@ -44,3 +44,17 @@ decoder to form targets, to initialize a scene or to change output.
   over words with 4,000 draws and seed 734721. A predictive claim needs
   improvement over both the prior and the wrong association with positive
   lower bounds. This is a development test, separate from generation.
+
+## Decision after the sealed rim test
+
+Commit 55f029a preceded label access. Matched pose selection raised
+color error, while the one-quarter ambient change alone reduced it.
+Keep the common scene field and use independent prior pose and setting
+draws with the light change by default. Compare with the full discrete
+joint draw using the same light change. The continuous graph is coupled
+in both. This is an exploratory decision after the color test. It makes
+the reused COCO result unsuitable as fresh confirmation. A preliminary
+three-object smoke test showed excess diffusion. Set the fine neighbor
+edge to 0.14, scene edge to 0.32, observation to 18 and environmental
+precision to 52 before the two suites. Use 32 iterations from constant
+15.5 throughout. Check convergence against 64 steps.

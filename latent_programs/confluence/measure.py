@@ -7,11 +7,12 @@ from functools import lru_cache
 import cv2
 import numpy as np
 
-from backdrops.fit import context, combine, resize
+from backdrops.fit import combine, context, resize
 from claims.data import ROOT as OLD
 from claims.propose import proposal, removed
 from discovery.freeze import digest
-from quality.data import CACHE as PHOTOS, targets
+from quality.data import CACHE as PHOTOS
+from quality.data import targets
 
 from .data import ROOT
 
@@ -89,5 +90,5 @@ if __name__ == "__main__":
     after = snapshot()
     assert before == after
     (ROOT / "retention.json").write_text(
-        json.dumps(dict(before=before, after=after), indent=1) + "\n"
+        json.dumps({"before": before, "after": after}, indent=1) + "\n"
     )

@@ -1,12 +1,14 @@
 """Seal every noun prediction before importing category masks."""
 
 from pathlib import Path
+
 import numpy as np
 
 from discovery.freeze import digest
 from discovery.review import SET
-from .joint import vocabulary, likelihood, prior
+
 from .data import ROOT
+from .joint import likelihood, prior, vocabulary
 
 
 def forecast():

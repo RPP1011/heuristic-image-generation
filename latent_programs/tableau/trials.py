@@ -17,7 +17,8 @@ from discovery.review import SET
 from layout.place import axis_sign
 from pigments.report import label, sheet
 
-from .compose import compile_scene, offsets
+from .grammar import offsets
+from .historical import compile_scene
 
 ROOT = Path("run/tableau")
 EXAMPLES = [
@@ -178,7 +179,10 @@ def summarize(rows):
 def run():
     ROOT.mkdir(exist_ok=True)
     rows = []
-    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as pool, ZipFile(ROOT / "triples.zip", "w") as arc:
+    with (
+        ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as pool,
+        ZipFile(ROOT / "triples.zip", "w") as arc,
+    ):
         for i, (r, pics) in enumerate(pool.map(process, cases(), chunksize=2)):
             rows.append(r)
             for field, pic in zip(["plain", "detailed", "green"], pics, strict=True):

@@ -1,8 +1,8 @@
 """Exact marginalization over pose variables for a shared scene environment."""
 
+import hashlib
 from collections import defaultdict
 from functools import lru_cache
-import hashlib
 
 import numpy as np
 
@@ -34,8 +34,8 @@ def prior(n):
 
 
 def descriptor(s):
-    # 4 x 4 regional means, RGB5 units. The observed border is common
-    # to both the evidence test and the generation factors.
+    # 4 x 4 regional means, RGB5 units. Forecasting uses only the outer
+    # half of this band, generation uses all 12 border blocks.
     n = len(s) // 4
     a = s.astype(float).reshape(4, n, 4, n, 3).mean((1, 3))
     return a[np.maximum(*np.abs(np.indices((4, 4)) - 1.5)) > 1]
