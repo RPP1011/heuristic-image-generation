@@ -10,9 +10,10 @@ from .light import parameters
 
 FOLDER = Path("cache/gestures")
 
-if __name__ == "__main__":
-    build(plan, FOLDER)
-    path = FOLDER / "scenes.html"
+
+def export(planner, folder):
+    build(planner, folder)
+    path = folder / "scenes.html"
     page = path.read_text().replace("Move a learned region", "Explore shape and light")
     page = page.replace(
         '<output id="diff">',
@@ -47,3 +48,7 @@ selectTrial(0);
 """.replace("DEFAULTS", json.dumps(parameters())),
     )
     path.write_text(page)
+
+
+if __name__ == "__main__":
+    export(plan, FOLDER)
