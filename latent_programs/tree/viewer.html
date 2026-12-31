@@ -148,6 +148,7 @@ input[type=range] { width:100%; margin:0; accent-color:var(--part); height:22px;
       <select id="model" aria-label="Robot"></select>
     </div>
   </header>
+  <!--study-panel-->
   <p class="intro">Move one control at a time, then combine them. A parent carries every part below it.</p>
   <div class="layout">
     <figure class="card">
@@ -342,13 +343,14 @@ function inspect() {
   }
 }
 
+let encodeProgram = (model,action)=>({model:model.id,action});
 function update() {
   for(let i=0;i<amounts.length;i++){
     const value=Math.round(amounts[i]*100);
     $("amount-"+i).value=value;
     $("value-"+i).textContent=value+"%";
   }
-  $("program").textContent=JSON.stringify({model:model.id,action:amounts});
+  $("program").textContent=JSON.stringify(encodeProgram(model,amounts));
   $("status").textContent="";
   inspect();requestDraw();
 }

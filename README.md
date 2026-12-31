@@ -36,6 +36,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
 
+[Editing learned part hierarchies](latent_programs/transfer_pose/README.md) uses three or four bytes to pose each calibrated robot. Three RGB views selected by camera direction retained 67.3% change-region IoU compared with 67.4% using all six. The offline editor lets you inspect each command and its forecast.
+
 [Learning parts from simultaneous motion](latent_programs/passive/README.md) tests whether longer tracks yield more editable groups. The [revised renderer](latent_programs/motion/FRONT.md) reduces unintended recoloring on the isolated movement test.
 
 [Nested motion controls](latent_programs/tree/README.md) combine independently measured movements in withheld poses. An offline viewer exposes the inferred hierarchy. A single extra depth image resolved two ambiguous orders in a follow-up.

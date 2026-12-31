@@ -6,6 +6,8 @@
 
 ![Motion error and part overlap for each robot](results.png)
 
+The [transfer study](../transfer_pose/README.md) reuses the earlier calibration to read simultaneous motion and test physical edits on new trajectories.
+
 ## What the model sees
 
 The [isolated motion study](../tree/README.md) provided an independent movement for each joint. Here three or four joints move together. Each follows a different smooth curve. The model gets 11 RGB and depth frames from each of six calibrated cameras. It predicts two future frames in three other cameras. No joint commands, names, part labels, meshes, simulator poses of links or future pixels enter discovery. A separate [RGB-only rule](RGB.md) works without depth or camera calibration.

@@ -54,18 +54,18 @@ def propagate(x, p, d):
     return x + (w[:, :, None] * delta).sum(1) / w.sum(1)[:, None]
 
 
-def input_cloud(name):
-    with np.load(ROOT / f"{name}_sensor.npz") as data:
+def input_cloud(name, root=ROOT):
+    with np.load(root / f"{name}_sensor.npz") as data:
         return cloud(data["depth"][-1], data["poses"], float(data["focal"]))
 
 
-def track(name):
+def track(name, root=ROOT):
     cv2.setNumThreads(1)
-    with np.load(ROOT / f"{name}_sensor.npz") as data:
+    with np.load(root / f"{name}_sensor.npz") as data:
         depth, poses, f = data["depth"], data["poses"], float(data["focal"])
-    with np.load(ROOT / f"{name}_rgb.npz") as frames:
+    with np.load(root / f"{name}_rgb.npz") as frames:
         rgb = frames["rgb"]
-    x = input_cloud(name)[0][:COUNT]
+    x = input_cloud(name, root)[0][:COUNT]
     tracks = [x]
     for i in range(10, 0, -1):
         rows = [
@@ -77,7 +77,7 @@ def track(name):
         tracks.append(x)
     mm = np.rint(np.stack(tracks) * 1000).astype("<i2")
     np.savez_compressed(
-        ROOT / f"{name}_tracks.npz", mm=mm[0], delta=np.diff(mm, axis=0)
+        root / f"{name}_tracks.npz", mm=mm[0], delta=np.diff(mm, axis=0)
     )
     print(name, mm.shape, flush=True)
 
