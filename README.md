@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Sixty-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Sixty-seven experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Contour](scenes/contour67/README.md). Reshape a drawing using learned silhouettes and compare recognition in isolation and in a complete scene. Two offline galleries preview 1,728 new benchmark renders.
 
 [Try Constellation](scenes/constellation66/README.md). Move actors and objects as units, trace multi-object layouts and test previously unseen triples against SANA-Sprint.
 

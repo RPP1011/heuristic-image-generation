@@ -1,0 +1,155 @@
+{
+  "n": 136,
+  "requested_targets": 144,
+  "prompts": 47,
+  "classes": 30,
+  "methods": {
+    "accent": {
+      "isolated": 38,
+      "scene": 62,
+      "both": 34,
+      "lost": 4,
+      "gained": 28,
+      "neither": 70,
+      "scene_minus_isolated": [
+        0.176471,
+        0.094203,
+        0.264706
+      ],
+      "iou": 0.9448,
+      "donors": 83,
+      "seed_pairs": 68,
+      "repeated_donor": 20
+    },
+    "contour": {
+      "isolated": 38,
+      "scene": 69,
+      "both": 33,
+      "lost": 5,
+      "gained": 36,
+      "neither": 62,
+      "scene_minus_isolated": [
+        0.227941,
+        0.14283,
+        0.311594
+      ],
+      "iou": 0.9448,
+      "donors": 83,
+      "seed_pairs": 68,
+      "repeated_donor": 20
+    },
+    "intact": {
+      "isolated": 45,
+      "scene": 65,
+      "both": 39,
+      "lost": 6,
+      "gained": 26,
+      "neither": 65,
+      "scene_minus_isolated": [
+        0.147059,
+        0.064286,
+        0.231343
+      ],
+      "iou": 1.0,
+      "donors": 109,
+      "seed_pairs": 68,
+      "repeated_donor": 8
+    },
+    "vista": {
+      "isolated": 41,
+      "scene": 61,
+      "both": 35,
+      "lost": 6,
+      "gained": 26,
+      "neither": 69,
+      "scene_minus_isolated": [
+        0.147059,
+        0.066176,
+        0.230769
+      ],
+      "iou": 0.9532,
+      "donors": 109,
+      "seed_pairs": 68,
+      "repeated_donor": 8
+    },
+    "voted": {
+      "isolated": 44,
+      "scene": 68,
+      "both": 35,
+      "lost": 9,
+      "gained": 33,
+      "neither": 59,
+      "scene_minus_isolated": [
+        0.176471,
+        0.089552,
+        0.261194
+      ],
+      "iou": 0.9497,
+      "donors": 83,
+      "seed_pairs": 68,
+      "repeated_donor": 20
+    }
+  },
+  "paired": {
+    "intact_minus_vista": {
+      "isolated": [
+        0.029412,
+        -0.022388,
+        0.08209
+      ],
+      "scene": [
+        0.029412,
+        -0.029412,
+        0.090909
+      ]
+    },
+    "voted_minus_vista": {
+      "isolated": [
+        0.022059,
+        -0.069231,
+        0.117647
+      ],
+      "scene": [
+        0.051471,
+        -0.05,
+        0.154412
+      ]
+    },
+    "contour_minus_voted": {
+      "isolated": [
+        -0.044118,
+        -0.102941,
+        0.007576
+      ],
+      "scene": [
+        0.007353,
+        -0.035714,
+        0.05
+      ]
+    },
+    "accent_minus_contour": {
+      "isolated": [
+        0.0,
+        -0.05303,
+        0.057971
+      ],
+      "scene": [
+        -0.051471,
+        -0.102941,
+        0.0
+      ]
+    },
+    "contour_minus_vista": {
+      "isolated": [
+        -0.022059,
+        -0.121429,
+        0.080882
+      ],
+      "scene": [
+        0.058824,
+        -0.042857,
+        0.15942
+      ]
+    }
+  }
+}
