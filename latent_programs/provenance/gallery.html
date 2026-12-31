@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the shape came from · Heuristic Learning</title>
+<style>
+:root{color:#183b39;background:#f6f5ef;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:1250px;padding:28px 20px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #b7c8bf;padding-bottom:12px}
+header strong{font-size:12px;letter-spacing:1.8px}
+h1{font:clamp(32px,4vw,52px)/1.16 Georgia,serif;margin:22px 0 8px;letter-spacing:-1.2px}
+p{margin:6px 0 16px;max-width:90ch}
+small,footer{font-size:14px;color:#49605e}
+nav,.buttons,aside{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+nav{justify-content:space-between;margin:22px 0 10px}
+select,button{font:inherit;border-radius:8px;color:#183b39;background:white;border:1px solid #92aca6;min-height:42px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#0b625a;color:white}
+button:hover,select:hover{border-color:#163a36}
+#prompt{max-width:75vw;width:305px}
+aside{margin:15px 0;gap:14px;font-size:14px}
+aside span{display:inline-flex;align-items:center;gap:6px}
+i{width:16px;height:12px;border-radius:3px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(278px,100%),1fr));gap:12px}
+article{background:#fff;border-radius:12px;padding:15px 12px 19px;box-shadow:0 1px 3px #122a2426}
+figure{margin:0 auto;width:min(256px,100%)}
+img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:8px 0;font-size:15px;flex-wrap:wrap}
+section{border-top:1px solid #dde4dd;margin-top:5px;padding-top:10px}
+h2{font-size:16px;margin:0 0 6px;display:flex;align-items:baseline;justify-content:space-between}
+h2 small{font-weight:400}
+.bar{display:flex;border-radius:3px;height:16px;overflow:hidden}
+.number{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums;margin:6px 0}
+.number span{border-bottom:3px solid;padding:0 3px 2px}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(242px,100%),1fr));gap:8px;margin:0 auto;max-width:536px}
+footer{border-top:1px solid #b7c8bf;padding:16px 0;margin-top:20px}
+</style>
+<header><strong>HEURISTIC LEARNING</strong><small>Observation audit &nbsp; / &nbsp; 456 unselected images</small></header>
+<h1>Where the shape came from</h1>
+<p>Each subject combines three observations. The bars show where its material weights fall on the original photos. Compare the generated images with the evidence behind each shape.</p>
+<nav>
+<div class="buttons"><button id="one" aria-pressed="true">64 words</button><button id="two" aria-pressed="false">100 pairs</button></div>
+<div class="buttons"><button id="back" aria-label="Previous">←</button><select id="prompt" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button></div>
+<small id="count" aria-live="polite"></small>
+</nav>
+<aside id="legend"></aside>
+<main></main>
+<footer>
+<p><b>How to read the bars</b> &nbsp; Green shows the named object. The remaining colors show other objects, unassigned areas, and views with no eligible annotation for the term. Each percentage follows high-opacity cells back to their source locations before smoothing. “All three” measures how often all three views agree on the named object at the same location.</p>
+<p>These are measurements on the training photos. They cannot tell us whether a viewer can name the object. The 16 new terms have no comparable test here. The pictures show the joint layout at 256 × 256, with all four seeds for each original word and both directions for each pair.</p>
+</footer>
+<script>
+const panels=/*DATA*/;
+const $=id=>document.getElementById(id);
+const colors=['#09685d','#d17e34','#b7c6ce','#4a4760'];
+const labels=['Named object','Other annotated object','Neither or outside frame','No eligible target annotation'];
+const promptList=$('prompt'),gallery=document.querySelector('main');
+const percent=x=>(100*x).toFixed(1)+'%';
+const selected=[0,0];
+let mode=0;
+$('legend').innerHTML=labels.map((name,i)=>'<span><i style="background:'+colors[i]+'"></i>'+name+'</span>').join('');
+function summary(s){
+ const v=s.stats;
+ const a=[v.material_target,v.material_other,v.material_neither,v.material_unknown];
+ const title=i=>labels[i]+' '+percent(a[i]);
+ return '<section><h2>'+s.term+'<small>Pose '+s.mode+'</small></h2><div class="bar">'+
+ a.map((x,i)=>'<span title="'+title(i)+'" style="width:'+100*x+'%;background:'+colors[i]+'"></span>').join('')+
+ '</div><div class="number">'+a.map((x,i)=>'<span aria-label="'+title(i)+'" title="'+title(i)+'" style="border-color:'+colors[i]+'">'+percent(x)+'</span>').join('')+
+ '</div><small>At least two &nbsp;'+percent(v.majority)+' &nbsp; · &nbsp; All three &nbsp;'+percent(v.three)+'</small></section>';
+}
+function show(index){
+ const n=mode?100:64;
+ const i=(index+n)%n;
+ selected[mode]=i;
+ promptList.selectedIndex=i;
+ $('count').textContent=(i+1)+' of '+n;
+ const rows=panels[(mode?64:0)+i];
+ gallery.innerHTML=rows.map(row=>'<article><figure><img alt="'+row.title+'" width="256" height="256" src="data:image/png;base64,'+row.png+'"><figcaption><b>'+row.title+'</b><small>Seed '+row.seed+'</small></figcaption></figure><div class="detail">'+row.subjects.map(summary).join('')+'</div></article>').join('');
+}
+function change(m){
+ mode=m;
+ $('one').setAttribute('aria-pressed',String(!m));$('two').setAttribute('aria-pressed',String(!!m));
+ const choices=m?panels.slice(64):panels.slice(0,64);
+ promptList.replaceChildren(...choices.map(([row],i)=>new Option(m?row.subjects.map(s=>s.term).join(' / '):row.title,i)));
+ show(selected[m]);
+}
+$('one').onclick=()=>change(0);
+$('two').onclick=()=>change(1);
+$('next').onclick=()=>show(selected[mode]+1);
+$('back').onclick=()=>show(selected[mode]-1);
+promptList.onchange=()=>show(promptList.selectedIndex);
+change(0);
+</script>
+</html>
