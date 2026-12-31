@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which features belong to the word? · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1120px;background:#f6f5ef;color:#143332;font:16px/1.45 system-ui,sans-serif;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #b9cbc6;padding-bottom:14px}
+h1{font:normal clamp(30px,5vw,49px)/1.1 Georgia,serif;letter-spacing:-1.1px;margin:.45em 0 .22em}
+h2{font-size:21px;letter-spacing:-.6px;margin:0}
+small,header,label{font-size:13px;font-weight:600}
+p{margin:4px 0 18px;max-width:86ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:16px}
+button,select{padding:8px 12px;border-radius:5px;border:1px solid #b2c8c3;color:inherit;font:inherit;cursor:pointer;background:#fff}
+button:hover,select:hover{background:#f0fffb}
+button[aria-pressed=true]{background:#164e47;color:#fff;border-color:#164e47}
+nav label{margin:0 3px}
+#seed{display:flex;gap:5px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{padding:16px;background:#fff;border:1px solid #d7dfdc;border-radius:10px}
+.sub{font-size:14px;min-height:42px;color:#47615f;margin:3px 0 14px}
+img{display:block;width:min(100%,256px);margin:auto}
+.mask{display:flex;align-items:center;gap:13px;margin:14px 0;border-bottom:1px solid #d7dfdc;padding-bottom:12px}
+canvas{width:80px;image-rendering:pixelated;background:#edf2f1}
+.muted{font-size:13px;color:#416360}
+.bar{display:flex;height:11px;border-radius:4px;overflow:hidden;margin:9px 0}
+dl{margin:8px 0 0;font-variant-numeric:tabular-nums;font-size:14px}
+dl div{display:flex;justify-content:space-between}
+dd{font-weight:600}
+i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:5px 0;border-bottom:1px solid #e6ece7}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600;margin:12px 0 4px}
+footer{margin-top:19px;font-size:14px}
+footer p{max-width:none}
+@media(max-width:850px){main{grid-template-columns:1fr}article{max-width:400px;width:100%;margin:auto}.sub{min-height:0}body{padding:15px}}
+</style>
+<header><strong>HEURISTIC LEARNING &nbsp; / &nbsp; POSES</strong><span id="count"></span></header>
+<h1>Which features belong to the word?</h1>
+<p>Compare the same prompt and seed across three fits. Each image uses one learned pose, assembled from three observations. The model can choose the same pose for several seeds.</p>
+<nav>
+<label for="word">Word</label><select id="word"></select>
+<button id="prev" aria-label="Previous word">←</button><button id="next" aria-label="Next word">→</button>
+<button id="lesson">Jump to lessons</button>
+<label>Seed</label><div id="seed"></div>
+</nav>
+<main></main>
+<footer>
+<p><b>Why these photos?</b> Isolation favors a large, distinct region with room around it. Whole and Local compare the region and its patches with examples of this word and a general reference set. Positive values mean stronger matches for this word. These inputs are shown in every column for comparison. Only the last fit adds these new word comparisons to the priority score. The three rows show the anchor first, followed by the other two observations. The grouping rule also accounts for how closely the appearances match.</p>
+<p><b>Reading the trace.</b> Each bar divides the material weights by where they land in the original photos. When a photo has no eligible annotation for the requested word, its whole contribution is unknown. We skipped this check for lessons. These measurements cannot establish recognition.</p>
+<details><summary>How to read the silhouette and detail scores</summary>
+<p>The silhouette shows occupied cells before placement and lighting. The model can move linked cells together. Detail scores compare variations in brightness across the three registered interiors at scales of 1, 3 and 9 pixels. A score near zero means their patterns have little in common. Scores use each pose’s own interior.</p></details>
+</footer>
+<script>
+const {words,seeds,titles}=@PAYLOAD@;
+const $=id=>document.getElementById(id);
+const labels=['Named object','Another object','Neither','Unknown'],colors=['#147463','#ce7233','#798eae','#dae0df'];
+const notes=['Earlier rule based on appearance, speech and pointing.','Favor clear, isolated regions before grouping photos.','Also favor features that recur with this word.'];
+let seed=0;
+words.forEach((w,i)=>$('word').add(new Option(w.word,i)));
+seeds.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{seed=i;show()};$('seed').append(b)});
+function show(){
+ const i=Number($('word').value),w=words[i],j=w.draws[seed];
+ $('count').textContent=(i<64?'Original vocabulary':'Eight examples')+'  ·  '+(i+1)+' of 80';
+ Array.from($('seed').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===seed)));
+ document.querySelector('main').innerHTML=titles.map((name,k)=>{
+  const p=w.poses[k][j],scores=p.agreement?.map(x=>x.toFixed(3)).join('  /  ')||'No interior';
+  const trace=p.shares?'<div class="bar">'+p.shares.map((v,t)=>'<div style="width:'+100*v+'%;background:'+colors[t]+'"></div>').join('')+'</div><dl>'+p.shares.map((v,t)=>'<div><dt><i style="background:'+colors[t]+'"></i>'+labels[t]+'</dt><dd>'+(v*100).toFixed(1)+'%</dd></div>').join('')+'</dl>':'<p class="muted">Unscored lesson</p>';
+  const cols=['Photo','Isolation','Whole','Local','Score'];
+  const table='<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+p.sources.map((uid,l)=>'<tr><td>'+uid+'</td>'+p.features[l].slice(0,3).map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'<td>'+(p.priorities?p.priorities[l].toFixed(2):'—')+'</td></tr>').join('')+'</tbody></table>';
+  return '<article><h2>'+name+'</h2><p class="sub">'+notes[k]+'</p><img alt="'+w.word+', seed '+seeds[seed]+', '+name+'" src="data:image/png;base64,'+w.images[k][seed]+'"><div class="mask"><canvas width="48" height="48" aria-label="Learned silhouette"></canvas><div><small>Pose '+(j+1)+'  ·  '+p.regions+' regions</small><div class="muted">Detail agreement</div><div class="muted">'+scores+'</div></div></div><small>Source weights</small>'+trace+'<details class="muted" open><summary>Evidence in the three photos</summary>'+table+'</details></article>';
+ }).join('');
+ document.querySelectorAll('canvas').forEach((c,k)=>{
+  const mask=atob(w.poses[k][j].mask),ctx=c.getContext('2d');
+  ctx.fillStyle='#175d54';
+  for(let t=0;t<2304;t++)if(mask.charCodeAt(t>>3)&(128>>(t%8)))ctx.fillRect(t%48,Math.floor(t/48),1,1);
+ });
+}
+function go(i){$('word').value=(i+words.length)%words.length;show()}
+$('word').onchange=show;$('prev').onclick=()=>go(+$('word').value-1);$('next').onclick=()=>go(+$('word').value+1);$('lesson').onclick=()=>go(64);show();
+</script>
+</html>
