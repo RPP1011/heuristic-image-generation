@@ -1,5 +1,9 @@
 # Can a 20-byte shape program discover editable parts?
 
+[Inspect the weights and remove one table leg](BUDGET.md) · [Rotation and edit transfer](ROTATION.md) · [20-byte recognition and drawing test](MEMORY.md)
+
+**What is stored?** Four distinct prototype choices control four corners of one held-out table. Resetting those choices lowers its silhouette overlap from .814 to .675. [The weight audit](USAGE.md) shows why average use is a poor guide to the importance of a specific choice. A separate 15-byte shape plus five-byte identity signature improves recognition on fresh synthetic views at nearly unchanged mean overlap. Both remain experimental.
+
 **Two inference changes helped.** A [check for detached pieces](CONTACT.md) reduced disconnected foreground pixels from 2.16% to 1.68% in generated images at matched code distance. [Adaptive upright cuts](REPLICATION.md) increased part selection overlap from .432 to .552 on 128 fresh identities. These rules reuse the same weights and improve specific behaviors. Neither establishes reusable semantic parts.
 
 ![One editable generated shape viewed from three cameras](move.png)

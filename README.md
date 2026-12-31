@@ -38,6 +38,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [20-byte shape programs](latent_programs/assembly/README.md) generate stills without an input image and test edits on unseen objects. Learned regions beat a fixed grid but trailed a linear code. [Checking for detached parts](latent_programs/assembly/CONTACT.md) reduced fragmentation in generated images. [Adaptive height cuts](latent_programs/assembly/REPLICATION.md) improved edit overlap on fresh identities.
 
+[Inspect the 3D dictionary](latent_programs/assembly/BUDGET.md) traces four individual weight choices to four corners of a table. [Rotation transfer](latent_programs/assembly/ROTATION.md) tests finding an edited part on new depth observations. [Dividing the same 20 bytes](latent_programs/assembly/MEMORY.md) between drawing and recognition raises identity matching from 24 to 103 of 128.
+
 [Still image generation](latent_programs/stills/README.md) isolates renderer errors with the latent codes held fixed. The offline studio exports images and editable programs for 18 calibrated subjects.
 
 [Editing learned part hierarchies](latent_programs/transfer_pose/README.md) uses three or four bytes to pose each calibrated robot. Three RGB views selected by camera direction retained 67.3% change-region IoU compared with 67.4% using all six. The offline editor lets you inspect each command and its forecast. The [video command](latent_programs/transfer_pose/VIDEO.md) renders a sequence of joint values to MP4.

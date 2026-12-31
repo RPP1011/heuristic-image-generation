@@ -11,6 +11,7 @@ from PIL import Image
 from .partition import partition
 from .program import WEIGHTS, K, P, Vocabulary, pack, points, unpack
 from .render import ANGLES, view
+from .rotor import unpack_rotation
 from .sample import sample
 
 
@@ -39,7 +40,7 @@ def intervene(xyz, mask, shift):
     return result
 
 
-def apply(model, code, updates, paint, piece=None, shift=None):
+def apply(model, code, updates, paint, piece=None, shift=None, rotation=None):
     q = unpack(pack(code))
     changes = []
     for spec in updates:
@@ -69,7 +70,10 @@ def apply(model, code, updates, paint, piece=None, shift=None):
             for i in range(3)
         ]
     xyz = intervene(xyz, mask, shift)
+    if rotation is not None:
+        xyz = xyz @ unpack_rotation(bytes.fromhex(rotation))
     trace = {
+        "rotation": rotation,
         "piece": piece,
         "cuts": partition_trace,
         "shift_steps": shift,
@@ -90,6 +94,11 @@ def main():
     source = p.add_mutually_exclusive_group()
     source.add_argument("--hex", help="40 hexadecimal characters")
     source.add_argument("--seed", type=int, default=123)
+    source.add_argument(
+        "--joint",
+        help="40 hex characters storing a 15-byte shape and 5-byte identity signature",
+    )
+    p.add_argument("--rotation", help="eight hex characters applied after local edits")
     p.add_argument("--set", action="append", default=[], metavar="SLOT=VALUE")
     source.add_argument(
         "--attached",
@@ -125,6 +134,15 @@ def main():
             except RuntimeError as error:
                 p.error(str(error))
             q = unpack(bytes.fromhex(source_trace["rows"][0]["attach"]))
+        elif args.joint is not None:
+            from .memory import Memory
+
+            q, key = Memory(model).read(bytes.fromhex(args.joint))
+            source_trace = {
+                "input": "joint",
+                "code": args.joint,
+                "signature": key.tolist(),
+            }
         elif args.hex is None:
             q, source_trace = sample(
                 model.index, "context", np.random.default_rng(args.seed)
@@ -132,7 +150,9 @@ def main():
             source_trace["seed"] = args.seed
         else:
             q, source_trace = unpack(bytes.fromhex(args.hex)), {"input": "hex"}
-        image, trace = apply(model, q, args.set, args.paint, args.piece, args.shift)
+        image, trace = apply(
+            model, q, args.set, args.paint, args.piece, args.shift, args.rotation
+        )
     except ValueError as e:
         p.error(str(e))
     trace["source"] = source_trace
