@@ -2,6 +2,8 @@
 
 [Editable table GLB](table.glb) · [Decoder](mesh.py) · [Shared weights](../run/assembly_local.npz) · [128 diagnostic results](../run/assembly_mesh.json) · [Round-trip tests](test_mesh.py)
 
+For the [new surface comparison](DISTANCE.md), use `--surface density_repair --sub 3` to favor connected meshes or `--surface repair --sub 3` for visible edits. Each export now includes a three-view PNG. The original defaults and results are described below.
+
 ![Two table poses and two held-out mesh examples rendered in Blender](mesh_preview.jpg)
 
 **Use GLB for editing and OBJ for a combined surface.** The GLB stores five separate triangle meshes. Node names give the part index and density ID. Each node origin is its estimated parent contact, except the root at the scene origin. The nodes are independent. Parenting, mechanical constraints and a skeleton would require additional assumptions. The unposed OBJ uses a single density grid with no internal boundaries between touching high-density regions. It can contain several disconnected bodies. Scale is the normalized scene unit, with Y up.

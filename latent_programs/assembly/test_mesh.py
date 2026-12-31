@@ -65,6 +65,6 @@ class MeshTest(unittest.TestCase):
 
     def test_invalid(self):
         with self.assertRaises(ValueError):
-            build(self.model, self.raw, 3)
+            build(self.model, self.raw, 0)
         with self.assertRaises(ValueError):
             build(self.model, b"")

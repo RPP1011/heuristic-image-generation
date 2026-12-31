@@ -38,6 +38,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [20-byte shape programs](latent_programs/assembly/README.md) generate stills without an input image and test edits on unseen objects. Learned regions beat a fixed grid but trailed a linear code. [Checking for detached parts](latent_programs/assembly/CONTACT.md) reduced fragmentation in generated images. [Adaptive height cuts](latent_programs/assembly/REPLICATION.md) improved edit overlap on fresh identities.
 
+[Repair gaps in generated meshes](latent_programs/assembly/DISTANCE.md) compares two ways to turn the same shape program into editable surfaces. A tighter cutoff and local connections raised the number of single-body meshes from 54 to 95 of 128. Newly learned weights gave slightly better visible edits.
+
 [Decode a 3D mesh](latent_programs/assembly/MESH.md) from 20 bytes plus shared weights. The [table GLB](latent_programs/assembly/table.glb) has five editable parts. [Group edits across views](latent_programs/assembly/EXPAND.md) tests a five-bit selection on 128 new objects.
 
 [One shape in four places](latent_programs/assembly/LOCAL.md) shows how to rotate one support of a table while leaving the other three untouched. Preserving part boundaries in 20 bytes improves held-out silhouettes and visible edits over PCA. Recovering the same part from another observation remains difficult.

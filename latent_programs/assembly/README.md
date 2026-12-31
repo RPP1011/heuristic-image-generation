@@ -1,5 +1,7 @@
 # Can a 20-byte shape program discover editable parts?
 
+[**Improve the mesh surface**](DISTANCE.md) compares learned margins with local repairs using the original weights. On 128 fresh objects the latter produced 95 connected meshes against 54 originally. [See the same edits from three views](distance.png).
+
 [**Export a 3D mesh**](MESH.md) from a 20-byte program. Try the [editable GLB](table.glb) or inspect [four renders](mesh_preview.jpg). All 128 combined test meshes were closed but only 46 formed a single connected body.
 
 [**Follow an edit across views**](PERSIST.md) compares carrying a stored program, fitting new pieces and preserving the original cuts. The [five-bit group command](EXPAND.md) raised visible whole-label edit IoU from .358 to .444 on 128 fresh objects against height thresholds on the same geometry. Keeping the source program with that command scored .474.
