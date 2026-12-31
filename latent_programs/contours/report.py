@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import combinations
 
 import cv2
@@ -42,14 +43,19 @@ def dispersion(planner, word):
     return [float(np.mean(values)), len({s.tobytes() for s in shapes})]
 
 
-def evaluate(word):
+def evaluate(word, planners):
     cv2.setNumThreads(1)
-    return word, [dispersion(fn, word) for fn in (previous, plan)]
+    return word, [dispersion(fn, word) for fn in planners]
 
 
-def silhouettes():
+def silhouettes(planners=(previous, plan)):
     with ProcessPoolExecutor(max_workers=3) as pool:
-        units = dict(pool.map(evaluate, SET["words"] + list(SET["lessons"])))
+        units = dict(
+            pool.map(
+                partial(evaluate, planners=planners),
+                SET["words"] + list(SET["lessons"]),
+            )
+        )
     stats = {"columns": ["jaccard_distance", "distinct"], "by_word": units}
     for kind, keys in [
         ("base", SET["words"]),

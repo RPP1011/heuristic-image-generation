@@ -46,11 +46,11 @@ class View:
     context: np.ndarray
 
 
-def view(record):
+def view(record, segment=estimate):
     uid, event = record
     full = cv2.imread(str(PHOTOS / (uid + ".jpg")))[:, :, ::-1].copy()
     small = preview(full)
-    mask = estimate(small, event)
+    mask = segment(small, event)
     inside = (mask >= 0.5).astype("uint8")
     h, w = mask.shape
     x, y, a, b = cv2.boundingRect(inside)
@@ -98,9 +98,9 @@ def view(record):
     )
 
 
-def neighborhoods(records):
+def neighborhoods(records, segment=estimate):
     candidates = sorted(records, key=lambda x: (-x[1][1], x[0]))[:20]
-    views = [view(item) for item in candidates]
+    views = [view(item, segment) for item in candidates]
     desc = np.stack([x.desc for x in views])
     scores = np.array([x.score for x in views])
 

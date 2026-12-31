@@ -20,16 +20,16 @@ from .fit import XY, register, view
 from .generate import ROOT, draw, plan, vocabulary
 
 
-def check(item, phase):
+def check(item, phase, root, lexicon, planner, observe):
     cv2.setNumThreads(1)
     word, observations, cases = item
-    modes = vocabulary()[word]
-    audit = json.loads((ROOT / (phase + "-sources.json")).read_text())[word]
+    modes = lexicon()[word]
+    audit = json.loads((root / (phase + "-sources.json")).read_text())[word]
     inputs = {uid: (uid, event) for uid, event in observations}
     sources = {}
     registered = {}
     rows = {}
-    with ZipFile(ROOT / "images.zip") as arc:
+    with ZipFile(root / "images.zip") as arc:
         for key, i, terms, seed in cases:
             idx, _ = draw(word, seed, terms[: 2 * i : 2].count(word), modes)
             if idx not in registered:
@@ -37,7 +37,7 @@ def check(item, phase):
                 m = audit[idx]
                 for uid, flip in zip(m["sources"], m["mirror"], strict=True):
                     if uid not in sources:
-                        sources[uid] = view(inputs[uid])
+                        sources[uid] = observe(inputs[uid])
                     group.append((sources[uid], flip))
                 aligned = register(group)[0]
                 unaligned = np.stack(
@@ -47,7 +47,7 @@ def check(item, phase):
                     ]
                 )
                 registered[idx] = (unaligned, aligned)
-            subject = plan(" ".join(terms), seed)["groups"][1 + i]
+            subject = planner(" ".join(terms), seed)["groups"][1 + i]
             state = modes[idx][0]
             pixels = np.argwhere(state[..., 7] >= 16)
             center = 2 * (pixels.min(0) + pixels.max(0) + 1)[::-1]
@@ -67,7 +67,7 @@ def check(item, phase):
     return rows
 
 
-def run():
+def run(root=ROOT, lexicon=vocabulary, planner=plan, observe=view):
     members = defaultdict(list)
     for key, (kind, terms, seed) in tasks().items():
         for i, word in enumerate(terms[::2]):
@@ -77,7 +77,17 @@ def run():
         data = episodes(phase)
         items = [(w, records, members[w]) for w, records in sorted(data.items())]
         with ProcessPoolExecutor(max_workers=3) as pool:
-            for part in pool.map(partial(check, phase=name), items):
+            for part in pool.map(
+                partial(
+                    check,
+                    phase=name,
+                    root=root,
+                    lexicon=lexicon,
+                    planner=planner,
+                    observe=observe,
+                ),
+                items,
+            ):
                 rows.update(part)
         print(name, len(rows), flush=True)
     assert len(rows) == 720
@@ -91,7 +101,7 @@ def run():
         "minimum": np.min([x["mae"] for x in rows.values()], axis=(0, 2)).tolist(),
         "subjects": rows,
     }
-    (ROOT / "resemblance.json").write_text(json.dumps(report, indent=1) + "\n")
+    (root / "resemblance.json").write_text(json.dumps(report, indent=1) + "\n")
     print(report["closest_mean_by_word"], report["minimum"])
 
 
