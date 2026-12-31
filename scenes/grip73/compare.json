@@ -1,0 +1,120 @@
+{
+  "rate_usd_hour": 0.27,
+  "host": "RTX A5000 24 GiB, Xeon Gold 6342, 7.65 CPU quota, 50 GB host RAM quota",
+  "timing": {
+    "joint": {
+      "n": 24,
+      "median_p95": [
+        413.341,
+        645.549
+      ],
+      "rss": 405778432,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03039
+    },
+    "wrist": {
+      "n": 24,
+      "median_p95": [
+        410.928,
+        612.927
+      ],
+      "rss": 405303296,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03014
+    },
+    "opposite": {
+      "n": 24,
+      "median_p95": [
+        416.877,
+        617.902
+      ],
+      "rss": 407257088,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03038
+    },
+    "transfer": {
+      "n": 24,
+      "median_p95": [
+        482.506,
+        757.543
+      ],
+      "rss": 407199744,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03607
+    },
+    "grip": {
+      "n": 24,
+      "median_p95": [
+        418.55,
+        647.663
+      ],
+      "rss": 407781376,
+      "gpu_allocated": 0,
+      "usd_1000": 0.03034
+    },
+    "framed": {
+      "n": 24,
+      "median_p95": [
+        412.11,
+        621.727
+      ],
+      "rss": 407855104,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02984
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        493.414,
+        504.549
+      ],
+      "rss": 6511300608,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.03823
+    }
+  },
+  "geometry": {
+    "joint": {
+      "detected": 19,
+      "close": 4,
+      "planned": 74,
+      "planned_close": 31
+    },
+    "wrist": {
+      "detected": 21,
+      "close": 5,
+      "planned": 74,
+      "planned_close": 25
+    },
+    "opposite": {
+      "detected": 19,
+      "close": 4,
+      "planned": 74,
+      "planned_close": 23
+    },
+    "transfer": {
+      "detected": 21,
+      "close": 7,
+      "planned": 74,
+      "planned_close": 39
+    },
+    "grip": {
+      "detected": 21,
+      "close": 10,
+      "planned": 74,
+      "planned_close": 41
+    },
+    "framed": {
+      "detected": 18,
+      "close": 7,
+      "planned": 74,
+      "planned_close": 45
+    },
+    "reference": {
+      "detected": 85,
+      "close": 35,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}

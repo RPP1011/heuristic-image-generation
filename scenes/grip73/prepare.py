@@ -1,0 +1,21 @@
+"""Dispatch registered surfaces in a clean copy of the original CPU runtime."""
+from pathlib import Path
+from zipfile import ZipFile
+with ZipFile('../vista65/kit.zip') as z:
+    s=z.read('stream.py').decode()
+needle='    t,d=masks(lib,p)'
+assert s.count(needle)==1
+s=s.replace(needle,"""    if 'fusion' in p:
+        from alloy import form as synthesize
+        return synthesize(lib,p)
+"""+needle)
+old='    return cv.warpAffine(data,matrix,(W,H)),cv.warpAffine(matte,matrix,(W,H))'
+assert s.count(old)==1
+s=s.replace(old,"""    import hashlib
+    alpha=cv.warpAffine(matte,matrix,(W,H))
+    p['alpha71']=hashlib.sha256(alpha.tobytes()).hexdigest()
+    return cv.warpAffine(data,matrix,(W,H)),alpha""")
+import os
+tmp=Path('runtime/.stream-'+str(os.getpid()))
+tmp.write_text(s)
+tmp.replace('runtime/stream.py')
