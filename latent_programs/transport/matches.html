@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Across photographs · SPair-71k</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f4ef;color:#183634;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 3vw} header,.bar,.step{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bed0c8;margin-bottom:15px}
+h1{font:normal clamp(30px,4vw,44px)/1.2 Georgia,serif;letter-spacing:-.03em;margin:10px 0 14px}
+small,label,legend{color:#526764;font-size:14px}strong{color:#164f4a}
+button,select,input{font:inherit;background:#fff;border:1px solid #a7bdb5;border-radius:6px;color:#123734;padding:6px 10px}
+button,select{cursor:pointer}button:hover,button:focus-visible{background:#e6f0ed}
+input{width:96px}#pick{flex:1;min-width:135px}.bar{margin-bottom:12px;align-items:end}
+#status{font-weight:600}#status[data-ok="false"]{color:#9a3a1a}
+figure{margin:0;min-width:0}canvas{width:100%;height:auto;display:block;border-radius:6px;background:#dce5de}
+#src{cursor:crosshair}figcaption{padding:6px 0;font-size:15px;font-weight:600}
+#photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{justify-content:space-between;padding-top:12px}footer{border-top:1px solid #bed0c8;margin-top:15px;padding-top:10px}
+p{margin:5px 0}.chip{display:inline-block;border-radius:50%;width:14px;height:14px;vertical-align:-1px;border:3px solid #035a64;background:#64f1ee}.orange{border-color:#9a3a1a;background:#ffaf4a}
+#key{overflow-wrap:anywhere;font:12px monospace;color:#526764}
+@media(max-width:600px){#photos{gap:6px}figcaption{font-size:13px}main{padding:10px}}
+</style>
+<main>
+<header><h1>Across photographs</h1><small>SPair-71k &nbsp; / &nbsp; 12,234 pairs &nbsp; / &nbsp; 88,328 points</small></header>
+<div id="loading">Reading the offline archive…</div>
+<section hidden id="app">
+<div class="bar">
+<label>Category<br><select id="cat"><option value="">All categories</option></select></label>
+<label>Pair<br><input type="number" min="1" max="12234" id="num" value="1"></label>
+<div id="pick"><button id="prev" aria-label="Previous pair">←</button> <button id="next" aria-label="Next pair">→</button> <small id="total"></small></div>
+<label>Prediction<br><select id="method"></select></label>
+</div>
+<div id="photos">
+<figure><canvas width="768" height="768" id="src" aria-label="Source photo and requested point"></canvas><figcaption><span class="chip"></span> Source landmark</figcaption></figure>
+<figure><canvas width="768" height="768" id="dst" aria-label="Other photo with reported and predicted points"></canvas><figcaption><span class="chip orange"></span> Prediction &nbsp; <span class="chip"></span> Reference</figcaption></figure>
+</div>
+<div class="step"><div><button id="back" aria-label="Previous point">−</button> &nbsp;<span id="point"></span>&nbsp; <button id="forward" aria-label="Next point">+</button></div>
+<div id="status" aria-live="polite"></div></div>
+<div class="step"><span id="key"></span><label><input id="show" style="width:auto" type="checkbox" checked> Show reference</label></div>
+<footer><p>Click the first photo to select the nearest landmark. Switch methods to compare predictions at that same point.</p>
+<small>Distances use the original target image and are divided by the longer side of its annotated box. At most 10% is a hit. The model saw two complete photos resized to 128 × 128. Labels and reference points appear only for evaluation. The displayed photos are recompressed for this local viewer. Points outside the image are marked at its edge.</small>
+<p><small>Min, Lee, Ponce &amp; Cho · SPair-71k, 2019 · Official large test split in file order</small></p></footer>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+async function start(){
+ const packed=Uint8Array.from(atob('@DATA@'),c=>c.charCodeAt(0))
+ const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))
+ const {images,pairs,methods}=await new Response(stream).json()
+ const groups={'':pairs}
+ for(const row of pairs)(groups[row[0].split(':').pop()]??=[]).push(row)
+ for(const k of Object.keys(groups).sort())if(k)$('cat').add(new Option(k,k))
+ const labels=['Same coordinates','DIS optical flow','Direct match','Uniform weights','Scrambled','Learned + voting']
+ labels.forEach((s,i)=>$('method').add(new Option(s,methods[i])))
+ $('method').selectedIndex=5
+ let list=pairs,i=0,j=0,tick=0
+ function mark(c,p,r,fill){
+  c.beginPath()
+  c.arc(...p.map(a=>768*Math.min(1,Math.max(0,a))),r,0,2*Math.PI)
+  for(const [color,w] of [['#132321',10],[fill,5]]){
+   c.lineWidth=w;c.strokeStyle=color;c.stroke()
+  }
+ }
+ async function paint(){
+  const version=++tick,[key,a,b,u,v,y,errors,hits]=list[i],m=$('method').selectedIndex
+  const photos=await Promise.all([a,b].map(async k=>{const img=new Image();img.src='data:image/jpeg;base64,'+images[k];await img.decode();return img}))
+  if(tick!==version)return
+  const [c,d]=['src','dst'].map((id,k)=>{const g=$(id).getContext('2d');g.drawImage(photos[k],0,0,768,768);return g})
+  u.forEach((p,k)=>{if(k!==j)mark(c,p,5,'#fff')})
+  mark(c,u[j],17,'#64f1ee')
+  if($('show').checked)mark(d,v[j],19,'#64f1ee')
+  mark(d,y[m][j],11,'#ffaf4a')
+  $('key').textContent=key
+  $('point').textContent='Point '+(j+1)+' / '+u.length
+  $('num').value=i+1;$('num').max=list.length
+  $('total').textContent='of '+list.length.toLocaleString('en-US')
+  const off=y[m][j].some(k=>k<0||k>1),ok=!!hits[m][j]
+  $('status').textContent=(ok?'Hit':'Miss')+' · '+(errors[m][j]*100).toFixed(2)+'% of box length'+(off?' · Outside image':'')
+  $('status').dataset.ok=ok
+ }
+ function go(n){i=(n+list.length)%list.length;j=0;paint()}
+ function step(n){const len=list[i][3].length;j=(j+n+len)%len;paint()}
+ $('cat').onchange=()=>{list=groups[$('cat').value];go(0)}
+ $('num').onchange=()=>go(Math.min(list.length,Math.max(1,Math.round(+$('num').value)))-1)
+ $('method').onchange=$('show').onchange=paint
+ $('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1)
+ $('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1)
+ $('src').onclick=e=>{
+  const b=e.target.getBoundingClientRect(),x=(e.clientX-b.x)/b.width,y=(e.clientY-b.y)/b.height
+  const d=list[i][3].map(([a,b])=>(a-x)**2+(b-y)**2)
+  j=d.indexOf(Math.min(...d));paint()
+ }
+ await paint();$('app').hidden=false;$('loading').hidden=true
+}
+start().catch(e=>{$('loading').textContent='Could not load. Open the generated file in a recent browser that supports DecompressionStream. '+e;throw e})
+</script></html>

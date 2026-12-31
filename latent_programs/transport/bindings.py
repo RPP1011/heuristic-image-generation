@@ -7,6 +7,7 @@ import numpy as np
 
 from discovery.hidden import interval
 from recurrence.data import ROOT as PRIOR
+
 from .data import ROOT
 
 
@@ -30,16 +31,16 @@ def study():
                 by_word[str(w)].append(row)
     poses = np.concatenate(list(by_word.values()))
     words = np.stack([np.mean(v, 0) for v in by_word.values()])
-    return dict(
-        columns=["count", "largest_share", "effective_count"],
-        methods=["previous", "matched"],
-        poses=len(poses),
-        words=len(words),
-        median=np.median(poses, 0).tolist(),
-        mean=interval(words),
-        change=interval(words[:, 1] - words[:, 0]),
-        rows=by_word,
-    )
+    return {
+        "columns": ["count", "largest_share", "effective_count"],
+        "methods": ["previous", "matched"],
+        "poses": len(poses),
+        "words": len(words),
+        "median": np.median(poses, 0).tolist(),
+        "mean": interval(words),
+        "change": interval(words[:, 1] - words[:, 0]),
+        "rows": by_word,
+    }
 
 
 if __name__ == "__main__":

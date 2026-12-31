@@ -6,8 +6,9 @@ import cv2
 import numpy as np
 
 from discovery.hidden import interval
+
 from .data import ROOT
-from .motion import METHODS, CELLS, N, split
+from .motion import CELLS, METHODS, N, split
 
 SITES = ((CELLS.reshape(-1, 2) + 0.5) * (128 / N) - 0.5).astype("f")
 HIDDEN = (CELLS.reshape(-1, 2) // 4).sum(1) % 2 == 0
@@ -15,7 +16,7 @@ HIDDEN = (CELLS.reshape(-1, 2) // 4).sum(1) % 2 == 0
 
 def track(paths):
     old, new = [cv2.cvtColor(np.load(p), cv2.COLOR_RGB2GRAY) for p in paths]
-    kwargs = dict(winSize=(13, 13), maxLevel=2, minEigThreshold=0.0002)
+    kwargs = {"winSize": (13, 13), "maxLevel": 2, "minEigThreshold": 0.0002}
     end, ok, e = cv2.calcOpticalFlowPyrLK(old, new, SITES, None, **kwargs)
     back, ok2, _ = cv2.calcOpticalFlowPyrLK(new, old, end, None, **kwargs)
     valid = (ok[:, 0] > 0) & (ok2[:, 0] > 0) & (e[:, 0] < 25)
@@ -49,15 +50,15 @@ def summary(clip, truth, pred):
         values = np.stack([errors, errors <= 2], axis=-1)
         x = np.array([values[mask & (clip == i)].mean(0) for i in ids])
         delta = interval(x[:, :, 0] - x[:, [-1], 0])
-        out[k] = dict(
-            columns=["error", "hit_2"],
-            clips=len(ids),
-            sites=int(mask.sum()),
-            mean=interval(x),
-            error_decrease=delta,
-            better=all(t[1] > 0 for t in delta[:-1]),
-            per_clip=dict(zip(ids, x.tolist(), strict=True)),
-        )
+        out[k] = {
+            "columns": ["error", "hit_2"],
+            "clips": len(ids),
+            "sites": int(mask.sum()),
+            "mean": interval(x),
+            "error_decrease": delta,
+            "better": all(t[1] > 0 for t in delta[:-1]),
+            "per_clip": dict(zip(ids, x.tolist(), strict=True)),
+        }
     return out
 
 
