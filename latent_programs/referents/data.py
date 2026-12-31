@@ -3,18 +3,18 @@
 import json
 from pathlib import Path
 
-import orjson
-import pyarrow.parquet as pq
-
-from contours.stage import narratives
-from knowledge.fetch import digest, get
-from quality.data import sources
-
 CACHE = Path("cache/referents")
 OUT = Path("run/referents")
 
 
 def stage():
+    import orjson
+    import pyarrow.parquet as pq
+
+    from contours.stage import narratives
+    from knowledge.fetch import digest, get
+    from quality.data import sources
+
     CACHE.mkdir(exist_ok=True, parents=True)
     OUT.mkdir(exist_ok=True, parents=True)
     blocked = sources()
