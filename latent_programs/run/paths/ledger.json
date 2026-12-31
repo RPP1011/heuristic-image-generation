@@ -1,0 +1,23 @@
+{
+ "date_utc": "2026-12-31",
+ "runpod_new_workers": 0,
+ "runpod_additional_compute_usd": 0,
+ "prior_runpod_worker": "Verified EXITED at 17:46 UTC. Balance and recent account billing reviewed. No other workers changed.",
+ "compute": "Local CPU with existing shared weights. Estimated new displacement fields, source orders, meshes and quantized pose states. No optimization of shared weights.",
+ "data": "Prior RGB, speech and pointing programs derived from 6060 COCO training photos plus 128 separate lesson observations. OVIS test panel of 32 clips and 2048 previously examined SPair-71k training pairs with masked stripes. Existing evaluation-only site masks and landmark annotations used after estimates were saved.",
+ "primary_protocol": "399e52b",
+ "before_landmark_and_rgb_scoring": "4765dc7",
+ "before_ownership_join": "f2d9be4",
+ "displacement_followup_protocol": "ea2630f",
+ "before_scoring_gap_alternatives": "69e3123",
+ "retrospective_bounds_protocol": "1d59b67",
+ "bounds_and_sitewise_protocol": "7df8d86",
+ "band_results_inspector_and_rival_protocol": "6038c4c",
+ "rival_results_galleries_edits_and_tests": "576fd02",
+ "implementation_notes": "An OpenCV pool stopped making progress on the photo appearance pass. Terminated that scoring process and ran the same forecasts through a single-threaded OpenCV setup per worker. The stand-alone bundle initially used an earlier vocabulary path for color parsing. It now passes the selected weights to the parser. The evaluation bit collector initially iterated lesson traces with no evaluation file. It now restricts the audit to the original 64 names as specified. Offline Chromium checks required approved retries after sandbox startup failures.",
+ "checks": "238 earlier tests and 11 paths tests passed. Verified 1040 complete PNG digests and the 520 edited scenes. The standalone bundle verified its checksums, regenerated the four-scene page byte for byte and replayed the ordinary, bent and color-edited JSON programs exactly. Browser checks exercised all three fits, shape changes, JSON and a sample across the 520 presets. Maximum sampled mean absolute per-channel error against the Python renderer was 0.073 byte units rounded up. Chromium checked the small and complete weight pages on narrow and desktop layouts, compared numerical coefficients, spatial assignments and both sources of stored motion fields to Python.",
+ "editor_sha256": "e0ff3405395744ae86ebbbb97c2b23a5573e44bc0fe54500b5f1ae9e136c37a1",
+ "bundle_sha256": "c25c872043682fc31189217522717f4b39ab51fba3240cabd2f2a7fb02a314aa",
+ "inspector_sha256": "c58ad6faaf975c5db0105784aaee0ff4601e513c858dc358945b089e7d3705ec",
+ "outcome": "The primary matching and coverage tests failed. Removing displacement shrinkage helped compared with paths but did not beat ordinary averaging reliably. Both experimental generators fail the visual minimum and all 32 reference prompts. No human annotation sought."
+}
