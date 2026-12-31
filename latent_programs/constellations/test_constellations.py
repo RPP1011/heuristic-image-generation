@@ -13,6 +13,7 @@ import numpy as np
 from affinity.fit import material
 from affinity.generate import translate
 from discovery.geometry import decode
+from discovery.hidden import interval
 from discovery.review import tasks
 from recurrence.data import ROOT as PRIOR
 from recurrence.render import summarize
@@ -31,6 +32,7 @@ from .fill import infer
 from .fit import snapshot
 from .match import descriptor, hide, prediction, support
 from .material import mix
+from .null import distortions, fields, trial
 from .register import match
 from .render import LABELS
 from .score import predictions
@@ -181,6 +183,23 @@ class TestConstellations(unittest.TestCase):
         self.assertEqual(values["missing"], 0)
         self.assertEqual(values["poses"], 475)
         self.assertEqual(values["words"], 80)
+
+    def test_null(self):
+        mask = np.ones((192, 192), bool)
+        warp = np.zeros((3, 192, 192, 2), "f")
+        self.assertEqual(distortions(warp, mask), [0, 0, 0])
+        warp[..., 0] = np.arange(192) * -4.0
+        self.assertEqual(distortions(warp, mask)[:2], [1, 1])
+        rng = np.random.default_rng(734721)
+        rows = read(ROOT / "null.json")["spectra"]
+        self.assertEqual(len(rows), 3)
+        for j, doc in enumerate(rows):
+            x = np.array(doc["rows"])
+            self.assertEqual(x.shape, (32, 12))
+            np.testing.assert_allclose(x[:, 6:9], x[:, 3:6] - x[:, :3])
+            self.assertEqual(interval(x), doc["summary"])
+            self.assertEqual(doc["exponent"], -j)
+        np.testing.assert_allclose(trial(fields(rng, 0)), rows[0]["rows"][0], atol=1e-6)
 
     def test_manual(self):
         z = manual()
