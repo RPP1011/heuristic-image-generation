@@ -53,9 +53,9 @@ def predictions():
     assert i == 5384
 
 
-def result(names, counts, e):
+def result(names, counts, e, methods=METHODS):
     keys = defaultdict(list)
-    assert len(names) == len(counts) and e.shape == (len(METHODS), sum(counts))
+    assert len(names) == len(counts) and e.shape == (len(methods), sum(counts))
     assert np.isfinite(e).all() and min(counts) > 0
     data = np.stack([e <= 0.05, e <= 0.1, e <= 0.2, e], axis=-1)
     values = (
@@ -78,7 +78,7 @@ def result(names, counts, e):
     delta = interval(x[:, [-1]] - x)
     pass_test = [v[1][1] > 0 for v in delta]
     return {
-        "methods": METHODS,
+        "methods": methods,
         "columns": COLUMNS,
         "pairs": len(names),
         "landmarks": int(sum(counts)),
