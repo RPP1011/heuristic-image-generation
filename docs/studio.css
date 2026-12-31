@@ -37,12 +37,15 @@ h2,label{font-size:15px;font-weight:bold;letter-spacing:-.2px}
 select,textarea,.field{width:100%;padding:12px;border:1px solid #becbc8;border-radius:9px;background:#fff;box-shadow:0 1px 2px #21363308}
 textarea{margin:10px 0 0;display:block;resize:vertical;line-height:1.55;min-height:98px;color:#253f43;padding:14px}
 #controls h2{margin:25px 0 13px}
-#examples{display:grid;gap:13px;grid-template-columns:repeat(3,1fr)}
-#examples button{display:grid;padding:0;gap:8px;font-size:12px;font-weight:400;letter-spacing:-.15px;line-height:1.4;min-width:0}
+#examples{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+#examples button{display:grid;padding:0;gap:6px;font-size:11px;align-content:start;font-weight:400;letter-spacing:-.15px;line-height:1.4;min-width:0}
 #examples canvas{width:100%;display:block;border-radius:6px;outline:1px solid #24373020;box-shadow:0 2px 4px #21363316}
 #examples button[aria-pressed=true] canvas,#examples button:hover canvas{outline:2px solid var(--primary);outline-offset:2px}
 #examples button[aria-pressed=true]{font-weight:bold}
-.settings{margin-top:28px;gap:16px}
+.settings{margin-top:22px;gap:10px}
+.settings select{padding-inline:7px;font-size:14px}
+#dimensions{flex:1.25}
+#dimensions select{font-size:13px}
 .settings>div{flex:1;min-width:0}
 .field,select{height:44px;margin-top:8px;padding:0 10px;font-size:14px}
 .field input{border:0;padding:0 0 0 3px;min-width:0;width:100%;-moz-appearance:textfield;appearance:textfield}
@@ -60,7 +63,7 @@ input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px;margin:0
 .art{width:min(100%, max(435px,calc(100svh - var(--header) - 128px)),880px);min-width:0}
 #sheet{width:100%;aspect-ratio:1;box-shadow:0 20px 38px -13px #163c3d40,0 4px 8px #1a393321,0 0 0 1px #5f72670d;background:#fff1d2}
 #image{display:block;width:100%;height:auto}
-.meta{gap:15px;padding-top:19px}
+.meta{gap:15px;padding-top:19px;flex-wrap:wrap}
 #caption{font-size:13px;color:#385c5c;margin-right:auto;font-variant-numeric:tabular-nums}
 #zoom{padding:5px 0 5px 15px;border-left:1px solid #adbfbb;border-radius:0}
 dialog{background:var(--paper);color:var(--ink);width:min(calc(100vw - 28px),550px);max-height:92svh;border:0;border-radius:16px;padding:26px;box-shadow:0 20px 60px #15333340}
@@ -108,7 +111,7 @@ dd{margin:0}
   #stage,#written{order:-1;padding:24px 22px 14px;border-bottom:1px solid var(--line)}
   .art{width:min(100%,max(288px,44svh))}
   aside{padding:22px max(20px,calc((100vw - 475px)/2)) 25px;gap:24px;border:0}
-  #examples{gap:16px}
+  #examples{gap:10px}
   .meta{padding-top:12px;gap:10px}
   #caption,.meta .link{font-size:12px}
   #prompt{height:123px}
@@ -122,3 +125,12 @@ dd{margin:0}
   #save{padding-inline:9px}
   #examples button{font-size:11px}
 }
+
+#mapping{width:min(calc(100vw - 24px),850px)}
+#originalPrompt{font:21px/1.35 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+#subjectLinks{display:flex;flex-wrap:wrap;gap:6px}
+#subjectLinks button{border:1px solid var(--line);padding:5px 12px;font-size:13px;border-radius:24px}
+#subjectLinks button[aria-pressed=true]{color:#fff;background:var(--primary);border-color:var(--primary)}
+#mappingJson{background:#102e31;color:#e1f7e9;border-radius:8px;padding:16px;font:13px/1.5 monospace;overflow:auto;height:40svh}
+@media(max-width:1120px){.meta{flex-wrap:wrap}.meta #caption{width:100%}#zoom{margin-left:auto}}
+@media(max-width:430px){dialog{padding:17px}#originalPrompt{font-size:17px}h1{font-size:21px}#mappingJson{font-size:11px;height:34svh}}

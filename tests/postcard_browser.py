@@ -1,6 +1,8 @@
 """Run with Python Playwright and Chromium. No public server or network required."""
 
 import argparse
+import json
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1] / "docs"
 
 class Project(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.server.standalone and self.path == "/Heuristic-Learning/":
+        if self.server.standalone and self.path == "/heuristic-image-generation/":
             body = self.server.standalone.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type","text/html; charset=utf-8")
@@ -22,16 +24,58 @@ class Project(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if self.server.standalone or not self.path.startswith("/Heuristic-Learning/"):
+        if self.server.standalone or not self.path.startswith("/heuristic-image-generation/"):
             return self.send_error(404)
-        self.path = self.path.removeprefix("/Heuristic-Learning")
+        self.path = self.path.removeprefix("/heuristic-image-generation")
         return super().do_GET()
 
     def log_message(self, *_):
         pass
 
 
-def check(url, capture, standalone):
+def gallery(page, directory):
+    """Exercise the actual thumbnails, style controls and PNG download path."""
+    directory.mkdir(parents=True, exist_ok=True)
+    page.select_option("#size","512")
+    for i, name in enumerate(("coast","alpine","reef","space","city","table","desert")):
+        for style in ("auto","ink","paper","neon"):
+            start = time.monotonic()
+            if style=="auto":
+                page.eval_on_selector("#style","s => s.value='auto'")
+                page.locator("#examples button").nth(i).click()
+            else:
+                page.select_option("#style",style)
+            page.locator("#inspect:enabled").wait_for()
+            assert page.locator("#error").is_hidden(), page.inner_text("#error")
+            assert page.locator("#notes").is_hidden(), page.inner_text("#notes")
+            elapsed = time.monotonic()-start
+            with page.expect_download() as download:
+                page.click("#save")
+            key = name+"-"+style
+            download.value.save_as(directory/(key+".png"))
+            # Read both editor views before layout of a potentially large textarea.
+            scene, plan = page.evaluate("""() => {
+                const byId = id => document.getElementById(id);
+                byId('inspect').click();
+                const text = byId('json').value;
+                byId('source').value = 'plan';
+                byId('source').dispatchEvent(new Event('change'));
+                const plan = JSON.parse(byId('json').value);
+                byId('editor').close();
+                return [text,plan];
+            }""")
+            (directory/(key+".json")).write_text(scene)
+            assert plan["resolved"].get("kind","coast")==name
+            assert plan["resolved"].get("style","auto")==style
+            (directory/(key+".plan.json")).write_text(json.dumps(plan,indent=2))
+            if style=="auto":
+                groups=json.loads(scene)["groups"]
+            else:
+                assert groups==json.loads(scene)["groups"]
+            print(f"{key} {elapsed:.3f}s {len(scene)} bytes",flush=True)
+
+
+def check(url, capture, standalone, samples):
     with sync_playwright() as api:
         browser = api.chromium.launch(executable_path=which("chromium"))
         page = browser.new_page(viewport={"width": 1360, "height": 880})
@@ -54,6 +98,17 @@ def check(url, capture, standalone):
         assert download.value.suggested_filename.endswith("-2-1024.png")
         if capture:
             download.value.save_as(capture/"lumen.png")
+        page.click("#trace")
+        assert '"landmark_color": "red"' in page.inner_text("#mappingJson")
+        page.get_by_role("button",name="Sailboats",exact=True).click()
+        view = json.loads(page.inner_text("#mappingJson"))
+        assert view["explicit"]["boats_side"]=="left"
+        assert "boat_1" in view["groups"] and view["surfaces"]
+        if capture:
+            page.screenshot(path=capture/"mapping.png")
+        page.click("#openScene")
+        assert "boat_1" in page.input_value("#json")
+        page.keyboard.press("Escape")
         page.set_viewport_size({"width":390, "height":844})
         if capture:
             page.screenshot(path=capture/"mobile.png",full_page=True)
@@ -97,6 +152,13 @@ def check(url, capture, standalone):
         page.click("#inspect")
         assert "SWEDEN" in page.input_value("#json")
         page.keyboard.press("Escape")
+        page.click("#trace")
+        page.get_by_role("button",name="Title",exact=True).click()
+        view = json.loads(page.inner_text("#mappingJson"))
+        assert view["explicit"]["title"]=="Norway"
+        assert view["surfaces"]["heading_title"]["text"]["value"]=="SWEDEN"
+        assert page.eval_on_selector("#mapping","e=>e.scrollWidth<=e.clientWidth")
+        page.keyboard.press("Escape")
         page.click("#prompts")
         page.get_by_role("button",name="A red bicycle",exact=True).wait_for()
         page.locator("#candidates button").first.wait_for()
@@ -116,6 +178,17 @@ def check(url, capture, standalone):
         page.click("#posters")
         assert "Edited" in page.inner_text("#caption")
         assert not errors, errors
+        page.set_viewport_size({"width":1360,"height":880})
+        page.get_by_text("Orbit",exact=True).click()
+        page.locator("#inspect:enabled").wait_for()
+        for style in ("ink","paper","neon","auto"):
+            page.select_option("#style",style)
+            page.locator("#inspect:enabled").wait_for()
+            assert page.locator("#error").is_hidden(), page.inner_text("#error")
+            assert page.locator("#notes").is_hidden(), page.inner_text("#notes")
+        if samples:
+            gallery(page,samples)
+        assert not errors, errors
         assert not external, external
         browser.close()
     print("Browser checks passed. No third-party requests.")
@@ -125,9 +198,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture", type=Path)
     parser.add_argument("--standalone", type=Path)
+    parser.add_argument("--gallery", type=Path)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1",0),partial(Project,directory=str(ROOT))) as server:
         server.standalone = args.standalone
         Thread(target=server.serve_forever,daemon=True).start()
-        check(f"http://127.0.0.1:{server.server_port}/Heuristic-Learning/",args.capture,args.standalone)
+        check(f"http://127.0.0.1:{server.server_port}/heuristic-image-generation/",args.capture,args.standalone,args.gallery)
         server.shutdown()
