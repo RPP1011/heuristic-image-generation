@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blind image review</title>
+<style>
+*{box-sizing:border-box}body{max-width:700px;margin:auto;background:#f6f5ef;color:#173a32;font:16px/1.5 system-ui;padding:3vh 15px}
+h1{font:normal 38px Georgia;margin:.6em 0}header{font:600 13px monospace;letter-spacing:.07em;padding-bottom:1em;border-bottom:1px solid #b7c6bb}
+input,button,select,.file{font:inherit;background:white;color:inherit;border:1px solid #a5bcac;border-radius:6px;padding:.7em 1em;max-width:100%;min-width:0}
+button,.file{cursor:pointer}button:hover,.file:hover{background:#e1ece4}button[type=submit]{background:#154b3b;color:white}
+img{width:min(345px,90%);display:block;margin:1em auto}progress{accent-color:#154b3b;width:100%}small{display:block;color:#4b655b;margin:1em 0}
+[hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#inputs input{flex:1;min-width:100px}
+#status{float:right}#error{color:#9e391a}
+</style>
+<header>INDEPENDENT REVIEW <span id="status"></span></header>
+<form id="start">
+<h1>What do you see?</h1>
+<p>Please work alone. Use this review only if you have not seen these images with labels. Enter a short English noun for each subject, without descriptions. If you cannot tell, use “Unclear”.</p>
+<p>For two subjects, describe the first subject’s position relative to the second. You can name them in either order.</p>
+<p>There are 520 trials. Take breaks. Save the partial file before closing, then open it here to resume. Only the completed file counts.</p>
+<label for="name">Your anonymous reviewer code</label>
+<div class="row"><input id="name" required maxlength="40" pattern="[A-Za-z0-9_]{3,40}" placeholder="3–40 letters or digits"><button type="submit">Begin</button></div>
+<label class="file">Resume from file<input type="file" id="resume" accept=".json" hidden></label>
+<small>No personal information is needed. Your responses stay on your device. Nothing is uploaded.</small>
+</form>
+<section id="testing" hidden>
+<progress id="bar" max="520"></progress>
+<img id="image" alt="Review image">
+<form id="answer">
+<label id="question" for="first"></label>
+<div class="row" id="inputs"><input id="first" autocomplete="off" placeholder="First subject" required maxlength="60"><select id="relation" aria-label="Relative position"><option value="">Position</option><option>above</option><option>below</option><option>left of</option><option>right of</option></select><input id="second" aria-label="Second subject" autocomplete="off" placeholder="Second subject" maxlength="60"></div>
+<div class="row"><button type="submit">Next image</button><button type="button" id="unclear">Unclear</button><button type="button" id="pause">Save progress</button></div>
+</form><small>Take breaks as needed. No feedback is given during the test.</small></section>
+<section id="complete" hidden><h1>Review complete</h1><p>Save the response file and return it to the study organizer.</p><button id="save">Save responses</button></section>
+<p id="error" role="alert"></p>
+<script>
+const {deck,pics}=__DATA__,get=id=>document.getElementById(id),byId=new Map(pics.map(row=>[row[0],row]));
+let state,now;
+function next(){
+ get('start').hidden=true;
+ let n=Object.keys(state.answers).length;
+ get('bar').value=n;
+ get('status').textContent=n+' / '+pics.length;
+ get('complete').hidden=n!==pics.length;
+ get('testing').hidden=n===pics.length;
+ if(n===pics.length)return;
+ now=byId.get(state.order[n]);
+ const pair=now[1];
+ get('image').src='data:image/png;base64,'+now[2];
+ get('answer').reset();
+ get('question').textContent=pair?'Name the two subjects and their relative positions.':'Name the main subject.';
+ get('first').placeholder=pair?'First subject':'Subject';
+ for(let k of ['relation','second']){get(k).hidden=!pair;get(k).required=pair}
+ get('first').focus({preventScroll:true});
+}
+get('start').onsubmit=e=>{
+ e.preventDefault();
+ let order=[...byId.keys()];
+ for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ state={participant:get('name').value.trim(),deck,order,answers:{}};
+ next()
+};
+get('answer').onsubmit=e=>{
+ e.preventDefault();
+ let a=get('first').value.trim();
+ state.answers[now[0]]=now[1]?[a,get('relation').value,get('second').value.trim()]:[a];next()
+};
+get('unclear').onclick=()=>{state.answers[now[0]]=null;next()};
+get('resume').onchange=async e=>{
+ try{
+  let candidate=JSON.parse(await e.target.files[0].text()),n=Object.keys(candidate.answers).length;
+  if(candidate.deck!==deck||candidate.order.length!==pics.length||new Set(candidate.order).size!==pics.length||!candidate.order.every((id,i)=>byId.has(id)&&((i<n)===Object.hasOwn(candidate.answers,id))))throw Error('Use a progress file from this review.');
+  state=candidate;get('error').textContent='';next()
+ }catch(err){get('error').textContent=err.message}
+};
+get('pause').onclick=get('save').onclick=()=>{
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ a.download='review-'+state.participant+'-'+Object.keys(state.answers).length+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+};
+</script></html>

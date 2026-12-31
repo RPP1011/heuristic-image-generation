@@ -95,7 +95,7 @@ def corners(group, node, common):
     return pts
 
 
-def paint(canvas, group, node, common, bank):
+def paint(canvas, group, node, common, bank, layer=None):
     pts = corners(group, node, common)
     x0, y0 = np.floor(pts.min(0)).astype(int).clip(0, len(canvas))
     x1, y1 = np.ceil(pts.max(0)).astype(int).clip(0, len(canvas))
@@ -134,7 +134,14 @@ def paint(canvas, group, node, common, bank):
         mask, (int(x1 - x0), int(y1 - y0)), interpolation=cv2.INTER_AREA
     )
     view = canvas[y0:y1, x0:x1]
-    view += coverage[..., None] * a * (pixels - view)
+    if layer is None:
+        view += coverage[..., None] * a * (pixels - view)
+    else:
+        # The union of subpixel footprints is opaque at a shared boundary.
+        block = layer[y0:y1, x0:x1]
+        alpha = coverage[..., None] * a
+        block[..., :3] += alpha * (pixels - view)
+        block[..., 3:] += alpha
 
 
 def decode(z):
@@ -144,8 +151,13 @@ def decode(z):
     canvas = np.full((n, n, 3), [check(v, 0, 31) for v in z["background"]], np.float32)
     bank, book = basis()
     for group in z["groups"]:
+        layer = np.zeros((n, n, 4), np.float32) if group.get("join") else None
         for node in group["parts"]:
-            paint(canvas, group, node, z["shared"].get(str(node["type"]), {}), bank)
+            paint(
+                canvas, group, node, z["shared"].get(str(node["type"]), {}), bank, layer
+            )
+        if layer is not None:
+            canvas += layer[..., :3] / np.maximum(1, layer[..., 3:])
     grid = encode(np.clip(canvas[None] * 255 / 31, 0, 255), book)
     return render(grid, book)[0].round().astype("uint8")
 

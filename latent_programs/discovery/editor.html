@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometry lab · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#163a34;font:16px/1.45 system-ui;margin:0 auto;padding:26px;max-width:1110px}header{font:600 12px monospace;letter-spacing:.08em;display:flex;justify-content:space-between;border-bottom:1px solid #c6d0c9;padding-bottom:14px}
+h1{font:normal clamp(32px,5vw,54px)/1 Georgia;letter-spacing:-.035em;margin:26px 0 12px}
+h2{font:500 21px Georgia;margin:18px 0 8px}main{display:grid;grid-template-columns:1.08fr 1fr;gap:40px;margin-top:22px}small,output{display:block;color:#4b655b;font-size:14px}
+input,select,button,a,.btn{font:inherit;color:inherit;background:white;border:1px solid #adc2b6;border-radius:6px;padding:8px 11px;min-width:0;max-width:100%}
+select,button,a,.btn{cursor:pointer;text-decoration:none}button:hover,a:hover,.btn:hover{background:#e4eee4}button.on,a.primary{background:#134d41;color:white;border-color:#134d41}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.row>select{flex:1}#stage{position:relative}canvas{display:block;width:100%;border-radius:6px;touch-action:none}#handles{position:absolute;left:0;top:0;cursor:grab}
+#values>label{display:grid;grid-template-columns:90px 1fr 82px;align-items:center;gap:9px;margin:9px 0;font-size:14px;font-weight:600}
+input[type=range]{padding:0;width:100%;accent-color:#134d41}input[type=number]{width:82px;padding:6px 7px}summary{cursor:pointer;font-weight:600}details{padding-top:14px;border-top:1px solid #ccd6ca;margin-top:16px}
+pre{font-size:12px;overflow:auto;max-height:250px;padding:12px;background:#eaf0e9}#err{color:#9e391a;min-height:1.4em}.badge{background:#e2ebdf;color:#31594b;font:600 12px monospace;padding:6px 10px;border-radius:15px}
+@media(max-width:760px){main{display:block;margin-top:16px}body{padding:15px}header{font-size:11px}#stage{max-width:390px;margin:auto}.row{gap:6px}input,button,a,.btn,select{font-size:14px}h1{margin-top:14px}}
+</style>
+<header><span>HEURISTIC LEARNING</span><span>LATENT GEOMETRY &nbsp; / &nbsp; OFFLINE</span></header>
+<h1>Shape a part by hand</h1>
+<small>Drag the center to move a part or a corner to reshape it. Changes go straight into the decoder.</small>
+<main>
+<section>
+<div id="stage"><canvas id="pic"></canvas><canvas id="handles"></canvas></div>
+<div class="row"><a class="primary" id="png" download="geometry.png">Save PNG</a><a id="download" download="state.json">Save JSON</a><label class="btn">Open JSON<input hidden type="file" id="upload" accept=".json"></label></div>
+<output id="diff"></output>
+</section>
+<section>
+<div class="row"><label for="case">Start from</label><select id="case"></select><button id="reset">Reset</button></div>
+<div class="row"><label for="gi">Group</label><select id="gi"></select><label for="ni">Part</label><select id="ni"></select><span class="badge" id="identity"></span></div>
+<h2>Apply changes to</h2>
+<div class="row" id="scope"><button data-mode="one">One part</button><button data-mode="parent">Parent group</button><button data-mode="type">Shared type</button></div>
+<small id="help"></small>
+<div id="values"></div>
+<output id="err" role="alert"></output>
+<div class="row"><label><input type="checkbox" id="outline" checked> Show handles</label><button id="undo">Undo</button><button id="clear">Clear warp</button></div>
+<details><summary>Inspect the selected coordinates</summary><pre id="coords"></pre><small>Width and height are in pixels for a part and percentages for a parent or type. Angles are in degrees. Warp offsets are percentages of local width and height.</small></details>
+</section></main>
+<script>
+'use strict';
+const {cases,bank,book}=__PAYLOAD__;
+const $=id=>document.getElementById(id),alloc=n=>new Float64Array(n),clamp=(n,l,h)=>Math.min(h,Math.max(l,n)),round=x=>x-Math.floor(x)===.5?Math.floor(x)+(Math.floor(x)&1):Math.round(x);
+let z,mode='one',undoStack=[],before,uri;
+const group=()=>z.groups[+$('gi').value],part=()=>group().parts[+$('ni').value];
+function active(){
+ if(mode==='one')return part();if(mode==='parent')return group();
+ return z.shared[part().type]??={x:0,y:0,angle:0,width:100,height:100};
+}
+const unit=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],minus=(a,b)=>[a[0]-b[0],a[1]-b[1]],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function affine([x,y],t,d=100,offset=1){
+ const a=(t.angle??0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ x*=(t.width??100)/d;y*=(t.height??100)/d;
+ return [(t.x??0)/offset+c*x-s*y,(t.y??0)/offset+s*x+c*y];
+}
+function point(p,g,n,t){return affine(affine(affine(p,t,100,100),n,1),g)}
+function quad(g,n,t){
+ let q=unit.map((p,i)=>point(p.map((v,j)=>v+((n.warp?.[i][j]||0)+(t.warp?.[i][j]||0))/100),g,n,t));
+ for(let i=0;i<4;i++)if(cross(minus(q[(i+1)%4],q[i]),minus(q[(i+2)%4],q[(i+1)%4]))<=.01)throw Error('Keep the four corners in a convex shape.');
+ return q;
+}
+function mapper(q){
+ const a=minus(q[1],q[0]),b=minus(q[3],q[0]),d=minus(q[2],q[0]),det=cross(a,b);
+ const u=cross(d,b)/det,v=cross(a,d)/det;
+ const g=(1-v)/(u+v-1),h=(1-u)/(u+v-1);
+ return (x,y)=>{
+  let p=[x-q[0][0],y-q[0][1]],U=cross(p,b)/(det*(1+g)),V=cross(a,p)/(det*(1+h)),den=1-g*U-h*V;
+  return [U/den,V/den];
+ };
+}
+function decode(scene){
+ const side=scene.side,field=alloc(side*side*3);
+ for(let i=0;i<field.length;i++)field[i]=scene.background[i%3];
+ for(let g of scene.groups){
+  let next=g.join?alloc(field.length):null,weights=g.join?alloc(side*side):null;
+  for(let n of g.parts){
+  let t=scene.shared[n.type]||{},q=quad(g,n,t),uv=mapper(q),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);
+  let lo=Math.max(0,Math.floor(Math.min(...xs))),hi=Math.min(side,Math.ceil(Math.max(...xs))),bottom=Math.min(side,Math.ceil(Math.max(...ys)));
+  for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<bottom;y++)for(let x=lo;x<hi;x++){
+   let cover=0;
+   for(let dx of [.25,.75])for(let dy of [.25,.75]){
+    let [s,v]=uv(x+dx,y+dy);
+    if(s>=0&&s<1&&v>=0&&v<1)cover+=.25;
+   }
+   if(!cover)continue;
+   let [s,v]=uv(x+.5,y+.5).map(t=>clamp(round((4*t-.5)*32)/32,0,3));
+   let i=Math.floor(s),j=Math.floor(v),a=0;
+   for(let l=j;l<=j+1;l++)for(let k=i;k<=i+1;k++)if(k<4&&l<4)a+=bank[n.type*16+4*l+k]*(1-Math.abs(s-k))*(1-Math.abs(v-l));
+   for(let c=0;c<3;c++){
+    let r=(y*side+x)*3+c;
+    let delta=cover*n.opacity/31*(n.rgb[c]+(t.tint?.[c]||0)+a*n.gain[c]-field[r]);
+    if(next){next[r]+=delta;if(!c)weights[y*side+x]+=cover*n.opacity/31}else field[r]+=delta;
+   }
+  }
+ }
+ if(next)for(let i=0;i<field.length;i++)field[i]+=next[i]/Math.max(1,weights[i/3|0]);
+ }
+ for(let i=0;i<field.length;i++)field[i]=clamp(field[i]*255/31,0,255);
+__CODEC__
+function handles(){
+ const c=$('handles'),ctx=c.getContext('2d'),d=z.side;
+ ctx.clearRect(0,0,d,d);if(!$('outline').checked)return;
+ for(let g of z.groups)for(let n of g.parts){
+  if(mode==='type'?n.type!==part().type:mode==='parent'?g!==group():n!==part())continue;
+  let t=z.shared[n.type]||{},q=quad(g,n,t);
+  ctx.lineWidth=.7;ctx.strokeStyle='#08413f';ctx.fillStyle='#faf4de';
+  ctx.beginPath();ctx.moveTo(...q[0]);for(let p of q.slice(1))ctx.lineTo(...p);
+  ctx.closePath();ctx.stroke();
+  if(n===part()&&mode!=='parent')for(let [x,y] of q){ctx.fillRect(x-2,y-2,4,4);ctx.strokeRect(x-2,y-2,4,4)}
+ }
+ let p=mode==='parent'?[group().x,group().y]:point([0,0],group(),part(),z.shared[part().type]||{});
+ ctx.beginPath();ctx.arc(...p,2.1,0,Math.PI*2);ctx.fill();ctx.stroke();
+}
+function draw(){
+ let im=decode(z),pic=$('pic');
+ pic.getContext('2d').putImageData(im,0,0);
+ if(!before)before=im.data.slice();
+ let diff=0;
+ for(let i=0;i<before.length;i+=4)if(im.data[i]!==before[i]||im.data[i+1]!==before[i+1]||im.data[i+2]!==before[i+2])diff++;
+ $('diff').textContent=diff.toLocaleString()+' pixels changed from start  ·  '+z.side+' × '+z.side;
+ handles();
+ $('png').href=pic.toDataURL();
+ if(uri)URL.revokeObjectURL(uri);
+ $('download').href=uri=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));
+ const dest=active();
+ $('coords').textContent=JSON.stringify(mode==='parent'?{...dest,parts:dest.parts.length}:dest,null,2);
+ $('identity').textContent='Type '+part().type;
+ $('err').textContent='';
+}
+function historyStep(){
+ undoStack.push(structuredClone(z));if(undoStack.length>40)undoStack.shift();
+}
+function change(fn){
+ const last=structuredClone(z);
+ try{fn();draw()}catch(e){z=last;$('err').textContent=e.message}
+}
+function ui(){
+ for(let b of $('scope').children)b.classList.toggle('on',b.dataset.mode===mode);
+ $('help').textContent={one:'Move or reshape only this occurrence.',type:'Every occurrence of this type uses these offsets and scale percentages.',parent:'Transform all parts relative to their common center.'}[mode];
+ $('clear').disabled=mode==='parent';$('values').replaceChildren();
+ const f=active();
+ for(let [name,lo,hi] of [['x',-z.side,z.side],['y',-z.side,z.side],['angle',-180,180],['width',1,400],['height',1,400]]){
+  let lab=document.createElement('label'),r=document.createElement('input'),v=document.createElement('input');
+  lab.textContent=name[0].toUpperCase()+name.slice(1);
+  r.type='range';v.type='number';v.id='num-'+name;
+  for(let input of [r,v]){
+   input.setAttribute('aria-label',name+(input===v?' value':' slider'));
+   input.min=lo;input.max=hi;input.value=f[name]??(name==='width'||name==='height'?100:0);
+   input.onpointerdown=historyStep;
+  }
+  r.oninput=()=>{change(()=>active()[name]=Number(r.value));v.value=active()[name]};
+  v.onchange=()=>{historyStep();change(()=>active()[name]=clamp(Math.round(Number(v.value)),lo,hi));r.value=v.value=active()[name]};
+  lab.append(r,v);$('values').append(lab);
+ }
+ draw();
+}
+function parts(){$('ni').replaceChildren(...group().parts.map((_,i)=>new Option(i+1,i)));ui()}
+function start(){
+ z=structuredClone(cases[$('case').value]);before=null;undoStack=[];
+ for(let id of ['pic','handles'])$(id).width=$(id).height=z.side;
+ $('gi').replaceChildren(...z.groups.map((_,i)=>new Option(i+1,i)));
+ parts();
+}
+let drag=null;
+function coords(e){
+ let b=$('handles').getBoundingClientRect();
+ return [(e.clientX-b.left)*z.side/b.width,(e.clientY-b.top)*z.side/b.height];
+}
+$('handles').onpointerdown=e=>{
+ let p=coords(e),g=group(),n=part(),t=z.shared[n.type]||{};
+ const q=quad(g,n,t),hit=mode==='parent'?-1:q.findIndex(pt=>Math.hypot(...minus(pt,p))<=5);
+ historyStep();
+ const src=structuredClone(active());
+ const map=hit!==-1?x=>point(x,g,n,t):mode==='one'?x=>affine(x,g):mode==='parent'?x=>x:x=>affine(affine(x,n,1),g);
+ const o=map([0,0]),u=minus(map([1,0]),o),v=minus(map([0,1]),o);
+ drag={p,hit,src,u,v};$('handles').setPointerCapture(e.pointerId);
+};
+$('handles').onpointermove=e=>{
+ if(!drag)return;
+ let {p,hit,src,u,v}=drag,delta=minus(coords(e),p),mult=(hit!==-1||mode==='type')?100:1;
+ let dx=round(mult*cross(delta,v)/cross(u,v)),dy=round(mult*cross(u,delta)/cross(u,v));
+ change(()=>{
+  let a=active();
+  if(hit!==-1){
+   const warp=structuredClone(src.warp||[[0,0],[0,0],[0,0],[0,0]]);
+   warp[hit]=[clamp(warp[hit][0]+dx,-100,100),clamp(warp[hit][1]+dy,-100,100)];a.warp=warp;
+  }else{
+   a.x=clamp((src.x||0)+dx,-z.side,z.side);a.y=clamp((src.y||0)+dy,-z.side,z.side);
+  }
+ });
+};
+$('handles').onpointercancel=$('handles').onpointerup=()=>{drag=null;ui()};
+$('case').replaceChildren(...Object.keys(cases).map(name=>new Option(name.replaceAll('_',' '),name)));
+$('case').onchange=$('reset').onclick=start;$('gi').onchange=parts;$('ni').onchange=ui;
+$('undo').onclick=()=>{if(undoStack.length){z=undoStack.pop();ui()}};
+$('clear').onclick=()=>{historyStep();delete active().warp;ui()};
+$('outline').onchange=handles;
+for(let b of $('scope').children)b.onclick=()=>{mode=b.dataset.mode;ui()};
+$('upload').onchange=async e=>{
+ try{
+  let f=e.target.files[0];if(!f)return;
+  if(f.size>3000000)throw Error('Choose a scene under 3 MB.');
+  let s=JSON.parse(await f.text());
+  if(!Number.isInteger(s.side)||s.side<16||s.side>512||s.side%4||!s.groups?.length||!s.groups.every(a=>a.parts?.length)||s.groups.reduce((n,a)=>n+a.parts.length,0)>6000)throw Error('Choose a geometry lab scene.');
+  decode(s);cases.imported=s;
+  if(!$('case').querySelector('[value="imported"]'))$('case').append(new Option('Imported','imported'));
+  $('case').value='imported';start();
+ }catch(error){$('err').textContent=error.message}
+};
+start();
+</script></html>
