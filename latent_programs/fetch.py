@@ -4,8 +4,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import requests
-
 
 def urls():
     shards = Path("shards.txt").read_text().splitlines()
@@ -29,6 +27,8 @@ def urls():
 
 
 def fetch(entry):
+    import requests
+
     name, url = entry
     dest = Path("data") / name
     if dest.exists():

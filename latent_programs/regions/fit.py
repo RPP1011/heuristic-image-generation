@@ -146,7 +146,7 @@ def tokenize(photo, a, book):
     return code, np.packbits(alpha)
 
 
-def build(atlas, anns, images):
+def build(atlas, anns, images, bank=BANK):
     import pyarrow.parquet as pq
 
     by_image = defaultdict(list)
@@ -174,9 +174,9 @@ def build(atlas, anns, images):
         print(path, len(by_image), "photos remaining")
     if by_image:
         raise ValueError(f"Missing {len(by_image)} photos, e.g. {list(by_image)[:5]}")
-    BANK.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(BANK, **arrays)
-    print("materialized", BANK, BANK.stat().st_size)
+    bank.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(bank, **arrays)
+    print("materialized", bank, bank.stat().st_size)
 
 
 def main():

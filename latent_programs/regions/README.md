@@ -57,3 +57,7 @@ python -m regions.graft_probe
 python -m regions.graft_probe --score
 python -m regions.compare
 ```
+
+## Expanded development branch
+
+The [next model](EXPANDED.md) adds LVIS training regions with explicit provenance, separate word senses and local shading controls. Its training coverage and illustrative edits are reported separately from the original model's benchmark runs.

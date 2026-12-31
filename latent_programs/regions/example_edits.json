@@ -1,0 +1,434 @@
+[
+  {
+    "text": "a violin left of a guitar",
+    "base": {
+      "version": 1,
+      "seed": 17,
+      "resolution": 1024,
+      "background": 219,
+      "layers": []
+    },
+    "expanded": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "violin",
+          "annotation": "lvis-550032",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.126639
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "violin",
+            "image": 446471,
+            "sense": "violin.n.01"
+          }
+        },
+        {
+          "label": "guitar",
+          "annotation": "lvis-128676",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.50283
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "guitar",
+            "image": 191693,
+            "sense": "guitar.n.01"
+          }
+        }
+      ]
+    },
+    "edit": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "violin",
+          "annotation": "lvis-550032",
+          "color": "teal",
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.126639
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "violin",
+            "image": 446471,
+            "sense": "violin.n.01"
+          }
+        },
+        {
+          "label": "guitar",
+          "annotation": "lvis-128676",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.50283
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "guitar",
+            "image": 191693,
+            "sense": "guitar.n.01"
+          }
+        }
+      ]
+    },
+    "changed_pixels": 32872,
+    "outside_target_box": 0
+  },
+  {
+    "text": "an owl right of an armchair",
+    "base": {
+      "version": 1,
+      "seed": 17,
+      "resolution": 1024,
+      "background": 219,
+      "layers": []
+    },
+    "expanded": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "owl",
+          "annotation": "lvis-666997",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.744299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.670749
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "owl",
+            "image": 88621,
+            "sense": "owl.n.01"
+          }
+        },
+        {
+          "label": "armchair",
+          "annotation": "lvis-914775",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.252227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.374503
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "armchair",
+            "image": 349947,
+            "sense": "armchair.n.01"
+          }
+        }
+      ]
+    },
+    "edit": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "owl",
+          "annotation": "lvis-666997",
+          "color": "amber",
+          "flip": false,
+          "center": [
+            0.744299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.670749
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "owl",
+            "image": 88621,
+            "sense": "owl.n.01"
+          }
+        },
+        {
+          "label": "armchair",
+          "annotation": "lvis-914775",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.252227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.374503
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "armchair",
+            "image": 349947,
+            "sense": "armchair.n.01"
+          }
+        }
+      ]
+    },
+    "changed_pixels": 184179,
+    "outside_target_box": 0
+  },
+  {
+    "text": "a strawberry beside a lemon",
+    "base": {
+      "version": 1,
+      "seed": 17,
+      "resolution": 1024,
+      "background": 219,
+      "layers": []
+    },
+    "expanded": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "strawberry",
+          "annotation": "lvis-257049",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.627475
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "strawberry",
+            "image": 222266,
+            "sense": "strawberry.n.01"
+          }
+        },
+        {
+          "label": "lemon",
+          "annotation": "lvis-571662",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.456055
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "lemon",
+            "image": 287094,
+            "sense": "lemon.n.01"
+          }
+        }
+      ]
+    },
+    "edit": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "strawberry",
+          "annotation": "lvis-257049",
+          "color": "ivory",
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.627475
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "strawberry",
+            "image": 222266,
+            "sense": "strawberry.n.01"
+          }
+        },
+        {
+          "label": "lemon",
+          "annotation": "lvis-571662",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.456055
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "lemon",
+            "image": 287094,
+            "sense": "lemon.n.01"
+          }
+        }
+      ]
+    },
+    "changed_pixels": 184090,
+    "outside_target_box": 0
+  },
+  {
+    "text": "an ambulance left of a tractor",
+    "base": {
+      "version": 1,
+      "seed": 17,
+      "resolution": 1024,
+      "background": 219,
+      "layers": []
+    },
+    "expanded": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "ambulance",
+          "annotation": "lvis-984519",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.219507
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "ambulance",
+            "image": 343225,
+            "sense": "ambulance.n.01"
+          }
+        },
+        {
+          "label": "tractor",
+          "annotation": "lvis-148498",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.221297
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "tractor_(farm_equipment)",
+            "image": 448626,
+            "sense": "tractor.n.01"
+          }
+        }
+      ]
+    },
+    "edit": {
+      "version": "expanded-1",
+      "seed": 17,
+      "resolution": 1024,
+      "background": 196,
+      "layers": [
+        {
+          "label": "ambulance",
+          "annotation": "lvis-984519",
+          "color": "magenta",
+          "flip": false,
+          "center": [
+            0.244299,
+            0.495433
+          ],
+          "size": [
+            0.405244,
+            0.219507
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "ambulance",
+            "image": 343225,
+            "sense": "ambulance.n.01"
+          }
+        },
+        {
+          "label": "tractor",
+          "annotation": "lvis-148498",
+          "color": null,
+          "flip": false,
+          "center": [
+            0.752227,
+            0.509455
+          ],
+          "size": [
+            0.408549,
+            0.221297
+          ],
+          "source": {
+            "dataset": "LVIS",
+            "class": "tractor_(farm_equipment)",
+            "image": 448626,
+            "sense": "tractor.n.01"
+          }
+        }
+      ]
+    },
+    "changed_pixels": 64698,
+    "outside_target_box": 0
+  }
+]
