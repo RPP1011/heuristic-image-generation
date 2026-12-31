@@ -1,0 +1,86 @@
+{
+  "rate_usd_hour": 0.25,
+  "host": "RTX A4000 16 GiB, Xeon Gold 6133, 6.8 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "joint": {
+      "n": 24,
+      "median_p95": [
+        653.64,
+        1006.798
+      ],
+      "rss": 396640256,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0463
+    },
+    "glaze": {
+      "n": 24,
+      "median_p95": [
+        654.131,
+        918.365
+      ],
+      "rss": 402079744,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04494
+    },
+    "align": {
+      "n": 24,
+      "median_p95": [
+        694.902,
+        930.83
+      ],
+      "rss": 403533824,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04832
+    },
+    "catalog": {
+      "n": 24,
+      "median_p95": [
+        638.638,
+        1001.69
+      ],
+      "rss": 404176896,
+      "gpu_allocated": 0,
+      "usd_1000": 0.04499
+    },
+    "blocks": {
+      "n": 24,
+      "median_p95": [
+        682.95,
+        1078.001
+      ],
+      "rss": 408485888,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0481
+    },
+    "inlay": {
+      "n": 24,
+      "median_p95": [
+        700.221,
+        2083.935
+      ],
+      "rss": 409538560,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07675
+    },
+    "cross": {
+      "n": 24,
+      "median_p95": [
+        992.456,
+        1608.213
+      ],
+      "rss": 407695360,
+      "gpu_allocated": 0,
+      "usd_1000": 0.06928
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        853.39,
+        892.241
+      ],
+      "rss": 6844149760,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.06061
+    }
+  }
+}

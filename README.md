@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Seventy-five experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Seventy-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Inlay](scenes/inlay76/README.md). Edit 2,556 drawing programs in an offline browser studio. A separate placement rule improved spatial composition on two prompt sets. The general caption test still favors SANA-Sprint by a wide margin.
 
 [Try Glaze](scenes/glaze75/README.md). Inspect a learned shading rule, edit 852 named materials and swap two object colors. Adding missing subjects filled 22 of 40 previously empty images in the broad test.
 

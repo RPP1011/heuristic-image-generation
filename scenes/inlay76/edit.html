@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inlay · Part studio</title>
+<style>
+*{box-sizing:border-box}body{max-width:910px;margin:4vw auto;padding:0 18px;color:#183937;background:#f6f3eb;font:16px/1.5 system-ui}header{letter-spacing:.16em;font-size:12px;font-weight:bold}
+h1{font:normal clamp(30px,4vw,46px) Georgia;margin:6px 0 18px}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:24px}
+button,select,input{accent-color:#22615b;color:inherit;font:inherit;min-width:0}
+select,button{border:1px solid #9aada3;background:white;padding:9px;border-radius:6px;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#subject{flex:1;min-width:120px}#part{max-width:100%;width:100%}
+button:hover,button[aria-pressed=true]{background:#195451;color:white}
+canvas{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:10px;cursor:crosshair}
+label{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:14px 0}
+input[type=range]{flex:1}output{min-width:35px;text-align:right}
+p,summary{font-size:15px}small{display:block;margin-top:12px}summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 monospace}
+@media(max-width:660px){main{grid-template-columns:1fr;gap:12px}canvas{width:min(100%,44vh);margin:auto}#subject{flex-basis:100%}label{margin:9px 0}}
+</style>
+<header>INLAY &nbsp; / &nbsp; 76</header><h1>Part studio</h1>
+<nav><select id="subject" aria-label="Subject"></select><select id="style" aria-label="Source design"><option value="fluent">Fluent</option><option value="noto">Noto</option><option value="tw">Twemoji</option></select>
+<button id="reset">Reset</button><button id="save">Save program</button></nav>
+<main><div><canvas id="picture" width="576" height="576"></canvas><small>Click a part or choose one from the list. The browser preview approximates the Python decoder. Save a JSON program to replay your edits.</small></div>
+<div><select id="part" aria-label="Part"></select>
+<label>Mask <input id="mask" type="range" min="0" max="127"><output></output></label>
+<label>Orientation <input id="pose" type="range" min="0" max="7"><output></output></label>
+<label>Left <input id="x" type="range" min="0" max="143"><output></output></label>
+<label>Top <input id="y" type="range" min="0" max="143"><output></output></label>
+<label>Color <input id="paint" type="color"></label>
+<nav><button id="box" aria-pressed="true">Outline</button><button id="blocks" aria-pressed="false">Rectangles</button><button id="hide" aria-pressed="false">Hide part</button></nav>
+<p id="summary"></p></div></main>
+<details><summary>Credits and licenses</summary><pre id="notice"></pre></details>
+<script>
+const data=PAYLOAD,$=id=>document.getElementById(id);
+const screen2d=$('picture').getContext('2d'),names=Object.keys(data.subjects).sort(),tile=document.createElement('canvas');
+tile.width=tile.height=24;
+const c=tile.getContext('2d'),image=c.createImageData(24,24);
+let parts,bank,hidden,hit,boxes=false,outline=true;
+$('notice').textContent=data.license;
+for(const name of names)$('subject').add(new Option(name,name));
+$('subject').value='whale';
+const current=()=>parts[+$('part').value];
+function init(){
+ const name=$('subject').value,group=data.groups[name];
+ bank=atob(data.banks[group]);parts=data.subjects[name][$('style').value].map(t=>t.slice());hidden=new Set();
+ $('part').replaceChildren(...parts.map((t,i)=>new Option('Part '+i+'  ·  '+t[2]+' × '+t[3],i)));
+ $('summary').textContent=parts.length+' parts · '+group+' held out during mask learning';
+ sync()
+}
+function sync(){
+ const t=current();
+ for(const [key,n] of Object.entries({mask:t[7]%128,pose:t[7]>>7,x:t[0],y:t[1]})){
+  $(key).value=n;$(key).nextElementSibling.textContent=n
+ }
+ $('paint').value='#'+t.slice(4,7).reverse().map(v=>v.toString(16).padStart(2,'0')).join('');
+ $('hide').setAttribute('aria-pressed',hidden.has(+$('part').value));draw()
+}
+function draw(){
+ screen2d.clearRect(0,0,576,576);hit=new Int16Array(144*144).fill(-1);
+ parts.forEach(([x,y,w,h,b,g,r,k],i)=>{
+  if(hidden.has(i))return;
+  for(let v=0;v<24;v++)for(let u=0;u<24;u++){
+   let a=u,d=v;
+   for(let j=0;j<((k>>7)%4);j++)[a,d]=[23-d,a];
+   if(k>=512)a=23-a;
+   const n=(v*24+u)*4,p=bank.charCodeAt(k%128*576+d*24+a);
+   image.data.set([r,g,b,boxes?255:(p-66.3)*2.9],n)
+  }
+  c.putImageData(image,0,0);
+  screen2d.drawImage(tile,x*4,y*4,w*4,h*4);
+  for(let j=0;j<h&&y+j<144;j++)for(let l=0;l<w&&x+l<144;l++){
+    if(image.data[(Math.floor(j*24/h)*24+Math.floor(l*24/w))*4+3]>72)hit[(y+j)*144+x+l]=i
+  }
+ });
+ const [x,y,w,h]=current();
+ if(outline){screen2d.strokeStyle='#ec4e2d';screen2d.lineWidth=3;screen2d.strokeRect(4*x,4*y,4*w,4*h)}
+}
+$('picture').onclick=e=>{
+ const s=e.target.clientWidth,i=hit[Math.floor(144*e.offsetY/s)*144+Math.floor(144*e.offsetX/s)];
+ if(i>=0){$('part').value=i;sync()}
+};
+for(const id of ['x','y','mask','pose','paint'])$(id).oninput=()=>{
+ let t=current();t[0]=+$('x').value;t[1]=+$('y').value;t[7]=+$('mask').value+128*$('pose').value;
+ let rgb=parseInt($('paint').value.slice(1),16);t.splice(4,3,rgb&255,(rgb>>8)&255,rgb>>16);sync()
+};
+$('box').onclick=()=>{$('box').setAttribute('aria-pressed',outline=!outline);draw()};
+$('blocks').onclick=()=>{$('blocks').setAttribute('aria-pressed',boxes=!boxes);draw()};
+$('hide').onclick=()=>{let i=+$('part').value;hidden.has(i)?hidden.delete(i):hidden.add(i);sync()};
+$('save').onclick=()=>{
+ let op={name:$('subject').value,first:$('style').value,other:$('style').value,amount:0,pairs:[],reflected:false,rectangles:boxes,pieces:parts.map((t,i)=>{let a=t.slice();if(hidden.has(i))a[2]=0;return a})};
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(op)],{type:'application/json'}));a.download='studio.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+$('subject').onchange=$('style').onchange=$('reset').onclick=init;$('part').onchange=sync;init()
+</script></html>
