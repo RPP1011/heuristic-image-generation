@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scope · What changed?</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#163938;font:16px/1.48 system-ui;max-width:1230px;margin:3vw auto;padding:0 16px}
+h1{font:normal clamp(26px,4vw,48px)/1.1 Georgia;margin:18px 0 26px;overflow-wrap:anywhere}h2{font:normal 29px Georgia;margin:6px 0}
+select,button{min-width:0;background:#fffdf8;border:1px solid #acb8af;border-radius:7px;color:#193735;font:inherit;padding:9px 11px}button{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#194440}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}#pick{flex:1;min-width:125px}main{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}img{width:100%;border-radius:4px;display:block;margin:5px 0}small{display:block;color:#526765}section{display:grid;grid-template-columns:minmax(220px,34%) auto;gap:4vw;border-top:1px solid #acb8af;margin:24px 0;padding-top:22px}canvas{background:#ece9df;width:100%;border-radius:8px}label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}input{accent-color:#ad4026;min-width:0}pre,footer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#layer{max-width:100%}
+@media(max-width:760px){main{grid-template-columns:repeat(2,1fr)}section{grid-template-columns:1fr}nav #pick{flex-basis:100%;order:2}}
+
+main{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}article{min-width:0}article b{font:600 15px/1.4 system-ui}p{max-width:920px}em{color:#a74321;font-style:normal}h1{font-size:clamp(24px,3.4vw,40px);margin:15px 0}small{font-size:13px}details{margin:20px 0}
+@media(max-width:850px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<b>SCOPE 63 &nbsp; / &nbsp; SETNAME</b>
+<nav><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Prompt"></select><button id="next" aria-label="Next">→</button><button id="a">Seed A</button><button id="b">Seed B</button></nav>
+<h1></h1><h1 id="swap"></h1><main></main>
+<p>Guided scores the entire caption for each drawing. Scoped narrows that vote to a phrase. Bound also separates color and view selection. Link learns relative placement. Space adds an experimental visibility constraint on the new set.</p>
+<small>Previews show the actual renders. Each rank compares the image with every caption in its set using OpenCLIP.</small>
+<details open><summary>Bound phrases and learned placement</summary><pre id="trace"></pre></details>
+<footer>COCO and LVIS CC BY 4.0. Heuristic illustrations adapted from credited photos under CC BY-SA 2.0. <details><summary>Source credits</summary><pre id="credits"></pre></details></footer>
+<script>
+const data=PAYLOAD, el=id=>document.getElementById(id), pick=el('pick');
+let j=0;
+data.rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r[0].text,i)));
+function show(){
+ let rows=data.rows[Number(pick.value)];
+ document.querySelector('h1').textContent=(rows.length>1?'A   ·   ':'')+rows[0].text;
+ el('swap').textContent=rows.length>1?'B   ·   '+rows[1].text:'';
+ for(let [k,id] of ['a','b'].entries())el(id).setAttribute('aria-pressed',j===k);
+ const main=document.querySelector('main');main.replaceChildren();main.style.setProperty('--cols',data.methods.length);
+ for(let [i,m] of data.methods.entries()){
+    let d=document.createElement('article'),title=document.createElement('b');title.textContent=m;d.append(title);
+    for(let [u,r] of rows.entries()){
+      let [src,rank]=r.versions[j].pics[i], im=new Image(),s=document.createElement('small');
+      im.src='data:image/webp;base64,'+src;im.alt=m+' · '+r.text;
+      s.textContent=(rows.length>1?(u?'B':'A')+' · ':'')+'Rank '+rank+' of '+data.size;d.append(im,s);
+    }
+    main.append(d);
+ }
+ el('trace').textContent=rows.map(r=>r.versions[j].trace).join('\n\n')
+}
+el('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+data.rows.length-1)%data.rows.length;show()};
+el('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%data.rows.length;show()};
+el('a').onclick=()=>{j=0;show()};el('b').onclick=()=>{j=1;show()};pick.onchange=show;
+el('credits').textContent=data.credits.map(v=>[v.title,v.author,v.url,v.license].join(' · ')).join('\n');
+show()
+</script></html>
