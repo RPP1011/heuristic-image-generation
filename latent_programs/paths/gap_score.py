@@ -3,6 +3,7 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
 
+import cv2
 import numpy as np
 
 from constellations.evaluate_fill import annotations
@@ -29,6 +30,7 @@ def magnitude(d, mirror):
 
 
 def run():
+    cv2.setNumThreads(1)
     summary = {}
     for name in ["clips", "spair"]:
         with (

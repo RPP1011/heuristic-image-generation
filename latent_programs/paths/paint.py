@@ -7,14 +7,16 @@ from pathlib import Path
 from PIL import Image
 
 from discovery.geometry import decode
-from pigments.generate import apply, strip
+from pigments.generate import apply, parse
 
 from .shape import MODELS
 from .shape import plan as bend
 
 
 def plan(prompt, seed=23, *, fit=2, subject=1, mix=None, whole=False):
-    bare, pairs = strip(prompt)
+    pairs, relation = parse(prompt, MODELS[fit].vocabulary())
+    words = [w for w, _ in pairs]
+    bare = (" " + relation + " ").join(words) if relation else words[0]
     z = MODELS[fit].plan(bare, seed)
     apply(z, pairs, whole=whole)
     if mix is not None:
