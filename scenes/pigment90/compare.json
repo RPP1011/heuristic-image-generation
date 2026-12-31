@@ -1,0 +1,76 @@
+{
+  "rate_usd_hour": 0.69,
+  "host": "NVIDIA L4 24 GB, AMD EPYC 9254, 5.1 CPU quota, 62 GB host RAM quota",
+  "timing": {
+    "infill": {
+      "n": 24,
+      "median_p95": [
+        281.016,
+        705.755
+      ],
+      "rss": 347381760,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0664
+    },
+    "neutral": {
+      "n": 24,
+      "median_p95": [
+        282.994,
+        685.92
+      ],
+      "rss": 345702400,
+      "gpu_allocated": 0,
+      "usd_1000": 0.06545
+    },
+    "fixed": {
+      "n": 24,
+      "median_p95": [
+        271.418,
+        692.862
+      ],
+      "rss": 346816512,
+      "gpu_allocated": 0,
+      "usd_1000": 0.06532
+    },
+    "pigment": {
+      "n": 24,
+      "median_p95": [
+        271.249,
+        660.559
+      ],
+      "rss": 348590080,
+      "gpu_allocated": 0,
+      "usd_1000": 0.06403
+    },
+    "reverse": {
+      "n": 24,
+      "median_p95": [
+        288.237,
+        674.836
+      ],
+      "rss": 344907776,
+      "gpu_allocated": 0,
+      "usd_1000": 0.06525
+    },
+    "relief": {
+      "n": 24,
+      "median_p95": [
+        300.371,
+        724.82
+      ],
+      "rss": 347463680,
+      "gpu_allocated": 0,
+      "usd_1000": 0.07022
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        688.995,
+        698.372
+      ],
+      "rss": 6429474816,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.13429
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigment · Surface studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:990px;padding:clamp(14px,3vw,40px);color:#172f37;background:#f8f6ef;font:16px/1.48 system-ui}
+header,nav,aside{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #b8c5c2;font-size:12px;letter-spacing:.1em;padding-bottom:12px}
+h1{font:normal clamp(26px,4.5vw,46px)/1.08 Georgia,serif;margin:24px 0 16px}small{color:#45605d}
+main{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin:22px auto 12px}
+img{display:block;width:100%;border-radius:10px;aspect-ratio:1;background:#e7e3d8}
+button,select{border:1px solid #b8c5c2;padding:9px 12px;color:inherit;background:#fffefa;font:inherit;border-radius:7px;cursor:pointer;max-width:100%}
+button:hover{border-color:#153233}nav{justify-content:flex-start}
+h2{font-size:17px;margin:0 0 10px}.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px;gap:6px}
+.palette button{padding:6px 0;font-size:13px}.palette button[aria-pressed=true]{box-shadow:0 0 0 2px #163439 inset;background:#edf1ea}
+i{display:block;width:29px;height:29px;border-radius:100%;border:1px solid #18363926;margin:auto auto 4px}
+#save{background:#173f3d;color:white}summary{cursor:pointer}details{padding:12px 0;border-top:1px solid #b8c5c2}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}code,pre{font:13px/1.55 monospace}
+@media(max-width:690px){main{grid-template-columns:1fr;gap:12px}img{max-width:320px;margin:auto}aside{justify-content:flex-start}}
+</style>
+<header><b>PIGMENT &nbsp; / &nbsp; 90</b><span id="counter"></span></header>
+<h1></h1><nav><select aria-label="Example" id="pick"></select><button id="prev">←</button><button id="next">→</button></nav>
+<main><section><img id="output" alt="Current scene preview"><small id="status"></small></section>
+<section>
+<h2 id="a"></h2><div id="first" class="palette"></div>
+<h2 id="b"></h2><div id="second" class="palette"></div>
+<aside><button id="swap">Swap</button><button id="reset">Reset</button><button id="save">Save edit</button></aside>
+</section></main>
+<p>Each choice loads a preview of a CPU render with the same layout and seed. Swatches show the learned base colors before lighting. Original keeps the source appearance. A material replaces a color in this studio.</p>
+<details open><summary>Render this edit at 1024 × 1024</summary>
+<p>Save the edit inside the extracted replay kit, then run this command with the kit dependencies installed.</p><pre id="cmd"></pre><small>Expected PNG SHA-256</small><pre id="hash"></pre></details>
+<details><summary>Training evidence and current settings</summary><pre id="params"></pre></details>
+<details><summary>Photo credits</summary><p>COCO annotations CC BY 4.0 · Adaptations CC BY-SA 2.0</p><pre id="credits"></pre></details>
+<script>
+const data=PAYLOAD,Q=s=>document.querySelector(s),pick=Q('#pick')
+let scene,settings
+data.cases.forEach((r,j)=>pick.add(new Option(r.subjects.join(' + '),j)))
+function select(){
+ scene=data.cases[+pick.value];settings=scene.original.slice()
+ Q('#counter').textContent=(+pick.value+1)+' / '+data.cases.length+'   ·   '+scene.name
+ Q('h1').textContent=scene.text
+ Q('#a').textContent='01  /  '+scene.subjects[0];Q('#b').textContent='02  /  '+scene.subjects[1]
+ Q('#credits').textContent=JSON.stringify(scene.credits,null,2)
+ Q('#cmd').textContent='python draw.py --replay '+scene.name+'.json --edit '+scene.name+'-edit.json --out scene.png'
+ show()
+}
+function spec(){
+ return {source:scene.sha,layers:settings.map(w=>{
+ let mat=['wooden','metallic'].includes(w)
+ return {hue:mat?'original':w,material:mat?w:'original',relief:false}
+ })}
+}
+function show(){
+ let pos=settings.map(w=>scene.options.indexOf(w)),current=scene.rows[pos[0]*scene.options.length+pos[1]]
+ Q('#output').src='data:image/webp;base64,'+current.src
+ Q('#hash').textContent=current.sha
+ Q('#params').textContent=JSON.stringify({edit:spec(),fit:settings.map(w=>data.terms[w]||null)},null,2)
+ Q('#status').textContent=current.sha===scene.sha?'Original program':'Edited program · '+settings.join(' + ')
+ for(let [i,sel] of ['#first','#second'].entries()){
+  const pane=Q(sel);pane.replaceChildren()
+  scene.options.forEach((w,j)=>{
+   let btn=document.createElement('button'),chip=document.createElement('i')
+   chip.style.background=w==='original'?'linear-gradient(120deg,#c7bda2,#eee9dd 50%,#bdac93 50%)':'rgb('+data.terms[w].bgr.slice().reverse().join(',')+')'
+   btn.append(chip,w);btn.setAttribute('aria-pressed',String(j===pos[i]))
+   btn.onclick=()=>{settings[i]=w;show()};pane.append(btn)
+  })
+ }
+}
+function step(n){pick.value=(+pick.value+n+data.cases.length)%data.cases.length;select()}
+Q('#prev').onclick=()=>step(-1);Q('#next').onclick=()=>step(1);pick.onchange=select
+Q('#reset').onclick=select;Q('#swap').onclick=()=>{settings.reverse();show()}
+Q('#save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(spec(),null,2)],{type:'application/json'}))
+ a.download=scene.name+'-edit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+select()
+</script></html>
