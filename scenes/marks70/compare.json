@@ -1,0 +1,120 @@
+{
+  "rate_usd_hour": 0.24,
+  "host": "RTX 2000 Ada 16 GiB, EPYC 7352, 5.1 CPU quota, 31 GB host RAM quota",
+  "timing": {
+    "vista": {
+      "n": 24,
+      "median_p95": [
+        363.484,
+        434.149
+      ],
+      "rss": 372686848,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02429
+    },
+    "wash": {
+      "n": 24,
+      "median_p95": [
+        360.143,
+        408.278
+      ],
+      "rss": 371523584,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02352
+    },
+    "shuffle": {
+      "n": 24,
+      "median_p95": [
+        356.596,
+        408.764
+      ],
+      "rss": 372219904,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02369
+    },
+    "sample": {
+      "n": 24,
+      "median_p95": [
+        355.842,
+        394.031
+      ],
+      "rss": 373444608,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02336
+    },
+    "marks": {
+      "n": 24,
+      "median_p95": [
+        350.506,
+        398.777
+      ],
+      "rss": 372469760,
+      "gpu_allocated": 0,
+      "usd_1000": 0.02339
+    },
+    "photo": {
+      "n": 24,
+      "median_p95": [
+        358.261,
+        401.099
+      ],
+      "rss": 373628928,
+      "gpu_allocated": 0,
+      "usd_1000": 0.0235
+    },
+    "reference": {
+      "n": 24,
+      "median_p95": [
+        989.974,
+        1080.595
+      ],
+      "rss": 6508576768,
+      "gpu_allocated": 10919767040,
+      "usd_1000": 0.0682
+    }
+  },
+  "geometry": {
+    "vista": {
+      "detected": 25,
+      "close": 5,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "wash": {
+      "detected": 6,
+      "close": 2,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "shuffle": {
+      "detected": 11,
+      "close": 2,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "sample": {
+      "detected": 10,
+      "close": 2,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "marks": {
+      "detected": 27,
+      "close": 4,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "photo": {
+      "detected": 52,
+      "close": 9,
+      "planned": 86,
+      "planned_close": 22
+    },
+    "reference": {
+      "detected": 82,
+      "close": 39,
+      "planned": 0,
+      "planned_close": 0
+    }
+  }
+}

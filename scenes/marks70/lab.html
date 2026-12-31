@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marks · Surface studio</title>
+<style>
+*{box-sizing:border-box}body{max-width:1070px;margin:0 auto;padding:30px 20px 50px;background:#f6f3ea;color:#172f34;font:16px/1.45 system-ui}header,small{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#146760}h1{margin:12px 0;font:clamp(32px,6vw,55px)/1.07 Georgia}p{max-width:740px;margin:10px 0 22px}main{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:28px}section{min-width:0}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}button,select{font:inherit;background:#fffefa;color:inherit;cursor:pointer;border:1px solid #b0c0b9;padding:9px 12px;border-radius:6px;max-width:100%}button:hover,button[aria-pressed=true]{color:white;background:#185552}button:focus-visible,canvas:focus-visible{outline:3px solid #c34118}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}#object{background:#e5e3d7;border:1px solid #cccabd}label{display:grid;grid-template-columns:100px minmax(40px,1fr) 48px;gap:10px;margin:14px 0}input{min-width:0;accent-color:#176158}output{font-variant-numeric:tabular-nums}#glyphs{margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 ui-monospace,monospace}details{padding-top:13px;border-top:1px solid #c2c9ba;margin-top:14px}summary{cursor:pointer}.note{color:#4e6563;font-size:14px;margin:12px 0}#readout{min-height:42px} @media(max-width:720px){main{grid-template-columns:1fr;gap:12px}body{padding:20px 14px}nav{gap:6px}}
+</style>
+<header>70 &nbsp; / &nbsp; Surface studio</header>
+<h1>How the marks build an object</h1>
+<p>Start with a grid of colors. Add broad strokes, then fine marks. Switch between the fitted detail and a new sample to see which features survive.</p>
+<nav><select aria-label="Object" id="pick"></select><button id="sample">Sample</button><button id="fitted">Fitted</button><button id="again">Resample fine marks</button><button id="reset">Reset</button></nav>
+<main><section>
+<canvas width="384" height="384" id="object" aria-label="Object preview. Select a tile to inspect." tabindex="0"></canvas>
+<label>Coarse<input type="range" id="coarse" min="0" max="200" value="100"><output id="coarseOut"></output></label>
+<label>Fine<input type="range" id="fine" min="0" max="200" value="100"><output id="fineOut"></output></label>
+<div class="note">This preview shows the 192 × 192 surface before deformation, lighting, color edits and compositing. The browser uses bilinear interpolation. The Python renderer uses cubic interpolation.</div>
+</section><section>
+<nav><button id="large">12 × 12 grid</button><button id="small">24 × 24 grid</button><button id="grid">Show grid</button></nav>
+<small>256 shared marks</small>
+<canvas id="glyphs" width="320" height="320" tabindex="0" aria-label="Pick a replacement mark. Arrow keys also select."></canvas>
+<div id="readout" aria-live="polite"></div>
+<label>Strength<input type="range" min="0" max="255" value="0" id="amp"><output id="ampOut"></output></label>
+<p class="note">Choose an object tile, then a mark. Light areas brighten the surface and dark areas shade it. Use arrow keys on either canvas for precise selection.</p>
+<pre id="cmd"></pre>
+</section></main>
+<details><summary>Source and attribution</summary><pre id="credit"></pre></details>
+<script>
+const data=PAYLOAD,$=id=>document.getElementById(id),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),book=new Int8Array(bytes(data.book).buffer),kids=bytes(data.kids),obj=$('object'),atlas=$('glyphs');
+let entry,mask,base,mode,levels,scale=0,x=6,y=6,grid=false,round=0;
+data.rows.forEach((row,i)=>$('pick').add(new Option(row.name,i)));
+function press(id,b){$(id).setAttribute('aria-pressed',b)}
+function load(m){
+ entry=data.rows[+$('pick').value];mode=m;
+ let packed=bytes(entry.mask);mask=Array.from({length:192*192},(_,i)=>(packed[i>>3]>>(7-i%8))&1);
+ base=bytes(entry.wash);levels=[bytes(entry.coarse),bytes(m==='fitted'?entry.fitted:entry.fine)];
+ $('credit').textContent=entry.text+'\n'+entry.credit+'\nCOCO and LVIS annotations CC BY 4.0. Adapted art CC BY-SA 2.0.';
+ render()
+}
+function resample(){
+ let a=levels[0],b=levels[1],seed=++round;
+ for(let i=0;i<144;i++)for(let j=0;j<4;j++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  let t=2*(((a[2*i+1]?a[2*i]:256)*4+j)*128+(seed>>>25)),p=2*((2*Math.floor(i/12)+(j>>1))*24+2*(i%12)+j%2);
+  b[p]=kids[t];b[p+1]=Math.min(255,Math.round(kids[t+1]*(a[2*i+1]+6)/32))
+ }
+ mode='sample';render()
+}
+function index(){return (y*(12+scale*12)+x)*2}
+function tile(a,n,i,j){let k=2*((j>>3)*n+(i>>3));return book[a[k]*64+8*(j%8)+i%8]*a[k+1]/32}
+function interp(n,i,j,f){
+ let u=(i+.5)*n/192-.5,v=(j+.5)*n/192-.5,x=Math.floor(u),y=Math.floor(v),r=u-x,t=v-y;
+ let A=Math.max(0,x),B=Math.min(n-1,x+1),C=Math.max(0,y),D=Math.min(n-1,y+1);
+ return (1-t)*((1-r)*f(A,C)+r*f(B,C))+t*((1-r)*f(A,D)+r*f(B,D))
+}
+const surface=document.createElement('canvas');surface.width=surface.height=192;
+function render(){
+ let c=surface.getContext('2d'),img=c.createImageData(192,192),g=+$('coarse').value/100,h=+$('fine').value/100;
+ for(let j=0;j<192;j++)for(let i=0;i<192;i++){
+   let k=j*192+i;if(!mask[k])continue;
+   let l=g*interp(96,i,j,(a,b)=>tile(levels[0],12,a,b))+h*tile(levels[1],24,i,j);
+   for(let q=0;q<3;q++)img.data[4*k+q]=l+interp(12,i,j,(a,b)=>base[(b*12+a)*3+2-q]);
+   img.data[4*k+3]=255
+ }
+ c.putImageData(img,0,0);let d=obj.getContext('2d');d.clearRect(0,0,384,384);d.imageSmoothingEnabled=false;d.drawImage(surface,0,0,384,384);
+ let w=scale?16:32;
+ if(grid){d.strokeStyle='#ffffff76';d.lineWidth=1;for(let a=0;a<384;a+=w)for(let b=0;b<384;b+=w)d.strokeRect(a,b,w,w)}
+ d.strokeStyle='#10272d';d.lineWidth=3;d.strokeRect(x*w,y*w,w,w);d.lineWidth=1.7;d.strokeStyle='#ffce53';d.strokeRect(x*w,y*w,w,w);
+ let t=levels[scale],k=index(),id=t[k],amp=t[k+1],ctx=atlas.getContext('2d');
+ ctx.fillStyle='#eef0e6';ctx.fillRect(0,0,320,320)
+ for(let i=0;i<256;i++){
+   let l=i%16*20,u=(i>>4)*20;
+   for(let a=0;a<64;a++){
+     let shade=Math.max(0,Math.min(255,128+book[64*i+a]*1.8));ctx.fillStyle='rgb('+shade+','+shade+','+shade+')';ctx.fillRect(l+2+(a%8)*2,u+2+(a>>3)*2,2,2)
+   }
+   if(id===i){ctx.strokeStyle='#d1440b';ctx.lineWidth=3;ctx.strokeRect(l+1.5,u+1.5,17,17)}
+ }
+ for(let b of ['sample','fitted'])press(b,b===mode);press('small',!!scale);press('large',!scale);press('grid',grid);
+ $('readout').textContent='Tile ('+x+', '+y+') · Mark '+id+' · Used '+data.usage[id].toLocaleString('en-US')+' times in the fitted bank';
+ $('amp').value=amp;$('ampOut').value=amp;$('coarseOut').value=Math.round(g*100)+'%';$('fineOut').value=Math.round(h*100)+'%';
+ $('cmd').textContent='Apply this tile to the saved sample\npython draw.py --replay '+entry.file+' --layer '+entry.j+' --stamp '+[scale,x,y,id,amp].join(' ')+' --out edit.png'
+}
+function select(a,b){x=a;y=b;render()}
+function replace(a,b){let t=levels[scale],k=index();t[k]=a+16*b;if(!t[k+1])t[k+1]=32;render()}
+function listen(c,N,pos,fn){
+ c.onclick=e=>{let r=c.getBoundingClientRect(),n=N();fn(Math.min(n-1,Math.max(0,Math.floor(n*(e.clientX-r.left)/r.width))),Math.min(n-1,Math.max(0,Math.floor(n*(e.clientY-r.top)/r.height))))};
+ c.onkeydown=e=>{let delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();let p=pos(),n=N();fn((n+p[0]+delta[0])%n,(n+p[1]+delta[1])%n)}
+}
+listen(obj,()=>scale?24:12,()=>[x,y],select);
+listen(atlas,()=>16,()=>{let i=levels[scale][index()];return [i%16,i>>4]},replace);
+for(let i of [0,1])$(i?'small':'large').onclick=()=>{if(i!==scale){x=i?2*x:x>>1;y=i?2*y:y>>1;scale=i;render()}};
+$('grid').onclick=()=>{grid=!grid;render()};$('again').onclick=resample;
+$('amp').oninput=()=>{levels[scale][index()+1]=+$('amp').value;render()};
+$('coarse').oninput=$('fine').oninput=render;
+for(let b of ['sample','fitted'])$(b).onclick=()=>load(b);
+$('pick').onchange=$('reset').onclick=()=>{scale=0;x=y=6;grid=false;round=0;$('coarse').value=$('fine').value=100;load('sample')};load('sample')
+</script></html>
