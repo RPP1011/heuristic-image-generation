@@ -1,0 +1,177 @@
+# Scene programs and decoder tokens
+
+Use the **scene program** to move a part, change a surface, or author a new
+image. Use **tokens** to replay the exact decoded pixels. Both files are
+JSON. They enter the pipeline at different points.
+
+| Data | Contents | Consumer |
+| --- | --- | --- |
+| Scene program `p` | Named `groups` and `surfaces` for one view | [Scene renderer and compiler](tabby/program.py) |
+| Quantized latent `z` | A single `tokens` array of shape 64 × 64 × 5 | [Decoder](confluence/code.py) |
+| Shared weights `W` | 256 learned detail patterns in [run/book.npy](run/book.npy) | [Encoder and decoder](codec.py) |
+
+You can write a complete program without training a model or supplying a
+photo. `signal(p)` already produces a 256 × 256 RGB image using geometry and
+appearance alone. `compile_scene(p)` encodes that image into `z` with the
+shared codebook. `decode(z)` uses the same book to reconstruct pixels.
+Names, attachment links and pivots are lost in quantization. Keep the
+program if you want to edit it later.
+
+## Make an arrow and turn it
+
+Save this as `arrow.json`. The red point belongs to a child of the shaft's
+group. Rotating the shaft should carry the point with it while the paper
+stays fixed.
+
+```json
+{
+  "groups": {
+    "page": {"pivot": [128, 128]},
+    "arrow": {"parent": "page", "pivot": [128, 128], "turn_deg": 0},
+    "tip": {"parent": "arrow", "pivot": [184, 128]}
+  },
+  "surfaces": {
+    "paper": {
+      "parent": "page", "depth": 1,
+      "outline": [-1, -1, 257, -1, 257, 257, -1, 257],
+      "tilt": false, "tone": {"base": [247, 241, 220]}
+    },
+    "shaft": {
+      "parent": "arrow", "depth": 2,
+      "outline": [112, 122, 188, 122, 188, 134, 112, 134],
+      "tilt": false, "tone": {"base": [32, 57, 79]}
+    },
+    "point": {
+      "parent": "tip", "depth": 3,
+      "outline": [184, 112, 212, 128, 184, 144],
+      "tilt": false, "tone": {"base": [214, 55, 39]}
+    }
+  }
+}
+```
+
+Save this as `turn.json`. A patch maps slash-separated dictionary paths
+to replacement values. Paths start at the top level without a leading
+slash. Keys must already exist, even for fields with defaults. Replace
+a whole array such as `[dx, dy]` in one operation.
+
+```json
+{"groups/arrow/turn_deg": 90}
+```
+
+Run from `latent_programs/` with NumPy, Pillow, SciPy and
+`opencv-python-headless` installed.
+
+```sh
+python3 -m tabby.program arrow.json right.png
+python3 -m tabby.program arrow.json up.png --patch turn.json \
+  --save-scene up.json --tokens up.tokens.json
+python3 -m one_to_one.replay up.tokens.json replay.png
+cmp up.png replay.png
+```
+
+The point moves from the right edge of the shaft to the top. The last
+command should produce no output. Token replay needs only NumPy, Pillow,
+the decoder code and the matching book. It reads neither the scene nor
+a source photograph.
+
+## Geometry and visibility
+
+- Coordinates use a 256 × 256 frame with the origin at the top left,
+  positive x rightwards and positive y downwards. The optional `units`
+  string is descriptive. All pivots and geometry share the same unposed
+  frame, including child groups.
+- Each group needs a `pivot` pair. An omitted or null `parent` makes a
+  root. Use an acyclic chain of group names. For each group, scale
+  uniformly about the pivot (`scale`, default 1), rotate counterclockwise
+  (`turn_deg`, default 0), then translate (`shift`, default `[0, 0]`).
+  Use positive scales. Apply child transforms first, then each ancestor.
+- Each surface names a `parent` group and supplies a unique numeric
+  `depth` and a closed `outline` as flat x, y pairs. Give at least three
+  vertices. Straight edges are the default. `smooth: true` interpolates a
+  closed Catmull–Rom curve. The largest depth wins at each spatial sample,
+  independently of JSON key order. A parent group does not clip its children.
+- Cover the entire view, including after edits. The renderer samples twice
+  per axis, shades the single visible surface at each sample in its own rest
+  coordinates, clips to 0–255, then averages four samples per pixel.
+
+## Surface appearance
+
+For ordinary surfaces, `tone.base` is an RGB triple in 0–255 units. Every
+enabled feature needs a matching signed RGB triple under `tone`. The
+renderer multiplies each triple by its feature value and sums the results.
+Use distinct feature names. To supply only `tone.base`, set **`"tilt": false`** and omit the other features.
+
+| Field | Meaning | Additional `tone` keys |
+| --- | --- | --- |
+| `tilt` (default true) | Linear shading in centered coordinates `u, v`, divided by outline width and height, each at least one pixel | `across`, `down` |
+| `rounded` (default false) | Quadratic shading in `u², v², uv` | `bend_x`, `bend_y`, `twist` |
+| `light` | Named elliptical Gaussians, each `[cx, cy, sigma_x, sigma_y]` with optional fifth angle in degrees | One per spot |
+| `marks` | Named strokes, each `[sigma, x0, y0, x1, y1, ...]`. The contribution falls off as a Gaussian with distance from the curve. | One per stroke |
+| `shadow_from` | Name of a group casting a distance-based shadow from its visible footprint, including descendants. The caster may set `shadow_offset` in pixels. | `contact`, usually negative |
+| `grain` | Seeded material noise as `[strength, scale, angle_deg, aspect, seed]`. Use `--smooth` to remove grain. | None |
+
+For a strip with a varying cross section, see `surfaces.ledge` in the
+[tabby scene](run/tabby/scene.json). In this mode `section` replaces the
+ordinary tone calculation. Supply `axis` with `center_px`, `span_px`,
+`slope` and `width_change`. The [profile functions](sill/program.py)
+interpolate stops in increasing `offset_px` order. Each stop has `name`,
+`rgb` and `rgb_change` along the axis. Supply `shade` with stop names in
+`on`, an `interval_px` relative to the axis center's x coordinate,
+`transition_px` and `drop`. Set `drop` to zero for no darkening.
+
+## Read a token
+
+`z` has exactly one key. `tokens[y][x]` describes the 4 × 4 block starting
+at pixel `(4x, 4y)` using five integers `[r, g, b, pattern, gain]`.
+The RGB indices range from 0 to 31, the pattern from 0 to 255 and the
+gain index from 0 to 15. The decoder scales the base color by 255/31 and
+adds the selected pattern times `codec.GAIN[gain]` equally to all channels.
+It clips and rounds the result. Gain index 0 yields a flat block.
+
+A surface edit can affect other pixels in the same block through encoding.
+A moving shadow can also affect other blocks. Changing a token directly
+can only affect its own block. See [token replay](one_to_one/README.md) for
+an example and [the zebra inspector](stripes/README.md) for a way to
+compare both sides of the codec.
+
+## Try a real edit
+
+In the [zebra program](run/stripes/scene.json), `groups.neck.pivot` is
+`[157, 108]` and `groups.head.parent` is `"neck"`. The following edit raises
+the neck and carries the head, ears, muzzle and mane with it.
+
+```sh
+python3 -m tabby.program run/stripes/scene.json raised.png \
+  --patch run/stripes/raise.patch.json
+cmp raised.png run/stripes/raise.png
+```
+
+The [cat](tabby/README.md) and [zebra](stripes/README.md) examples use
+supplied geometry and fitted appearance. Every saved outline and color is
+part of the cost of describing that view. The hierarchy shows which edits
+the author enabled. A separate test on new instances would be needed to
+establish learned part structure or generation from text.
+
+## Render at a different resolution
+
+The scene still spans 256 coordinate units per side. The following
+commands evaluate the same outlines, marks, shadows and materials at
+1024 × 1024, with four spatial samples per output pixel.
+
+```sh
+python3 -m tabby.large run/stripes/scene.json direct.png --size 1024
+python3 -m tabby.large run/stripes/scene.json coded.png --size 1024 --codec
+```
+
+The direct path rounds the scene's RGB field to bytes. It needs no codebook.
+The optional codec path uses the same book and 4 × 4 expansion across
+one 256 × 256 grid. Use a multiple of four for this path. The original
+`confluence.code.decode` interface still accepts only the 64 × 64 grid.
+The larger grid is handled in [tabby/large.py](tabby/large.py).
+Both commands accept `--patch`. They sample the geometry again, so a
+low-resolution render is never used as an input. More samples resolve
+edges but cannot restore missing marks or hidden surfaces.
+
+[Five more examples](folio/README.md) include a moving hand, a garnish,
+a paint change, a gull on a rail and a wall clock.

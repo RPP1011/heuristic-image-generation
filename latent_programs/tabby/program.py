@@ -61,9 +61,13 @@ def poly(obj):
     return curve(pts, True) if obj.get("smooth") else pts
 
 
-def visibility(p):
+def visibility(p, *, size=256):
     # Only integer surface IDs are resolved here. No RGB surfaces are created.
-    ids = np.zeros((N, N), np.int32)
+    if not isinstance(size, int) or size < 1:
+        raise ValueError("Image size must be a positive integer")
+    n = size * S
+    scale = n / 256
+    ids = np.zeros((n, n), np.int32)
     depth = set()
     for i, obj in sorted(
         enumerate(p["surfaces"].values(), 1), key=lambda a: a[1]["depth"]
@@ -72,7 +76,7 @@ def visibility(p):
             raise ValueError("Duplicate depth")
         depth.add(obj["depth"])
         xy = apply(transform(obj["parent"], p["groups"]), poly(obj))
-        pts = np.rint((S * xy - 0.5) * 256).astype("i4")
+        pts = np.rint((scale * xy - 0.5) * 256).astype("i4")
         cv2.fillPoly(ids, [pts], i, shift=8)
     if ids.min() < 1:
         raise ValueError("Unspecified view rays")
@@ -175,15 +179,18 @@ def grain(xy, params):
 
 
 def samples(p, ids):
+    scale = ids.shape[0] / 256
     for i, (name, obj) in enumerate(p["surfaces"].items(), 1):
         ij = np.where(ids == i)
         if len(ij[0]):
-            world = (np.stack(ij[::-1], 1) + 0.5) / S
+            world = (np.stack(ij[::-1], 1) + 0.5) / scale
             xy = apply(np.linalg.inv(transform(obj["parent"], p["groups"])), world)
             yield name, obj, ij, xy
 
 
 def shadow_field(p, ids):
+    n = ids.shape[0]
+    scale = n / 256
     cast = {}
     for group in {
         v["shadow_from"] for v in p["surfaces"].values() if "shadow_from" in v
@@ -198,12 +205,14 @@ def shadow_field(p, ids):
                 g = p["groups"][g].get("parent")
         # Distance to the projected geometry controls a contact-light term.
         occupied = np.isin(ids, indices)
-        d = cv2.distanceTransform((~occupied).astype("u1"), cv2.DIST_L2, 5) / S
+        d = cv2.distanceTransform((~occupied).astype("u1"), cv2.DIST_L2, 5) / scale
         dx, dy = p["groups"][group].get("shadow_offset", [0, 0])
         light = cv2.warpAffine(
-            occupied.astype("u1"), np.float32([[1, 0, dx * S], [0, 1, dy * S]]), (N, N)
+            occupied.astype("u1"),
+            np.float32([[1, 0, dx * scale], [0, 1, dy * scale]]),
+            (n, n),
         )
-        distance = cv2.distanceTransform(1 - light, cv2.DIST_L2, 5) / S
+        distance = cv2.distanceTransform(1 - light, cv2.DIST_L2, 5) / scale
         cast[group] = 0.28 * np.exp(-d / 2.4) + 0.72 * np.exp(-distance / 3)
     return cast
 
@@ -215,10 +224,14 @@ def terms(obj, xy, ij, cast):
     return cols
 
 
-def signal(p, *, marks=True, texture=True):
-    ids = visibility(p)
+def signal(p, *, marks=True, texture=True, size=256):
+    """Resample the scene at two samples per axis per output pixel.
+
+    Rest coordinates and material parameters remain in 256-unit scene space.
+    """
+    ids = visibility(p, size=size)
     cast = shadow_field(p, ids)
-    field = np.empty((N, N, 3), dtype=np.float32)
+    field = np.empty((*ids.shape, 3), dtype=np.float32)
     for _, o, ij, xy in samples(p, ids):
         if "section" in o:
             values = illumination(xy, o)
@@ -232,11 +245,12 @@ def signal(p, *, marks=True, texture=True):
         if texture and "grain" in o:
             values += grain(xy, o["grain"])
         field[ij] = values
-    return field.clip(0, 255).reshape(256, S, 256, S, 3).mean((1, 3))
+    return field.clip(0, 255).reshape(size, S, size, S, 3).mean((1, 3))
 
 
-def compile_scene(p, **options):
-    return {"tokens": encode(signal(p, **options)[None], book())[0].tolist()}
+def compile_scene(p, *, marks=True, texture=True):
+    field = signal(p, marks=marks, texture=texture)
+    return {"tokens": encode(field[None], book())[0].tolist()}
 
 
 def render(p, **options):
