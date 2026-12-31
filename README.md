@@ -24,6 +24,8 @@ The [framing and color study](latent_programs/clarity/README.md) compared 1,600 
 
 [Visual context discovery](latent_programs/scenery/README.md) found groups associated with snow, fields and surf without using words during clustering. Scrambling tile positions preserved almost all the caption signal. Inspect the signed tile contributions, mixed groups and editing failures in this separate development experiment.
 
+[Learning spatial relationships](latent_programs/relations/README.md) tests a separate model with 94 object pairs withheld from relation fitting. It learns 24 geometric templates using human boxes, then predicts their mixture from text. The viewer compares 195 automatic layouts with their predecessors and allows direct edits to one relationship.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
