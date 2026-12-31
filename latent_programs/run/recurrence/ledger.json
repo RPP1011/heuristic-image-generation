@@ -1,0 +1,33 @@
+{
+ "date_utc": "2026-12-31",
+ "provider": "Runpod",
+ "worker": "cpu5c, 4 vCPU, 8 GB RAM, 5 GB container disk, no persistent volume",
+ "image": "python:3.12-slim",
+ "input": "recurrence/solve.py and compressed shared integer moments from run/recurrence/moments.json",
+ "task": "Estimate a regularized 96 by 96 inverse covariance. Execution reported 148 ms on the successful worker.",
+ "usd_per_hour": 0.14,
+ "solver_timeout_seconds": 16,
+ "idle_exit_seconds": 285,
+ "workers": [
+  {"created_utc":"13:19:24.364", "scheduled_stop_utc":"13:24:58", "verified_stop_by_utc":"13:19:46", "status":"EXITED", "requests":"Three solver calls returned INVALID_ARGUMENT"},
+  {"created_utc":"13:20:21.460", "scheduled_stop_utc":"13:25:57", "verified_stop_by_utc":"13:20:40", "status":"EXITED", "requests":"Version check and two checksum calls returned INVALID_ARGUMENT"},
+  {"created_utc":"13:21:07.780", "scheduled_stop_utc":"13:26:44", "verified_stop_by_utc":"13:21:32", "status":"EXITED", "requests":"Waited for runtime, explicit /tmp working directory, single successful solve. Byte identical to local replay"}
+ ],
+ "all_stops_rechecked_utc": "13:34",
+ "estimated_active_compute_usd": 0.00257,
+ "combined_scheduled_compute_bound_usd": 0.042,
+ "budget": "Cumulative account spend checked before each launch against existing authorization. Estimates cover this study only, rounded to 66 seconds across three attempts through stop verification. Actual billing may differ.",
+ "local": "Existing Cloud CPU for source observations, statistics, word information, grouping, registration, generation, scoring and browser tests. No RGB, words, speech or evaluation data sent to workers.",
+ "protocol": "10471e7",
+ "split_and_moments": "1a24816",
+ "solver": "2556e59",
+ "method_and_point_protocol": "08515d8",
+ "scoring": "c848e96",
+ "render_method": "7a601c5",
+ "test_predictions_before_masks": "b101903",
+ "subject_weights": "7fd9e0d",
+ "results": "a2c072b",
+ "images_editors_and_exploratory_breakdown": "c26ded0",
+ "technical_failures": "Local sandboxed Chromium startup failed. A browser file URL was restricted. Both offline pages passed regression checks by loading the self-contained page contents in Chromium.",
+ "human_review": "Deferred for quality. No outreach."
+}
