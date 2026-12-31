@@ -1,0 +1,2034 @@
+{
+ "methods": [
+  "region",
+  "support",
+  "shifted",
+  "broadcast",
+  "local"
+ ],
+ "terms": {
+  "airplane": [
+   {
+    "file": "mix-airplane-0.npz",
+    "hash": "7cb686ed98a5bdf41f5ed6cf91db2be46fc65842debcd4ee5192fc392cfc04fb",
+    "pixels": 4608
+   },
+   {
+    "file": "mix-airplane-1.npz",
+    "hash": "f0110cd003e099f3fe9d5be89c977b2bae32bd8fd4c819e5a5a2b7668ff5f235",
+    "pixels": 4080
+   },
+   {
+    "file": "mix-airplane-2.npz",
+    "hash": "d4dcdbddcdb22b5388560b9800456835cd587504cbb0f881505506911ddf6f7e",
+    "pixels": 5408
+   },
+   {
+    "file": "mix-airplane-3.npz",
+    "hash": "5fdf04e5cd849a5b4181314e62b68cbee1b60d8b14a7610659f0ee5fe894f53b",
+    "pixels": 11568
+   },
+   {
+    "file": "mix-airplane-4.npz",
+    "hash": "c4200593e8f592ff3910476e1a453ba5019d257019aa573c76397a38cd025736",
+    "pixels": 4048
+   },
+   {
+    "file": "mix-airplane-5.npz",
+    "hash": "92e34687c6bca01e300691990674ee66bdc8c36a7b2d2fae2869dd8a221d24fd",
+    "pixels": 4544
+   }
+  ],
+  "apple": [
+   {
+    "file": "mix-apple-0.npz",
+    "hash": "66a797be74bde408a5b1aed62045e466777f6ce8ada76191c265f7d3925c55db",
+    "pixels": 20672
+   },
+   {
+    "file": "mix-apple-1.npz",
+    "hash": "e6b5dad66b91b1cf24f329b346c40f76f023fe18531b7dca01944b98cdcd1f58",
+    "pixels": 21072
+   },
+   {
+    "file": "mix-apple-2.npz",
+    "hash": "4dbd3bd67e9317aa331505529de07c28bf46e365e2cb4735fa03dddae3a6346b",
+    "pixels": 15648
+   },
+   {
+    "file": "mix-apple-3.npz",
+    "hash": "d1f472e9eff05d198cf35b9d4c656ddd703347dd06b961e489aae693e2c87751",
+    "pixels": 21424
+   },
+   {
+    "file": "mix-apple-4.npz",
+    "hash": "0f8bd1d3f8f09c5e94d5d6734b9f0f277bf2368e2da527f34625c58c7b6c8c9d",
+    "pixels": 12352
+   },
+   {
+    "file": "mix-apple-5.npz",
+    "hash": "cab013c9dce91bdeb5d3a476662963a6dfc9ee61d082b52250385f8c58028120",
+    "pixels": 20768
+   }
+  ],
+  "backpack": [
+   {
+    "file": "mix-backpack-0.npz",
+    "hash": "03a91ac62d1c9352f748a4e02e201cbaa45c79ebde4130f46630acb373b09298",
+    "pixels": 17728
+   },
+   {
+    "file": "mix-backpack-1.npz",
+    "hash": "fcef21af0519d5483970b8ca10a47420639ffddaa40ee78b06a8e6c81b65b98c",
+    "pixels": 15968
+   },
+   {
+    "file": "mix-backpack-2.npz",
+    "hash": "eeec18b7ad91a2cb71de58c591a155488548d334cc2c76a3a296a7d0c991b02f",
+    "pixels": 16016
+   },
+   {
+    "file": "mix-backpack-3.npz",
+    "hash": "eb4a0afbb9f909221a3cdbbca8397a27254a1f684785cc56e0ffe91ef2a6f7ef",
+    "pixels": 17264
+   },
+   {
+    "file": "mix-backpack-4.npz",
+    "hash": "55578fb7dfe9f4eff595befd10aa5808552e6ba2d8f02d1d98c0b9fbca91673b",
+    "pixels": 19968
+   },
+   {
+    "file": "mix-backpack-5.npz",
+    "hash": "8c3d5d90246df633e7bb1a55935532f77769f0b9d592f2480976eb7049770112",
+    "pixels": 15008
+   }
+  ],
+  "banana": [
+   {
+    "file": "mix-banana-0.npz",
+    "hash": "56ef65bcfb87979f9c4a0071dc06d40d31716a733264c582dda195aef7ad4e8e",
+    "pixels": 8384
+   },
+   {
+    "file": "mix-banana-1.npz",
+    "hash": "33bd2459ae4990756e45ab5445b843a25520ddee807d0e3c83a4f3156aa62815",
+    "pixels": 9936
+   },
+   {
+    "file": "mix-banana-2.npz",
+    "hash": "64afb7b3350b36e92404ce22312835b0d1f2ebeddb8c8b217387e16c5f2a4a9f",
+    "pixels": 6592
+   },
+   {
+    "file": "mix-banana-3.npz",
+    "hash": "341595eba59732df281cd0b23a60880c0f1ee02e23eb7e7972c058776f208cc6",
+    "pixels": 9168
+   },
+   {
+    "file": "mix-banana-4.npz",
+    "hash": "b30119d0a715e4f05d8758bdbe9c005801dfc7aa988e2c4c0d2e988b011a8084",
+    "pixels": 6256
+   },
+   {
+    "file": "mix-banana-5.npz",
+    "hash": "e71bd82ddcbd79fc12e0641e2c7e6be20902a785dd9eb3dbeda7b22fcc3bf781",
+    "pixels": 14256
+   }
+  ],
+  "bear": [
+   {
+    "file": "mix-bear-0.npz",
+    "hash": "cf714e98809d88227c822463be4905a6c856ffda94f8d5a186edbab3115ee0d9",
+    "pixels": 13392
+   },
+   {
+    "file": "mix-bear-1.npz",
+    "hash": "d5daf3d1cbb1cfe162d4dfdbc5ac204117e64300dc2968c8e400f55c8ddc6784",
+    "pixels": 19104
+   },
+   {
+    "file": "mix-bear-2.npz",
+    "hash": "a94596f1e041b8c0a2e0e087fad15ae99ac148636e254311c7ac0732697cc40c",
+    "pixels": 13280
+   },
+   {
+    "file": "mix-bear-3.npz",
+    "hash": "689fda0c6bf3f9810d6fcb803d51df13681a564788a5a8293bde12bc9f78de96",
+    "pixels": 17840
+   },
+   {
+    "file": "mix-bear-4.npz",
+    "hash": "3d29aaa15e1ae34dca6422620de61d6e05764368a17b6e9e70a28d52fdc2cdec",
+    "pixels": 15504
+   },
+   {
+    "file": "mix-bear-5.npz",
+    "hash": "fe2c1f74e0e86c3f352d57e7c58d8bf5f8de085b1b444160c55cda79c0327582",
+    "pixels": 14432
+   }
+  ],
+  "bed": [
+   {
+    "file": "mix-bed-0.npz",
+    "hash": "91413b777bdc40adadf4adc148f52cac804329399d217ed4da2615e9bf6c9135",
+    "pixels": 7840
+   },
+   {
+    "file": "mix-bed-1.npz",
+    "hash": "ffdd13ae2aebf9f621b876d7b659fe584ee4bf04181424b990c5b66547320a99",
+    "pixels": 18240
+   },
+   {
+    "file": "mix-bed-2.npz",
+    "hash": "f6df7bdd91ffaab12b657284a67fe41cb26235a60743c8511226a2e16e57c7ce",
+    "pixels": 7616
+   },
+   {
+    "file": "mix-bed-3.npz",
+    "hash": "406e774ca32bfcf8cf080f02f07cdd0e1b6d4c576cbc2c1a22075dda28bf85b2",
+    "pixels": 19200
+   },
+   {
+    "file": "mix-bed-4.npz",
+    "hash": "cbfb7b29983b158c46a6c51de8a5c484957240f26c366b6dbf85b79194d0d714",
+    "pixels": 15008
+   },
+   {
+    "file": "mix-bed-5.npz",
+    "hash": "af30b1b920942ff6d3b915f7f74c60d28d88de44fd0f51ad5e70dbf8bffb4df9",
+    "pixels": 17280
+   }
+  ],
+  "bench": [
+   {
+    "file": "mix-bench-0.npz",
+    "hash": "d44ed93afdb4be44ba7b7038e73be7ba735bbbcbfaf8be3e24777c16d12355e9",
+    "pixels": 8176
+   },
+   {
+    "file": "mix-bench-1.npz",
+    "hash": "d07131c652a056e560e2f78fbd256a84909f3241e13dfbabf348f209b3e3b8a4",
+    "pixels": 14240
+   },
+   {
+    "file": "mix-bench-2.npz",
+    "hash": "a6b485ac31e52701c6b071b98925fd1411342d79dc52451f7fae393c0441f1be",
+    "pixels": 13328
+   },
+   {
+    "file": "mix-bench-3.npz",
+    "hash": "aae0ee95e918cbed2f9d5bb01705b8357e01378f672fad123e4cbcc43478ac06",
+    "pixels": 13072
+   },
+   {
+    "file": "mix-bench-4.npz",
+    "hash": "84dcb7aa8d4b81711cd2f4155379a2813f32ea50c5a27430f784a04d572e6b29",
+    "pixels": 15152
+   },
+   {
+    "file": "mix-bench-5.npz",
+    "hash": "503b5c6871079ad64c3cab2fc2276f641613ef5f59f51ba781cab1fd088e681c",
+    "pixels": 8336
+   }
+  ],
+  "bicycle": [
+   {
+    "file": "mix-bicycle-0.npz",
+    "hash": "2ce9b7481fcbe1e1c4433645d8af30a34bb8a664f4774ea5261b4c7a69560f4f",
+    "pixels": 10416
+   },
+   {
+    "file": "mix-bicycle-1.npz",
+    "hash": "9926c5e5cc9083cfb5038f8eb7275aa4fce752c20080e3f932149e09749778c5",
+    "pixels": 10640
+   },
+   {
+    "file": "mix-bicycle-2.npz",
+    "hash": "b57b3403336bd858acfa15daebfce2a572b14f91e2b5815ab8c8d94fd4240c3c",
+    "pixels": 16112
+   },
+   {
+    "file": "mix-bicycle-3.npz",
+    "hash": "46cf61e2da411c94a35a6d71049d2a3e46b9f21f28dc10c5374dd56a6a6f3d2e",
+    "pixels": 8720
+   },
+   {
+    "file": "mix-bicycle-4.npz",
+    "hash": "5fe05478ce4d4b68136d3465dcfbf5cf516b594967c72580697c404105d82866",
+    "pixels": 13088
+   },
+   {
+    "file": "mix-bicycle-5.npz",
+    "hash": "63ca7ffdd9586df5ca797f9b613c701718599f0f24857c19dab35f7870cc8f1d",
+    "pixels": 13152
+   }
+  ],
+  "bird": [
+   {
+    "file": "mix-bird-0.npz",
+    "hash": "dc2a70be16c2179dcba99fab5ce787c5a819e448714dee0fb2b7eb11bd0a0f42",
+    "pixels": 10912
+   },
+   {
+    "file": "mix-bird-1.npz",
+    "hash": "14bee47ebd5659fa02f481cd8fc8808ba87a6d740a3cb23e6027ada205b10366",
+    "pixels": 8624
+   },
+   {
+    "file": "mix-bird-2.npz",
+    "hash": "cd395f2f584e0e06edf8b2076a65f5b7319d184a9a9734cf68ed3aa1ec4eca01",
+    "pixels": 9760
+   },
+   {
+    "file": "mix-bird-3.npz",
+    "hash": "07befe865cabb347c5ef1e95efb1cf201070542b50f2aadb9b1af0db39ff7e0f",
+    "pixels": 9008
+   },
+   {
+    "file": "mix-bird-4.npz",
+    "hash": "505fbddb3bcdb8cfc33d50d29d817827788da2843999bb1dd6d65a83431273c4",
+    "pixels": 10768
+   },
+   {
+    "file": "mix-bird-5.npz",
+    "hash": "b13eeb8e4dd82ec153ab9ecbe1b5ab874a5010eb9da8ba3e016ff9c6c3b42283",
+    "pixels": 12240
+   }
+  ],
+  "boat": [
+   {
+    "file": "mix-boat-0.npz",
+    "hash": "15790db2f6c295c7da5e1f10558c3a60fed2d37cc9d360782702693e2c536346",
+    "pixels": 4288
+   },
+   {
+    "file": "mix-boat-1.npz",
+    "hash": "6df768cb71c2f6c53fc1c27823ddb7f58219519dee877b2d76b283785a5662db",
+    "pixels": 5472
+   },
+   {
+    "file": "mix-boat-2.npz",
+    "hash": "9457251baf818383d035de9a22c52ca5aef5a614a1773e45c38506d8ed56ee04",
+    "pixels": 5088
+   },
+   {
+    "file": "mix-boat-3.npz",
+    "hash": "bbad092a5aa32f2a1a653572e94d2f695d08744646fb9ddae3572a4a91826e4f",
+    "pixels": 7392
+   },
+   {
+    "file": "mix-boat-4.npz",
+    "hash": "d98311a7394bde78de0760a430cafcedd9f72d224789dfba56a77c299bb7acea",
+    "pixels": 6832
+   },
+   {
+    "file": "mix-boat-5.npz",
+    "hash": "f1fbc109f37b0465aeaa1c5e7ac4e106f87f0260d7f3b94a263c6b4d8ea9dde7",
+    "pixels": 6336
+   }
+  ],
+  "book": [
+   {
+    "file": "mix-book-0.npz",
+    "hash": "ce14c3443a25198a788980a0105fa520c183fdb157c7f33443ddd0e2b8a3d113",
+    "pixels": 12896
+   },
+   {
+    "file": "mix-book-1.npz",
+    "hash": "4ec58d1859af77103d28f67d33593ed7c4d1afda5a74af784f12b8620f2f7e80",
+    "pixels": 10608
+   },
+   {
+    "file": "mix-book-2.npz",
+    "hash": "12caf28f3924ef95945a34e956d5f36fe1550b59e2efe05afdea3cebf948f1b5",
+    "pixels": 9888
+   },
+   {
+    "file": "mix-book-3.npz",
+    "hash": "ac5a5d9847c7251905cca65b2afaaf1ea3522d6a6af842359a0f14647dba9b1a",
+    "pixels": 17856
+   },
+   {
+    "file": "mix-book-4.npz",
+    "hash": "5bff1ceaa37ea907559820fbb4f61a38d5fb4125b9261c09dc6c6692a072ac9f",
+    "pixels": 9568
+   },
+   {
+    "file": "mix-book-5.npz",
+    "hash": "bca56683b501cd5c5d092f3cb16ab81bdc778c445e70e73d126610b032db0097",
+    "pixels": 8752
+   }
+  ],
+  "bottle": [
+   {
+    "file": "mix-bottle-0.npz",
+    "hash": "50b45dd5d509019924b089e9570c6a3ea6f0c592f9a0238b3de1f92c4638e8fe",
+    "pixels": 7024
+   },
+   {
+    "file": "mix-bottle-1.npz",
+    "hash": "6f93ed1c71c72439b0ce09963100e80f062c5a6a0bad8984cd049129a8c9cb0e",
+    "pixels": 11248
+   },
+   {
+    "file": "mix-bottle-2.npz",
+    "hash": "8f1d2b0d989baf2704ab3fb67ace9cf4f652dbb753e2e864318960666709dda7",
+    "pixels": 16464
+   },
+   {
+    "file": "mix-bottle-3.npz",
+    "hash": "aae34689dd78cd892d113b150d1246727a7739575b4078d15fe6b89e34a54d4c",
+    "pixels": 21056
+   },
+   {
+    "file": "mix-bottle-4.npz",
+    "hash": "7b1bb8e2ab1eb43135acc73ce101bde14f36bd263304de1dca251d8ea2ff8f62",
+    "pixels": 9344
+   },
+   {
+    "file": "mix-bottle-5.npz",
+    "hash": "b389dc349c0eb5827c22d90256582599a88f5f8113eb657417870b71d780d4be",
+    "pixels": 12816
+   }
+  ],
+  "bowl": [
+   {
+    "file": "mix-bowl-0.npz",
+    "hash": "4618e087868e00c1cf2f6765011f4977625ac940e5abc00a808d30a963e38ce8",
+    "pixels": 16272
+   },
+   {
+    "file": "mix-bowl-1.npz",
+    "hash": "d489313a6c61f99b10a67b2b987ca89369c86ab944cfb3157bbd97356b8541b7",
+    "pixels": 13888
+   },
+   {
+    "file": "mix-bowl-2.npz",
+    "hash": "dc0f93865d6adae261e8a82c600d13cb234033057b68b4538a0f7e7d7cee7468",
+    "pixels": 15152
+   },
+   {
+    "file": "mix-bowl-3.npz",
+    "hash": "e31c6a67f91447484e13bafb47950c61f37b2dc6ca0cd32905789b5b3cbcd353",
+    "pixels": 13328
+   },
+   {
+    "file": "mix-bowl-4.npz",
+    "hash": "5f4dd8096523573294b1bba60e2a5783ca4529787c23e7e97771894feea43eb6",
+    "pixels": 15728
+   },
+   {
+    "file": "mix-bowl-5.npz",
+    "hash": "32d829cb5fa74779fbaa37ae13e98be2b08183cd20d175b0a6742519d693bdfa",
+    "pixels": 18368
+   }
+  ],
+  "broccoli": [
+   {
+    "file": "mix-broccoli-0.npz",
+    "hash": "7db4f87ac1d3e8e2f23ed042c05cad104bfe2cb61202f8af29dd3f514ae9931b",
+    "pixels": 11664
+   },
+   {
+    "file": "mix-broccoli-1.npz",
+    "hash": "235bc95974e790586fa86faba32db52b9b04dd051d5ed86ec2551e590c06ebd4",
+    "pixels": 12064
+   },
+   {
+    "file": "mix-broccoli-2.npz",
+    "hash": "08d102583a1e533cacc4505d3f6ad4f7d55ab2dcb9deea36763f234cdd1c6579",
+    "pixels": 11120
+   },
+   {
+    "file": "mix-broccoli-3.npz",
+    "hash": "f3c6cd7e0ec61b44aa41ea0a4321910da90ce185f53be13dfaaeb9ec0b3c2b49",
+    "pixels": 12208
+   },
+   {
+    "file": "mix-broccoli-4.npz",
+    "hash": "8a23749a831c5892244413ea2b29357dc070f144e22c417ba02218835d05ad3d",
+    "pixels": 13472
+   },
+   {
+    "file": "mix-broccoli-5.npz",
+    "hash": "eba6f259696bace678c0c72ac4df6c53708b24625912b073b0d9d08d7fc2f32e",
+    "pixels": 14784
+   }
+  ],
+  "bus": [
+   {
+    "file": "mix-bus-0.npz",
+    "hash": "760c5341de0e9b51b5e69a0ccfefd6b094426396ce40333dee71ba2b176bb9e3",
+    "pixels": 10224
+   },
+   {
+    "file": "mix-bus-1.npz",
+    "hash": "d97bdb4375564cd116a6411636499161dcd27435de35bdb0c38370edb0b95433",
+    "pixels": 8256
+   },
+   {
+    "file": "mix-bus-2.npz",
+    "hash": "7c491bf7e1628c8a2b3db3935eb6328a31911fd07d7cc934fefb5c3581787a67",
+    "pixels": 10000
+   },
+   {
+    "file": "mix-bus-3.npz",
+    "hash": "2ebd0421af4902c9cb7216c02c631579a6656b1eb5329a16f8db5b276eeaee87",
+    "pixels": 14000
+   },
+   {
+    "file": "mix-bus-4.npz",
+    "hash": "c1965f2b1658faeeb81c90a7de9ec2e653d2c9609a2c2ec193711003c90890ed",
+    "pixels": 14288
+   },
+   {
+    "file": "mix-bus-5.npz",
+    "hash": "959bbd521d490b323f7f973a87639afb171b01b1edf23eda52448dcefd932b1d",
+    "pixels": 12368
+   }
+  ],
+  "cake": [
+   {
+    "file": "mix-cake-0.npz",
+    "hash": "de23c41874af966cfd1a2553f2423a5547e6044d1d32b69c0c277627800df258",
+    "pixels": 14624
+   },
+   {
+    "file": "mix-cake-1.npz",
+    "hash": "36362076eb3fad61593ca2e72ad02c474ca2c8a21044db4045c3f9e0a1c7fce1",
+    "pixels": 8608
+   },
+   {
+    "file": "mix-cake-2.npz",
+    "hash": "8a783b825b48e09701d439e57f9c2c260667b70d6abbbec175c5036d7bb44dc1",
+    "pixels": 13360
+   },
+   {
+    "file": "mix-cake-3.npz",
+    "hash": "a6f9a9ccc43b9b944565530b7c2903e44b5313097d2a6cd2636087564f2e3cd3",
+    "pixels": 14160
+   },
+   {
+    "file": "mix-cake-4.npz",
+    "hash": "a6ab877e4d898f2bc4fc15735ef77133c6b7f2245195b724bb851c2dde1b8b29",
+    "pixels": 13584
+   },
+   {
+    "file": "mix-cake-5.npz",
+    "hash": "10154048ca8f8ccbfa57856cc89e7a8c01f4caf17ca55f4d9ab0f282cc60f6a9",
+    "pixels": 14096
+   }
+  ],
+  "car": [
+   {
+    "file": "mix-car-0.npz",
+    "hash": "32e065a3b5efbc14d2b40d1b29b54acdbb0e218b230e8f786b127bd55cfa1efb",
+    "pixels": 18128
+   },
+   {
+    "file": "mix-car-1.npz",
+    "hash": "deeb3673fcfcb159bbd78fca12f38e06124bc2a99b3a1977a24cf44a20255a3c",
+    "pixels": 6032
+   },
+   {
+    "file": "mix-car-2.npz",
+    "hash": "30b91e3a485d08c139e177643dda3dc6bf0fa58e2a320593dd54d78c1b65b9df",
+    "pixels": 18240
+   },
+   {
+    "file": "mix-car-3.npz",
+    "hash": "d4b8510008981227311fb7db38dd7db7cfd7fa496b4e087c35277fd7f06832f5",
+    "pixels": 13104
+   },
+   {
+    "file": "mix-car-4.npz",
+    "hash": "85e4953e39400eff47172d59872d0384579b48a1f59c549f22d8415dabc511da",
+    "pixels": 17968
+   },
+   {
+    "file": "mix-car-5.npz",
+    "hash": "0724e6465d6cb538275c6f7d07304c24b429b46eb1e22a23fffb909d64412cb9",
+    "pixels": 17712
+   }
+  ],
+  "carrot": [
+   {
+    "file": "mix-carrot-0.npz",
+    "hash": "526348fb020f29e85413cf6deb8fae364e282e33bcb37700617fc799ef2b6672",
+    "pixels": 15888
+   },
+   {
+    "file": "mix-carrot-1.npz",
+    "hash": "49813aa269be817021966912e246d680d527d366e74eea0b39d464a8dfff64d7",
+    "pixels": 14256
+   },
+   {
+    "file": "mix-carrot-2.npz",
+    "hash": "652ef7eaf60d3a34840f724c42f5d03137da892582d88c116dfdd47f714e756a",
+    "pixels": 19184
+   },
+   {
+    "file": "mix-carrot-3.npz",
+    "hash": "6b5acce1bb7fa46cf9d600a4c04051f2d02341eadf0362a195f3e3f6e7ae1ba1",
+    "pixels": 16656
+   },
+   {
+    "file": "mix-carrot-4.npz",
+    "hash": "0d080b4b7d50dff1802dd9ef882c4e3959a99161fe76b813b67df5b69d88ccef",
+    "pixels": 14992
+   },
+   {
+    "file": "mix-carrot-5.npz",
+    "hash": "6a7f97c058364e7ebd87aba379773d36c3aa71cd9725c668acbf130bf35568f9",
+    "pixels": 17408
+   }
+  ],
+  "cat": [
+   {
+    "file": "mix-cat-0.npz",
+    "hash": "f7065cbc58c4957b2661b72e45f3663232a0fdd04300ba11ea5458cc28151ed7",
+    "pixels": 18496
+   },
+   {
+    "file": "mix-cat-1.npz",
+    "hash": "28c71c16f2c1c2f5c1f8069ab57b587f5082466fe8fc7221fbc48e21bb3f2864",
+    "pixels": 11200
+   },
+   {
+    "file": "mix-cat-2.npz",
+    "hash": "5b19e916496698fa8e0f0b12167e850329ab06093434b3fe4f039d53a066d198",
+    "pixels": 12016
+   },
+   {
+    "file": "mix-cat-3.npz",
+    "hash": "bc7ccf5301ef0d0d0cbf67db0ec58d81e76c3c80a57abe5dbd57e0ac83293138",
+    "pixels": 12672
+   },
+   {
+    "file": "mix-cat-4.npz",
+    "hash": "30eaf27f029ce6f68e76416effa090bb9bae8cda6db640699d44a11095ec9622",
+    "pixels": 15424
+   },
+   {
+    "file": "mix-cat-5.npz",
+    "hash": "a104670ed3813d7c9d96cd75120edaedc5b6945eb1d05ed19e4ed3a4d8b16734",
+    "pixels": 9408
+   }
+  ],
+  "chair": [
+   {
+    "file": "mix-chair-0.npz",
+    "hash": "3559766eaf5f103861133a47fd59a7574a92de776d6b39140f9ac0de23b0a25d",
+    "pixels": 15264
+   },
+   {
+    "file": "mix-chair-1.npz",
+    "hash": "1f2498271430adf6bc7a902104ec9db5e9dad51ca7eccb244e14a13b27266a4e",
+    "pixels": 15920
+   },
+   {
+    "file": "mix-chair-2.npz",
+    "hash": "45b1d1e2ea6cde8b0ea80afc17d000b3ba8cfcc3bb2328138969ccbba02986a2",
+    "pixels": 18560
+   },
+   {
+    "file": "mix-chair-3.npz",
+    "hash": "3dc38ea2bf4904ab16df19b8c7110afba4b3f50e2bc606eebac014bd8f39ad1b",
+    "pixels": 12448
+   },
+   {
+    "file": "mix-chair-4.npz",
+    "hash": "b21b4b6f1853e6e27fedec293ab629c38b9b3399c3ee681191bd582cafaee728",
+    "pixels": 19648
+   },
+   {
+    "file": "mix-chair-5.npz",
+    "hash": "c32ff5a24a9b2e4bc07de9f456dd6ae9138b28b82f952d8683e852be3b15b3be",
+    "pixels": 15232
+   }
+  ],
+  "clock": [
+   {
+    "file": "mix-clock-0.npz",
+    "hash": "554a67644c77021e9e7a65f623758cefc703af0bf1b0e3db42c8331adcb64e29",
+    "pixels": 20992
+   },
+   {
+    "file": "mix-clock-1.npz",
+    "hash": "3167385659141b2616d5e014b5b0e64be79bf89e83db8c6fa54fe7479b1f2ab5",
+    "pixels": 14256
+   },
+   {
+    "file": "mix-clock-2.npz",
+    "hash": "9acbbb412057534d1d432661848599640ba0b975f1bab8ee1567d1b89a22a937",
+    "pixels": 20688
+   },
+   {
+    "file": "mix-clock-3.npz",
+    "hash": "6cc87b744683bfa4ef501429efaca80bbab453050b6193c2025d9ada937ba165",
+    "pixels": 20688
+   },
+   {
+    "file": "mix-clock-4.npz",
+    "hash": "949c88a1db617ce61d30f3ace2aa3998bbe9d2071f9c2dc3d7327f220e67e114",
+    "pixels": 16848
+   },
+   {
+    "file": "mix-clock-5.npz",
+    "hash": "27eca8fe08d583beb87d893139f25d0e13a4b94094b975c7f7347e8b569bce2d",
+    "pixels": 15024
+   }
+  ],
+  "couch": [
+   {
+    "file": "mix-couch-0.npz",
+    "hash": "29123d1396cfc7610835347a583a74cc6ce89a7f0dc26cbec40430662a7a658a",
+    "pixels": 11424
+   },
+   {
+    "file": "mix-couch-1.npz",
+    "hash": "0214b09b26acf344fbde2523d822608fd205f9a7416357868e3dd99ba5958f05",
+    "pixels": 22400
+   },
+   {
+    "file": "mix-couch-2.npz",
+    "hash": "19f0cf3a1ad391bdb912bb36d7fbf0cd61798c24741631f0db5d56057313fe7c",
+    "pixels": 13280
+   },
+   {
+    "file": "mix-couch-3.npz",
+    "hash": "5609de100355b73a912e8d5b89f9e350571aa2dfae6caab4b3d22a355f2284db",
+    "pixels": 20736
+   },
+   {
+    "file": "mix-couch-4.npz",
+    "hash": "9dbcdf89788f24eae1761fbca8399c9959f7619e3d04cee6fde9a66cd7dfc7ab",
+    "pixels": 9792
+   },
+   {
+    "file": "mix-couch-5.npz",
+    "hash": "3f9e6b24e2e42e66c49de3012bde68da5def3ce276014706ab6ffe7a5c512e83",
+    "pixels": 15968
+   }
+  ],
+  "cow": [
+   {
+    "file": "mix-cow-0.npz",
+    "hash": "b37f99d8050e3a0093591dd1b5590a975778a5e9a304992f3207ace3fe7d02c7",
+    "pixels": 9552
+   },
+   {
+    "file": "mix-cow-1.npz",
+    "hash": "b7986b587a4bf08776be89c52131607af38bd0a93a4ed36c56f9d16ca69a3c1c",
+    "pixels": 9408
+   },
+   {
+    "file": "mix-cow-2.npz",
+    "hash": "ad71f6da2cacd400428ddd2c236f92dab9140ba934ff16d81850bcbd41f1350d",
+    "pixels": 16880
+   },
+   {
+    "file": "mix-cow-3.npz",
+    "hash": "7d55d922246506253963ad1d76b64b5c7b3eb1a75a54f5fc12c6e8e58e0df59c",
+    "pixels": 11824
+   },
+   {
+    "file": "mix-cow-4.npz",
+    "hash": "3f87ec98317c395236db8afc1955be6ce87c2248b9779dd7e4b245e380dfd419",
+    "pixels": 16928
+   },
+   {
+    "file": "mix-cow-5.npz",
+    "hash": "4774c682003a78fefad509a9d2f6e95085d77d826d01dd9760541aa08c128f1b",
+    "pixels": 10656
+   }
+  ],
+  "cup": [
+   {
+    "file": "mix-cup-0.npz",
+    "hash": "c5615a57865af20e6588a6dbeda13118ca99e697e18676ae2653eb1201e6729e",
+    "pixels": 13120
+   },
+   {
+    "file": "mix-cup-1.npz",
+    "hash": "ba4ce773fd4c1357d3feb0241334b61c15c323edc6e9f0abc6c3cae5b23022fa",
+    "pixels": 13120
+   },
+   {
+    "file": "mix-cup-2.npz",
+    "hash": "cd89023e057bcc0324dd994f075c97cdd577018df19d30f846ccb8607ff8e7e1",
+    "pixels": 11616
+   },
+   {
+    "file": "mix-cup-3.npz",
+    "hash": "1bdd5d9e56149c46b9ae413b586e0aa212f4cbaad50fa30664dd8fb5382e0ce4",
+    "pixels": 7456
+   },
+   {
+    "file": "mix-cup-4.npz",
+    "hash": "8a2977498b109178a5d96a12c415865860eae5c8b67c428ba8cf8998e182db5e",
+    "pixels": 11888
+   },
+   {
+    "file": "mix-cup-5.npz",
+    "hash": "459c1f7d79b8352a6f902033fed350f9bbd9f1f8da0d1bf8e301589e7eea227c",
+    "pixels": 12176
+   }
+  ],
+  "dog": [
+   {
+    "file": "mix-dog-0.npz",
+    "hash": "0a627967511b6d19a5a7cf5912a93cd8c10911e4061747d26ce8b4bfb8349287",
+    "pixels": 13856
+   },
+   {
+    "file": "mix-dog-1.npz",
+    "hash": "e8466b216a51eda4be6393e2b384329a28e71a0df5fee7b930793ff1a015fda6",
+    "pixels": 10928
+   },
+   {
+    "file": "mix-dog-2.npz",
+    "hash": "8260564394c3f1c8cd43bd8b001e5a9690f5da794d3c89a5ae65c1cb75838ca7",
+    "pixels": 10608
+   },
+   {
+    "file": "mix-dog-3.npz",
+    "hash": "16f3b26c216688a6686283fa008ada658e6c584bdcac665bef21bab8ffe0feae",
+    "pixels": 14960
+   },
+   {
+    "file": "mix-dog-4.npz",
+    "hash": "7bbc05076f9e35f9795a1f7ee71e7cbe0ed976e319091bab8fb6912d58b96ab0",
+    "pixels": 13088
+   },
+   {
+    "file": "mix-dog-5.npz",
+    "hash": "80eea6fda54032a84c4c668811436a335868702e4039268c257919035959103f",
+    "pixels": 10160
+   }
+  ],
+  "elephant": [
+   {
+    "file": "mix-elephant-0.npz",
+    "hash": "34bf51d12c55091d44f81ce6c89ece7a29fc4aa2afe1d9d0e98d50cb9c0ddaa0",
+    "pixels": 13648
+   },
+   {
+    "file": "mix-elephant-1.npz",
+    "hash": "46024220e2f147466632a5a968893cc6ffe8fb9ecd0992bda4d8f15e80c21e74",
+    "pixels": 14416
+   },
+   {
+    "file": "mix-elephant-2.npz",
+    "hash": "70f1696ae1d1eac5d3e34664e79047157a0f5b068c132e05ca6fc794fea21358",
+    "pixels": 19968
+   },
+   {
+    "file": "mix-elephant-3.npz",
+    "hash": "a58fe9771587bdac664a89dfdfcc6622b7f2c96f2de2c75ae5138d61a38c6454",
+    "pixels": 17376
+   },
+   {
+    "file": "mix-elephant-4.npz",
+    "hash": "1622501f5802ead23f95647e023c46e55819be1b01454fdb0499087108152d0e",
+    "pixels": 18928
+   },
+   {
+    "file": "mix-elephant-5.npz",
+    "hash": "f7cb0285d19b0713e4a2c9275bbde2019f31f22f62fa81e10483e7d98f0a91df",
+    "pixels": 19808
+   }
+  ],
+  "fork": [
+   {
+    "file": "mix-fork-0.npz",
+    "hash": "a059cc88bcd9d6c328146266b5dc39034e0b906fee5fcb135c09463754539e24",
+    "pixels": 14640
+   },
+   {
+    "file": "mix-fork-1.npz",
+    "hash": "b5de58791255751529601bc91f16f1254485793185aac3c5daef36def933a963",
+    "pixels": 13696
+   },
+   {
+    "file": "mix-fork-2.npz",
+    "hash": "b4b920fdfb02d648861af16aa6c074a104efc82f5a2a69a4c7b4ec17637a6771",
+    "pixels": 6672
+   },
+   {
+    "file": "mix-fork-3.npz",
+    "hash": "e3fe1800f87b1f835fce8cbb3055bbed31aa8f97373b750efffabe6c032d8eab",
+    "pixels": 14688
+   },
+   {
+    "file": "mix-fork-4.npz",
+    "hash": "d4d8f7b5df36432dd5e2082f06965f7c446f80f536cc99f700975667f4da0064",
+    "pixels": 19872
+   },
+   {
+    "file": "mix-fork-5.npz",
+    "hash": "6dbcc04998ca65a0262dc0a9026f3d81c91cf6e2b483bdc661bf7537391f89df",
+    "pixels": 14848
+   }
+  ],
+  "frisbee": [
+   {
+    "file": "mix-frisbee-0.npz",
+    "hash": "c622004fd6c086dbf7ee3fd3bc15c0be79aea108b2214a4e0b05eadf987e4940",
+    "pixels": 13056
+   },
+   {
+    "file": "mix-frisbee-1.npz",
+    "hash": "c0263ad80103b58342647c463b020b62b274fc413b1d753fdd54c9a448996b0a",
+    "pixels": 13888
+   },
+   {
+    "file": "mix-frisbee-2.npz",
+    "hash": "06a2509b768f93cf781cf6f213f60e5da8f701c32c59e213277add36c3ef85eb",
+    "pixels": 16352
+   },
+   {
+    "file": "mix-frisbee-3.npz",
+    "hash": "3df5e0df6679cd646dab0fd49139c81ddf909cf9c1d870bedd84f2dd3298860d",
+    "pixels": 14224
+   },
+   {
+    "file": "mix-frisbee-4.npz",
+    "hash": "078a1f396048343bf4faeb0197a4ed918b719376c9cbf0abb16bc786d60ed45c",
+    "pixels": 12560
+   },
+   {
+    "file": "mix-frisbee-5.npz",
+    "hash": "443a2a22588ea89a73d2dca5f0fa5df026964e34574b4318b17f1b15dd3c6e9f",
+    "pixels": 14080
+   }
+  ],
+  "giraffe": [
+   {
+    "file": "mix-giraffe-0.npz",
+    "hash": "73d5778938decc2026a4153ce5537150bafb2ab0c3ae5e4563108017fb50ebee",
+    "pixels": 8768
+   },
+   {
+    "file": "mix-giraffe-1.npz",
+    "hash": "a554ea652b588b31aeeb80fd0de64636d70ec648f4d1bae5f7225e454bea4e8e",
+    "pixels": 8704
+   },
+   {
+    "file": "mix-giraffe-2.npz",
+    "hash": "7c2b92eebd440d8300ac6fc87cd5cdceed0e5836ec4ee09b3b73c90587078b05",
+    "pixels": 17104
+   },
+   {
+    "file": "mix-giraffe-3.npz",
+    "hash": "420335b724ade494da431f962ccd1f5747ecfa8368edfa030c78ad94824ea2db",
+    "pixels": 12096
+   },
+   {
+    "file": "mix-giraffe-4.npz",
+    "hash": "a9689ae4b6cb8bd7f88fae0de9a26afec58e54f5ff849c27f0cca5fe56df21d6",
+    "pixels": 15552
+   },
+   {
+    "file": "mix-giraffe-5.npz",
+    "hash": "0c1e77d2b3624909574e1c84101aeaa0c37f6fa8692ebc28615d9542044d7db8",
+    "pixels": 8960
+   }
+  ],
+  "handbag": [
+   {
+    "file": "mix-handbag-0.npz",
+    "hash": "a42d2baea69b9f574c25ad7e6257c30f5113a305be43037224ee4f0a4e16a0b8",
+    "pixels": 14688
+   },
+   {
+    "file": "mix-handbag-1.npz",
+    "hash": "5b97cc9f030d2449fc14d4b1e5ba6962f893b968330b7aa7d7c80e03b536ebd0",
+    "pixels": 12928
+   },
+   {
+    "file": "mix-handbag-2.npz",
+    "hash": "2894c353520cc2e0779803852413009fb6c76dee853648e15e3aae25d8fe8e86",
+    "pixels": 13520
+   },
+   {
+    "file": "mix-handbag-3.npz",
+    "hash": "c8bb9c1e8654bf51567fe8899571ccddf278b4ee16199e99202ef74bfd72b1aa",
+    "pixels": 16480
+   },
+   {
+    "file": "mix-handbag-4.npz",
+    "hash": "f41b5890d4d86bacac96809fbe654a8b2c55f26badfce259cad6706a594ba889",
+    "pixels": 17376
+   }
+  ],
+  "horse": [
+   {
+    "file": "mix-horse-0.npz",
+    "hash": "396ed4c70d4142b171b4561d035d5fa44f95489533b86cd2122fdaa5c99a8916",
+    "pixels": 10096
+   },
+   {
+    "file": "mix-horse-1.npz",
+    "hash": "e1432bc892aa2207b5d347d5616b0e0c2f1ae368f70dcdd0d94e4e64864551f9",
+    "pixels": 8176
+   },
+   {
+    "file": "mix-horse-2.npz",
+    "hash": "e2769d117574a5b63274df007610790fcff14d0e33940caff51adb9d0f74bdce",
+    "pixels": 9872
+   },
+   {
+    "file": "mix-horse-3.npz",
+    "hash": "963319564f1f3560f8ece4d40334714eede25e4bc786ebe8222bb614714d4652",
+    "pixels": 12048
+   },
+   {
+    "file": "mix-horse-4.npz",
+    "hash": "804812b30da86737c25d25a4ffcac1fd3f0425c7f0f19a494b932b3ffc26d658",
+    "pixels": 8480
+   },
+   {
+    "file": "mix-horse-5.npz",
+    "hash": "7723c72caae9751cf172bfd0f7e6604a5144cd499709077e7857f6ec3564e958",
+    "pixels": 12016
+   }
+  ],
+  "keyboard": [
+   {
+    "file": "mix-keyboard-0.npz",
+    "hash": "b3cd22f9f1fde34cab1a85c4ee72580df4f9a96f017840a66e3b2e9fd9f23d2d",
+    "pixels": 13856
+   },
+   {
+    "file": "mix-keyboard-1.npz",
+    "hash": "73bc1f8fa52544cf8e27121c0d21ef2b26f230ca008cb639bda3ee8b5d03a6c7",
+    "pixels": 10336
+   },
+   {
+    "file": "mix-keyboard-2.npz",
+    "hash": "92a451d9ab60ee2310b37e00078b7238984ab34c90d633ea05f6fa8dc94a6332",
+    "pixels": 19584
+   },
+   {
+    "file": "mix-keyboard-3.npz",
+    "hash": "06fe6a310bec48499cce7672b593b027cbf05ef6bf42e68f8e0b5ba6827d4ce2",
+    "pixels": 18448
+   },
+   {
+    "file": "mix-keyboard-4.npz",
+    "hash": "a7f26eec24c9587bb7bc834ed171b85cf99fac51d40a857f40a163696e0afbb7",
+    "pixels": 7840
+   },
+   {
+    "file": "mix-keyboard-5.npz",
+    "hash": "b462ffa793d8f9e2e42056fa0134693d287356ab0da8d747716c842676f345b1",
+    "pixels": 14432
+   }
+  ],
+  "kite": [
+   {
+    "file": "mix-kite-0.npz",
+    "hash": "ac41f4c9bae98e5fedd2cc1dffe2806a813739832500b6b57fc466748ead6bbb",
+    "pixels": 19264
+   },
+   {
+    "file": "mix-kite-1.npz",
+    "hash": "bc6c997b4e54570df918d5aed413dc4da2883662d978ecdc8fb52077f84f0795",
+    "pixels": 16080
+   },
+   {
+    "file": "mix-kite-2.npz",
+    "hash": "317c9b78ddf9a55e77917758bb2c3a73dd1488c246a5fddf8f3807d0f0b40049",
+    "pixels": 20256
+   },
+   {
+    "file": "mix-kite-3.npz",
+    "hash": "4d436c24a247067053151340cf050258209dc93534850d2349f6a58651cc5551",
+    "pixels": 22224
+   },
+   {
+    "file": "mix-kite-4.npz",
+    "hash": "f34aedc3dfbd9244da2489398a85986f5dde8ed8be83e611103ca7de97bc5625",
+    "pixels": 11456
+   },
+   {
+    "file": "mix-kite-5.npz",
+    "hash": "306e579a78a3bc5f0d25e90c2bb9904329548aba1fc289736d3297b8ae66d133",
+    "pixels": 23200
+   }
+  ],
+  "knife": [
+   {
+    "file": "mix-knife-0.npz",
+    "hash": "bf1cf25e3b4e41a2c7b7ff112cd0181f286544694bb80f20a3ecada74fa0f73c",
+    "pixels": 13872
+   },
+   {
+    "file": "mix-knife-1.npz",
+    "hash": "6a82e249b83515e28f60f3a3df149ce99ad35b71c6996be62330418428b79f15",
+    "pixels": 13136
+   },
+   {
+    "file": "mix-knife-2.npz",
+    "hash": "7c1051c5cae0a67f8c606c79bfe2a9d94f4cd2cb1a1d29ac04c1e0f50ef9f03f",
+    "pixels": 13824
+   },
+   {
+    "file": "mix-knife-3.npz",
+    "hash": "217665b3814fd4dc2d13c2c3f6316eb7dc2992b428fdc15183bc242ae0014043",
+    "pixels": 9504
+   },
+   {
+    "file": "mix-knife-4.npz",
+    "hash": "d1b4df65eaa67ac271a2172d9d845d1157f2cbb8882146f407653e7b6617a545",
+    "pixels": 13664
+   },
+   {
+    "file": "mix-knife-5.npz",
+    "hash": "f99771793289856e0d28da3bd0567daaad31d6a309d3668fbaab6d22a9398fc4",
+    "pixels": 12032
+   }
+  ],
+  "laptop": [
+   {
+    "file": "mix-laptop-0.npz",
+    "hash": "ca59add7d549c7662d466589bc499599a908444144e767cfdaa52a76ca4ded0d",
+    "pixels": 21952
+   },
+   {
+    "file": "mix-laptop-1.npz",
+    "hash": "8450a2c95e17958919006e7d0456982ec502b50991d7146e2d3f26c4decb7656",
+    "pixels": 20656
+   },
+   {
+    "file": "mix-laptop-2.npz",
+    "hash": "c0d0acfcf1bc5d92425d7fdb2ba11ef302e19aa9d02b21c2400476f3a06fe7e0",
+    "pixels": 9520
+   },
+   {
+    "file": "mix-laptop-3.npz",
+    "hash": "c6f3f69478c3b0467e96c2f789e8734420d8955f958eda22393289fcc643200d",
+    "pixels": 20208
+   },
+   {
+    "file": "mix-laptop-4.npz",
+    "hash": "6e09622fee77a8e58a711e20860432ee0c5d174737cf3e4cc70a73f00beec5e2",
+    "pixels": 15936
+   },
+   {
+    "file": "mix-laptop-5.npz",
+    "hash": "ebf8c934eb203821be495f23765169017ec54f869424a9b8924b44429600f61e",
+    "pixels": 7440
+   }
+  ],
+  "microwave": [
+   {
+    "file": "mix-microwave-0.npz",
+    "hash": "ce3c34b01d1aa8ca682e3f6847ab0c46d3c1011c6de577fee7f32cd612262f3e",
+    "pixels": 11568
+   },
+   {
+    "file": "mix-microwave-1.npz",
+    "hash": "4d827a149e03b4461f73f3fa99958e8f707a442fe50a0207056c09ff3f97878e",
+    "pixels": 18784
+   },
+   {
+    "file": "mix-microwave-2.npz",
+    "hash": "38e98c3ea470c82b9e913c2ef024877d783df714dbcfff7e6ac881d823722c8d",
+    "pixels": 19760
+   },
+   {
+    "file": "mix-microwave-3.npz",
+    "hash": "6280739133e76517e5d5fb137c2ab958804b39f4afda524caf7ea7c5f2eaed1a",
+    "pixels": 11744
+   },
+   {
+    "file": "mix-microwave-4.npz",
+    "hash": "22eb5652f82cc864e7778643193b04d32d70b68c80462c443063d30af5aa6a83",
+    "pixels": 12640
+   },
+   {
+    "file": "mix-microwave-5.npz",
+    "hash": "77a5fd9e14bedcd99f5d73f458fcc2b367348453e6434456f33aba6581a484ef",
+    "pixels": 11856
+   }
+  ],
+  "motorcycle": [
+   {
+    "file": "mix-motorcycle-0.npz",
+    "hash": "fef9533f69013af92436da34e6ecc31fe584a485e1f4dec1bd0ce5ea849c1783",
+    "pixels": 15520
+   },
+   {
+    "file": "mix-motorcycle-1.npz",
+    "hash": "4b31528121e5fa33580c60d6df2f0be02989ca7aa09f766e2a7482ee1c4589a9",
+    "pixels": 12304
+   },
+   {
+    "file": "mix-motorcycle-2.npz",
+    "hash": "097404b3cdc181718e5c89fa30766c445d6b5edce697f19a67d4273d6b28913a",
+    "pixels": 14896
+   },
+   {
+    "file": "mix-motorcycle-3.npz",
+    "hash": "78d6aa5b83ba8ae03b73333a2b9be3533b433dbb1690091a055a2f4c1fee6d72",
+    "pixels": 15744
+   },
+   {
+    "file": "mix-motorcycle-4.npz",
+    "hash": "aa454352bcd17f44da1a90d1c72848d9cf36e5d5abc57966d13ea12e76c5972f",
+    "pixels": 10528
+   }
+  ],
+  "mouse": [
+   {
+    "file": "mix-mouse-0.npz",
+    "hash": "619089d02196c9905859bb0c72f5d0fbd9e659ccf7ddc7b8908eeba63da8cdea",
+    "pixels": 14608
+   },
+   {
+    "file": "mix-mouse-1.npz",
+    "hash": "c9b51beebe3b63ad3fc9e2751e5fe5f0e90af5f40f4f9e6e4f6fcd48add92947",
+    "pixels": 11648
+   },
+   {
+    "file": "mix-mouse-2.npz",
+    "hash": "839b5df7c38488e63553e0048253b6c6f13990388bcc51ab2022f52bc77bf295",
+    "pixels": 13104
+   },
+   {
+    "file": "mix-mouse-3.npz",
+    "hash": "d0598c7b9a6d4f5f00325dd1ff9e73ac494da33530ba44233150770ad86ca9bd",
+    "pixels": 7600
+   },
+   {
+    "file": "mix-mouse-4.npz",
+    "hash": "4192a928d76ce822f59ba5bbb82af175af3a2d3c037d9f36038b899803142958",
+    "pixels": 10784
+   },
+   {
+    "file": "mix-mouse-5.npz",
+    "hash": "d1cc00f74843d254bca0c6cca8a85451c1614ce19e61aeb2f3544933fa6514a0",
+    "pixels": 14496
+   }
+  ],
+  "orange": [
+   {
+    "file": "mix-orange-0.npz",
+    "hash": "ff059d30e4c3daac0779b9dab5c41517534fc71bbab0ec99cc6b326d11800333",
+    "pixels": 19504
+   },
+   {
+    "file": "mix-orange-1.npz",
+    "hash": "4c3c78fcd35c2b7656c331f09f9869d325eb23c825e0fe1901fb995ead67c9d7",
+    "pixels": 18896
+   },
+   {
+    "file": "mix-orange-2.npz",
+    "hash": "5c66c577df0f998b115636f7139f95cbc3441551f27d7d428bc554bd6e31a486",
+    "pixels": 19168
+   },
+   {
+    "file": "mix-orange-3.npz",
+    "hash": "b1844a2b7ebd58f9ba4ee0cdeefe75b484b7737215ff003728a24e362361c478",
+    "pixels": 10112
+   },
+   {
+    "file": "mix-orange-4.npz",
+    "hash": "8a74fcab5ecbc5b88da15bfa9903487be6611287adb2e1f39895e781dcd34229",
+    "pixels": 17488
+   },
+   {
+    "file": "mix-orange-5.npz",
+    "hash": "42fd8c86fed7a75e0587e8970e2440d0ec89f9ae0580289c26ef5cfe8c08334c",
+    "pixels": 11088
+   }
+  ],
+  "oven": [
+   {
+    "file": "mix-oven-0.npz",
+    "hash": "376fb640ed52e377022b7b88e271f5a54e55541f3ef9d817c5d28d3fa19802fd",
+    "pixels": 22064
+   },
+   {
+    "file": "mix-oven-1.npz",
+    "hash": "7f217f13c6cf07d29f7eaa8dfced3d82a2a009ad193e90a488311987c0d39a4d",
+    "pixels": 18720
+   },
+   {
+    "file": "mix-oven-2.npz",
+    "hash": "9cccf0178fb8a6894749c89e86469d5b584d4d7fe85f5422fa41bff08989ffe7",
+    "pixels": 22256
+   },
+   {
+    "file": "mix-oven-3.npz",
+    "hash": "f040936ca8bd2c80739b0dfb566968ab9435dd2360950df570f40d989d5feb48",
+    "pixels": 18736
+   },
+   {
+    "file": "mix-oven-4.npz",
+    "hash": "227d67da65536e10aefaae73363032ee88193cde4cb298b271e1d25976a66f2c",
+    "pixels": 9696
+   },
+   {
+    "file": "mix-oven-5.npz",
+    "hash": "45ac2f61533ecc368e30d8c0a571a7f3099e8b1ffbd041b372b6f2ab2b6dd841",
+    "pixels": 12848
+   }
+  ],
+  "person": [
+   {
+    "file": "mix-person-0.npz",
+    "hash": "e84ed822cd84cddce324cb0ed1d7f217205a0598b8b6a38d97a7f269c20580a7",
+    "pixels": 11664
+   },
+   {
+    "file": "mix-person-1.npz",
+    "hash": "bfa748c15ea3883021c3c93b9c02756e9a28cfd1ba0b4a86512bc90ce8545a6c",
+    "pixels": 11072
+   },
+   {
+    "file": "mix-person-2.npz",
+    "hash": "0f88b63c46c18baa2f389bb2207989985031fb758b9db8251da7c74bdf3e1c3a",
+    "pixels": 11872
+   },
+   {
+    "file": "mix-person-3.npz",
+    "hash": "0f7d25a8446a1a82e63fb6ed2215bb1d29b2b4c6ff3dffa665e3327c5ac92a34",
+    "pixels": 9440
+   },
+   {
+    "file": "mix-person-4.npz",
+    "hash": "e67e9a35b8fa352f3370ceb5f48732c5c516de6050b4861535b72369fb67adc7",
+    "pixels": 13392
+   },
+   {
+    "file": "mix-person-5.npz",
+    "hash": "95715f812403e55c6340ff3dbd05d6e4af72146f362444c8ebf4c4e1a13197e9",
+    "pixels": 10320
+   }
+  ],
+  "pizza": [
+   {
+    "file": "mix-pizza-0.npz",
+    "hash": "72f82385ec5d660770a18dc4e60f335bfcda480b7cfbc4ad2b3e6c1cdd91d4c0",
+    "pixels": 19632
+   },
+   {
+    "file": "mix-pizza-1.npz",
+    "hash": "4871044f4aa5f75a5ec53a286cf8d2404c43e14d99f9e9f0893babcdf2e4ed8d",
+    "pixels": 13072
+   },
+   {
+    "file": "mix-pizza-2.npz",
+    "hash": "888d451509973900a00b5771e0e6bbff56f8c3e845272d4cfb50091bcfb3a849",
+    "pixels": 19088
+   },
+   {
+    "file": "mix-pizza-3.npz",
+    "hash": "26ddb34dcc1b9b5d9e1c355035ad021ea5bc54c0db98d7558dc2b65bb7bcba0f",
+    "pixels": 20304
+   },
+   {
+    "file": "mix-pizza-4.npz",
+    "hash": "9802c05ce94e8f157797707e6eb5376992e26b1412e66437db30662384784efa",
+    "pixels": 11600
+   },
+   {
+    "file": "mix-pizza-5.npz",
+    "hash": "c3da7b772bc27a057a9a0f981b99d36d97de4cfc3c04c6fea770f24ae1a275fd",
+    "pixels": 17152
+   }
+  ],
+  "refrigerator": [
+   {
+    "file": "mix-refrigerator-0.npz",
+    "hash": "80cb5ad5b0dace10c397f4064e206b50da82e78372cdc807d038921d330a869e",
+    "pixels": 7328
+   },
+   {
+    "file": "mix-refrigerator-1.npz",
+    "hash": "51dc63524cb86b7152ee98eaa61a05919305a763de53be3564bf6d0a61dd6f0e",
+    "pixels": 13520
+   },
+   {
+    "file": "mix-refrigerator-2.npz",
+    "hash": "291cfb938e9bab79c78169d745343c64438a5afc8a4f577c11d9a4428cd8302a",
+    "pixels": 15888
+   },
+   {
+    "file": "mix-refrigerator-3.npz",
+    "hash": "34dd151255bd027bedb646e8f734ed5ef44c0a01ec990ab0e18714b3894a32f3",
+    "pixels": 18704
+   },
+   {
+    "file": "mix-refrigerator-4.npz",
+    "hash": "94cd0df2d1111e5087f14b7a7426be814b432f4e07e4b3d6662a38d841eecb7b",
+    "pixels": 7968
+   },
+   {
+    "file": "mix-refrigerator-5.npz",
+    "hash": "1496c38327b925797d6199e93d5d699ed26d5925771e2185b8d6e35e680e2112",
+    "pixels": 13744
+   }
+  ],
+  "remote": [
+   {
+    "file": "mix-remote-0.npz",
+    "hash": "fe7cdc5a573f0bebbb43e94a9de7afd831a402394ff56933360f3e41d78099a1",
+    "pixels": 10304
+   },
+   {
+    "file": "mix-remote-1.npz",
+    "hash": "1e368183631d103e7160f7ec8f2089fd62e1d8a73a982e6b713345ffadb37e6e",
+    "pixels": 9792
+   },
+   {
+    "file": "mix-remote-2.npz",
+    "hash": "9edb7c861fa60d894408fb0ec84c66b3eed38f4629e0a4c8a30736e2253e6716",
+    "pixels": 18176
+   },
+   {
+    "file": "mix-remote-3.npz",
+    "hash": "8a02e1b6c3f1acb16b8a2c02b745d427054ad773f93d55c2db664029482c5259",
+    "pixels": 8816
+   },
+   {
+    "file": "mix-remote-4.npz",
+    "hash": "a7fcbf8912614471388083901e46473771d2afe0579e8189d7f53a071403c304",
+    "pixels": 11552
+   },
+   {
+    "file": "mix-remote-5.npz",
+    "hash": "53541be8e2436a71e6647005ae24170286edfa90fc30ebc8d20f0c916b7ce689",
+    "pixels": 9584
+   }
+  ],
+  "sandwich": [
+   {
+    "file": "mix-sandwich-0.npz",
+    "hash": "f0e3ea0eea79ab841459d089c1c44005fe481e342f18a820641a6ee6c40819e7",
+    "pixels": 10112
+   },
+   {
+    "file": "mix-sandwich-1.npz",
+    "hash": "3d798e816c9798ec4c5fcd39ca8607e52eba25c859821caac9c6f1060e726634",
+    "pixels": 13184
+   },
+   {
+    "file": "mix-sandwich-2.npz",
+    "hash": "0794a2f07c6ceb1b2a118d8a68ebc564ef9b5c6585015af3157514639f9d2107",
+    "pixels": 7824
+   },
+   {
+    "file": "mix-sandwich-3.npz",
+    "hash": "6bc2cbc5a4e93755b78e40109804db430071840f28eadefbc64163fa0b38091d",
+    "pixels": 10384
+   }
+  ],
+  "scissors": [
+   {
+    "file": "mix-scissors-0.npz",
+    "hash": "1c2f597db63aba3fb82cb06a633bdc6b407546081add96a5d5b097af5df42f3c",
+    "pixels": 11344
+   },
+   {
+    "file": "mix-scissors-1.npz",
+    "hash": "48323aeffc9c8b30485afbc03fa87458d89a00296f367e44db1aa23c7f1f7539",
+    "pixels": 15888
+   },
+   {
+    "file": "mix-scissors-2.npz",
+    "hash": "411ec5be928f87140659774127dbb1a5c83c5d694c4bed8adb8950ee33f4fa70",
+    "pixels": 15904
+   },
+   {
+    "file": "mix-scissors-3.npz",
+    "hash": "64ab70ce293548cc354dc8ee421763c32ccd15c4d66f3d4b77f7273a9097ed75",
+    "pixels": 10176
+   },
+   {
+    "file": "mix-scissors-4.npz",
+    "hash": "8e4aea245216d0b6530cb41b22c74f493580a4c0e033a3f99cceef68a0195b97",
+    "pixels": 12816
+   },
+   {
+    "file": "mix-scissors-5.npz",
+    "hash": "3f583563cf862b283db9cf86f1c9ad013ff9affbd998003b945ae2aa45a1cb9b",
+    "pixels": 10960
+   }
+  ],
+  "sheep": [
+   {
+    "file": "mix-sheep-0.npz",
+    "hash": "db93510cdc51b50ea18a32f5b190cd2b19cf384d6bf4f32c1323714254cac74b",
+    "pixels": 6448
+   },
+   {
+    "file": "mix-sheep-1.npz",
+    "hash": "a69f2e60151ddf890d0b8a295f8e50a8be1cc435363adcb4f8f3690bd5aea9db",
+    "pixels": 10512
+   },
+   {
+    "file": "mix-sheep-2.npz",
+    "hash": "477a3a6c8c4f235f6940d8c589cb5d711b0ef99d0eb0b5e947977a14e0f5d192",
+    "pixels": 7056
+   },
+   {
+    "file": "mix-sheep-3.npz",
+    "hash": "2b2a4352059c520df57b2d0d8dcf6dceba6b9bd0a55e7d55a54075ca7e3a6c72",
+    "pixels": 12064
+   },
+   {
+    "file": "mix-sheep-4.npz",
+    "hash": "e41f784e18c9f926febe61551472c004f476bb1d5c63b62ccbdf3583b00c230f",
+    "pixels": 11728
+   },
+   {
+    "file": "mix-sheep-5.npz",
+    "hash": "d505e59190b3ead2236a4a615c5fb980fd8d662e28feb439c040f13f1018ba1b",
+    "pixels": 11936
+   }
+  ],
+  "sink": [
+   {
+    "file": "mix-sink-0.npz",
+    "hash": "c4593ba4b688219b6f34fb86912ffc9277f110f17f62b70a91a9d244a740b8a7",
+    "pixels": 8448
+   },
+   {
+    "file": "mix-sink-1.npz",
+    "hash": "9c284cc61f6974c9f0f17b398e0897febe9ff82665a2e3f5ac9aee0cf4c63932",
+    "pixels": 13616
+   },
+   {
+    "file": "mix-sink-2.npz",
+    "hash": "cdca2ca941a92065e462d3624eb8db9e522eac8b613606038fbe30340d6f8d6e",
+    "pixels": 10304
+   },
+   {
+    "file": "mix-sink-3.npz",
+    "hash": "d3abe35d2377dddb3e9a7d44a7c993e4b80952a5530067c3dc1588382a1bc708",
+    "pixels": 18144
+   },
+   {
+    "file": "mix-sink-4.npz",
+    "hash": "3f291614bc52e5d10c1492d94c06f7334ea4607fd1ef9bab66a5c71b653a7c92",
+    "pixels": 9264
+   },
+   {
+    "file": "mix-sink-5.npz",
+    "hash": "1cc127dff6d4ac6b8ae5cc5fb3c1ccb47aff3e2a3c28de9d97347b1a392f6c47",
+    "pixels": 10096
+   }
+  ],
+  "skateboard": [
+   {
+    "file": "mix-skateboard-0.npz",
+    "hash": "63e73410379668d946b4f379e711224888102fa876ee74cb9151d988f3f07be9",
+    "pixels": 14448
+   },
+   {
+    "file": "mix-skateboard-1.npz",
+    "hash": "066343c7e3583040124d7c85167a4f3f70296a890214ab39b44e370ee75ebbc6",
+    "pixels": 15200
+   },
+   {
+    "file": "mix-skateboard-2.npz",
+    "hash": "b70d2c5b1bfc942e3a4abdff66d5c30a334c67e8e8d907e873ff87e3e2b72ac0",
+    "pixels": 14128
+   },
+   {
+    "file": "mix-skateboard-3.npz",
+    "hash": "e44378753fc084a2460eb40b7b9b1c3fdb5e696b0e2bc6d9a06f9f7ef4430318",
+    "pixels": 12576
+   },
+   {
+    "file": "mix-skateboard-4.npz",
+    "hash": "e8cf8a5a16c70b60263fc43b1964cb10e7ca06e71ba48230c30714054fa08e1c",
+    "pixels": 12672
+   },
+   {
+    "file": "mix-skateboard-5.npz",
+    "hash": "d1afffeee4f9b60746eb2831349bcf7a205f8e7a91b16d36de9012b6633584e2",
+    "pixels": 16192
+   }
+  ],
+  "skis": [
+   {
+    "file": "mix-skis-0.npz",
+    "hash": "478228cab9071dcaf36b0b04ac795e53beec93d28327ae9fe0eb3e528a41a7cc",
+    "pixels": 5936
+   },
+   {
+    "file": "mix-skis-1.npz",
+    "hash": "698a4c4006e60fb81f0880c1562a10275c6836fca04c5cefe193b5da1bf9b01a",
+    "pixels": 10096
+   },
+   {
+    "file": "mix-skis-2.npz",
+    "hash": "3831895a0ad98b4a06749c38a722b9c1eb256e61afdbed4c76c0951b22255e45",
+    "pixels": 6352
+   },
+   {
+    "file": "mix-skis-3.npz",
+    "hash": "8f87d766517c78d5c473d2909e5a2f05b2ff590c589d68d7a7f889f161598b50",
+    "pixels": 8944
+   },
+   {
+    "file": "mix-skis-4.npz",
+    "hash": "a8202e5f0181cf43ba51ebd0624b3d0cfe5fb0d342d46e46d52f594646a0b11d",
+    "pixels": 8912
+   }
+  ],
+  "snowboard": [
+   {
+    "file": "mix-snowboard-0.npz",
+    "hash": "187a13b24c30b14fbe18fe44f0ad2db2e31ec231a00a6e1fed6f124838572d97",
+    "pixels": 10544
+   },
+   {
+    "file": "mix-snowboard-1.npz",
+    "hash": "5992f074334f00ff3b9ffae1d214b269e11ea2a71e8334c85110c57266dd4bec",
+    "pixels": 10080
+   },
+   {
+    "file": "mix-snowboard-2.npz",
+    "hash": "da84ced164845e745cbdf9af8047b601af19b3f1f30a81727ac8bf0fceeb2f3a",
+    "pixels": 11536
+   },
+   {
+    "file": "mix-snowboard-3.npz",
+    "hash": "fc97bdbb15a92607595d85700489928bd0453e3c1be394bf7b9b787454e0bdbb",
+    "pixels": 12304
+   },
+   {
+    "file": "mix-snowboard-4.npz",
+    "hash": "c762fc9ef006da63944f6b308f274f1de93ae40a78a5ba7c213a884548aaa6a5",
+    "pixels": 11008
+   },
+   {
+    "file": "mix-snowboard-5.npz",
+    "hash": "a0a0a145a0143c47a2a4b4b64f411f67c2021783ceaf16b37ec66d7c64ccf8c2",
+    "pixels": 11376
+   }
+  ],
+  "spoon": [
+   {
+    "file": "mix-spoon-0.npz",
+    "hash": "e42efb74464aa20e14137dbb4f37787e7554fb93456b03ace5576ed7675f9b48",
+    "pixels": 12032
+   },
+   {
+    "file": "mix-spoon-1.npz",
+    "hash": "c42c35f2626d39360a91bc3e8cf7a15121657dd34cd178e2981d97396bcf5800",
+    "pixels": 10304
+   },
+   {
+    "file": "mix-spoon-2.npz",
+    "hash": "72dfc64ed78aac96925fb701aa6eff811644340e0de7e9c55feea745a1fdb862",
+    "pixels": 16224
+   },
+   {
+    "file": "mix-spoon-3.npz",
+    "hash": "bf07c67dd3e4ffe16f521ef3ad290373def69e656b4e32dc26d7afc034b1e4dd",
+    "pixels": 13168
+   },
+   {
+    "file": "mix-spoon-4.npz",
+    "hash": "2e2caa2f5ce43c7c5361d7462442005c75007e26e9f8fc33950b03821e807df7",
+    "pixels": 11936
+   },
+   {
+    "file": "mix-spoon-5.npz",
+    "hash": "4a4c1219e30d6fa4f95c555cc3bdc7dd2d7e688b7fe60a1c3ad11a64471ca086",
+    "pixels": 12976
+   }
+  ],
+  "suitcase": [
+   {
+    "file": "mix-suitcase-0.npz",
+    "hash": "1b9e06dea298fd101c702dc44393375c6226442e09eb8f91720cc4a3cdf0621a",
+    "pixels": 14208
+   },
+   {
+    "file": "mix-suitcase-1.npz",
+    "hash": "7125b28de2fb31765cf6df19c47347213637a877cfbd2587f3f620d9675e66f5",
+    "pixels": 20016
+   },
+   {
+    "file": "mix-suitcase-2.npz",
+    "hash": "72014f19e24265eafd1841e3a472b8c1a3dda9d6f637ce25ad3828bf493a2f90",
+    "pixels": 15472
+   },
+   {
+    "file": "mix-suitcase-3.npz",
+    "hash": "6738479a7302d228e1e7c5b8651d945f0d8af83a5c072d206116e61e8f01b7cd",
+    "pixels": 15216
+   },
+   {
+    "file": "mix-suitcase-4.npz",
+    "hash": "06f5a4d55d5e8408cebbd8e4eba3279fd02b014b67092ac9b2c2f4287dbfc788",
+    "pixels": 10752
+   },
+   {
+    "file": "mix-suitcase-5.npz",
+    "hash": "2d986134190288c6f96c872ebb05040565804f5c353fc5a292fcd739b090e232",
+    "pixels": 19664
+   }
+  ],
+  "surfboard": [
+   {
+    "file": "mix-surfboard-0.npz",
+    "hash": "0597a87daa67aa4e2a25c32cc6c323d8b94e1fa878a256e5798bab06f76ad15c",
+    "pixels": 6048
+   },
+   {
+    "file": "mix-surfboard-1.npz",
+    "hash": "845f877f52de982b98da3fc4e9d4fbed915ec92a8da4a1b9038aa38f871403c9",
+    "pixels": 7552
+   },
+   {
+    "file": "mix-surfboard-2.npz",
+    "hash": "a1607e5aba94409de1d882a7e3a24724c7b505d8338d1484a9258c3a502fdf27",
+    "pixels": 10800
+   },
+   {
+    "file": "mix-surfboard-3.npz",
+    "hash": "8f3d5a3af31be951c7518849059b8bf1f33585879fdf68b54a89113b99747ae4",
+    "pixels": 9664
+   },
+   {
+    "file": "mix-surfboard-4.npz",
+    "hash": "a6ca227d488eef0e6b488d6c704d6071956d943cd17818bb1fed3f37efa58a1c",
+    "pixels": 6176
+   },
+   {
+    "file": "mix-surfboard-5.npz",
+    "hash": "92e9e349e3af6704f59844a41cb20604b87200ca781080e2c01562801c664fdd",
+    "pixels": 10784
+   }
+  ],
+  "tie": [
+   {
+    "file": "mix-tie-0.npz",
+    "hash": "4fac63edb75165768cdc034d015a0b358de1cb7e78b6c81f14efc2ffb504d36a",
+    "pixels": 7776
+   },
+   {
+    "file": "mix-tie-1.npz",
+    "hash": "5f3de0ccf75ecf9f9bfc99d5421a5179d04eb213ffbc07b1032b820fed3f792a",
+    "pixels": 6608
+   },
+   {
+    "file": "mix-tie-2.npz",
+    "hash": "f3d510e620711c548a11695e30cbd8dd3508ab257450bd784696a0928bd06ea3",
+    "pixels": 8544
+   },
+   {
+    "file": "mix-tie-3.npz",
+    "hash": "8a110f2272e088f2498e8d35b9764c45f77ca58f23793ef7758da701e9df8746",
+    "pixels": 5600
+   },
+   {
+    "file": "mix-tie-4.npz",
+    "hash": "e4fe8a8f355b2a9485f80a037665cb06bd6ee273915aa9c24342b34a735086f7",
+    "pixels": 11568
+   },
+   {
+    "file": "mix-tie-5.npz",
+    "hash": "6f459e23bc89a16645e85297858b1a71be820484584cd5352be67150275a9809",
+    "pixels": 7744
+   }
+  ],
+  "toaster": [
+   {
+    "file": "mix-toaster-0.npz",
+    "hash": "009d17a20f4c43c31c9310531ae1157200332ba962ce800aafbe804dca208107",
+    "pixels": 13440
+   },
+   {
+    "file": "mix-toaster-1.npz",
+    "hash": "57429f72abbc957ef894564dd4b4d59746147c4c01a7593bff9f07f5ef0d9306",
+    "pixels": 13024
+   },
+   {
+    "file": "mix-toaster-2.npz",
+    "hash": "3c6297ccd3fc3999e7eb72b68cbc0ba0dfea6c48829ed7a987bf29cb3bc63957",
+    "pixels": 17472
+   },
+   {
+    "file": "mix-toaster-3.npz",
+    "hash": "31b316ec084538bfca7e2965bd4d8272754eca26f37ce28f37c1e5c7eea64e71",
+    "pixels": 11680
+   },
+   {
+    "file": "mix-toaster-4.npz",
+    "hash": "5a78f2de075d1efede4d457822472b4a8d7c3fe66087be780087fd8a0903723b",
+    "pixels": 19936
+   },
+   {
+    "file": "mix-toaster-5.npz",
+    "hash": "ce113f7488c0f98db25ab6acf879f1df179e39793d315fe20a8da5dd1e411ffc",
+    "pixels": 11040
+   }
+  ],
+  "toilet": [
+   {
+    "file": "mix-toilet-0.npz",
+    "hash": "69a7bed3207b73c3600542cd94067af52935669a4d78e16c7a0bab40704fc164",
+    "pixels": 12720
+   },
+   {
+    "file": "mix-toilet-1.npz",
+    "hash": "4c851f4becae53cc3ff28962e45ff826034e0bd6492146cac39e1a7f742b86f8",
+    "pixels": 14160
+   },
+   {
+    "file": "mix-toilet-2.npz",
+    "hash": "187fd4f1dfbe727fe454c968f91876860dcc4d0407ecc9f3906db1b471804973",
+    "pixels": 13104
+   },
+   {
+    "file": "mix-toilet-3.npz",
+    "hash": "a0d2a36ff4612ded88734b11f93acd372fc4d6387cbb1cd2d308adba12c7324d",
+    "pixels": 13152
+   },
+   {
+    "file": "mix-toilet-4.npz",
+    "hash": "95c0d3e1949c334be17d15fcb549564ceffb874658d18a5b40acb13c0222b537",
+    "pixels": 12272
+   },
+   {
+    "file": "mix-toilet-5.npz",
+    "hash": "72ff2014b945bfc26b69e38995669080d2f34a04a724e290e68405ce7c82a2a0",
+    "pixels": 12864
+   }
+  ],
+  "toothbrush": [
+   {
+    "file": "mix-toothbrush-0.npz",
+    "hash": "e1d5df7268578d252808274781f373ce9c8be3b86c5e122eda01f8420250930e",
+    "pixels": 11504
+   },
+   {
+    "file": "mix-toothbrush-1.npz",
+    "hash": "eadcb822208c9504b8112b57178c3addd3baf3148652c234ec4d4b221a421345",
+    "pixels": 11648
+   },
+   {
+    "file": "mix-toothbrush-2.npz",
+    "hash": "5fd087365d9c2948513d41dd97d8a15781971fba800e3535ddb6a648a7ed4d44",
+    "pixels": 11232
+   },
+   {
+    "file": "mix-toothbrush-3.npz",
+    "hash": "99a7eee5f491fe4b0d449cac350d610d357634d4647785e613ed0b705148b683",
+    "pixels": 14016
+   },
+   {
+    "file": "mix-toothbrush-4.npz",
+    "hash": "c520699c08e8c55a9a871e0fda69321e0417e7182c5b321128d65a183abdafd5",
+    "pixels": 11424
+   },
+   {
+    "file": "mix-toothbrush-5.npz",
+    "hash": "b2f05b42e0df80111d3c9adccd1b694648c13e2e508e84b21d0d97b090ec2247",
+    "pixels": 14320
+   }
+  ],
+  "train": [
+   {
+    "file": "mix-train-0.npz",
+    "hash": "23ffaf165ee616bc84bc95693cf42dfb758ac75e313f202c21bc9c56497d3d48",
+    "pixels": 7216
+   },
+   {
+    "file": "mix-train-1.npz",
+    "hash": "79e0a310b28221af857e1005c08bdc4c043c5aeade80ae5bc052ab09e8d4a9f6",
+    "pixels": 11792
+   },
+   {
+    "file": "mix-train-2.npz",
+    "hash": "56e19df27a39ba7e7604cdeec8860fb7c27831f1aad6609933efd9d39376a573",
+    "pixels": 8080
+   },
+   {
+    "file": "mix-train-3.npz",
+    "hash": "1c2f19c9496c3b7d452d2770ec6a41d3435b78f23c8abfe876299d3d82357a68",
+    "pixels": 3072
+   },
+   {
+    "file": "mix-train-4.npz",
+    "hash": "dd79173948b742fb137fba5391450bbb0e6a1afe78f2be47a545af7a6e319787",
+    "pixels": 10384
+   },
+   {
+    "file": "mix-train-5.npz",
+    "hash": "1437f75642bd90c3f45b2ea1030ef16ed04fb9438cef4f0aff49450b729aa605",
+    "pixels": 7664
+   }
+  ],
+  "truck": [
+   {
+    "file": "mix-truck-0.npz",
+    "hash": "da0e69c822f2f3e7ab9fc13f1fb01e46d7332fc7d75adab07168509ed8138da5",
+    "pixels": 6960
+   },
+   {
+    "file": "mix-truck-1.npz",
+    "hash": "be0b9e699e1826c45ebf6a6d2fa2d9aac86663c3cea59fd8d4d2484ae0f805a0",
+    "pixels": 6816
+   },
+   {
+    "file": "mix-truck-2.npz",
+    "hash": "7d01e1585dba3be070bdb58f21740ac75e9ca88c4cb524ad4f14e84ba5cfed24",
+    "pixels": 6928
+   },
+   {
+    "file": "mix-truck-3.npz",
+    "hash": "2a0b9fe5ce69f488442eb26deab5fe34d764838ec6ab20cf24941e7a5bc6c2c1",
+    "pixels": 9808
+   },
+   {
+    "file": "mix-truck-4.npz",
+    "hash": "e93554c2bb636c489f45e78440161685f479ed8f5c336e75f97c12abe15508cc",
+    "pixels": 16736
+   },
+   {
+    "file": "mix-truck-5.npz",
+    "hash": "792c6387539adc6a78fae5f49b3872939da09beda89205c1e94a8e3368a49a9f",
+    "pixels": 16448
+   }
+  ],
+  "tv": [
+   {
+    "file": "mix-tv-0.npz",
+    "hash": "7d9850f968d25e3c3914f1303643ce3de55aa17b017f06dd828b04fa1123b5cb",
+    "pixels": 17680
+   },
+   {
+    "file": "mix-tv-1.npz",
+    "hash": "b37eb49e3554a67ae5aa2e625d4ec5294a3a1b6377cb371d16f7d654e5bbac5a",
+    "pixels": 13216
+   },
+   {
+    "file": "mix-tv-2.npz",
+    "hash": "24f1ac00c3461bfe3333d04175ebf4eccd5a72f0fc08b028d68e726aebbc6aba",
+    "pixels": 10864
+   },
+   {
+    "file": "mix-tv-3.npz",
+    "hash": "278357d7023558577d9b517847a35dfb73cb5bd343d16ccaa296c2c08a841ae0",
+    "pixels": 13424
+   },
+   {
+    "file": "mix-tv-4.npz",
+    "hash": "8a2382b15043ef78815a45a7d7e867a81a14efec77616b97c39e57b59d27adf3",
+    "pixels": 13568
+   },
+   {
+    "file": "mix-tv-5.npz",
+    "hash": "884aa39f5383cf2d220333ec906ce22cfa13aa6e5d81127ae5371b855e9e1016",
+    "pixels": 17200
+   }
+  ],
+  "umbrella": [
+   {
+    "file": "mix-umbrella-0.npz",
+    "hash": "8f20c19f6f2d26573a9bef395f29b40701cc3e2445e6bc01928d13b72b5dd030",
+    "pixels": 16160
+   },
+   {
+    "file": "mix-umbrella-1.npz",
+    "hash": "3ec5eba3bb21ce23d87ff89801c4dd36d4d96a4ddc3da93caf8bc89fc4e33300",
+    "pixels": 14576
+   },
+   {
+    "file": "mix-umbrella-2.npz",
+    "hash": "a78da142dd461008c5b67f73860e3f79a31e97518b9080c228e53175b73e048a",
+    "pixels": 13312
+   },
+   {
+    "file": "mix-umbrella-3.npz",
+    "hash": "96cbcaceb67c20767cb721c3caead52c3cfb6709114fac8f0e0454e855e2a050",
+    "pixels": 9872
+   },
+   {
+    "file": "mix-umbrella-4.npz",
+    "hash": "2d996c8620128ed34849aa693e4d8fcb31218dd3bbfc556abdd9d8ec5ffcda32",
+    "pixels": 7584
+   },
+   {
+    "file": "mix-umbrella-5.npz",
+    "hash": "db1b331832a30ceceff679431362dbe8d1c11066335f12d667767b8fa773be7e",
+    "pixels": 12576
+   }
+  ],
+  "vase": [
+   {
+    "file": "mix-vase-0.npz",
+    "hash": "a80df170544883d1ee5d79404fe64f643a2e8f7c5ef567726d2fc7c3841673d6",
+    "pixels": 17248
+   },
+   {
+    "file": "mix-vase-1.npz",
+    "hash": "57c2d238d3d4e279d9a8cf6758cbd870ac5701767828da090ac54bd44a09021d",
+    "pixels": 14864
+   },
+   {
+    "file": "mix-vase-2.npz",
+    "hash": "cc03f5870466201e2834ec087dc8a1282a50cf9fe85e9490e3a3cc55f768cd0b",
+    "pixels": 15888
+   },
+   {
+    "file": "mix-vase-3.npz",
+    "hash": "d9f5618594b3969dae6b9660518f7a3c0d97a8d8d66ee347a45bdd14310d41a7",
+    "pixels": 14064
+   },
+   {
+    "file": "mix-vase-4.npz",
+    "hash": "9160ea98ea7324ec06a405135351ce40bd989df6f9f424fa23d7bb989a42769a",
+    "pixels": 14960
+   },
+   {
+    "file": "mix-vase-5.npz",
+    "hash": "737e419bec5030fa41b2b49d173afe07d1de931e27095655c988cdcb2b6b6033",
+    "pixels": 17072
+   }
+  ],
+  "zebra": [
+   {
+    "file": "mix-zebra-0.npz",
+    "hash": "04fc124b8c2de92d440313246134154dcf9af55b046bd75f412727750d87d98f",
+    "pixels": 10640
+   },
+   {
+    "file": "mix-zebra-1.npz",
+    "hash": "fe3b55abcbd0981de8ba3ff7a4aad73391d34c3592b1e1e4a612fc8311347d23",
+    "pixels": 11344
+   },
+   {
+    "file": "mix-zebra-2.npz",
+    "hash": "aaf35aa73531877c2fe58c97f91b67b510cfb0c1b28a2d900cdde8dd49b0edd6",
+    "pixels": 10384
+   },
+   {
+    "file": "mix-zebra-3.npz",
+    "hash": "ba2e9b2edfe2a0e06a3a49ee05f530f7e48aa6a5b8e10b27912a434c8d03678e",
+    "pixels": 11104
+   },
+   {
+    "file": "mix-zebra-4.npz",
+    "hash": "f01cc0408dedf69d516e335150c0aebaad0d850cb7acc9a7ea28e2fdbf8c9d78",
+    "pixels": 10464
+   },
+   {
+    "file": "mix-zebra-5.npz",
+    "hash": "1e1155602f7b9c1fab31490b02a1b5e4135029298831aada7f57bba00db4224a",
+    "pixels": 11888
+   }
+  ]
+ }
+}
