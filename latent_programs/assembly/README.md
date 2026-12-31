@@ -1,5 +1,7 @@
 # Can a 20-byte shape program discover editable parts?
 
+[**One shared vocabulary of movable parts**](LOCAL.md) preserves exact 32-grid part bounds in 20 bytes. On 128 new objects it reached 70.1% silhouette overlap against 67.0% for PCA. The [table edit](supports.png) shows one instance rotating while the other three stay fixed. Independent part matching remains weak.
+
 [Inspect the weights and remove one table leg](BUDGET.md) · [Rotation and edit transfer](ROTATION.md) · [20-byte recognition and drawing test](MEMORY.md)
 
 **What is stored?** Four distinct prototype choices control four corners of one held-out table. Resetting those choices lowers its silhouette overlap from .814 to .675. [The weight audit](USAGE.md) shows why average use is a poor guide to the importance of a specific choice. A separate 15-byte shape plus five-byte identity signature improves recognition on fresh synthetic views at nearly unchanged mean overlap. Both remain experimental.

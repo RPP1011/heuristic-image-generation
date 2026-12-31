@@ -93,6 +93,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group()
     source.add_argument("--hex", help="40 hexadecimal characters")
+    source.add_argument("--ranges", help="20-byte exact-bounds object in hex")
+    source.add_argument("--parts", help="20-byte coarse local object in hex")
+    p.add_argument(
+        "--spin",
+        type=int,
+        nargs=3,
+        metavar=("X", "Y", "Z"),
+        help="XYZ degrees around the inferred parent contact",
+    )
+    p.add_argument(
+        "--branch", action="store_true", help="include children in a local edit"
+    )
     source.add_argument("--seed", type=int, default=123)
     source.add_argument(
         "--joint",
@@ -110,8 +122,8 @@ def main():
     selection.add_argument(
         "--piece",
         type=int,
-        choices=range(3),
-        help="adaptive upright band in low-to-high order",
+        choices=range(5),
+        help="local part 0..4 or legacy upright band 0..2",
     )
     p.add_argument(
         "--shift",
@@ -123,40 +135,67 @@ def main():
     selection.add_argument("--paint", help="binary prefix of a five-bit slot address")
     p.add_argument("--out", type=Path, default=Path("cache/assembly/replay"))
     args = p.parse_args()
-    with np.load(WEIGHTS) as w:
-        model = Vocabulary(w, "learned")
     try:
-        if args.attached is not None:
-            from .contact import produce
+        if args.ranges is not None or args.parts is not None:
+            from .local import FILE, Local
+            from .part_edit import render_parts
 
-            try:
-                source_trace = produce(model, 1, args.attached)
-            except RuntimeError as error:
-                p.error(str(error))
-            q = unpack(bytes.fromhex(source_trace["rows"][0]["attach"]))
-        elif args.joint is not None:
-            from .memory import Memory
-
-            q, key = Memory(model).read(bytes.fromhex(args.joint))
-            source_trace = {
-                "input": "joint",
-                "code": args.joint,
-                "signature": key.tolist(),
-            }
-        elif args.hex is None:
-            q, source_trace = sample(
-                model.index, "context", np.random.default_rng(args.seed)
+            if args.paint is not None:
+                raise ValueError("select a local group with --piece")
+            path = FILE
+            with np.load(path) as w:
+                model = Local(w)
+            exact = args.ranges is not None
+            data = bytes.fromhex(args.ranges if exact else args.parts)
+            image, trace = render_parts(
+                model,
+                data,
+                exact,
+                args.set,
+                args.piece,
+                args.spin,
+                args.branch,
+                args.shift,
+                args.rotation,
             )
-            source_trace["seed"] = args.seed
+            source_trace = {"input": "ranges" if exact else "parts"}
         else:
-            q, source_trace = unpack(bytes.fromhex(args.hex)), {"input": "hex"}
-        image, trace = apply(
-            model, q, args.set, args.paint, args.piece, args.shift, args.rotation
-        )
+            if args.branch or args.spin is not None:
+                raise ValueError("use --ranges or --parts to enable contact edits")
+            path = WEIGHTS
+            with np.load(WEIGHTS) as w:
+                model = Vocabulary(w, "learned")
+            if args.attached is not None:
+                from .contact import produce
+
+                try:
+                    source_trace = produce(model, 1, args.attached)
+                except RuntimeError as error:
+                    p.error(str(error))
+                q = unpack(bytes.fromhex(source_trace["rows"][0]["attach"]))
+            elif args.joint is not None:
+                from .memory import Memory
+
+                q, key = Memory(model).read(bytes.fromhex(args.joint))
+                source_trace = {
+                    "input": "joint",
+                    "code": args.joint,
+                    "signature": key.tolist(),
+                }
+            elif args.hex is None:
+                q, source_trace = sample(
+                    model.index, "context", np.random.default_rng(args.seed)
+                )
+                source_trace["seed"] = args.seed
+            else:
+                q, source_trace = unpack(bytes.fromhex(args.hex)), {"input": "hex"}
+            image, trace = apply(
+                model, q, args.set, args.paint, args.piece, args.shift, args.rotation
+            )
     except ValueError as e:
         p.error(str(e))
     trace["source"] = source_trace
-    trace["weights_sha256"] = hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()
+    trace["weights_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(image).save(args.out.with_suffix(".png"))
     args.out.with_suffix(".json").write_text(json.dumps(trace, indent=2) + "\n")
@@ -164,8 +203,8 @@ def main():
         trace["after"],
         trace["selected_points"],
         "painted points",
-        trace["changed_cells"],
-        "changed cells",
+        trace.get("changed_cells", len(trace["updates"])),
+        "changed cells" if "changed_cells" in trace else "prototype commands",
     )
 
 
