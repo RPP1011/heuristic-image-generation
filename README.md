@@ -1,123 +1,73 @@
-# Heuristic image generation
+# Heuristic Learning
 
-Four experiments in non-neural image generation and control. Start with the feature editor to see how changing one property of a generated shoe affects the rest of the image.
+## Project goal
 
-![Shoe edits with single PCA directions, 12 controls and 16 controls](shoe_disentanglement/edits.png)
+Build an **interpretable and programmable latent space for image generation**.
 
-The [visual program experiment](latent_programs/README.md) learns 256 reusable patterns from photos. Inspect the effect of one pattern, try a hand-written edit, or see how other cells vote to replace it. The [composition experiment](latent_programs/COMPOSITIONS.md) tests how well groups of four cells transfer across images. The text sampler produces coarse color and texture studies.
+A person should be able to inspect an embedding, understand what its values mean, predict the effect of an edit, and write the values needed to generate an image from scratch. An image encoder, a text prompt and a human author should all be able to work in that same space.
 
-[Recursive rule discovery](latent_programs/GENERATORS.md) tests whether short programs can infer missing visual rules. The offline explorer traces each vote and compares the result with independent COCO photos.
+**Current status.** We can program individual visual primitives, rotate selected parts of a shape and control the pose of a calibrated robot. We cannot yet write a general object such as a giraffe as a set of meaningful, reusable controls and reliably render it. The experiments below use separate representations.
 
-[Vocabulary revision](latent_programs/EVOLUTION.md) follows a learned gradient through four scales and tests which changes improved reconstruction at a fixed storage budget.
+[Agent guide](AGENTS.md) · [Inspect the existing codes](latent_programs/SLOTS.md) · [Experiment archive](EXPERIMENTS.md) · [Offline demos](EXPERIMENTS.md#run-the-interactive-demos)
 
-[Training for prediction](latent_programs/PREDICTION.md) compares reconstruction alone with masked prediction, cross-scale prediction and both together.
+## What should a programmer be able to do?
 
-[Decoder-only programming](latent_programs/OBJECTS.md) shows how to construct six objects by hand. The strictest test produces a sailboat using only pattern IDs.
+Imagine a table with four supports. Read which values control the tabletop, which describe the common support shape, and which place each support. Change the length of one support. The other three should keep their values. Change the shared shape and all four should update. Turn the camera and the edit should stay on the same physical part.
 
-[DreamLite2 comparison](latent_programs/benchmarks/README.md) tracks automatic generation and editing separately from the hand-programmed examples. The [supervised region model](latent_programs/regions/README.md) scored [0.58589 on GenEval](latent_programs/benchmarks/geneval/regions01/README.md) against a target of 0.75. It recombines quantized COCO training regions. [GenEval 2](latent_programs/benchmarks/geneval2/README.md) scored 39.64 AM and 6.81 GM. Six benchmarks remain unscored. The [expanded vocabulary](latent_programs/regions/EXPANDED.md) is a separate experiment.
+A hierarchy is one way to **write out what the embedding means**. For example, two occurrences of the same type can have distinct roles.
 
-The [action experiment](latent_programs/actions/README.md) learns when to place objects near wrists, knees or ankles. Its viewer holds the actor fixed during a verb edit. The [pose editor](latent_programs/articulation/README.md) adds direct joint control while preserving the same texture codes. An automatic kick still puts the ball near the knee in the example.
-
-The [photo editor](latent_programs/photoedit/README.md) tests whether changing an object name redirects a color edit in a supplied photograph. Its paired trials include successful edits and failures.
-
-The [framing and color study](latent_programs/clarity/README.md) compared 1,600 development renders on Runpod. A smaller subject size and local shading improved detection on fresh draws. The gallery also shows why detections can miss incorrect spatial relations. The scored model remains unchanged.
-
-[Visual context discovery](latent_programs/scenery/README.md) found groups associated with snow, fields and surf without using words during clustering. Scrambling tile positions preserved almost all the caption signal. Inspect the signed tile contributions, mixed groups and editing failures in this separate development experiment.
-
-[Learning spatial relationships](latent_programs/relations/README.md) tests a separate model with 94 object pairs withheld from relation fitting. It learns 24 geometric templates using human boxes, then predicts their mixture from text. The viewer compares 195 automatic layouts with their predecessors and allows direct edits to one relationship.
-
-[Latent space and region editing](latent_programs/branches/README.md) separates decoder fidelity, region selection and edit stability on 1,942 held-out photos. Try a signed color edit on your own image, save its region tree and undo it. The optional second detail pattern improves reconstruction at a higher storage cost.
-
-[One-grid generation](latent_programs/continuum/README.md) draws a full image without separate objects or backgrounds. It learns local color structure and still misses the requested subjects. The [layered comparison](latent_programs/fullscene/README.md) isolates how much recognizable shape and texture come from stored examples.
-
-[Hierarchical planning and the split inspector](latent_programs/planning/README.md) trace a generated pixel from caption and layout through two color decisions and a texture code. Inspect how parent, neighboring patterns and words affect each choice. A fixed-layout test exposes a failure to bind attributes and relations to subjects.
-
-[Motion and edit transfer](latent_programs/motion/README.md) tests which parts of a motion forecast need training. A fixed two-frame tracker beat the original forecast on 14 of 16 fresh clips. A two-byte motion code routed 56.7% of visible edits to the correct next cell.
-
-[One byte of motion per point](latent_programs/motion/CROSSING.md) reduced RGB image error by 10.9% across 16 new MOVi-E scenes. The decoder replays compact scene files and exposes point velocities. Grouped edits still drift off target.
-
-[When an edit goes out of view](latent_programs/motion/CLEARANCE.md) follows the same 64 points through a camera turn. More photo edits disappeared and returned correctly, but visible hits fell and moving blockers remain unresolved.
-
-[Short camera tracks](latent_programs/motion/INTERVAL.md) improved geometry and local edits across 144 held-out photo views at fixed scene size. The [frame inspector](latent_programs/transfer_pose/VIDEO.md#inspect-one-frame) shows how the video demos reuse one surface.
-
-[Moving samples or hiding them](latent_programs/motion/SHIELD.md) compares visibility rules and position corrections. On 15 new MOVi-E scenes, tracking reduced image error by 1.2% without adding codes. Sparse photo views yielded too few usable tracks.
-
-[When should an edit disappear?](latent_programs/motion/RETURN.md) Adding two bytes of surface direction and testing depth improved successful hide-and-return edits from 7 to 59 of 181 on eight new subjects. Most failures still involve a visible tint on a hidden surface.
-
-[Following a click through video](latent_programs/motion/ORBIT.md) uses short tracks to place a tint in new images. On 12 new uCO3D subjects this reduced error from 19.25 to 13.28 pixels. The visibility audit shows why even an accurate position can yield a missing edit.
-
-[Locating a photo edit across views](latent_programs/motion/ANCHOR.md) tests 48 clicks on eight new uCO3D scenes. Simulating a second matching pixel cut tint error from 10.37 to 3.52 pixels. Automatic patch matching failed to reproduce the gain.
-
-[Programmable 3D views](latent_programs/motion/TRANSFER.md) reuse one set of quantized points to render four new camera angles. A JSON command can recolor, translate or rotate a selected group across views. The held-out evaluation measures where color edits actually land.
-
-[20-byte shape programs](latent_programs/assembly/README.md) generate stills without an input image and test edits on unseen objects. Learned regions beat a fixed grid but trailed a linear code. [Checking for detached parts](latent_programs/assembly/CONTACT.md) reduced fragmentation in generated images. [Adaptive height cuts](latent_programs/assembly/REPLICATION.md) improved edit overlap on fresh identities.
-
-[Repair gaps in generated meshes](latent_programs/assembly/DISTANCE.md) compares two ways to turn the same shape program into editable surfaces. A tighter cutoff and local connections raised the number of single-body meshes from 54 to 95 of 128. Newly learned weights gave slightly better visible edits.
-
-[Decode a 3D mesh](latent_programs/assembly/MESH.md) from 20 bytes plus shared weights. The [table GLB](latent_programs/assembly/table.glb) has five editable parts. [Group edits across views](latent_programs/assembly/EXPAND.md) tests a five-bit selection on 128 new objects.
-
-[One shape in four places](latent_programs/assembly/LOCAL.md) shows how to rotate one support of a table while leaving the other three untouched. Preserving part boundaries in 20 bytes improves held-out silhouettes and visible edits over PCA. Recovering the same part from another observation remains difficult.
-
-[Inspect the 3D dictionary](latent_programs/assembly/BUDGET.md) traces four individual weight choices to four corners of a table. [Rotation transfer](latent_programs/assembly/ROTATION.md) tests finding an edited part on new depth observations. [Dividing the same 20 bytes](latent_programs/assembly/MEMORY.md) between drawing and recognition raises identity matching from 24 to 103 of 128.
-
-[Still image generation](latent_programs/stills/README.md) isolates renderer errors with the latent codes held fixed. The offline studio exports images and editable programs for 18 calibrated subjects.
-
-[Editing learned part hierarchies](latent_programs/transfer_pose/README.md) uses three or four bytes to pose each calibrated robot. Three RGB views selected by camera direction retained 67.3% change-region IoU compared with 67.4% using all six. The offline editor lets you inspect each command and its forecast. The [video command](latent_programs/transfer_pose/VIDEO.md) renders a sequence of joint values to MP4.
-
-[Learning parts from simultaneous motion](latent_programs/passive/README.md) tests whether longer tracks yield more editable groups. The [revised renderer](latent_programs/motion/FRONT.md) reduces unintended recoloring on the isolated movement test.
-
-[Nested motion controls](latent_programs/tree/README.md) combine independently measured movements in withheld poses. An offline viewer exposes the inferred hierarchy. A single extra depth image resolved two ambiguous orders in a follow-up.
-
-[Moving part discovery](latent_programs/joints/README.md) turns calibrated depth observations into a movable point set and a 12-byte command. The comparison includes 2, 4, 8 and 12 views per position, a failure on a utility knife and an offline 3D inspector.
-
-## How large is the model?
-
-| Implementation | Files on disk | Unpacked numerical arrays | Example regions |
-|---|---:|---:|---:|
-| Scored region generator or development photo editor | 3.01 MB | 6.72 MB | 640 |
-| Pose editor | 3.87 MB | 8.18 MB | 783 |
-| Expanded vocabulary | 22.21 MB | 55.64 MB | 5,427 |
-
-Each row includes the base files once. The two extensions are separate. The shared pattern dictionary contains 256 patterns with 16 float32 values each, or 16 KiB of numerical data. Most of the base model consists of compressed example grids and masks. There are 957,456 grid cells, including padding. A neural parameter count would omit this memory.
-
-The [exact byte inventory](latent_programs/run/model_size.json) includes file hashes. MB denotes 1,000,000 bytes. File sizes count the dictionary, indices, fitted rules where applicable and private appearance banks. Array sizes exclude JSON, Python object overhead, temporary images and working memory. Neither column includes executable code, training data, dependencies or external judges. To reproduce these figures after materializing all three banks, run `python model_size.py` in `latent_programs/`.
-
-## Run the interactive demos
-
-Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
-
-```sh
-python -m pip install numpy pillow
-python build_demos.py
+```python
+Concept(
+    id=42,
+    children=[
+        Slot(type=112, role=0),
+        Slot(type=251, role=1),
+        Slot(type=251, role=2),
+        Slot(type=307, role=3),
+    ],
+    relationships=learned_constraints,
+    variations=learned_parameters,
+    appearance=shared_attributes,
+    expansion_rules=learned_distributions,
+)
 ```
 
-| Experiment | Generated page | Included materials |
+These IDs illustrate the notation. The two uses of 251 share a definition. A programmer can address each through its role. The inspector should read these bindings from the same values and shared weights the decoder uses. No separately stored tree should be needed to supply their meaning. The value of this structure depends on what it lets a person understand, predict and control.
+
+## What works today?
+
+![A table with four supports, one selected for a rotation](latent_programs/assembly/supports.png)
+
+In this [table experiment](latent_programs/assembly/LOCAL.md), rotating one support moved 129 of 2,048 points. Applying the rotation to the shared type moved all 515 support points and left 1,533 tabletop points fixed. **We imposed the sharing rule.** The encoder initially chose four shape codes, 53, 15, 16 and 16. Forcing sharing hurt reconstruction on 29 of 42 changed objects in a separate test. The demonstration establishes the scope of an edit. It leaves open when parts should share a type.
+
+| Capability | Evidence | Remaining limitation |
 |---|---|---|
-| [Fashion-MNIST](atelier/README.md) | `atelier/fashion_lab.html` | 28 × 28 grayscale sampler, training loop and model selection |
-| [Color shoes](shoe_generator/README.md) | `shoe_generator/shoe_lab.html` | 64 × 64 generator, accepted checkpoints and inspectable patch refinements |
-| [Feature controls](shoe_disentanglement/README.md) | `shoe_disentanglement/shoe_controls.html` | Interactive solver, C++ renderer, calibration and evaluation code, raw measurements |
-| [Visual programs](latent_programs/README.md) | `latent_programs/inspector.html` | 128 × 128 codec, dictionary, attention map and four-dataset training run |
-| [Visual rules](latent_programs/GENERATORS.md) | `latent_programs/rule_explorer.html` | Explore 4,096 generated rules, compare hidden cases and export JSON |
-| [Vocabulary revision](latent_programs/EVOLUTION.md) | `latent_programs/evolution.html` | Trace 1,024 patterns and inspect three correction updates |
-| [Learning to predict](latent_programs/PREDICTION.md) | `latent_programs/prediction.html` | Compare matched patterns, replay masks and recover fine detail |
-| [Objects from scratch](latent_programs/OBJECTS.md) | `latent_programs/objects.html` | Inspect hand-written programs, combine edits and export codes |
+| Write an image by hand | [Six decoder-only examples](latent_programs/OBJECTS.md), including a sailboat built from pattern IDs | The author supplies the arrangement. |
+| Inspect an input | [Region inspector](latent_programs/SLOTS.md) shows the pattern, color, gain and grouping of image cells. | A color boundary can split one object or merge several. |
+| Edit a moving part | [Calibrated robot edits](latent_programs/transfer_pose/README.md) reached 67.3% overlap with the intended change using three RGB views. | Each robot needs its own fitted reference and movement observations. |
+| Preserve an edit across views | [uCO3D camera tracks](latent_programs/motion/INTERVAL.md) improved geometry and edit placement. [MOVi-E tracking](latent_programs/motion/THREAD.md) followed one selection through time. | Motion remains difficult. The visibility rule failed all six new hide-and-return cases. |
+| Generate from text | [Four seeds for “a giraffe”](latent_programs/planning/GIRAFFE.md) show what the caption weights influence. | The planner controls layout and texture. Recognizable silhouettes required a separate supervised shape prior in this comparison. |
 
-Each experiment has its own working directory. Follow its README for training, evaluation and test dependencies.
+## How we judge progress
 
-## How independent are the controls?
+1. **Read.** Identify which latent values and shared weights determine a visible property. Explain the role of context and what remains unknown.
+2. **Write.** Set those values directly, bypassing the encoder. Predict the change and the properties that should stay fixed before rendering.
+3. **Verify.** Compare the result with simpler controls on unseen examples, viewpoints and combinations. Measure unintended changes, occlusion errors and failures as well as intended effects.
 
-The solver estimates each shoe's local response to changes in its PCA coordinates. It adjusts the coordinates until the measured properties approach the requested values. The solver keeps the style and random texture draws fixed.
+We use temporal observations and multiple views to test whether a control keeps its meaning. RGB-only discovery and geometry-assisted inference are evaluated separately. Semantic labels and simulator truth are reserved for evaluation in discovery experiments. Earlier supervised models are documented as separate comparisons.
 
-On the same 3,168 single-feature requests, the 12-control solver with a second correction passed 94.2% when judged on its 12 targets. Checking four more properties reduced that figure to 17.9%. Explicitly optimizing all 16 brought it to 68.6% on those same requests. When all 16 properties were themselves tested as edit targets, 60.4% of 4,224 attempts passed. Success requires every measured change to be within 0.15 within-style standard deviations of its goal for a requested step of ±0.60.
+The target generator uses quantized, inspectable components and a shared renderer. It should generate its images without deep networks, pasted example layers or hand-coded object geometry.
 
-![Mean changes in measured properties](shoe_disentanglement/feature_response.png)
+## Try a local edit
 
-These are measurements on generated images. Visually meaningful changes can still escape the measured properties. See the [protocol and limitations](shoe_disentanglement/README.md) for details.
+From the repository root with Python 3.12, build an offline inspector using the checked-in weights and example code.
 
-## Data and use
+```bash
+cd latent_programs
+python -m pip install numpy scipy pillow
+python -m assembly.slot_view
+```
 
-The repository contains learned parameters, generated examples and measurements. Original dataset photos are excluded. The shoe experiments use [UT Zappos50K](https://vision.cs.utexas.edu/projects/finegrained/utzap50k/) by Aron Yu and Kristen Grauman for academic, non-commercial research. The clothing experiment uses [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) by Han Xiao, Kashif Rasul and Roland Vollgraf.
+Open `latent_programs/cache/assembly/slots.html` from the repository root. Compare one occurrence with every use of the shared type, then switch cameras. The page shows precomputed views of the same edit. [Python commands and tests](latent_programs/SLOTS.md) reproduce it directly.
 
-## Image classification
-
-[ImageNet-1K without neural networks](imagenet/README.md) includes the training and inference code, fitted statistical models, and reproducible validation comparisons.
+See the [experiment archive](EXPERIMENTS.md) for model sizes, training protocols, earlier benchmarks, dataset credits, the shoe editor and [image classification](imagenet/README.md).

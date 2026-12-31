@@ -1,5 +1,7 @@
 # Which parts of motion need training?
 
+[Following one edit across eight observations](THREAD.md) found no clear improvement over chaining adjacent flows on 16 new MOVi-E scenes. The visibility gate failed all six new occlusion returns.
+
 [One byte of motion per point](CROSSING.md) reduced RGB image error by 10.9% across 16 new MOVi-E scenes. The decoder replays compact scene files and exposes point velocities. Grouped edits still drift off target.
 
 [When an edit goes out of view](CLEARANCE.md) follows the same 64 points through a camera turn. More photo edits disappeared and returned correctly, but visible hits fell and moving blockers remain unresolved.

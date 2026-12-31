@@ -1,5 +1,7 @@
 # What drove this split?
 
+[Giraffe comparison](GIRAFFE.md) · [What the embedding actually contains](../SLOTS.md)
+
 This first hierarchical planner improves **local prediction** at both scales. It still fails to draw recognizable subjects reliably. The most informative failure is exact. Reversing a left/right relation or swapping which noun owns a color leaves every split unchanged. The caption model discards word order.
 
 ![Controlled examples generated on one grid](probe.png)

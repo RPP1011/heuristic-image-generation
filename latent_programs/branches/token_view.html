@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Region inspector · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e35;--muted:#586b6b;--green:#026d5e;--line:#d7dfd9;--pale:#e4f4ed}
+body{margin:0;background:#f4f5ef;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:30px}
+header,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eyebrow,figcaption,.mono{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--green)}
+h1{margin:3px 0 5px;font-size:clamp(26px,4vw,39px);letter-spacing:-.04em}
+h2{font-size:19px;margin:0;letter-spacing:-.02em}p{margin:6px 0;color:var(--muted)}
+button{font:600 14px system-ui;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--green);background:var(--pale);color:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #e99537;outline-offset:3px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0 14px}
+figure{margin:0;min-width:0}figcaption{margin-bottom:7px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;background:#f0f3ed}
+#mask{cursor:crosshair}
+small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+#status{font-size:13px;overflow-wrap:anywhere}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=range]{accent-color:var(--green);width:100%;min-width:50px;cursor:pointer}
+#regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(101px,1fr));max-height:290px;overflow:auto;gap:6px;padding:4px}
+#regions button{padding:5px;display:flex;gap:8px;align-items:center;text-align:left;font-size:12px;font-weight:600}
+#regions button.selected,.active{border-color:var(--green);background:var(--pale);color:var(--green)}
+#regions canvas{width:38px;border-radius:4px}
+#regions small{margin:1px 0;font-size:11px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.controls label{font-size:13px;font-weight:600}
+.controls output{float:right;font:600 14px monospace;color:var(--green)}
+hr{border:none;border-top:1px solid var(--line);margin:15px 0}
+#types{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+#types span{display:flex;align-items:center;gap:6px;font:600 12px ui-monospace,monospace}
+#types canvas{width:30px;border-radius:4px}
+#stats{font-size:14px}
+footer{margin:16px 0;color:var(--muted);font-size:13px}
+@media(max-width:800px){main{padding:15px}.lower{grid-template-columns:1fr}.views{gap:9px;padding:12px}figcaption{font-size:11px;letter-spacing:0}small{font-size:12px}.card{padding:13px}}
+@media(max-width:540px){.views{grid-template-columns:1fr 1fr}.views figure:nth-child(2){grid-row:1;grid-column:1/3}button{font-size:13px;padding:8px}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">Heuristic Learning &nbsp; / &nbsp; Local image tools</div>
+<h1>Region inspector</h1></div>
+<div class="actions">
+<input hidden type="file" accept="image/png,image/jpeg,image/webp" id="file">
+<button id="upload" class="primary">Open photo</button>
+<button id="sample">Load example</button>
+<button id="save" disabled>Export JSON ↓</button></div>
+</header>
+<p>Pick a region, follow its merge history and recolor just that occurrence. Your photo stays in this tab.</p>
+<div role="status" id="status"></div>
+<section class="card views">
+<figure><figcaption>01 &nbsp; Input</figcaption><canvas width="128" height="128" id="photo"></canvas><small>Center crop · 128 × 128 pixels</small></figure>
+<figure><figcaption>02 &nbsp; Selected region</figcaption><canvas width="512" height="512" id="mask" aria-label="Click to select a region on the decoded image"></canvas><small>Click the reconstruction or use the region list.</small></figure>
+<figure><figcaption>03 &nbsp; Edited output</figcaption><canvas width="128" height="128" id="edit"></canvas><small id="effect"></small></figure>
+</section>
+<div class="lower">
+<section class="card">
+<div class="line"><h2>Candidate regions</h2><label for="count"><strong id="countValue">12</strong> regions</label></div>
+<input type="range" id="count" min="2" max="48" value="12">
+<p>Split the largest remaining region at each step. Color similarity can merge different objects or split one surface.</p>
+<div id="regions"></div>
+</section>
+<section class="card">
+<div class="line"><h2 id="current">Selected node</h2><span class="mono" id="size"></span></div>
+<div class="actions" style="margin-top:9px"><button id="parent">Parent</button><button id="left">Slot 0</button><button id="right">Slot 1</button></div>
+<p id="address" class="mono" style="overflow-wrap:anywhere"></p>
+<div class="actions"><button id="reuse">Find repeated type</button><button id="next">Next occurrence</button></div>
+<p id="stats"></p>
+<div id="types"></div>
+<small>Pattern IDs are shared across cells. The count beside each ID is local to this node.</small>
+<hr>
+<div class="line"><h2>Tint this node</h2><button id="reset">Zero tint</button></div>
+<label><input type="checkbox" id="shared"> Tint every occurrence of this type</label>
+<div id="tints" class="controls"></div>
+<small>Signed changes to 5-bit colors, clipped to 0–31. The pattern weights stay fixed.</small>
+</section>
+</div>
+<footer>Composite types share an exact child layout and child types in this image. Color and gain belong to each occurrence. A repeated pattern may have zero gain. The 1,024 leaves each cover 4 × 4 pixels. The remaining 1,023 nodes join adjacent regions according to the learned color costs. The export includes the original grid, all merges and one editable selection.</footer>
+</main>
+<script>
+"use strict";
+/*TREE*/
+const settings=/*CONFIG*/null;
+const el=id=>document.getElementById(id);
+let graph,grid,children,parents,leaves,selected=0,partition=[],lookup=[],decoded,loadIndex=0;
+const tint=[16,-8,3];
+const buttons=["parent","left","right"];
+const ctx=id=>el(id).getContext("2d");
+const f=Math.fround;
+function nearest(x){
+  const y=Math.floor(x);
+  return x-y===.5 ? y+(y&1) : Math.round(x);
+}
+function render(active){
+  const im=new ImageData(128,128);
+  grid.forEach((cell,i)=>{
+    const shade=settings.book[cell[3]], gain=settings.gains[cell[4]];
+    for(let k=0;k<16;k++){
+      const p=4*((4*(i>>5)+(k>>2))*128+4*(i&31)+(k&3));
+      for(let c=0;c<3;c++){
+        const q=Math.max(0,Math.min(31,cell[c]+(active.has(i)?tint[c]:0)));
+        im.data[p+c]=nearest(f(f(q*f(255/31))+f(gain*shade[k])));
+      }
+      im.data[p+3]=255;
+    }
+  });
+  return im;
+}
+function makeCanvas(n){
+  const c=document.createElement("canvas");c.width=c.height=n;return c;
+}
+function preview(id){
+  const c=makeCanvas(32),p=c.getContext("2d");
+  p.fillStyle="#e8ede9";p.fillRect(0,0,32,32);
+  p.fillStyle="#19766c";
+  for(const i of leaves[id])p.fillRect(i%32,i>>5,1,1);
+  return c;
+}
+function navigate(id){
+  selected=id;
+  const active=new Set(leaves[id]);
+  const p=ctx("mask");
+  p.imageSmoothingEnabled=false;
+  p.drawImage(decoded,0,0,512,512);
+  p.fillStyle="#10253099";
+  for(let i=0;i<1024;i++)if(!active.has(i))p.fillRect(i%32*16,(i>>5)*16,16,16);
+  p.strokeStyle="#ffde74";p.lineWidth=2;p.beginPath();
+  for(const i of active){
+    const x=i%32*16,y=(i>>5)*16;
+    if(x===0||!active.has(i-1)){p.moveTo(x,y);p.lineTo(x,y+16)}
+    if(x===496||!active.has(i+1)){p.moveTo(x+16,y);p.lineTo(x+16,y+16)}
+    if(!active.has(i-32)){p.moveTo(x,y);p.lineTo(x+16,y)}
+    if(!active.has(i+32)){p.moveTo(x,y+16);p.lineTo(x+16,y+16)}
+  }
+  p.stroke();
+  el("current").textContent="Node #"+id;
+  el("size").textContent=active.size+" / 1024 cells";
+  const nodes=[parents[id],...(graph.roles[id-1024]||[-1,-1])];
+  const type=graph.types[id], peers=graph.occurrences[type], def=graph.definitions[type];
+  el("next").disabled=peers.length<2;
+  el("next").onclick=()=>navigate(peers[(peers.indexOf(id)+1)%peers.length]);
+  el("address").textContent="Path  root/"+graph.paths[id].join("/")+"  ·  Type "+type+"  ·  "+peers.length+" occurrence(s)"+(def.children.length?"  ·  Slots 0 → "+def.children[0].type+" and 1 → "+def.children[1].type+"  ·  Offset ("+def.delta.join(", ")+")":"  ·  Pattern leaf");
+  buttons.forEach((key,j)=>{
+    const b=el(key),next=nodes[j];b.disabled=next<0;
+    b.textContent=["↑ Parent","Slot 0","Slot 1"][j]+(next>=0?" #"+next:" —");
+    b.onclick=()=>navigate(next);
+  });
+  document.querySelectorAll("#regions button").forEach(b=>{
+    const isOn=Number(b.dataset.node)===id;
+    b.classList.toggle("selected",isOn);b.setAttribute("aria-pressed",isOn);
+  });
+  const counts=new Map();
+  for(const i of active)counts.set(grid[i][3],(counts.get(grid[i][3])||0)+1);
+  el("stats").textContent=active.size===1?"Cell ("+(id%32)+", "+(id>>5)+") · RGB5 "+grid[id].slice(0,3).join(", ")+" · gain "+settings.gains[grid[id][4]]:
+      counts.size+" shared pattern types · Most frequent in this selection";
+  el("types").replaceChildren();
+  for(const [type,n] of [...counts].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,5)){
+    const label=document.createElement("span"),tile=makeCanvas(4),s=tile.getContext("2d");
+    settings.book[type].forEach((v,i)=>{const g=Math.round(128+v*46);s.fillStyle="rgb("+g+","+g+","+g+")";s.fillRect(i%4,i>>2,1,1)});
+    label.append(tile,"#"+type+" ×"+n);el("types").append(label);
+  }
+  updateTint();
+}
+function targets(){
+  return el("shared").checked?graph.occurrences[graph.types[selected]].flatMap(i=>leaves[i]):leaves[selected];
+}
+el("shared").onchange=updateTint;
+el("reuse").onclick=()=>{
+  if(!graph)return;
+  const choices=Object.values(graph.occurrences).filter(ids=>ids.length>1).sort((a,b)=>leaves[b[0]].length-leaves[a[0]].length||b.length-a.length);
+  if(choices.length)navigate(choices[0][0]);
+};
+function updateTint(){
+  if(!grid)return;
+  const active=new Set(targets());
+  ctx("edit").putImageData(render(active),0,0);
+  const changed=[...active].filter(i=>tint.some((v,k)=>v>0?grid[i][k]<31:v<0&&grid[i][k]>0));
+  el("effect").textContent=changed.length+" cell colors changed · node #"+selected;
+}
+function cut(cell){
+  const n=+el("count").value;el("countValue").textContent=n;
+  if(!grid)return;
+  partition=[2046];
+  const sort=()=>partition.sort((a,b)=>leaves[b].length-leaves[a].length||a-b);
+  while(partition.length<n){
+    partition.push(...children[partition.shift()-1024]);sort();
+  }
+  el("regions").replaceChildren();
+  for(const id of partition){
+    for(const i of leaves[id])lookup[i]=id;
+    const b=document.createElement("button"),info=document.createElement("div"),area=document.createElement("small");
+    b.dataset.node=id;b.onclick=()=>navigate(id);
+    area.textContent=leaves[id].length+" cells";info.append("#"+id,area);
+    b.append(preview(id),info);el("regions").append(b);
+  }
+  navigate(cell===undefined?partition[0]:lookup[cell]);
+}
+async function loadImage(src,name){
+  const key=++loadIndex;
+  try{
+    const image=new Image();image.src=src;await image.decode();
+    if(key!==loadIndex)return;
+    const dim=Math.min(image.width,image.height),p=ctx("photo");
+    p.fillStyle="white";p.fillRect(0,0,128,128);
+    p.drawImage(image,(image.width-dim)/2,(image.height-dim)/2,dim,dim,0,0,128,128);
+    const pixels=p.getImageData(0,0,128,128).data;
+    const rgb=new Uint8Array(128*128*3);
+    for(let i=0,j=0;i<pixels.length;i++)if(i%4!==3)rgb[j++]=pixels[i];
+    grid=encodePhoto(rgb,settings.book);
+    children=tokenTree(grid,settings.costs);graph=conceptTypes(grid,children);el("shared").checked=false;
+    leaves=grid.map((_,i)=>[i]);parents=Array(2047).fill(-1);
+    children.forEach(([a,b],k)=>{parents[a]=parents[b]=1024+k;leaves.push(leaves[a].concat(leaves[b]))});
+    decoded=makeCanvas(128);decoded.getContext("2d").putImageData(render(new Set()),0,0);
+    cut();
+    el("status").textContent=name+" · 32 × 32 grid · "+new Set(grid.map(c=>c[3])).size+" distinct pattern IDs";
+    el("save").disabled=false;
+  }catch(error){if(key===loadIndex)el("status").textContent="Could not process this image. "+error.message}
+  finally{if(src.startsWith("blob:"))URL.revokeObjectURL(src)}
+}
+el("count").oninput=()=>cut(leaves?.[selected][0]);
+el("mask").onclick=e=>{
+  if(!grid)return;
+  const r=e.target.getBoundingClientRect();
+  const x=Math.min(31,Math.floor((e.clientX-r.left)*32/r.width)),y=Math.min(31,Math.floor((e.clientY-r.top)*32/r.height));
+  navigate(lookup[y*32+x]);
+};
+["Red","Green","Blue"].forEach((name,i)=>{
+  const row=document.createElement("label"),value=document.createElement("output"),input=document.createElement("input");
+  input.type="range";input.min=-31;input.max=31;input.value=tint[i];input.id="tint"+i;
+  input.oninput=()=>{tint[i]=+input.value;value.value=(tint[i]>0?"+":"")+tint[i];updateTint()};
+  row.append(name,value,input);el("tints").append(row);input.oninput();
+});
+el("reset").onclick=()=>tint.forEach((_,i)=>{const input=el("tint"+i);input.value=0;input.oninput()});
+el("save").onclick=()=>{
+  const a=document.createElement("a");
+  const data={version:1,width:32,height:32,grid,children,selection:selected,graph,shared:el("shared").checked,selected_cells:targets(),tint_rgb5:tint,partition};
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+  a.download="region-"+selected+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+el("upload").onclick=()=>el("file").click();
+el("file").onchange=e=>{
+  const file=e.target.files[0];
+  if(file)loadImage(URL.createObjectURL(file),file.name);
+  e.target.value="";
+};
+el("sample").onclick=()=>loadImage(settings.demo,"Pooled shape control · giraffe · seed 0");
+el("sample").click();
+</script>
+</html>
