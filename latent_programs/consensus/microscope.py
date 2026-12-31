@@ -62,6 +62,7 @@ def data():
 
 
 def run():
+    CACHE.mkdir(parents=True, exist_ok=True)
     info = data()
     template = Path(__file__).with_name("microscope.html").read_text()
 

@@ -146,6 +146,7 @@ def comparison(data):
 
 
 def run():
+    CACHE.mkdir(parents=True, exist_ok=True)
     data = records()
     comparison(data)
     page = Path(__file__).with_name("inspect.html").read_text()
