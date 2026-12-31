@@ -10,6 +10,8 @@ import numpy as np
 from assemblies.relations import dictionary
 from codec import encode, render
 
+from .tiles import tile_grid
+
 SQUARE = np.array([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], np.float32)
 ORDER = ("x", "y", "angle", "width", "height")
 
@@ -155,6 +157,8 @@ def decode(z):
             from .lighting import apply
 
             apply(canvas, z)
+        if tile_grid(canvas, group, z["shared"], bank):
+            continue
         layer = np.zeros((n, n, 4), np.float32) if group.get("join") else None
         for node in group["parts"]:
             paint(
