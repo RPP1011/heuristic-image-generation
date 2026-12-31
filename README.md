@@ -1,10 +1,12 @@
 # Heuristic image generation
 
-Eighty-five experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
+Eighty-six experiments in non-neural image generation and control. Try the [offline shoe studio](surface/shoe_studio.html) to edit generated shapes and surfaces, or read the [end-to-end comparison](surface/README.md).
 
 ![First 32 color draws from the program sampler](surface/generated.png)
 
 ## Text-to-image experiments
+
+[Try Relay](scenes/relay86/README.md). Inspect how a person and object move together. Swap the action words while keeping the rest of the scene fixed, and see how often the object stays recognizable.
 
 [Try Folio](scenes/folio85/README.md). Swap a foreground object and inspect how the generator borrows placement and lighting from a masked scene. Compare the edit to a fresh plan for the second prompt.
 

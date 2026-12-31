@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay • Trace an interaction</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 16px;max-width:980px;color:#193533;background:#f7f5ee;font:16px/1.45 system-ui}
+header,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between}h1{font-size:26px;margin:5px 0}
+select,button{color:inherit;font:inherit;border:1px solid #b3bfbc;border-radius:8px;background:white;padding:8px;cursor:pointer;max-width:100%}
+select{flex:1;min-width:min(100%,270px)}button[aria-pressed=true],button:hover{background:#14483e;color:white}
+main,section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{min-width:0}img{width:100%;aspect-ratio:1;display:block;border-radius:5px;margin-bottom:6px}
+h2{font-size:21px;margin:22px 0 10px}small,footer{font-size:14px;color:#405956}strong,small{display:block}
+footer,article{overflow-wrap:anywhere}footer{margin:25px 0}summary{cursor:pointer}details{white-space:pre-line}
+#mode{margin:12px 0}section{margin-bottom:12px}
+@media(max-width:690px){main,section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+article div{position:relative}canvas{position:absolute;inset:0;width:100%}button{font-size:14px}h3{margin:8px 0}#trace{margin:8px 0;white-space:pre-wrap}main nav{grid-column:1/-1}main article{align-self:start}</style>
+<header><h1>Relay / Interaction inspector</h1><span id="info"></span></header>
+<nav><select id="pick" aria-label="Prompt pair"></select><button id="next">Next pair →</button><button id="seed">Seed B</button></nav>
+<h2 id="first"></h2>
+<nav id="steps"></nav>
+<main id="scene"></main>
+<small id="trace"></small>
+<h2>Change the interaction</h2>
+<div id="title"></div>
+<button id="mode">Use the second caption</button>
+<section id="test"></section>
+<small id="note"></small>
+<footer>COCO and LVIS annotations CC BY 4.0. Cropped, masked and recombined photographic material CC BY-SA 2.0. Retain credits with adaptations. Reference images generated separately by SANA-Sprint.
+<details><summary>Photo credits</summary><span id="credit"></span></details></footer>
+<script>
+const rows=PAYLOAD,$=id=>document.getElementById(id),pick=$('pick');
+let seed=0,swap=0,step=4,inspect=false;
+const names=['Folio','Pose','Paired','Aligned','Relay'];
+rows.forEach((r,i)=>pick.add(new Option((i+1)+' / '+r.title,i)));
+[...names,'Overlay'].forEach((name,i)=>{
+ const b=document.createElement('button');b.id=name.toLowerCase();b.textContent=name;
+ b.onclick=()=>{if(i===5)inspect=!inspect;else step=i;show()};$('steps').append(b)
+});
+function draw(c,geo){
+ const ctx=c.getContext('2d');ctx.lineWidth=8;ctx.strokeStyle='#6fffe8';ctx.shadowColor='#000';ctx.shadowBlur=4;
+ for(let xy of geo.figures){
+   for(let [i,j] of [[0,1],[0,2],[1,2],[1,3],[3,5],[2,4],[4,6],[1,7],[2,8],[7,8],[7,9],[8,10],[9,11],[10,12]]){
+     ctx.beginPath();ctx.moveTo(...xy[i]);ctx.lineTo(...xy[j]);ctx.stroke()
+   }
+ }
+ ctx.strokeStyle='#ffb153';ctx.setLineDash([15,15]);
+ for(let [x,y,d] of geo.props)ctx.strokeRect((x-d/2)*1024,(y-d/2)*1024,d*1024,d*1024);
+}
+function show(){
+ const r=rows[pick.selectedIndex],v=r.versions[seed],link=v.link;
+ function card(where,i,title,extra='',geo){
+   const a=document.createElement('article'),b=document.createElement('strong'),s=document.createElement('small'),im=new Image(),d=document.createElement('div');
+   im.src='data:image/webp;base64,'+v.pics[i];im.alt=title;b.textContent=title;s.textContent=extra;d.append(im);
+   if(geo){b.id='selected';if(inspect){const c=document.createElement('canvas');c.width=c.height=1024;d.append(c);draw(c,geo)}}
+   a.append(d,b,s);$(where).append(a)
+ }
+ $('info').textContent=v.key+' · Seed '+v.seed;
+ $('first').textContent=r.title;$('title').textContent=swap?r.other:r.title;
+ for(let id of ['scene','test'])$(id).replaceChildren();
+ card('scene',0,link?'Training observation':'No pair',link?'Image '+link.source[0]+' · '+link.category:'The plan did not activate a pair.');
+ card('scene',step+1,names[step],['Independent layout','New body pose','Coupled position and size','Fit the object outline','Adjust landmark contact'][step],v.geom[step]);
+ card('scene',6,'SANA-Sprint','Independent reference');
+ $('trace').textContent=link?['Teal shows the body. Orange shows the object. The training diagram uses the original orientation.'+(link.mirror?' The generated pair is mirrored.':''),
+ link.overlap?'Outline overlap '+link.overlap.join(' → '):'',
+ link.pin?'Mean planned gap '+link.pin.gap.join(' → ')+' in person extents.':'No landmark below the contact threshold.'].join('\n'):'';
+ card('test',5,'Original');
+ card('test',swap?7:5,'Fixed scene','Only the interaction selector receives the changed words.');
+ card('test',8,'Independent plan',r.other);
+ $('mode').textContent=swap?'Show original':'Use the second caption';
+ $('note').textContent=swap?(v.same?'The changed words produced identical pixels in the fixed scene.':'The changed words altered the fixed scene.'):'The middle panel starts with the original scene.';
+ $('seed').setAttribute('aria-pressed',!!seed);$('mode').setAttribute('aria-pressed',!!swap);
+ names.forEach((n,i)=>$(n.toLowerCase()).setAttribute('aria-pressed',step===i));$('overlay').setAttribute('aria-pressed',inspect);
+ $('credit').textContent=v.credits.map(c=>[c.image,c.title,c.author,c.url,c.license].join(' · ')).join('\n');
+}
+pick.onchange=()=>{swap=0;show()};$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%rows.length;pick.onchange()};
+$('seed').onclick=()=>{seed^=1;show()};$('mode').onclick=()=>{swap^=1;show()};show()
+</script></html>
