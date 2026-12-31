@@ -1,0 +1,49 @@
+{
+  "n": 4769,
+  "named": {
+    "found": 5582,
+    "total": 6156,
+    "truth": 11598,
+    "precision": 0.90676,
+    "recall": 0.48129,
+    "f1": 0.62882
+  },
+  "expanded": {
+    "found": 7014,
+    "total": 8390,
+    "truth": 11598,
+    "precision": 0.836,
+    "recall": 0.60476,
+    "f1": 0.70182
+  },
+  "add": {
+    "found": 1432,
+    "total": 2234,
+    "truth": 11598,
+    "precision": 0.641,
+    "recall": 0.12347,
+    "f1": 0.20706
+  },
+  "hidden": 3120,
+  "majority": [
+    "dining table",
+    144
+  ],
+  "matched": {
+    "first": 1500,
+    "three": 2091,
+    "accepted": 1173,
+    "proposals": 2339
+  },
+  "shuffled": {
+    "first": 76,
+    "three": 195,
+    "accepted": 0,
+    "proposals": 176
+  },
+  "first_difference": [
+    0.45641,
+    0.437821,
+    0.474679
+  ]
+}
