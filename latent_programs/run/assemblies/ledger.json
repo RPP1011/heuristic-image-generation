@@ -1,0 +1,27 @@
+{
+  "phase": "Text-to-image and persistent local structure",
+  "previous_branch_head": "83f6a31786ae18cc5a23a235212e15613873f89b",
+  "runpod": {
+    "phase_budget_ceiling_usd": 50,
+    "preflight_account_balance_usd": 102.2036094468,
+    "preflight_day_account_spend_usd": 3.5530539838582627,
+    "pod": "7fh82di98aiuhw",
+    "image": "python:3.12-slim",
+    "cpu": "cpu5c x 4 vCPU",
+    "rate_usd_per_hour": 0.14,
+    "created_at": "2026-12-31T09:14:00.343Z",
+    "restart_policy": "NEVER",
+    "process_limit_s": 660,
+    "scheduled_stop": "2026-12-31T09:25:56Z",
+    "fit": "assemblies/fit.py over pooled run/assemblies/statistics.json",
+    "result": "Byte equality with local replay",
+    "stop": "Explicit stop, verified EXITED by 2026-12-31T09:14:30Z",
+    "estimated_compute_usd_30s": 0.00117,
+    "compute_usd_at_12_minute_limit": 0.028,
+    "pod_billing_records_at_09_27_23_utc": 0,
+    "comment": "Estimate at the listed rate, before billing minimums and storage. Final itemized charge unavailable. Account balance movements include activity outside this job."
+  },
+  "cloud_cpu": "Data staging, tracking and 512 microclusters, word pooling, registration, relation statistics, rendering, reader and resampling",
+  "evidence": "Retain local signed offsets for prediction. No promotion of an object concept, tracking regression or incremental generation gain from relations. No human recognition data.",
+  "other_jobs_started": 0
+}

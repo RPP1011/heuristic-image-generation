@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word studio · Heuristic Learning</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#203832;margin:0 auto;max-width:1080px;padding:4vh 3vw;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;letter-spacing:.06em;font:600 12px monospace;border-bottom:1px solid #bdc9bc;padding-bottom:15px}
+h1{font:normal clamp(36px,5.5vw,62px)/1.06 Georgia,serif;margin:26px 0 14px;letter-spacing:-.03em}p{margin:6px 0 18px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:5%;margin-top:2em}label,summary{font-weight:600;display:block;margin-bottom:6px}
+input,select,button,a{font:inherit;background:#fff;color:inherit;border-radius:7px;border:1px solid #9db2a5;padding:10px 12px;max-width:100%}
+button,a,summary{cursor:pointer;text-decoration:none}
+button:hover,a:hover{background:#e5ebe1}
+input[type=text]{width:100%;font-size:18px}#run{border-color:#174337;background:#174337;color:#fff;flex:1;min-width:120px}
+#run:hover{background:#2f5d52}.line{display:flex;gap:8px;align-items:center;margin:13px 0;flex-wrap:wrap}.line label{margin:0}
+canvas{display:block;width:100%;height:auto;border-radius:5px;background:#dddcd7}
+small,output{display:block;color:#4d635b;font-size:14px}#error{color:#a03916;margin-top:7px}
+details{margin:19px 0;border-top:1px solid #ced6cc;padding:13px 0}summary{display:list-item}
+#examples button{font-size:14px;padding:5px 9px;background:#e3eee0;border:0;border-radius:20px}
+#list{max-height:160px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}#list button{font-size:14px;padding:4px 6px}
+code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){body{padding:20px}main{display:flex;flex-direction:column;gap:20px}.preview{order:1}.prompt{order:0}.preview canvas{max-width:420px;margin:auto}header{font-size:10px}h1{margin-top:18px}details{margin:10px 0;padding-top:8px}}
+</style>
+<header><span>HEURISTIC LEARNING</span><span>OFFLINE &nbsp; / &nbsp; 1,026 TERMS</span></header>
+<h1>Draw from words</h1>
+<p>Explore what 64 learned motifs can draw. Expect coarse scenes and ambiguous objects.</p>
+<main>
+<section class="prompt">
+<form id="form">
+<label for="prompt">Prompt</label>
+<input id="prompt" type="text" value="boat above water" autocomplete="off" maxlength="100">
+<div class="line" id="examples"><button type="button">elephant</button><button type="button">sky above grass</button><button type="button">car left of train</button></div>
+<small>Use one term or join two with “left of”, “right of”, “above”, “below” or “beside”.</small>
+<div class="line"><label for="seed">Seed</label><input id="seed" type="number" min="0" max="255" value="23" required style="width:82px"><button id="next" type="button" aria-label="Next seed">+1</button><button id="run">Generate</button></div>
+<div class="line"><input id="blend" type="checkbox" checked><label for="blend">Blend neighboring fields</label></div>
+<output id="error" role="alert"></output>
+</form>
+<details><summary>Find a word</summary>
+<input id="search" type="text" aria-label="Filter vocabulary" placeholder="Search all terms"><div id="list"></div></details>
+<details><summary>Edit the generated parts</summary>
+<small>Pick an occurrence and adjust its color or move the whole group. Generate again to reset.</small>
+<div class="line"><label for="slot">Group</label><select id="slot"></select><label for="node">Part</label><input id="node" type="number" min="0" max="120" value="60"></div>
+<code id="readout"></code>
+<div class="line"><button id="paint">Recolor one</button><button id="type">Recolor this type</button></div>
+<div class="line"><button id="west">Move left</button><button id="east">Move right</button></div>
+</details>
+<small>Human narration supplied the words. The model learned local appearance and relative offsets. The grammar and placement rules are programmed.</small>
+</section>
+<section class="preview"><canvas width="192" height="192" id="art" aria-label="Rendered scene"></canvas>
+<div class="line"><a download="drawing.png" id="save">Save PNG</a><a download="state.json" id="state">Save editable JSON</a></div>
+<output id="status"></output>
+</section>
+</main>
+<script>
+"use strict";
+const W=__PAYLOAD__;
+const el=id=>document.getElementById(id);
+function bytes(s){let raw=atob(s),a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a.buffer}
+const modes=new Int8Array(bytes(W.params)),links=new Float32Array(bytes(W.links)),book=new Float32Array(bytes(W.book)),bank=new Float32Array(bytes(W.patterns));
+delete W.params;
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const round=x=>x-Math.floor(x)===.5 ? Math.floor(x)+(Math.floor(x)&1) : Math.round(x);
+const alloc=n=>new Float64Array(n);
+function argmax(v){let k=0;for(let i=1;i<v.length;i++)if(v[i]>v[k])k=i;return k}
+function compile(word,seed,slot){
+ const w=W.words.indexOf(word);
+ if(w<0)throw Error('No exact match for “'+word+'”. Try Find a word.');
+ const [mode,delta,flip,gain]=W.seeds[seed][slot];
+ const pixels=alloc(1728),mu=alloc(3),start=(3*w+mode)*3456;
+ for(let i=0;i<1728;i++){
+  let k=start+72*(i/72|0)+(flip?3*(23-(i%72/3|0))+i%3:i%72);
+  pixels[i]=(modes[k]+delta*modes[k+1728])/4;mu[i%3]+=pixels[i]/576;
+ }
+ for(let i=0;i<1728;i++)pixels[i]=(pixels[i]-mu[i%3])*gain+mu[i%3];
+ const sharp=alloc(1728),reflect=i=>i<0?-i:i>23?46-i:i,g=[.08562916,.2426676,.34340648,.2426676,.08562916];
+ for(let i=0;i<1728;i++){
+  let y=i/72|0,x=i%72/3|0,v=0;
+  for(let u=-2;u<=2;u++)for(let t=-2;t<=2;t++)v+=pixels[72*reflect(y+u)+3*reflect(x+t)+i%3]*g[2+u]*g[2+t];
+  sharp[i]=pixels[i]+.48*(pixels[i]-v);
+ }
+ let cells=[];
+ for(let y=0;y<=20;y+=2)for(let x=0;x<=20;x+=2){
+  const color=alloc(48),dc=alloc(3),dots=alloc(64);
+  for(let i=0;i<48;i++){
+   color[i]=sharp[(y+(i/12|0))*72+3*x+i%12];dc[i%3]+=color[i]/16;
+  }
+  for(let i=0;i<48;i++){
+   color[i]-=dc[i%3];
+   for(let k=0;k<64;k++)dots[k]+=color[i]*bank[k*16+(i/3|0)]/48;
+  }
+  cells.push({x,y,color,dc,dots,id:argmax(dots)});
+ }
+ return cells.map(({x,y,dc,dots,color})=>{
+  let e=alloc(64),mass=0,r=-1;
+  for(let dy=-4;dy<=4;dy+=4)for(let dx=-4;dx<=4;dx+=4){
+   if(!dx&&!dy)continue;r++;
+   if(y-dy<0||y-dy>20||x-dx<0||x-dx>20)continue;
+   let n=cells[((y-dy)*11+x-dx)/2],wt=Math.min(n.dots[n.id]/4,1);mass+=wt;
+   for(let k=0;k<64;k++)e[k]+=wt*links[(n.id*8+r)*64+k];
+  }
+  let id=argmax(dots.map((d,k)=>d+1.5*e[k]/Math.max(1,mass))),amp=alloc(3);
+  for(let i=0;i<48;i++)amp[i%3]+=color[i]*bank[id*16+(i/3|0)]/16;
+  return [x,y,id,...dc.map(v=>clamp(round(v),0,31)),...amp.map(v=>clamp(round(v),-16,16))];
+ });
+}
+function plan(prompt,seed,blend){
+ const term=prompt.trim().toLowerCase();
+ const pieces=W.words.includes(term)?[term]:term.split(/\b(?:to the )?(left of|right of|above|below|beside|next to|and)\b/);
+ if(pieces.length>3)throw Error('Use one or two terms.');
+ let pair=pieces.length===3;
+ let centers=pair?(['above','below'].includes(pieces[1])?[[24,12],[24,36]]:[[12,24],[36,24]]):[[24,24]];
+ if(['right of','below'].includes(pieces[1]))centers.reverse();
+ let groups=centers.map((center,j)=>{
+  let terms=pieces[2*j].match(/[a-z]+/g)||[];
+  if(terms.length>1)terms=terms.filter(w=>!['the','an','a'].includes(w));
+  return {center,size:pair&&!blend?24:48,nodes:compile(terms.join(' '),seed,j)};
+ });
+ return {background:[20,20,20],groups,shared:{},...(pair&&blend?{blend:true}:{})};
+}
+function cubic(x){x=Math.abs(x);return x<=1?1.25*x*x*x-2.25*x*x+1:x<2?-.75*x*x*x+3.75*x*x-6*x+3:0}
+function decode(z){
+ let field=alloc(192*192*3),mass=alloc(192*192);
+ if(!z.blend)for(let i=0;i<field.length;i++)field[i]=z.background[i%3];
+ for(let {center,size,nodes} of z.groups){
+  let low=alloc(1728),cover=alloc(576),kernel=[1,3,3,1];
+  for(let node of nodes){
+   let [x,y,k]=node;
+   for(let j=0;j<16;j++){
+    let px=(y+(j>>2))*24+x+j%4,w=kernel[j>>2]*kernel[j%4];cover[px]+=w;
+    for(let c=0;c<3;c++)low[px*3+c]+=w*(node[3+c]+(z.shared[k]?.[c]||0)+bank[16*k+j]*node[c+6]);
+   }
+  }
+  let fade=t=>z.blend?Math.sin((t+.5)*Math.PI/24)**2:size<48?Math.min(1,(t+.5)/3,(23.5-t)/3):1;
+  for(let i=0;i<576;i++){
+   for(let c=0;c<3;c++) low[i*3+c]/=Math.max(1,cover[i]);
+   cover[i]=Math.min(1,cover[i])*fade(i%24)*fade(i/24|0);
+  }
+  let n=size*4;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   let cy=y+4*center[1]-n/2,cx=x+4*center[0]-n/2;
+   if(cy<0||cy>=192||cx<0||cx>=192)continue;
+   let p=192*cy+cx,sy=(y+.5)*24/n-.5,sx=(x+.5)*24/n-.5;
+   let a=0,r=0,g=0,b=0;
+   for(let j=Math.floor(sy)-1;j<=Math.floor(sy)+2;j++)for(let i=Math.floor(sx)-1;i<=Math.floor(sx)+2;i++){
+    let t=clamp(j,0,23)*24+clamp(i,0,23),w=cubic(j-sy)*cubic(i-sx);
+    r+=low[3*t]*w;g+=low[3*t+1]*w;b+=low[3*t+2]*w;
+    a+=cover[t]*Math.max(0,1-Math.abs(sy-j))*Math.max(0,1-Math.abs(sx-i));
+   }
+   mass[p]+=a;
+   let rest=z.blend?1:1-a;
+   field[3*p]=field[3*p]*rest+a*r;field[3*p+1]=field[3*p+1]*rest+a*g;field[3*p+2]=field[3*p+2]*rest+a*b;
+  }
+ }
+ for(let i=0;i<field.length;i++){
+  if(z.blend)field[i]=mass[i/3|0]?field[i]/mass[i/3|0]:z.background[i%3];
+  field[i]=clamp(field[i]*255/31,0,255);
+ }
+ // Same 4x4 residual book and RGB5/gain quantization as codec.py.
+ const rgba=new Uint8ClampedArray(192*192*4),gain=[0,1,2,3,5,7,10,14,19,25,32,42,54,69,88,113];
+ for(let y=0;y<192;y+=4)for(let x=0;x<192;x+=4){
+  let dc=alloc(3),gray=alloc(16),avg=0,base=y*192+x;
+  for(let i=0;i<16;i++){
+   let p=base+(i>>2)*192+i%4;
+   for(let c=0;c<3;c++){dc[c]+=field[p*3+c]/16;gray[i]+=field[p*3+c]/3}
+   avg+=gray[i]/16;
+  }
+  for(let c=0;c<3;c++)dc[c]=round(dc[c]*31/255)*255/31;
+  let win=0,score=-1;
+  for(let k=0;k<256;k++){
+   let d=0;
+   for(let i=0;i<16;i++)d+=book[k*16+i]*(gray[i]-avg);
+   if(d>score){score=d;win=k}
+  }
+  let l=0;while(l<15&&score/16>=(gain[l]+gain[l+1])/2)l++;
+  for(let i=0;i<16;i++){
+   let p=base+(i>>2)*192+i%4;
+   for(let c=0;c<3;c++)rgba[p*4+c]=dc[c]+book[win*16+i]*gain[l];
+   rgba[4*p+3]=255;
+  }
+ }
+ return new ImageData(rgba,192,192);
+}
+let state,uri;
+const current=()=>state.groups[Number(el('slot').value)];
+const node=()=>current().nodes[clamp(parseInt(el('node').value)||0,0,120)];
+function read(){let v=node();el('readout').textContent='Type '+v[2]+'   ·   XY '+v.slice(0,2).join(', ')+'   ·   RGB5 '+v.slice(3,6).join(', ')}
+function draw(){
+ let canvas=el('art');
+ canvas.getContext('2d').putImageData(decode(state),0,0);
+ if(uri)URL.revokeObjectURL(uri);
+ el('state').href=uri=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ el('save').href=canvas.toDataURL();
+ el('status').textContent=state.groups.length*121+' editable parts  ·  192 × 192  ·  seed '+el('seed').value;
+ read();
+}
+function submit(){
+ try{
+  if(!el('form').reportValidity())return;
+  let newState=plan(el('prompt').value,Number(el('seed').value),el('blend').checked);
+  state=newState;el('slot').replaceChildren(...state.groups.map((_,i)=>new Option(i+1,i)));
+  draw();el('error').textContent='';
+ }catch(e){el('error').textContent=e.message}
+}
+el('form').onsubmit=e=>{e.preventDefault();submit()};
+el('blend').onchange=submit;
+el('next').onclick=()=>{el('seed').value=(+el('seed').value+1)%256;submit()};
+el('slot').onchange=el('node').oninput=read;
+el('paint').onclick=()=>{let n=node();n.splice(3,3,...(n[3]===29?[3,21,18]:[29,8,4]));draw()};
+el('type').onclick=()=>{let k=node()[2];if(state.shared[k])delete state.shared[k];else state.shared[k]=[13,-8,1];draw()};
+for(let [id,dx] of [['west',-3],['east',3]])el(id).onclick=()=>{let p=current().center;p[0]=clamp(p[0]+dx,0,48);draw()};
+function choose(w){el('prompt').value=w;submit()}
+el('search').oninput=()=>{
+ let q=el('search').value.trim().toLowerCase();
+ el('list').replaceChildren();
+ W.words.filter(w=>w.includes(q)).forEach(w=>{
+  let b=document.createElement('button');b.textContent=w;b.onclick=()=>choose(w);el('list').append(b);
+ });
+};
+el('search').oninput();for(let b of el('examples').children)b.onclick=()=>choose(b.textContent);submit();
+</script>
+</html>

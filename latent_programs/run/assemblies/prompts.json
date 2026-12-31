@@ -1,0 +1,520 @@
+{
+  "words": [
+    "airplane",
+    "apple",
+    "backpack",
+    "banana",
+    "bear",
+    "bed",
+    "bench",
+    "bicycle",
+    "bird",
+    "boat",
+    "book",
+    "bottle",
+    "bowl",
+    "broccoli",
+    "bus",
+    "cake",
+    "car",
+    "carrot",
+    "cat",
+    "chair",
+    "clock",
+    "couch",
+    "cow",
+    "cup",
+    "dog",
+    "elephant",
+    "fork",
+    "frisbee",
+    "giraffe",
+    "handbag",
+    "horse",
+    "keyboard",
+    "kite",
+    "knife",
+    "laptop",
+    "microwave",
+    "motorcycle",
+    "mouse",
+    "orange",
+    "oven",
+    "person",
+    "pizza",
+    "refrigerator",
+    "remote",
+    "sandwich",
+    "scissors",
+    "sheep",
+    "sink",
+    "skateboard",
+    "skis",
+    "snowboard",
+    "spoon",
+    "suitcase",
+    "surfboard",
+    "tie",
+    "toaster",
+    "toilet",
+    "toothbrush",
+    "train",
+    "truck",
+    "tv",
+    "umbrella",
+    "vase",
+    "zebra"
+  ],
+  "seeds": [
+    23,
+    71
+  ],
+  "unsupported": [
+    "baseball bat",
+    "baseball glove",
+    "cell phone",
+    "dining table",
+    "donut",
+    "fire hydrant",
+    "hair drier",
+    "hot dog",
+    "parking meter",
+    "potted plant",
+    "sports ball",
+    "stop sign",
+    "teddy bear",
+    "tennis racket",
+    "traffic light",
+    "wine glass"
+  ],
+  "eval_image_ids": [
+    272136,
+    406570,
+    351810,
+    161820,
+    285,
+    113403,
+    452891,
+    109055,
+    104119,
+    190140,
+    251140,
+    340697,
+    141328,
+    15278,
+    336628,
+    131379,
+    260925,
+    196009,
+    524280,
+    82180,
+    184762,
+    253433,
+    412887,
+    95786,
+    181969,
+    493284,
+    504711,
+    52891,
+    448448,
+    250137,
+    552371,
+    409630,
+    521719,
+    2592,
+    310980,
+    199681,
+    524108,
+    560011,
+    186929,
+    194746,
+    287527,
+    159112,
+    132329,
+    402765,
+    369370,
+    340930,
+    364322,
+    239627,
+    481573,
+    52591,
+    304817,
+    129113,
+    304545,
+    127517,
+    67315,
+    66841,
+    458054,
+    160666,
+    78170,
+    301061,
+    342367,
+    530854,
+    348488,
+    1818,
+    502599,
+    213935,
+    180296,
+    459887,
+    307658,
+    222299,
+    446117,
+    274687,
+    56545,
+    489014,
+    379842,
+    79651,
+    521601,
+    61658,
+    319534,
+    493334,
+    65485,
+    530052,
+    311789,
+    57232,
+    164363,
+    564280,
+    219440,
+    331569,
+    392818,
+    486112,
+    75393,
+    6954,
+    566042,
+    329041,
+    118209,
+    68765,
+    450439,
+    209142,
+    494427,
+    426253,
+    572956,
+    372466,
+    185599,
+    359219,
+    63965,
+    340015,
+    170116,
+    533145,
+    197004,
+    419098,
+    360325,
+    492878,
+    393115,
+    352760,
+    193429,
+    116362,
+    534664,
+    489339,
+    67534,
+    232348,
+    332455,
+    521405,
+    482978,
+    523782,
+    433915,
+    407943,
+    285349,
+    320632
+  ],
+  "pairs": [
+    {
+      "prompts": [
+        "microwave left of knife",
+        "microwave right of knife",
+        "backpack left of knife"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 52.62022569444444
+    },
+    {
+      "prompts": [
+        "tv above spoon",
+        "tv below spoon",
+        "zebra above spoon"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 30.52318431712963
+    },
+    {
+      "prompts": [
+        "keyboard left of fork",
+        "keyboard right of fork",
+        "toaster left of fork"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 78.05490451388889
+    },
+    {
+      "prompts": [
+        "snowboard above cow",
+        "snowboard below cow",
+        "skateboard above cow"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 48.18851273148148
+    },
+    {
+      "prompts": [
+        "carrot left of zebra",
+        "carrot right of zebra",
+        "skateboard left of zebra"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 55.583658854166664
+    },
+    {
+      "prompts": [
+        "banana above giraffe",
+        "banana below giraffe",
+        "chair above giraffe"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 86.54220920138889
+    },
+    {
+      "prompts": [
+        "cat left of surfboard",
+        "cat right of surfboard",
+        "toaster left of surfboard"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 72.92176649305556
+    },
+    {
+      "prompts": [
+        "elephant above apple",
+        "elephant below apple",
+        "horse above apple"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 46.45695891203704
+    },
+    {
+      "prompts": [
+        "clock left of suitcase",
+        "clock right of suitcase",
+        "microwave left of suitcase"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 67.62467447916667
+    },
+    {
+      "prompts": [
+        "umbrella above vase",
+        "umbrella below vase",
+        "airplane above vase"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 40.357566550925924
+    },
+    {
+      "prompts": [
+        "truck left of tie",
+        "truck right of tie",
+        "skis left of tie"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 81.99685329861111
+    },
+    {
+      "prompts": [
+        "laptop above skis",
+        "laptop below skis",
+        "toothbrush above skis"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 71.57364004629629
+    },
+    {
+      "prompts": [
+        "handbag left of dog",
+        "handbag right of dog",
+        "couch left of dog"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 54.66612413194444
+    },
+    {
+      "prompts": [
+        "frisbee above bowl",
+        "frisbee below bowl",
+        "skis above bowl"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 73.16384548611111
+    },
+    {
+      "prompts": [
+        "bicycle left of sandwich",
+        "bicycle right of sandwich",
+        "cake left of sandwich"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 84.34953703703704
+    },
+    {
+      "prompts": [
+        "car above oven",
+        "car below oven",
+        "vase above oven"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 50.38288483796296
+    },
+    {
+      "prompts": [
+        "bird left of sink",
+        "bird right of sink",
+        "skis left of sink"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 61.45959924768518
+    },
+    {
+      "prompts": [
+        "airplane above train",
+        "airplane below train",
+        "fork above train"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 70.19003182870371
+    },
+    {
+      "prompts": [
+        "couch left of skateboard",
+        "couch right of skateboard",
+        "toothbrush left of skateboard"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 82.79499421296296
+    },
+    {
+      "prompts": [
+        "boat above bottle",
+        "boat below bottle",
+        "skis above bottle"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 60.85655381944444
+    },
+    {
+      "prompts": [
+        "kite left of toothbrush",
+        "kite right of toothbrush",
+        "snowboard left of toothbrush"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 108.60890480324075
+    },
+    {
+      "prompts": [
+        "toilet above toaster",
+        "toilet below toaster",
+        "fork above toaster"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 85.47873263888889
+    },
+    {
+      "prompts": [
+        "book left of backpack",
+        "book right of backpack",
+        "bottle left of backpack"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 117.67903645833333
+    },
+    {
+      "prompts": [
+        "cake above pizza",
+        "cake below pizza",
+        "horse above pizza"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 76.96357783564815
+    },
+    {
+      "prompts": [
+        "mouse left of bus",
+        "mouse right of bus",
+        "oven left of bus"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 52.00774016203704
+    },
+    {
+      "prompts": [
+        "refrigerator above bench",
+        "refrigerator below bench",
+        "umbrella above bench"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 50.393807870370374
+    },
+    {
+      "prompts": [
+        "sheep left of chair",
+        "sheep right of chair",
+        "bed left of chair"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 42.391312210648145
+    },
+    {
+      "prompts": [
+        "person above bear",
+        "person below bear",
+        "cow above bear"
+      ],
+      "train_shared_sources": 3,
+      "mean_absolute_noun_change": 68.62778501157408
+    },
+    {
+      "prompts": [
+        "broccoli left of remote",
+        "broccoli right of remote",
+        "bicycle left of remote"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 78.34139901620371
+    },
+    {
+      "prompts": [
+        "scissors above bed",
+        "scissors below bed",
+        "orange above bed"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 44.51316550925926
+    },
+    {
+      "prompts": [
+        "horse left of orange",
+        "horse right of orange",
+        "frisbee left of orange"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 75.82870370370371
+    },
+    {
+      "prompts": [
+        "cup above motorcycle",
+        "cup below motorcycle",
+        "chair above motorcycle"
+      ],
+      "train_shared_sources": 0,
+      "mean_absolute_noun_change": 84.20764612268519
+    }
+  ],
+  "sha256": {
+    "prior_decode": "de7a990758d77de09e182a708130299a2df2aee45419a7b76307a64e4babcbe9",
+    "original": "5331e03b425b369fffe19bf6fa4195e47c755a987f9e73b0134f65f13ec8649a",
+    "aligned": "df543b7eaf14c41b5a13b01ca091e3b8fedae351e32093ebbfb9ad301ba358ed",
+    "unlinked": "ffd15d3326d4db816f0672b8c79da2c31e6c9cb587260aad676434a0b6d21f39",
+    "mean_only": "1a9fcf75e1dcbb73187abc19b6bb9dea22f832a47eed61e2b2552646d7dc625a",
+    "scrambled": "3b04d047151744ab00ed464c6b368bad4705906b32a39f4abd5addda2461e381",
+    "reencoded": "e2f3874f9042d04f5d9f7d7c97f432a0c4c604b2b6fb0745b5fc7d4bf0651384",
+    "observed": "77b48b5ab12e116b11a45c8b64f549ec7ad56a2d7aaa2a84b9fe207a5706a96e"
+  }
+}
