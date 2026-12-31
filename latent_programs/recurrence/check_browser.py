@@ -14,7 +14,7 @@ def test(browser, path, indices, count):
     page = browser.new_page(viewport={"width": 1260, "height": 960})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)[:155]))
-    page.goto(path.resolve().as_uri())
+    page.set_content(path.read_text(), timeout=120000)
     page.wait_for_function(f"$('number').textContent.startsWith('1 of {count}')")
     if count > 1:
         page.screenshot(path=CACHE / "preview.png")
