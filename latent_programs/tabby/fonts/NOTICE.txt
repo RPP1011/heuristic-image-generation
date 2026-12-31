@@ -1,0 +1,10 @@
+Open Sans Regular and Bold
+Digitized data copyright (c) 2010-2011, Google Corporation.
+https://www.opensans.com/
+
+Unmodified TrueType fonts from the Debian fonts-open-sans package.
+Distributed under the Apache License, Version 2.0. See LICENSE.txt.
+
+codepoints.txt lists the shared Unicode cmap in hexadecimal. To regenerate,
+read the sorted keys of TTFont(path).getBestCmap() with fontTools and
+verify the two fonts have identical coverage. Replay needs only Pillow.

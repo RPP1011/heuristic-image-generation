@@ -104,7 +104,7 @@ Use distinct feature names. To supply only `tone.base`, set **`"tilt": false`** 
 
 | Field | Meaning | Additional `tone` keys |
 | --- | --- | --- |
-| `tilt` (default true) | Linear shading in centered coordinates `u, v`, divided by outline width and height, each at least one pixel | `across`, `down` |
+| `tilt` (default false for text, true otherwise) | Linear shading in centered coordinates `u, v`, divided by outline width and height, each at least one pixel | `across`, `down` |
 | `rounded` (default false) | Quadratic shading in `u², v², uv` | `bend_x`, `bend_y`, `twist` |
 | `light` | Named elliptical Gaussians, each `[cx, cy, sigma_x, sigma_y]` with optional fifth angle in degrees | One per spot |
 | `marks` | Named strokes, each `[sigma, x0, y0, x1, y1, ...]`. The contribution falls off as a Gaussian with distance from the curve. | One per stroke |
@@ -119,6 +119,62 @@ interpolate stops in increasing `offset_px` order. Each stop has `name`,
 `rgb` and `rgb_change` along the axis. Supply `shade` with stop names in
 `on`, an `interval_px` relative to the axis center's x coordinate,
 `transition_px` and `drop`. Set `drop` to zero for no darkening.
+
+## Editable text
+
+Add a named entry under `surfaces` with a `text` object. For example, the
+[lettered bus](run/lettering/bus.json) contains this entry, replacing the
+approximate stroke and small color patches of the original badge.
+
+```json
+{
+  "maker": {
+    "parent": "plate",
+    "depth": 16.5,
+    "outline": [50, 186.7, 85.7, 192.7, 83.7, 203.4, 47.8, 197.1],
+    "text": {"value": "LEYLAND", "font": "sans-bold", "fit": "stretch", "arch": 0.35},
+    "tone": {"base": [32, 23, 17]}
+  }
+}
+```
+
+The four corners run clockwise from the local top left, then top right,
+bottom right and bottom left. Use a convex frame with straight edges.
+Resize it to change type size, skew it to follow perspective, or rotate
+its parent group. Only glyphs claim samples at the given depth. Spaces
+and the holes in letters reveal the surfaces behind them. Text shares
+the usual shading, material, visibility and shadow calculations.
+The decoder still sees only a single token grid.
+
+| Key inside `text` | Meaning |
+| --- | --- |
+| `value` | Required string. Use `\n` for explicit breaks. An empty string hides the label. |
+| `font` | `sans` (default) or `sans-bold` from the bundled Open Sans family. |
+| `align` | `left`, `center` (default) or `right` for lines and horizontal placement. |
+| `fit` | `contain` (default) keeps the block's proportions and centers it vertically. `stretch` fills the frame. |
+| `arch` | Fraction of frame height reserved for curvature, strictly between −1 and 1. Positive raises the middle. Zero is flat. |
+
+To change just the wording, save the following as a patch or use
+[rename.patch.json](run/lettering/rename.patch.json).
+
+```json
+{"surfaces/maker/text/value": "COASTAL"}
+```
+
+```sh
+python3 -m tabby.large run/lettering/bus.json bus.png --size 1024
+python3 -m tabby.large run/lettering/bus.json renamed.png --patch run/lettering/rename.patch.json
+python3 -m tabby.program run/lettering/scene.json sign.png --tokens sign.tokens.json
+python3 -m tabby.large run/lettering/scene.json cafe.png --patch run/lettering/sign.patch.json
+```
+
+The [road sign](run/lettering/scene.json) is a standalone example with
+three text objects. Text uses Pillow with FreeType and the
+[bundled fonts](tabby/fonts/NOTICE.txt). Allow up to 512 characters and
+16 lines per surface. The implementation uses basic left-to-right layout
+and reports missing characters explicitly. It does not wrap automatically.
+Small lettering can lose strokes at 256 × 256. Use the larger direct
+render for fine type.
 
 ## Read a token
 

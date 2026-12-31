@@ -14,6 +14,8 @@ from codec import encode
 from confluence.code import book, decode
 from sill.program import basis, coordinates, falloff
 
+from .lettering import write_ids
+
 S = 2
 N = S * 256
 cv2.setNumThreads(1)
@@ -76,6 +78,11 @@ def visibility(p, *, size=256):
             raise ValueError("Duplicate depth")
         depth.add(obj["depth"])
         xy = apply(transform(obj["parent"], p["groups"]), poly(obj))
+        if "text" in obj:
+            if obj.get("smooth"):
+                raise ValueError("A text frame must have four straight edges")
+            write_ids(ids, i, scale * xy - 0.5, obj["text"])
+            continue
         pts = np.rint((scale * xy - 0.5) * 256).astype("i4")
         cv2.fillPoly(ids, [pts], i, shift=8)
     if ids.min() < 1:
@@ -130,7 +137,7 @@ def design(obj, xy, include_marks=True):
     box = np.asarray(obj["outline"]).reshape(-1, 2)
     u, v = ((xy - (box.min(0) + box.max(0)) / 2) / np.maximum(np.ptp(box, axis=0), 1)).T
     cols = {"base": np.ones(len(x))}
-    if obj.get("tilt", True):
+    if obj.get("tilt", "text" not in obj):
         cols.update(across=u, down=v)
     if obj.get("rounded"):
         cols.update(bend_x=u * u, bend_y=v * v, twist=u * v)
