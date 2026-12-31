@@ -58,7 +58,7 @@ def upscale(raw, shape):
     return cv2.remap(raw, xy, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def infer(image, field, x, event, cue, phase, train=False):
+def infer(image, field, x, event, cue, phase, train=False, *, constrain=None):
     own = None
     if train:
         mass = float(np.clip(cue[0] @ rule(), 0.25, 1.10))
@@ -70,5 +70,14 @@ def infer(image, field, x, event, cue, phase, train=False):
     mods = 1.35 * responses.clip(-1.65, 1.65)
     if train:
         mods = mods[-1:]
-    views = predict(image, event, cue, phase, field, training=train, structure=mods)
+    views = predict(
+        image,
+        event,
+        cue,
+        phase,
+        field,
+        training=train,
+        structure=mods,
+        constrain=constrain,
+    )
     return views, responses

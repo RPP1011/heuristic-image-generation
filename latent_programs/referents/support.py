@@ -57,6 +57,7 @@ def predict(
     training=False,
     controls=False,
     structure=None,
+    constrain=None,
 ):
     word = event[0]
     totals = memory(phase)
@@ -86,6 +87,8 @@ def predict(
     if structure is not None:
         assert not controls
         unary = local + 1.36 * app - 1.85 * rivals
+        if constrain is not None:
+            return constrain(seed, r, unary, structure[-1], edges)
         return [
             refine(seed, r, unary + term, edges)
             for term in ([0] if not training else []) + list(structure)
