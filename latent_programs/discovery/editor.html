@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geometry lab · Heuristic Learning</title>
 <style>
+#hint[hidden]{display:none}
 *{box-sizing:border-box}body{background:#f6f5ef;color:#163a34;font:16px/1.45 system-ui;margin:0 auto;padding:26px;max-width:1110px}header{font:600 12px monospace;letter-spacing:.08em;display:flex;justify-content:space-between;border-bottom:1px solid #c6d0c9;padding-bottom:14px}
 h1{font:normal clamp(32px,5vw,54px)/1 Georgia;letter-spacing:-.035em;margin:26px 0 12px}
 h2{font:500 21px Georgia;margin:18px 0 8px}main{display:grid;grid-template-columns:1.08fr 1fr;gap:40px;margin-top:22px}small,output{display:block;color:#4b655b;font-size:14px}
@@ -20,8 +21,13 @@ pre{font-size:12px;overflow:auto;max-height:250px;padding:12px;background:#eaf0e
 <div id="stage"><canvas id="pic"></canvas><canvas id="handles"></canvas></div>
 <div class="row"><a class="primary" id="png" download="geometry.png">Save PNG</a><a id="download" download="state.json">Save JSON</a><label class="btn">Open JSON<input hidden type="file" id="upload" accept=".json"></label></div>
 <output id="diff"></output>
+<label class="row">Preview <select id="compare"><option value="edited">Edited image</option><option value="original">Original image</option><option value="delta">Changed pixels only</option></select></label>
+<small id="hint" hidden>Orange marks every changed pixel. PNG always saves the edited image.</small>
+<details><summary>Available words</summary><small id="vocab" style="overflow:auto;max-height:155px;word-spacing:6px"></small></details>
 </section>
 <section>
+<form id="textform" class="row"><input style="flex:1;min-width:118px" id="prompt" value="boat above water" aria-label="Prompt" maxlength="90" required><input id="seed" type="number" value="23" min="0" max="255" aria-label="Seed" required><button class="on">Generate</button></form>
+<small>Try one word, or use left of, right of, above or below. Seed 0–255.</small>
 <div class="row"><label for="case">Start from</label><select id="case"></select><button id="reset">Reset</button></div>
 <div class="row"><label for="gi">Group</label><select id="gi"></select><label for="ni">Part</label><select id="ni"></select><span class="badge" id="identity"></span></div>
 <h2>Apply changes to</h2>
@@ -34,7 +40,7 @@ pre{font-size:12px;overflow:auto;max-height:250px;padding:12px;background:#eaf0e
 </section></main>
 <script>
 'use strict';
-const {cases,bank,book}=__PAYLOAD__;
+const {cases,bank,book,language}=__PAYLOAD__;
 const $=id=>document.getElementById(id),alloc=n=>new Float64Array(n),clamp=(n,l,h)=>Math.min(h,Math.max(l,n)),round=x=>x-Math.floor(x)===.5?Math.floor(x)+(Math.floor(x)&1):Math.round(x);
 let z,mode='one',undoStack=[],before,uri;
 const group=()=>z.groups[+$('gi').value],part=()=>group().parts[+$('ni').value];
@@ -52,7 +58,13 @@ function affine([x,y],t,d=100,offset=1){
 function point(p,g,n,t){return affine(affine(affine(p,t,100,100),n,1),g)}
 function quad(g,n,t){
  let q=unit.map((p,i)=>point(p.map((v,j)=>v+((n.warp?.[i][j]||0)+(t.warp?.[i][j]||0))/100),g,n,t));
- for(let i=0;i<4;i++)if(cross(minus(q[(i+1)%4],q[i]),minus(q[(i+2)%4],q[(i+1)%4]))<=.01)throw Error('Keep the four corners in a convex shape.');
+ let sign=0,area=0;
+ for(let i=0;i<4;i++){
+  const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],s=Math.sign(cross(minus(b,a),minus(c,b)));
+  if(!s||(i&&s!==sign))throw Error('Keep the four corners in a convex shape.');
+  sign=s;area+=cross(a,b);
+ }
+ if(Math.abs(area)<.5)throw Error('Keep each part at least a quarter of a pixel in area.');
  return q;
 }
 function mapper(q){
@@ -98,6 +110,7 @@ function handles(){
  ctx.clearRect(0,0,d,d);if(!$('outline').checked)return;
  for(let g of z.groups)for(let n of g.parts){
   if(mode==='type'?n.type!==part().type:mode==='parent'?g!==group():n!==part())continue;
+  if(mode==='parent'&&g.parts.length>12)continue;
   let t=z.shared[n.type]||{},q=quad(g,n,t);
   ctx.lineWidth=.7;ctx.strokeStyle='#08413f';ctx.fillStyle='#faf4de';
   ctx.beginPath();ctx.moveTo(...q[0]);for(let p of q.slice(1))ctx.lineTo(...p);
@@ -111,11 +124,20 @@ function draw(){
  let im=decode(z),pic=$('pic');
  pic.getContext('2d').putImageData(im,0,0);
  if(!before)before=im.data.slice();
+ $('png').href=pic.toDataURL();
+ const preview=$('compare').value;
  let diff=0;
- for(let i=0;i<before.length;i+=4)if(im.data[i]!==before[i]||im.data[i+1]!==before[i+1]||im.data[i+2]!==before[i+2])diff++;
+ for(let i=0;i<before.length;i+=4){
+  const changed=im.data[i]!==before[i]||im.data[i+1]!==before[i+1]||im.data[i+2]!==before[i+2];
+  if(changed)diff++;
+  if(preview==='delta')im.data.set(changed?[240,116,36]:[19,53,47],i);
+ }
+ if(preview==='original')im.data.set(before);
+ if(preview!=='edited')pic.getContext('2d').putImageData(im,0,0);
+ $('hint').hidden=preview==='edited';
+ $('hint').textContent=(preview==='delta'?'Orange marks every changed pixel. ':'Handles show the current positions. ')+'PNG always saves the edited image.';
  $('diff').textContent=diff.toLocaleString()+' pixels changed from start  ·  '+z.side+' × '+z.side;
  handles();
- $('png').href=pic.toDataURL();
  if(uri)URL.revokeObjectURL(uri);
  $('download').href=uri=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));
  const dest=active();
@@ -132,7 +154,7 @@ function change(fn){
 }
 function ui(){
  for(let b of $('scope').children)b.classList.toggle('on',b.dataset.mode===mode);
- $('help').textContent={one:'Move or reshape only this occurrence.',type:'Every occurrence of this type uses these offsets and scale percentages.',parent:'Transform all parts relative to their common center.'}[mode];
+ $('help').textContent={one:'Move or reshape this occurrence. In a dense group, click elsewhere to select a nearby part.',type:'Every occurrence of this type uses these offsets and scale percentages.',parent:'Transform all parts relative to their common center.'}[mode];
  $('clear').disabled=mode==='parent';$('values').replaceChildren();
  const f=active();
  for(let [name,lo,hi] of [['x',-z.side,z.side],['y',-z.side,z.side],['angle',-180,180],['width',1,400],['height',1,400]]){
@@ -142,7 +164,7 @@ function ui(){
   for(let input of [r,v]){
    input.setAttribute('aria-label',name+(input===v?' value':' slider'));
    input.min=lo;input.max=hi;input.value=f[name]??(name==='width'||name==='height'?100:0);
-   input.onpointerdown=historyStep;
+   if(input===r){input.onpointerdown=historyStep;input.onkeydown=e=>{if(!e.repeat&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.key))historyStep()}}
   }
   r.oninput=()=>{change(()=>active()[name]=Number(r.value));v.value=active()[name]};
   v.onchange=()=>{historyStep();change(()=>active()[name]=clamp(Math.round(Number(v.value)),lo,hi));r.value=v.value=active()[name]};
@@ -152,7 +174,7 @@ function ui(){
 }
 function parts(){$('ni').replaceChildren(...group().parts.map((_,i)=>new Option(i+1,i)));ui()}
 function start(){
- z=structuredClone(cases[$('case').value]);before=null;undoStack=[];
+ z=structuredClone(cases[$('case').value]);before=null;undoStack=[];$('compare').value='edited';
  for(let id of ['pic','handles'])$(id).width=$(id).height=z.side;
  $('gi').replaceChildren(...z.groups.map((_,i)=>new Option(i+1,i)));
  parts();
@@ -164,7 +186,14 @@ function coords(e){
 }
 $('handles').onpointerdown=e=>{
  let p=coords(e),g=group(),n=part(),t=z.shared[n.type]||{};
- const q=quad(g,n,t),hit=mode==='parent'?-1:q.findIndex(pt=>Math.hypot(...minus(pt,p))<=5);
+ const q=quad(g,n,t),centerDistance=Math.hypot(...minus(point([0,0],g,n,t),p));
+ let hit=-1,best=Math.min(5,centerDistance);
+ if(mode!=='parent')q.forEach((pt,i)=>{const d=Math.hypot(...minus(pt,p));if(d<best){hit=i;best=d}});
+ if(mode==='one'&&hit===-1&&g.parts.length>12&&centerDistance>8){
+  let nearest=Infinity,which=0;
+  g.parts.forEach((node,i)=>{let distance=Math.hypot(...minus(point([0,0],g,node,z.shared[node.type]||{}),p));if(distance<nearest){nearest=distance;which=i}});
+  $('ni').value=which;ui();return;
+ }
  historyStep();
  const src=structuredClone(active());
  const map=hit!==-1?x=>point(x,g,n,t):mode==='one'?x=>affine(x,g):mode==='parent'?x=>x:x=>affine(affine(x,n,1),g);
@@ -191,6 +220,7 @@ $('case').onchange=$('reset').onclick=start;$('gi').onchange=parts;$('ni').oncha
 $('undo').onclick=()=>{if(undoStack.length){z=undoStack.pop();ui()}};
 $('clear').onclick=()=>{historyStep();delete active().warp;ui()};
 $('outline').onchange=handles;
+$('compare').onchange=draw;
 for(let b of $('scope').children)b.onclick=()=>{mode=b.dataset.mode;ui()};
 $('upload').onchange=async e=>{
  try{
@@ -203,5 +233,6 @@ $('upload').onchange=async e=>{
   $('case').value='imported';start();
  }catch(error){$('err').textContent=error.message}
 };
+__WORDPLAN__
 start();
 </script></html>

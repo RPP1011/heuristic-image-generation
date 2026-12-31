@@ -8,9 +8,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import orjson
-
-from knowledge.observations import aligned
 
 CACHE = Path("cache/discovery")
 OUT = Path("run/discovery")
@@ -35,6 +32,12 @@ HOLD = [
 
 
 def extract():
+    import orjson
+
+    from knowledge.observations import aligned
+
+    CACHE.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     from concepts.data import external_ids
     from knowledge.fetch import ROOT, records
 
@@ -77,6 +80,8 @@ def extract():
 def split():
     import hashlib
     from collections import Counter
+
+    import orjson
 
     s = orjson.loads((CACHE / "speech.json").read_bytes())
     held = {
@@ -126,6 +131,8 @@ def split():
 
 
 def gestures():
+    import orjson
+
     s = orjson.loads((CACHE / "speech.json").read_bytes())
     train = json.loads((OUT / "challenge.json").read_text())["train"]
     d = defaultdict(list)

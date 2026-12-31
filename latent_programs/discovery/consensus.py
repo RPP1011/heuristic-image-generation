@@ -73,6 +73,10 @@ def expedition(frames, pos, dates, active):
     )
     m = len(offsets)
     p = (pos[active, None] + offsets).reshape(-1, 2)
+    if not len(p):
+        for t in dates:
+            yield t, pos.copy(), np.zeros(len(pos))
+        return
     vel = np.zeros_like(p)
     previous = 3
     a = cv2.GaussianBlur(frames[3].astype("f"), (3, 3), 0.55)
@@ -81,10 +85,6 @@ def expedition(frames, pos, dates, active):
     weights[:, 0] = 2.8
     travel = []
     for t in sorted(k for k in frames if k > 3):
-        if not len(p):
-            if t in dates:
-                yield t, pos.copy(), np.zeros(len(pos))
-            continue
         dt = t - previous
         b = cv2.GaussianBlur(frames[t].astype("f"), (3, 3), 0.55)
         beta = camera(frames[previous], frames[t])

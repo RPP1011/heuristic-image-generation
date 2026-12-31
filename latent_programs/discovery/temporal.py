@@ -34,8 +34,10 @@ def hashkey(row):
     return hashlib.sha256(str(row).encode()).hexdigest()
 
 
-def evaluate(s, second=False):
+def evaluate(s, second=False, development=False):
     tracker = consensus if second else drift
+    if development:
+        from . import parallax as tracker
     cv2.setNumThreads(1)
     d = probes(s, 96)
     pos = d["clicks"]

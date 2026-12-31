@@ -1,0 +1,30 @@
+{
+  "previous_head": "ac48aadb57ae3e47fbb90e1d25ba8c0157af934a",
+  "freeze": "dbb1389",
+  "first_tracker_freeze": "cf52e22",
+  "second_tracker_freeze": "726038a",
+  "generator_freeze": "28d771d",
+  "training_inputs": "6,060 source-disjoint base photos from the narration study fit and revision IDs. All 16 lesson terms were removed before training. Eight additional sources per term. Only narration and RGB drive learning.",
+  "gesture_directions": "Robust moments over spoken and pointed direction words",
+  "provider": "Runpod",
+  "authorization": "Existing unspent portion of the $50 cap. No added allowance.",
+  "cpu": "cpu5c, 4 vCPU, 5 GB container, no network volume, python:3.12-slim, no restarts",
+  "rate_usd_per_hour": 0.14,
+  "created_at": "2026-12-31T09:43:15.881Z",
+  "process_limit_s": 550,
+  "worker_timeout_s": 400,
+  "scheduled_stop": "2026-12-31T09:53:11Z",
+  "confirmed_exited_by": "2026-12-31T09:46:06Z",
+  "estimated_active_compute_usd": 0.00662,
+  "scheduled_compute_ceiling_usd": 0.02334,
+  "pod_billing_records_at_10_01_51_utc": 0,
+  "note": "List-rate active time through confirmed shutdown. Itemized billing pending. Account balance movements are not attributed to a single pod.",
+  "remote_tasks": [
+    "Fit discovery.spatial to gestures.json",
+    "Encode 400 Open Images validation grids with concepts.encode_open"
+  ],
+  "cloud_cpu": "Remaining data preparation, registration, statistics, lexical fitting, rendering, tracking and evaluation",
+  "blind_review": "520 immutable stimuli. Three independent human responses per image required. No ballots received. No human scores estimated.",
+  "confirmed_still_exited_at_10_10_utc": true,
+  "pod_billing_records_at_10_10_utc": 0
+}

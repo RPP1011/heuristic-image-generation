@@ -77,6 +77,7 @@ def export():
 
 
 def bundle():
+    CACHE.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((OUT / "key.json").read_text())
     pics = []
     with zipfile.ZipFile(OUT / "images.zip") as arc:
