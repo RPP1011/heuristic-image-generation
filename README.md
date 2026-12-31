@@ -22,6 +22,8 @@ The [photo editor](latent_programs/photoedit/README.md) tests whether changing a
 
 The [framing and color study](latent_programs/clarity/README.md) compared 1,600 development renders on Runpod. A smaller subject size and local shading improved detection on fresh draws. The gallery also shows why detections can miss incorrect spatial relations. The scored model remains unchanged.
 
+[Visual context discovery](latent_programs/scenery/README.md) found groups associated with snow, fields and surf without using words during clustering. Scrambling tile positions preserved almost all the caption signal. Inspect the signed tile contributions, mixed groups and editing failures in this separate development experiment.
+
 ## How large is the model?
 
 | Implementation | Files on disk | Unpacked numerical arrays | Example regions |
