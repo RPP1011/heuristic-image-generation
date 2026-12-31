@@ -1,0 +1,33 @@
+{
+ "date_utc": "2026-12-31",
+ "provider": "Runpod",
+ "worker": "cpu5c, 4 vCPU, 8 GB RAM, 5 GB container disk, no persistent volume",
+ "image": "python:3.12-slim",
+ "input": "extent/solve.py and anonymous aggregate regression moments from run/extent/moments.json",
+ "task": "Ridge fit for predicting log gesture spread, 90 ms reported execution on successful attempt",
+ "usd_per_hour": 0.14,
+ "solver_timeout_seconds": 16,
+ "idle_exit_seconds": 285,
+ "workers": [
+  {"created_utc":"13:41:12.730", "scheduled_stop_utc":"13:46:47", "verified_stop_by_utc":"13:41:34", "status":"EXITED", "requests":"First solver call returned INVALID_ARGUMENT"},
+  {"created_utc":"13:41:46.282", "scheduled_stop_utc":"13:47:22", "verified_stop_by_utc":"13:42:15", "status":"EXITED", "requests":"Waited longer for runtime and used python. Solver passed, output verified byte for byte."}
+ ],
+ "shutdown_recheck_utc": "13:53",
+ "estimated_active_compute_usd": 0.00202,
+ "combined_scheduled_compute_bound_usd": 0.028,
+ "budget": "Account balance and cumulative spend checked. Costs here cover this study only, estimated from 52 seconds through shutdown verification. Actual billing may differ.",
+ "local": "Cloud CPU for speech and image statistics, graph inference, subject fit, appearance reconstruction, evaluation and editors. No source photos, speech records, terms or evaluation data sent to workers.",
+ "protocol": "9693fbf",
+ "training": "567e60b",
+ "solver_and_graph": "593d6e9",
+ "surface": "f95d514",
+ "evaluation": "0882f70",
+ "generation": "23a6572",
+ "repaint": "02c9fa8",
+ "predictions_before_annotations": "d0b9b3b",
+ "results": "eccee02",
+ "edits": "68d8422",
+ "resemblance": "339e24e",
+ "technical_failures": "Initial shard download failed via sandbox proxy and sandboxed Chromium startup failed. Both retried successfully. Offline editor controls added during generation were also applied to the finished HTML. Source build includes them.",
+ "human_review": "Deferred for quality. No outreach."
+}
