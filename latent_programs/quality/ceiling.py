@@ -17,7 +17,7 @@ from .data import BASE, OUT, sources
 from .report import LABELS, features
 
 
-def surface(im, pixels):
+def program(im, pixels):
     bank, _ = basis()
     low = cv2.resize(im, (pixels, pixels), interpolation=cv2.INTER_AREA)
     with np.load(BASE / "neighbors.npz") as w:
@@ -46,7 +46,11 @@ def surface(im, pixels):
         width=int(np.ceil(25600 / pixels)),
         height=int(np.ceil(25600 / pixels)),
     )
-    return decode(scene([group], 256))
+    return scene([group], 256)
+
+
+def surface(im, pixels):
+    return decode(program(im, pixels))
 
 
 def measure(content):

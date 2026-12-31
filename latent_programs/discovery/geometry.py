@@ -146,12 +146,12 @@ def paint(canvas, group, node, common, bank, layer=None):
         block[..., 3:] += alpha
 
 
-def decode(z):
+def raster(z):
     n = check(z["side"], 16, 512)
     if n % 4:
         raise ValueError("Side must be divisible by four")
     canvas = np.full((n, n, 3), [check(v, 0, 31) for v in z["background"]], np.float32)
-    bank, book = basis()
+    bank, _ = basis()
     for index, group in enumerate(z["groups"]):
         if index == 1 and "surface" in z:
             from .lighting import apply
@@ -166,15 +166,26 @@ def decode(z):
             )
         if layer is not None:
             canvas += layer[..., :3] / np.maximum(1, layer[..., 3:])
-    grid = encode(np.clip(canvas[None] * 255 / 31, 0, 255), book)
+    return np.clip(canvas * 255 / 31, 0, 255)
+
+
+def readout(canvas, mode=None):
+    if mode == "rgb8":
+        return canvas.round().astype("uint8")
+    _, book = basis()
+    grid = encode(canvas[None], book)
     image = render(grid, book)[0].round().astype("uint8")
-    if z.get("readout") == "phase5":
+    if mode == "phase5":
         from quality.restore import apply
 
         return apply(image)
-    if "readout" in z:
+    if mode is not None:
         raise ValueError("unknown readout")
     return image
+
+
+def decode(z):
+    return readout(raster(z), z.get("readout"))
 
 
 def edit(z, scope, i, j, **values):

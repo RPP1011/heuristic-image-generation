@@ -132,6 +132,14 @@ function decode(scene){
  if(next)for(let i=0;i<field.length;i++)field[i]+=next[i]/Math.max(1,weights[i/3|0]);
  }
  for(let i=0;i<field.length;i++)field[i]=clamp(field[i]*255/31,0,255);
+ if(scene.readout==='rgb8'){
+  const direct=new Uint8ClampedArray(side*side*4);
+  for(let j=0;j<side*side;j++){
+   for(let c=0;c<3;c++)direct[4*j+c]=field[3*j+c];
+   direct[4*j+3]=255;
+  }
+  return new ImageData(direct,side,side);
+ }
 __CODEC__
 function handles(){
  const c=$('handles'),ctx=c.getContext('2d'),d=z.side;
