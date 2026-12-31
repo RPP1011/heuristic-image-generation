@@ -1,0 +1,92 @@
+{
+  "files": {
+    "run/book.npy": {
+      "file_bytes": 16512,
+      "sha256": "d5041e5fbb7e9a0c71dacc4266cb9bc478c0e9af3e604a1a86aa597545a1d16e",
+      "array_bytes": 16384,
+      "shape": [
+        256,
+        16
+      ],
+      "dtype": "float32",
+      "values": 4096
+    },
+    "run/region_atlas.json": {
+      "file_bytes": 362640,
+      "sha256": "8862fef2143d42dc81f46ae852c30f787f73171336d975b4ad8bf0afad8b29a2"
+    },
+    "cache/regions/bank.npz": {
+      "file_bytes": 2630278,
+      "sha256": "8e09d86b8aab53b609487186c2b146d421aad6e9cecf0bd09b6a98df5abbce2c",
+      "array_bytes": 6702192,
+      "regions": 640,
+      "cells": 957456
+    },
+    "run/action_rules.json": {
+      "file_bytes": 235880,
+      "sha256": "9928967513e1d5ecdf1e264a2401673cb2137c2febdcc5d0f1195c34ace3bebc"
+    },
+    "run/action_context.json": {
+      "file_bytes": 88942,
+      "sha256": "73958f85812d9a83c4c698d969e79a844d233cbf9413fa272b9b18c5ee9b11c5"
+    },
+    "cache/actions/actors.npz": {
+      "file_bytes": 536717,
+      "sha256": "fb014cb93119c589da54021b55c735b0d15c313f63d7ea38f885f1fbf9f8b3ba",
+      "array_bytes": 1463280,
+      "regions": 143,
+      "cells": 209040
+    },
+    "run/lvis_atlas.json": {
+      "file_bytes": 1133599,
+      "sha256": "76afc4a4e816f54a27c6ff2d0c34403dbcb10af77ddef5d42c22dc9b93203ef6"
+    },
+    "cache/regions/lvis.npz": {
+      "file_bytes": 18069412,
+      "sha256": "1bfe2f2ae1785673ed64b2d05bfb3d6b719a6a9b4f76dc8bf32daaa39e9f9e4f",
+      "array_bytes": 48925968,
+      "regions": 4787,
+      "cells": 6989424
+    }
+  },
+  "totals": {
+    "RegionModel and PhotoEditor": {
+      "files": [
+        "run/book.npy",
+        "run/region_atlas.json",
+        "cache/regions/bank.npz"
+      ],
+      "file_bytes": 3009430,
+      "array_bytes": 6718576,
+      "regions": 640,
+      "cells": 957456
+    },
+    "RigModel": {
+      "files": [
+        "run/book.npy",
+        "run/region_atlas.json",
+        "cache/regions/bank.npz",
+        "run/action_rules.json",
+        "run/action_context.json",
+        "cache/actions/actors.npz"
+      ],
+      "file_bytes": 3870969,
+      "array_bytes": 8181856,
+      "regions": 783,
+      "cells": 1166496
+    },
+    "Expanded": {
+      "files": [
+        "run/book.npy",
+        "run/region_atlas.json",
+        "cache/regions/bank.npz",
+        "run/lvis_atlas.json",
+        "cache/regions/lvis.npz"
+      ],
+      "file_bytes": 22212441,
+      "array_bytes": 55644544,
+      "regions": 5427,
+      "cells": 7946880
+    }
+  }
+}

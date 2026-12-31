@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the edit land?</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f6f5ef;color:#192f2d;font:16px/1.5 system-ui,sans-serif;max-width:1400px;padding:3vw}
+header,nav,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}
+small,header{font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.07em;color:#356757}
+h1{font:normal clamp(32px,4vw,58px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:.5em 0}
+select,button{max-width:100%;font:inherit;font-size:15px;background:#fffefa;color:inherit;border:1px solid #a7b9ad;border-radius:7px;padding:9px}
+button{min-width:43px;cursor:pointer}button:hover{background:#153e35;color:white}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0 10px}
+figure{margin:0;min-width:0}img{width:100%;aspect-ratio:1.25;object-fit:contain;background:#e6e7df;border-radius:6px;display:block}
+figcaption{margin:0 0 8px;font-size:15px;font-weight:600}aside{background:#263033;border-radius:5px;color:white;display:flex;gap:16px;padding:9px 14px;font-size:14px;flex-wrap:wrap}
+i{display:inline-block;border-radius:2px;width:10px;height:10px;margin-right:6px}
+section{padding:14px 0;border-bottom:1px solid #bccbc1}
+strong{font-size:22px;font-weight:500}details{margin:14px 0}pre{max-height:340px;overflow:auto;background:#fff;padding:14px}
+summary{cursor:pointer}a{color:inherit}
+@media(max-width:720px){body{padding:20px}main{grid-template-columns:repeat(2,1fr)}figure:last-child{grid-column:1/-1}figure:last-child img{max-height:250px}}
+</style>
+<header><span>Heuristic Learning / Photo edits</span><span id="count"></span></header>
+<h1 id="title"></h1>
+<nav><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button>
+<select id="photos" aria-label="Photo"></select>
+<select id="method" aria-label="Selection">
+<option value="silhouette">Shape match</option><option value="relative">Relative shape match</option>
+<option value="saliency">Color contrast</option><option value="component">One color region</option><option value="global">All matching pixels</option><option value="previous">Earlier editor</option></select></nav>
+<main>
+<figure><figcaption>Original</figcaption><img id="original" alt="Source photograph"></figure>
+<figure><figcaption id="caption">Edited</figcaption><img id="edit" alt="Automatic edit"></figure>
+<figure><figcaption>Changed pixels vs. annotation</figcaption><img id="map" alt="Map of changed pixels"></figure>
+</main>
+<aside><span><i style="background:#2be0a3"></i>Changed inside object</span><span><i style="background:#fc884e"></i>Changed outside</span><span><i style="background:#8c97a1"></i>Unchanged object</span></aside>
+<section class="line"><div><small>Object changed</small><br><strong id="fg"></strong></div>
+<div><small>Background changed</small><br><strong id="bg"></strong></div>
+<div><small>Mask overlap</small><br><strong id="iou"></strong></div><div><small>COCO validation</small><br><a id="credit" rel="noreferrer"></a></div></section>
+<p id="scope"></p>
+<details><summary>Inspect the program and its selection scores</summary><pre id="trace"></pre></details>
+<p>A change requires a difference of at least 20 in one RGB channel. The annotation covers the whole object, including parts that may need to keep their original color. All measurements use full-resolution images. Previews are compressed.</p>
+<script>
+const data=/*ROWS*/null;
+const $=id=>document.getElementById(id), select=$('photos'),mode=$('method');
+data.forEach((r,i)=>select.add(new Option((i+1)+' · '+r.command.slice(9,-1),i)));
+function render(i){
+  i=(+i+data.length)%data.length;
+  select.value=i;
+  const item=data[i],s=item.scores[mode.value],t=s.trace;
+  $('count').textContent='Photo '+(i+1)+' of '+data.length;
+  $('title').textContent=item.command;
+  $('original').src=item.original;$('edit').src=s.image;$('map').src=s.map;
+  $('caption').textContent=t.status==='refused'?'Earlier editor declined':t.status==='unchanged'?'No change':'Edited';
+  $('fg').textContent=(s.foreground_changed*100).toFixed(1)+'%';
+  $('bg').textContent=(s.background_changed*100).toFixed(2)+'%';
+  $('iou').textContent=s.iou.toFixed(3);
+  $('trace').textContent=JSON.stringify(t,null,2);
+  $('credit').textContent='Photo '+item.photo;
+  $('credit').href=item.url;
+  $('scope').textContent=mode.value==='previous'?'The earlier editor receives only source and target colors. It can decline ambiguous selections.':
+    ['relative','silhouette'].includes(mode.value)?'The object name selects stored silhouettes for comparison. A matching outline can still belong to another object.':'This control uses the color words and ignores the object name.';
+}
+$('prev').onclick=()=>render(+select.value-1);
+$('next').onclick=()=>render(+select.value+1);
+select.onchange=mode.onchange=()=>render(select.value);
+render(data.findIndex(r=>r.photo===189310));
+</script></html>

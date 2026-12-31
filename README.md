@@ -18,6 +18,20 @@ The [visual program experiment](latent_programs/README.md) learns 256 reusable p
 
 The [action experiment](latent_programs/actions/README.md) learns when to place objects near wrists, knees or ankles. Its viewer holds the actor fixed during a verb edit. The [pose editor](latent_programs/articulation/README.md) adds direct joint control while preserving the same texture codes. An automatic kick still puts the ball near the knee in the example.
 
+The [photo editor](latent_programs/photoedit/README.md) tests whether changing an object name redirects a color edit in a supplied photograph. Its paired trials include successful edits and failures.
+
+## How large is the model?
+
+| Implementation | Files on disk | Unpacked numerical arrays | Example regions |
+|---|---:|---:|---:|
+| Scored region generator or development photo editor | 3.01 MB | 6.72 MB | 640 |
+| Pose editor | 3.87 MB | 8.18 MB | 783 |
+| Expanded vocabulary | 22.21 MB | 55.64 MB | 5,427 |
+
+Each row includes the base files once. The two extensions are separate. The shared pattern dictionary contains 256 patterns with 16 float32 values each, or 16 KiB of numerical data. Most of the base model consists of compressed example grids and masks. There are 957,456 grid cells, including padding. A neural parameter count would omit this memory.
+
+The [exact byte inventory](latent_programs/run/model_size.json) includes file hashes. MB denotes 1,000,000 bytes. File sizes count the dictionary, indices, fitted rules where applicable and private appearance banks. Array sizes exclude JSON, Python object overhead, temporary images and working memory. Neither column includes executable code, training data, dependencies or external judges. To reproduce these figures after materializing all three banks, run `python model_size.py` in `latent_programs/`.
+
 ## Run the interactive demos
 
 Run the following from the repository root with Python 3.12. Open the generated HTML files in a browser. Each page embeds its own weights and runs offline. Building the demos requires no GPU or source dataset.
