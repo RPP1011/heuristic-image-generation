@@ -1,5 +1,9 @@
 # Can a 20-byte shape program discover editable parts?
 
+[**Export a 3D mesh**](MESH.md) from a 20-byte program. Try the [editable GLB](table.glb) or inspect [four renders](mesh_preview.jpg). All 128 combined test meshes were closed but only 46 formed a single connected body.
+
+[**Follow an edit across views**](PERSIST.md) compares carrying a stored program, fitting new pieces and preserving the original cuts. The [five-bit group command](EXPAND.md) raised visible whole-label edit IoU from .358 to .444 on 128 fresh objects against height thresholds on the same geometry. Keeping the source program with that command scored .474.
+
 [**One shared vocabulary of movable parts**](LOCAL.md) preserves exact 32-grid part bounds in 20 bytes. On 128 new objects it reached 70.1% silhouette overlap against 67.0% for PCA. The [table edit](supports.png) shows one instance rotating while the other three stay fixed. Independent part matching remains weak.
 
 [Inspect the weights and remove one table leg](BUDGET.md) · [Rotation and edit transfer](ROTATION.md) · [20-byte recognition and drawing test](MEMORY.md)

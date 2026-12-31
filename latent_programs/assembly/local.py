@@ -21,8 +21,14 @@ def order(word):
 
 def extract(xyz):
     labels, trace = divide(xyz)
-    words = np.zeros((5, 8), np.int64)
-    density = np.zeros((5, SIDE, SIDE, SIDE), np.float32)
+    words, features = extract_groups(xyz, labels, 5)
+    return words, features, trace
+
+
+def extract_groups(xyz, labels, count):
+    """Describe a dense partition with each label 0..count-1 present."""
+    words = np.zeros((count, 8), np.int64)
+    density = np.zeros((count, SIDE, SIDE, SIDE), np.float32)
     for j, w in enumerate(words):
         p = xyz[labels == j]
         w[:6] = box(p)
@@ -33,7 +39,7 @@ def extract(xyz):
         ids = np.floor((canonical + 1) * (SIDE / 2)).clip(0, SIDE - 1).astype(int)
         np.add.at(density[j], tuple(ids.T), 1 / len(p))
     v = gaussian_filter(density, (0, 0.73, 0.73, 0.73), mode="reflect")
-    return words, np.sqrt(v).reshape(5, -1), trace
+    return words, np.sqrt(v).reshape(count, -1)
 
 
 def unit(x):

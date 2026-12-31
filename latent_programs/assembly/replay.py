@@ -132,6 +132,9 @@ def main():
         metavar=("X", "Y", "Z"),
         help="translate the orange group in units of 1/32",
     )
+    selection.add_argument(
+        "--pieces", help="five selection bits for local parts 4 through 0"
+    )
     selection.add_argument("--paint", help="binary prefix of a five-bit slot address")
     p.add_argument("--out", type=Path, default=Path("cache/assembly/replay"))
     args = p.parse_args()
@@ -157,9 +160,12 @@ def main():
                 args.branch,
                 args.shift,
                 args.rotation,
+                args.pieces,
             )
             source_trace = {"input": "ranges" if exact else "parts"}
         else:
+            if args.pieces is not None:
+                raise ValueError("--pieces requires --ranges or --parts")
             if args.branch or args.spin is not None:
                 raise ValueError("use --ranges or --parts to enable contact edits")
             path = WEIGHTS

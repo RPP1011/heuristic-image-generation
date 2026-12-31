@@ -7,6 +7,7 @@ from scipy.spatial.transform import Rotation
 from . import part_words, range_program, range_words
 from .render import ANGLES, view
 from .rotor import pack_rotation, unpack_rotation
+from .selection import selected, transport
 
 
 def connections(xyz, ids):
@@ -121,11 +122,23 @@ def render_parts(
     branch=False,
     shift=None,
     rotation=None,
+    pieces=None,
 ):
     from .replay import intervene
 
     xyz, ids, trace = revise(model, raw, exact, updates)
+    if pieces is not None and (spin is not None or branch or piece is not None):
+        raise ValueError("use a single --piece for contact edits")
     xyz, mask, structure = articulate(xyz, ids, piece, spin, branch)
+    if pieces is not None:
+        if len(pieces) != 5 or set(pieces) - {"0", "1"}:
+            raise ValueError("expected five binary digits, with part 0 at right")
+        word = int(pieces, 2)
+        mask = selected(ids, word)
+        structure["selected"] = np.unique(ids[mask]).tolist()
+        trace.update(
+            input_mask=pieces, output_mask=f"{transport(word, trace['old_to_new']):05b}"
+        )
     xyz = intervene(xyz, mask, shift)
     if rotation is not None:
         xyz = xyz @ unpack_rotation(bytes.fromhex(rotation))
