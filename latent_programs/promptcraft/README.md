@@ -4,7 +4,7 @@ Write an image prompt from one noun phrase or fill the spatial gap between
 two subjects. The browser and Node use the same [planner](../../docs/prompts.mjs)
 and [caption memory](../../docs/prompt-memory.json). This produces **text
 and a proposed relation**. It has no image decoder for arbitrary subjects.
-The separate [poster maker](../postcard/README.md) draws coastal scenes.
+The separate [browser generator](../postcard/WEB.md) covers seven settings.
 
 From the repository root with Node 20 or newer, try
 
