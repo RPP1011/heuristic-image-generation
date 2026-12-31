@@ -59,19 +59,19 @@ def compare(z, baseline):
     return result, changed
 
 
-def render(job):
+def render(job, *, planner=plan):
     cv2.setNumThreads(1)
     key, (text, s, orig), data = job
     name, pairs = strip(text)
     base = before(name, s)
-    z = plan(text, s)
+    z = planner(text, s)
     counts, flags = compare(z, base)
     if len(pairs) == 2:
         for i in (0, 1):
             bits = text.split()
             # Drop exactly one modifier. A sibling's program is independently recomputed.
             del bits[0 if i == 0 else -2]
-            alt = plan(" ".join(bits), s)
+            alt = planner(" ".join(bits), s)
             assert alt["groups"][i + 1] == base["groups"][i + 1]
             assert alt["groups"][2 - i] == z["groups"][2 - i]
             assert alt["groups"][0] == z["groups"][0]

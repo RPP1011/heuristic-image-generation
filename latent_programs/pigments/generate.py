@@ -85,8 +85,10 @@ def material(group):
     return lab, center, blend
 
 
-def paint(group, rgb, *, whole=False):
+def paint(group, rgb, *, whole=False, selection=None):
     lab, center, blend = material(group)
+    if selection is not None:
+        center, blend = selection(lab, center)
     if whole:
         blend = np.ones_like(blend)
     target = cv2.cvtColor(np.array([[rgb]], "f") / 255, cv2.COLOR_RGB2LAB)[0, 0]
@@ -108,8 +110,10 @@ def paint(group, rgb, *, whole=False):
     return count
 
 
-def apply(z, pairs, *, whole=False):
-    for group, (noun, modifier) in zip(z["groups"][1:], pairs, strict=True):
+def apply(z, pairs, *, whole=False, choose=None):
+    for i, (group, (noun, modifier)) in enumerate(
+        zip(z["groups"][1:], pairs, strict=True), 1
+    ):
         if modifier:
             color = swatches()[noun][modifier]["rgb"]
             if color is None:
@@ -118,7 +122,11 @@ def apply(z, pairs, *, whole=False):
                     stacklevel=2,
                 )
             else:
-                paint(group, color, whole=whole)
+
+                def pick(lab, center, i=i, group=group, noun=noun):
+                    return choose(i, group, noun, lab, center)
+
+                paint(group, color, whole=whole, selection=pick if choose else None)
     return z
 
 
