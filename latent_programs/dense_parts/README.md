@@ -1,5 +1,7 @@
 # Direct supervision from scene and part polygons
 
+[Design for learning boundaries and recovering editable objects](DESIGN.md) includes a reproducible proposal coverage check.
+
 This is a CPU development experiment. The released trees are separate from the scene planner and decoder. No pretrained features or earlier encoder predictions enter fitting.
 
 From `latent_programs` with Python, requests, OpenCV, NumPy and scikit-learn (tested with 1.8.0), run
