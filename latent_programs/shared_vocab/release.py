@@ -14,6 +14,8 @@ def release(dest):
         "shared_vocab/*.mjs",
         "shared_vocab/README.md",
         "shared_vocab/SCENES.md",
+        "shared_vocab/RESIDUALS.md",
+        "run/shared_vocab/primitives.png",
         "vocab_evidence/*.py",
         "vocab_evidence/*.md",
         "run/vocab_evidence/*",

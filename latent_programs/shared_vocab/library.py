@@ -56,6 +56,9 @@ class Library:
     def rows(self, include_parts=True):
         for concept, c in self.concepts.items():
             for kind, program in c["variants"].items():
+                # Motifs are assessed only on the residual after ordinary matching.
+                if kind == "motif":
+                    continue
                 row = {"concept": concept, "variant": kind}
                 yield row
                 if include_parts:

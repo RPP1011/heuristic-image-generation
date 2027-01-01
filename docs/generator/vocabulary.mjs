@@ -38,6 +38,20 @@ function insert(scene, data, poses, row, index) {
       typeof mirror!=="boolean" || (color!==undefined && !rgb(color))) throw Error("Invalid pose or color for "+concept);
   const def=variants[variant], root=rootName(row,index), ns=name=>name==="world"?root:root+"."+name;
   let {groups,surfaces,center,span,patterns={}}=def;
+  if (variant==="motif") {
+    // Every occurrence refers to the same learned cell. The palette is shared.
+    const n=def.grid?2:3, m=def.grid?2:1;
+    center=[8*n,8*m]; span=16*n;
+    groups={}; surfaces={};
+    for(let j=0;j<m;j++) for(let i=0;i<n;i++) {
+      const parent="cell_"+i+"_"+j;
+      groups[parent]={parent:"world",pivot:[8,8],shift:[16*i,16*j]};
+      for(const [k,polygon] of def.unit.entries()) {
+        surfaces[parent+"_"+k]={parent,depth:Object.keys(surfaces).length+1,
+          outline:polygon.map(c=>c*16/15),tilt:false,tone:{base:[54,64,74]}};
+      }
+    }
+  }
   if (variant==="sketch") {
     if (!pair(pose)) throw Error("Invalid sketch controls");
     const code=recipe(poses,def.word,...pose);

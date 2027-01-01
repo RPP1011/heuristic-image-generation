@@ -521,6 +521,14 @@ class Observer:
             )
             meta["encoding"] = "structure"
             meta["source"] = source_map(rgb, crop, observed, offset, trace, latent)
+            if any("motif" in c["variants"] for c in self.library.concepts.values()):
+                from .motifs import attach
+
+                meta["residual_matches"] = attach(
+                    rgb, latent, meta["source"], self.library.concepts
+                )
+                if meta["residual_matches"] and meta["decision"] != "matches":
+                    meta["decision"] = "motifs"
             return latent, meta
         meta["encoding"] = "detail"
         if photographic:

@@ -4,6 +4,8 @@ The prompt planner and full-frame image encoder write the same small JSON latent
 
 The [scene audit](SCENES.md) separates reusable geometry from detailed reconstruction. The default image code admits quantized geometry, shared catalog references and optional categorical roles. Use `--detail` to inspect the separate appearance fit. The text planner can now revise poses and try room prompts without a primary subject.
 
+[Reverse source mapping](RESIDUALS.md) identifies unclaimed input regions. A separate experimental catalog learns repeated shapes from these regions and tests them on withheld pixels.
+
 ## Try it
 
 Run from `latent_programs/` with Node 20 or later and Python 3.12 with NumPy, SciPy, Pillow and OpenCV with SIFT. Each destination should be empty.
