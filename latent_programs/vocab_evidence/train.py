@@ -6,7 +6,7 @@ from math import comb
 import cv2
 import numpy as np
 
-from . import aggregate, normalize
+from .legacy import aggregate, normalize
 from .source import CACHE, OUT, ROOT
 
 

@@ -1,0 +1,9825 @@
+{
+  "adjacent_panel": {
+    "form": "metal",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "aircraft_wing": {
+    "form": "paper",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "rim_strength",
+            ">=",
+            18.618284225463867
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.8605210781097412
+          ],
+          [
+            "height",
+            "<=",
+            0.05050504952669144
+          ]
+        ],
+        "photos": 3,
+        "positive": 18,
+        "negative": 0,
+        "weight": 0.95
+      },
+      {
+        "all": [
+          [
+            "across_flank_difference",
+            ">=",
+            13.5625
+          ],
+          [
+            "closure",
+            ">=",
+            10.9375
+          ],
+          [
+            "down_flank_difference",
+            ">=",
+            12.3125
+          ],
+          [
+            "width",
+            "<=",
+            0.03750000149011612
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -1.8498497009277344
+          ],
+          [
+            "across_sides",
+            "<=",
+            5.971710681915283
+          ],
+          [
+            "width",
+            ">=",
+            0.20624999701976776
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.7982283234596252
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            15.964285850524902
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "airplane": {
+    "form": "metal",
+    "positive_photos": 15,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -3.8448383808135986
+          ],
+          [
+            "aspect",
+            ">=",
+            2.25
+          ],
+          [
+            "height",
+            ">=",
+            0.14018692076206207
+          ],
+          [
+            "top",
+            ">=",
+            0.23364485800266266
+          ]
+        ],
+        "photos": 7,
+        "positive": 15,
+        "negative": 0,
+        "weight": 0.9411764705882353
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -6.486089706420898
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            25.10714340209961
+          ],
+          [
+            "down_sides",
+            ">=",
+            19.723215103149414
+          ],
+          [
+            "across_sides",
+            "<=",
+            35.15178680419922
+          ]
+        ],
+        "photos": 3,
+        "positive": 12,
+        "negative": 0,
+        "weight": 0.9285714285714286
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -2.049360513687134
+          ],
+          [
+            "edges_top",
+            "<=",
+            6.237783432006836
+          ],
+          [
+            "width",
+            ">=",
+            0.42500001192092896
+          ]
+        ],
+        "photos": 5,
+        "positive": 10,
+        "negative": 0,
+        "weight": 0.9166666666666666
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "aircraft_wing": {
+        "photos": 7,
+        "center": [
+          0.026240785217900832,
+          0.0,
+          -0.8459097021027011,
+          -0.6531788836691713
+        ],
+        "scale": [
+          0.10369736212249323,
+          0.21408200000000005,
+          0.3662263470401648,
+          0.4224720732449038
+        ]
+      }
+    }
+  },
+  "armrest": {
+    "form": "hide",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "mirror_error",
+            ">=",
+            66.4375
+          ],
+          [
+            "closure",
+            ">=",
+            3.890000104904175
+          ],
+          [
+            "edges_base",
+            "<=",
+            15.670973777770996
+          ],
+          [
+            "down",
+            ">=",
+            11.715322494506836
+          ],
+          [
+            "width",
+            "<=",
+            0.46875
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "rim_strength",
+            "<=",
+            -0.9960002899169922
+          ],
+          [
+            "across_base",
+            "<=",
+            3.9635417461395264
+          ],
+          [
+            "closure",
+            ">=",
+            0.9711538553237915
+          ],
+          [
+            "width",
+            ">=",
+            0.20000000298023224
+          ],
+          [
+            "below",
+            "<=",
+            2.5457215309143066
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 2,
+        "weight": 0.5714285714285714
+      }
+    ],
+    "object_class": false
+  },
+  "back_wall": {
+    "form": "plaster",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "backsplash": {
+    "form": "plaster",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "banana": {
+    "form": "gold",
+    "positive_photos": 12,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.3513513505458832
+          ],
+          [
+            "direction",
+            ">=",
+            0.22799311578273773
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.32231405377388
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            13.089285850524902
+          ],
+          [
+            "closure",
+            ">=",
+            4.4910712242126465
+          ]
+        ],
+        "photos": 3,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.24528302252292633
+          ],
+          [
+            "closure",
+            ">=",
+            3.2750000953674316
+          ],
+          [
+            "width",
+            ">=",
+            0.23749999701976776
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            51.83333206176758
+          ],
+          [
+            "height",
+            "<=",
+            0.4333333373069763
+          ]
+        ],
+        "photos": 4,
+        "positive": 15,
+        "negative": 6,
+        "weight": 0.6956521739130435
+      },
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.19089217483997345
+          ],
+          [
+            "aspect",
+            "<=",
+            0.35483869910240173
+          ],
+          [
+            "closure",
+            ">=",
+            2.875
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            4.08782434463501
+          ],
+          [
+            "bottom",
+            "<=",
+            0.800000011920929
+          ]
+        ],
+        "photos": 4,
+        "positive": 8,
+        "negative": 5,
+        "weight": 0.6
+      }
+    ],
+    "object_class": true
+  },
+  "base_cabinets": {
+    "form": "wood",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "bear_head": {
+    "form": "clay",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.26249998807907104
+          ],
+          [
+            "closure",
+            ">=",
+            0.4027777910232544
+          ],
+          [
+            "bottom",
+            "<=",
+            0.514018714427948
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            2.433316469192505
+          ],
+          [
+            "rail_balance",
+            "<=",
+            5.4776787757873535
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            19.285715103149414
+          ],
+          [
+            "top",
+            "<=",
+            0.1962616890668869
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            21.035715103149414
+          ],
+          [
+            "closure",
+            ">=",
+            5.713235378265381
+          ],
+          [
+            "width",
+            ">=",
+            0.29374998807907104
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 2,
+        "weight": 0.5714285714285714
+      }
+    ],
+    "object_class": false
+  },
+  "bed": {
+    "form": "fabric",
+    "positive_photos": 64,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.48750001192092896
+          ],
+          [
+            "bottom",
+            ">=",
+            0.824999988079071
+          ],
+          [
+            "top",
+            "<=",
+            0.48750001192092896
+          ],
+          [
+            "mirror_error",
+            ">=",
+            41.5625
+          ],
+          [
+            "across",
+            "<=",
+            7.973802089691162
+          ]
+        ],
+        "photos": 46,
+        "positive": 123,
+        "negative": 57,
+        "weight": 0.6813186813186813
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.550000011920929
+          ],
+          [
+            "below",
+            "<=",
+            1.3177419900894165
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -1.4984365701675415
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            0.7170442938804626
+          ],
+          [
+            "down_sides",
+            "<=",
+            6.0212931632995605
+          ]
+        ],
+        "photos": 7,
+        "positive": 15,
+        "negative": 1,
+        "weight": 0.8888888888888888
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.550000011920929
+          ],
+          [
+            "below",
+            "<=",
+            1.3177419900894165
+          ],
+          [
+            "height",
+            ">=",
+            0.699999988079071
+          ],
+          [
+            "across_base",
+            ">=",
+            4.652734279632568
+          ],
+          [
+            "down",
+            ">=",
+            10.990097999572754
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 2,
+        "weight": 0.7692307692307693
+      }
+    ],
+    "object_class": true
+  },
+  "bicycle": {
+    "form": "metal",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "rim_strength",
+            "<=",
+            -3.154711961746216
+          ],
+          [
+            "width",
+            ">=",
+            0.30000001192092896
+          ],
+          [
+            "down_sides",
+            ">=",
+            9.613860130310059
+          ],
+          [
+            "direction",
+            ">=",
+            -0.11874675750732422
+          ],
+          [
+            "side_balance",
+            ">=",
+            1.1044921875
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 1,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true
+  },
+  "bird": {
+    "form": "hide",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -1.6323630809783936
+          ],
+          [
+            "width",
+            ">=",
+            0.3125
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "edges",
+            "<=",
+            14.811728477478027
+          ],
+          [
+            "down",
+            ">=",
+            9.12401008605957
+          ]
+        ],
+        "photos": 4,
+        "positive": 10,
+        "negative": 0,
+        "weight": 0.9166666666666666
+      }
+    ],
+    "object_class": true
+  },
+  "bird_beak": {
+    "form": "gold",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            33.29240798950195
+          ],
+          [
+            "horizontal_coherence",
+            "<=",
+            13.714285850524902
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -1.8645833730697632
+          ],
+          [
+            "across",
+            "<=",
+            23.358333587646484
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "bird_head": {
+    "form": "bark",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            12.067130088806152
+          ],
+          [
+            "above",
+            "<=",
+            8.980978012084961
+          ],
+          [
+            "uprights",
+            "<=",
+            12.412500381469727
+          ],
+          [
+            "down_top",
+            ">=",
+            15.122685432434082
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      },
+      {
+        "all": [
+          [
+            "rim_strength",
+            ">=",
+            5.2101311683654785
+          ],
+          [
+            "down_base",
+            "<=",
+            8.825520515441895
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            47.58333206176758
+          ],
+          [
+            "mirror_error",
+            "<=",
+            30.34375
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "bird_leg": {
+    "form": "wood",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "mirror_error",
+            ">=",
+            47.375
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "boat": {
+    "form": "wood",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": true
+  },
+  "book": {
+    "form": "paper",
+    "positive_photos": 11,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "width",
+            "<=",
+            0.02459016442298889
+          ]
+        ],
+        "photos": 9,
+        "positive": 31,
+        "negative": 0,
+        "weight": 0.9696969696969697
+      },
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.5537015199661255
+          ],
+          [
+            "bottom",
+            "<=",
+            0.28125
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ]
+        ],
+        "photos": 4,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            23.855770111083984
+          ],
+          [
+            "edges_sides",
+            "<=",
+            34.47709274291992
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.8941819667816162
+          ],
+          [
+            "down_base",
+            ">=",
+            14.25
+          ]
+        ],
+        "photos": 3,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      }
+    ],
+    "object_class": true
+  },
+  "book_group": {
+    "form": "paper",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "book_row": {
+    "form": "paper",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "bookcase": {
+    "form": "wood",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "bottle": {
+    "form": "hide",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.36000001430511475
+          ],
+          [
+            "bottom",
+            "<=",
+            0.38333332538604736
+          ],
+          [
+            "rails",
+            ">=",
+            11.6875
+          ]
+        ],
+        "photos": 4,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.20882664620876312
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.6391324996948242
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            5.287499904632568
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.33125001192092896
+          ],
+          [
+            "width",
+            ">=",
+            0.04374999925494194
+          ]
+        ],
+        "photos": 4,
+        "positive": 7,
+        "negative": 1,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "bottle_neck": {
+        "photos": 7,
+        "center": [
+          0.0,
+          -0.39249999999999996,
+          -0.8544153281560747,
+          -1.5371172508544737
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "bottle_label": {
+    "form": "paper",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            ">=",
+            2.541646957397461
+          ],
+          [
+            "closure",
+            ">=",
+            11.489583015441895
+          ],
+          [
+            "uprights",
+            "<=",
+            13.95138931274414
+          ],
+          [
+            "aspect",
+            "<=",
+            0.6363636255264282
+          ],
+          [
+            "across_top",
+            "<=",
+            14.449999809265137
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "bottle_neck": {
+    "form": "bark",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 4,
+        "positive": 13,
+        "negative": 0,
+        "weight": 0.9333333333333333
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            29.21875
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "top",
+            ">=",
+            0.0833333358168602
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "bowl": {
+    "form": "clay",
+    "positive_photos": 29,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.2538461685180664
+          ],
+          [
+            "rails",
+            ">=",
+            3.735214948654175
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.3958333432674408
+          ],
+          [
+            "uprights",
+            ">=",
+            10.17589282989502
+          ],
+          [
+            "across_top",
+            "<=",
+            9.497565269470215
+          ]
+        ],
+        "photos": 10,
+        "positive": 17,
+        "negative": 0,
+        "weight": 0.9473684210526315
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5
+          ],
+          [
+            "height",
+            ">=",
+            0.7166666388511658
+          ],
+          [
+            "side_balance",
+            ">=",
+            0.9706249833106995
+          ],
+          [
+            "aspect",
+            ">=",
+            0.9186046719551086
+          ],
+          [
+            "across_top",
+            "<=",
+            7.835070610046387
+          ]
+        ],
+        "photos": 8,
+        "positive": 13,
+        "negative": 0,
+        "weight": 0.9333333333333333
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.26875001192092896
+          ],
+          [
+            "across_sides",
+            ">=",
+            7.686568737030029
+          ],
+          [
+            "direction",
+            "<=",
+            -0.06303972750902176
+          ],
+          [
+            "aspect",
+            "<=",
+            1.860465168952942
+          ],
+          [
+            "down_flank_difference",
+            "<=",
+            1.4088482856750488
+          ]
+        ],
+        "photos": 9,
+        "positive": 17,
+        "negative": 12,
+        "weight": 0.5806451612903226
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "bowl_interior": {
+        "photos": 10,
+        "center": [
+          -1.70785478401347e-17,
+          -0.010543153348524122,
+          -0.1023549759903861,
+          -0.1516739795387309
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "bowl_rim": {
+        "photos": 29,
+        "center": [
+          0.0,
+          -0.03647183194652837,
+          0.0,
+          -0.075740942763456
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "bowl_interior": {
+    "form": "navy",
+    "positive_photos": 24,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.28125
+          ],
+          [
+            "rails",
+            ">=",
+            5.3370537757873535
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.4791666567325592
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            0.1177210882306099
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            3.7325215339660645
+          ]
+        ],
+        "photos": 14,
+        "positive": 30,
+        "negative": 1,
+        "weight": 0.9393939393939394
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.2538461685180664
+          ],
+          [
+            "rails",
+            ">=",
+            10.085317611694336
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.3958333432674408
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            0.45001816749572754
+          ],
+          [
+            "height",
+            "<=",
+            0.6095238327980042
+          ]
+        ],
+        "photos": 11,
+        "positive": 16,
+        "negative": 0,
+        "weight": 0.9444444444444444
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5
+          ],
+          [
+            "height",
+            ">=",
+            0.8037382960319519
+          ],
+          [
+            "down_flank_difference",
+            "<=",
+            1.1835699081420898
+          ],
+          [
+            "down_base",
+            ">=",
+            8.655118942260742
+          ],
+          [
+            "across",
+            "<=",
+            9.010608673095703
+          ]
+        ],
+        "photos": 4,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      }
+    ],
+    "object_class": false
+  },
+  "bowl_rim": {
+    "form": "paper",
+    "positive_photos": 29,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4166666567325592
+          ],
+          [
+            "rails",
+            ">=",
+            4.847587585449219
+          ],
+          [
+            "width",
+            ">=",
+            0.3687500059604645
+          ],
+          [
+            "across_sides",
+            ">=",
+            10.731334686279297
+          ],
+          [
+            "across_base",
+            "<=",
+            14.908588409423828
+          ]
+        ],
+        "photos": 11,
+        "positive": 24,
+        "negative": 0,
+        "weight": 0.9615384615384616
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5
+          ],
+          [
+            "surround",
+            "<=",
+            -0.4840752184391022
+          ],
+          [
+            "width",
+            ">=",
+            0.48750001192092896
+          ],
+          [
+            "side_balance",
+            ">=",
+            0.9706249833106995
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 8,
+        "positive": 16,
+        "negative": 1,
+        "weight": 0.8947368421052632
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.20000000298023224
+          ],
+          [
+            "down_base",
+            ">=",
+            11.803768157958984
+          ],
+          [
+            "direction",
+            ">=",
+            -0.22085817158222198
+          ],
+          [
+            "rails",
+            ">=",
+            3.5475351810455322
+          ],
+          [
+            "aspect",
+            ">=",
+            0.9696969985961914
+          ]
+        ],
+        "photos": 14,
+        "positive": 22,
+        "negative": 27,
+        "weight": 0.45098039215686275
+      }
+    ],
+    "object_class": false,
+    "relations": {
+      "bowl_interior": {
+        "photos": 14,
+        "center": [
+          0.0,
+          0.0,
+          -0.08001295740617094,
+          -0.08732209779879885
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "branch": {
+    "form": "bark",
+    "positive_photos": 43,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.03030303120613098
+          ],
+          [
+            "aspect",
+            "<=",
+            0.3333333432674408
+          ],
+          [
+            "closure",
+            ">=",
+            1.21875
+          ]
+        ],
+        "photos": 20,
+        "positive": 22,
+        "negative": 0,
+        "weight": 0.9583333333333334
+      },
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.525938093662262
+          ],
+          [
+            "edges_vertical_difference",
+            "<=",
+            -3.095362424850464
+          ],
+          [
+            "height",
+            ">=",
+            0.09803921729326248
+          ],
+          [
+            "uprights",
+            ">=",
+            13.440789222717285
+          ],
+          [
+            "core",
+            ">=",
+            18.523595809936523
+          ]
+        ],
+        "photos": 7,
+        "positive": 9,
+        "negative": 1,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "across_base",
+            ">=",
+            16.247499465942383
+          ],
+          [
+            "down_base",
+            "<=",
+            9.125
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            6.21688985824585
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            14.160714149475098
+          ],
+          [
+            "aspect",
+            "<=",
+            0.625
+          ]
+        ],
+        "photos": 7,
+        "positive": 8,
+        "negative": 3,
+        "weight": 0.6923076923076923
+      }
+    ],
+    "object_class": false
+  },
+  "building": {
+    "form": "plaster",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4583333432674408
+          ],
+          [
+            "bottom",
+            "<=",
+            0.375
+          ],
+          [
+            "direction",
+            ">=",
+            0.2332519292831421
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            -1.1512097120285034
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.13124999403953552
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            18.73214340209961
+          ],
+          [
+            "bottom",
+            "<=",
+            0.6168224215507507
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            2.491553544998169
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            0.9799710512161255
+          ],
+          [
+            "uprights",
+            "<=",
+            3.5753204822540283
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 8,
+        "weight": 0.3076923076923077
+      }
+    ],
+    "object_class": false
+  },
+  "bus": {
+    "form": "blue",
+    "positive_photos": 8,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.40625
+          ],
+          [
+            "down_top",
+            ">=",
+            14.150175094604492
+          ],
+          [
+            "aspect",
+            "<=",
+            2.4000000953674316
+          ],
+          [
+            "down",
+            ">=",
+            11.502734184265137
+          ],
+          [
+            "variation",
+            "<=",
+            61.996089935302734
+          ]
+        ],
+        "photos": 7,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "bus_window": {
+        "photos": 8,
+        "center": [
+          0.048507268512559105,
+          -0.12808509097471835,
+          -0.8231508013939994,
+          -0.7965389729805148
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "bus_window": {
+    "form": "panel",
+    "positive_photos": 8,
+    "clauses": [
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            6.602499961853027
+          ],
+          [
+            "width",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "above",
+            ">=",
+            15.459053993225098
+          ],
+          [
+            "variation",
+            "<=",
+            47.95439910888672
+          ],
+          [
+            "across_top",
+            "<=",
+            8.575833320617676
+          ]
+        ],
+        "photos": 7,
+        "positive": 11,
+        "negative": 6,
+        "weight": 0.631578947368421
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3541666567325592
+          ],
+          [
+            "uprights",
+            ">=",
+            10.079545021057129
+          ],
+          [
+            "across",
+            "<=",
+            10.286458015441895
+          ],
+          [
+            "down_top",
+            ">=",
+            18.32007598876953
+          ],
+          [
+            "height",
+            ">=",
+            0.18518517911434174
+          ]
+        ],
+        "photos": 4,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "below",
+            ">=",
+            18.212793350219727
+          ],
+          [
+            "width",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "surround",
+            ">=",
+            1.8451964855194092
+          ],
+          [
+            "core",
+            ">=",
+            11.65959644317627
+          ],
+          [
+            "rail_balance",
+            "<=",
+            6.1032609939575195
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "cabinet": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "canopy": {
+    "form": "pine",
+    "positive_photos": 459,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.16875000298023224
+          ],
+          [
+            "across",
+            ">=",
+            7.731644630432129
+          ],
+          [
+            "below",
+            ">=",
+            10.536824226379395
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.4791666567325592
+          ],
+          [
+            "rim_strength",
+            ">=",
+            -0.5943958759307861
+          ]
+        ],
+        "photos": 110,
+        "positive": 147,
+        "negative": 12,
+        "weight": 0.9192546583850931
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.16249999403953552
+          ],
+          [
+            "across",
+            ">=",
+            6.650106906890869
+          ],
+          [
+            "width",
+            ">=",
+            0.23125000298023224
+          ],
+          [
+            "side_balance",
+            ">=",
+            1.1205357313156128
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.02500000037252903
+          ]
+        ],
+        "photos": 168,
+        "positive": 239,
+        "negative": 50,
+        "weight": 0.8247422680412371
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.15000000596046448
+          ],
+          [
+            "across",
+            ">=",
+            7.087666034698486
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.3541666567325592
+          ],
+          [
+            "aspect",
+            ">=",
+            0.7605633735656738
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.03125
+          ]
+        ],
+        "photos": 162,
+        "positive": 205,
+        "negative": 69,
+        "weight": 0.7463768115942029
+      }
+    ],
+    "object_class": false
+  },
+  "car": {
+    "form": "metal",
+    "positive_photos": 25,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            23.20892906188965
+          ],
+          [
+            "aspect",
+            ">=",
+            1.3043478727340698
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.375
+          ],
+          [
+            "rails",
+            ">=",
+            8.701704978942871
+          ],
+          [
+            "below",
+            "<=",
+            22.59786605834961
+          ]
+        ],
+        "photos": 18,
+        "positive": 26,
+        "negative": 1,
+        "weight": 0.9310344827586207
+      },
+      {
+        "all": [
+          [
+            "down",
+            ">=",
+            14.449786186218262
+          ],
+          [
+            "height",
+            ">=",
+            0.09345794469118118
+          ],
+          [
+            "aspect",
+            ">=",
+            1.0399999618530273
+          ],
+          [
+            "surround",
+            "<=",
+            -2.4347646236419678
+          ],
+          [
+            "across_base",
+            "<=",
+            8.065972328186035
+          ]
+        ],
+        "photos": 5,
+        "positive": 5,
+        "negative": 1,
+        "weight": 0.75
+      },
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            22.69463539123535
+          ],
+          [
+            "rail_balance",
+            "<=",
+            1.634615421295166
+          ],
+          [
+            "aspect",
+            ">=",
+            1.2999999523162842
+          ],
+          [
+            "bottom",
+            "<=",
+            0.672897219657898
+          ],
+          [
+            "height",
+            ">=",
+            0.09345794469118118
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true
+  },
+  "cargo_door": {
+    "form": "frame",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "carrot": {
+    "form": "gold",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "horizontal_coherence",
+            "<=",
+            10.946428298950195
+          ],
+          [
+            "closure",
+            ">=",
+            5.0407609939575195
+          ],
+          [
+            "height",
+            ">=",
+            0.10625000298023224
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8333333134651184
+          ],
+          [
+            "above",
+            "<=",
+            12.96757698059082
+          ]
+        ],
+        "photos": 3,
+        "positive": 15,
+        "negative": 13,
+        "weight": 0.5333333333333333
+      },
+      {
+        "all": [
+          [
+            "horizontal_coherence",
+            "<=",
+            11.303571701049805
+          ],
+          [
+            "across_top",
+            ">=",
+            9.640625
+          ],
+          [
+            "width",
+            ">=",
+            0.05833333358168602
+          ],
+          [
+            "closure",
+            ">=",
+            3.8203125
+          ],
+          [
+            "down",
+            "<=",
+            7.039473533630371
+          ]
+        ],
+        "photos": 4,
+        "positive": 12,
+        "negative": 23,
+        "weight": 0.35135135135135137
+      },
+      {
+        "all": [
+          [
+            "horizontal_coherence",
+            "<=",
+            11.482142448425293
+          ],
+          [
+            "across",
+            ">=",
+            9.744791984558105
+          ],
+          [
+            "across_top",
+            "<=",
+            11.137746810913086
+          ],
+          [
+            "upper_mirror_error",
+            ">=",
+            35.08333206176758
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            9.535714149475098
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 2,
+        "weight": 0.625
+      }
+    ],
+    "object_class": true
+  },
+  "caster": {
+    "form": "frame",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "cat": {
+    "form": "hide",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.48124998807907104
+          ],
+          [
+            "rails",
+            ">=",
+            2.9048078060150146
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6590909361839294
+          ],
+          [
+            "width",
+            ">=",
+            0.38749998807907104
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.2291666716337204
+          ]
+        ],
+        "photos": 14,
+        "positive": 18,
+        "negative": 3,
+        "weight": 0.8260869565217391
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.643750011920929
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -2.7219901084899902
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            3.288609743118286
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            4.955307483673096
+          ],
+          [
+            "height",
+            "<=",
+            0.856249988079071
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.40566039085388184
+          ],
+          [
+            "upper_mirror_error",
+            ">=",
+            68.5
+          ],
+          [
+            "rail_balance",
+            "<=",
+            4.598437309265137
+          ],
+          [
+            "down_flank_difference",
+            "<=",
+            1.4442927837371826
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6612903475761414
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 1,
+        "weight": 0.7142857142857143
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "cat_head": {
+        "photos": 17,
+        "center": [
+          -0.030035714285714273,
+          -0.18643442622950823,
+          -0.9704485369571656,
+          -1.0919415185050418
+        ],
+        "scale": [
+          0.11128749128919863,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "cat_head": {
+    "form": "hide",
+    "positive_photos": 19,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3958333432674408
+          ],
+          [
+            "bottom",
+            "<=",
+            0.5794392228126526
+          ],
+          [
+            "width",
+            ">=",
+            0.15000000596046448
+          ],
+          [
+            "top",
+            ">=",
+            0.13333334028720856
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.9193575382232666
+          ]
+        ],
+        "photos": 12,
+        "positive": 13,
+        "negative": 8,
+        "weight": 0.6086956521739131
+      },
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            17.089284896850586
+          ],
+          [
+            "rails",
+            ">=",
+            7.847005367279053
+          ],
+          [
+            "width",
+            ">=",
+            0.15000000596046448
+          ],
+          [
+            "aspect",
+            ">=",
+            1.1294118165969849
+          ],
+          [
+            "aspect",
+            "<=",
+            1.2999999523162842
+          ]
+        ],
+        "photos": 7,
+        "positive": 8,
+        "negative": 2,
+        "weight": 0.75
+      }
+    ],
+    "object_class": false,
+    "relations": {
+      "ear": {
+        "photos": 19,
+        "center": [
+          -0.004318959384844612,
+          -0.5562473009932343,
+          -1.1591288672826296,
+          -0.652303204547773
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "eye": {
+        "photos": 18,
+        "center": [
+          -0.012274759410539238,
+          0.023328474403031072,
+          -1.9045338829165517,
+          -2.1217362859595807
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "ceiling": {
+    "form": "plaster",
+    "positive_photos": 60,
+    "clauses": [
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "aspect",
+            ">=",
+            2.8888888359069824
+          ],
+          [
+            "direction",
+            "<=",
+            -0.16128499805927277
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.852465033531189
+          ],
+          [
+            "down",
+            "<=",
+            7.835123538970947
+          ]
+        ],
+        "photos": 29,
+        "positive": 63,
+        "negative": 5,
+        "weight": 0.9142857142857143
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "height",
+            "<=",
+            0.3375000059604645
+          ],
+          [
+            "width",
+            ">=",
+            0.4625000059604645
+          ],
+          [
+            "down_top",
+            ">=",
+            1.6865885257720947
+          ],
+          [
+            "direction",
+            "<=",
+            -0.12985248863697052
+          ]
+        ],
+        "photos": 33,
+        "positive": 63,
+        "negative": 16,
+        "weight": 0.7901234567901234
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "aspect",
+            ">=",
+            1.841269850730896
+          ],
+          [
+            "surround",
+            ">=",
+            0.4222690761089325
+          ],
+          [
+            "height",
+            "<=",
+            0.4000000059604645
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            1.0796297788619995
+          ]
+        ],
+        "photos": 7,
+        "positive": 14,
+        "negative": 8,
+        "weight": 0.625
+      }
+    ],
+    "object_class": false
+  },
+  "chair": {
+    "form": "wood",
+    "positive_photos": 29,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            1.419354796409607
+          ],
+          [
+            "across_base",
+            ">=",
+            8.153124809265137
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            26.85714340209961
+          ],
+          [
+            "down_flank_difference",
+            ">=",
+            3.6458332538604736
+          ],
+          [
+            "upper_mirror_error",
+            ">=",
+            39.5
+          ]
+        ],
+        "photos": 9,
+        "positive": 10,
+        "negative": 1,
+        "weight": 0.8461538461538461
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            1.0800000429153442
+          ],
+          [
+            "above",
+            ">=",
+            14.668733596801758
+          ],
+          [
+            "width",
+            ">=",
+            0.11874999850988388
+          ],
+          [
+            "side_balance",
+            ">=",
+            4.683035850524902
+          ],
+          [
+            "edges_vertical_difference",
+            ">=",
+            11.059282302856445
+          ]
+        ],
+        "photos": 6,
+        "positive": 7,
+        "negative": 8,
+        "weight": 0.47058823529411764
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            2.0
+          ],
+          [
+            "side_balance",
+            ">=",
+            4.19921875
+          ],
+          [
+            "across_base",
+            ">=",
+            8.630208015441895
+          ],
+          [
+            "closure",
+            ">=",
+            9.0
+          ],
+          [
+            "width",
+            ">=",
+            0.17499999701976776
+          ]
+        ],
+        "photos": 5,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "armrest": {
+        "photos": 6,
+        "center": [
+          0.00408954001014392,
+          -0.22350080489660248,
+          -0.3647447511565678,
+          -0.5846010335117109
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "chair_back": {
+        "photos": 12,
+        "center": [
+          0.09166666666666666,
+          -0.9534941520467834,
+          -0.6241543090729939,
+          -0.22683360496302105
+        ],
+        "scale": [
+          0.3300642105263153,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "chair_slat": {
+        "photos": 8,
+        "center": [
+          0.0,
+          0.7936119814694023,
+          -2.511643205824908,
+          -0.28030139980924135
+        ],
+        "scale": [
+          0.08,
+          0.1804079375054535,
+          0.34789517986107665,
+          0.5826650071676884
+        ]
+      }
+    }
+  },
+  "chair_back": {
+    "form": "fabric",
+    "positive_photos": 12,
+    "clauses": [
+      {
+        "all": [
+          [
+            "upper_mirror_error",
+            ">=",
+            69.5
+          ],
+          [
+            "edges_vertical_difference",
+            "<=",
+            -4.725727558135986
+          ],
+          [
+            "rail_balance",
+            "<=",
+            5.870535850524902
+          ],
+          [
+            "side_balance",
+            ">=",
+            10.90625
+          ],
+          [
+            "width",
+            ">=",
+            0.07500000298023224
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            8.840277671813965
+          ],
+          [
+            "edges_base",
+            "<=",
+            13.567062377929688
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8125
+          ],
+          [
+            "height",
+            ">=",
+            0.09375
+          ],
+          [
+            "rail_balance",
+            ">=",
+            11.709135055541992
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 2,
+        "weight": 0.625
+      },
+      {
+        "all": [
+          [
+            "below",
+            ">=",
+            9.085532188415527
+          ],
+          [
+            "width",
+            ">=",
+            0.25
+          ],
+          [
+            "height",
+            "<=",
+            0.28333333134651184
+          ],
+          [
+            "aspect",
+            "<=",
+            3.0714285373687744
+          ],
+          [
+            "core",
+            ">=",
+            10.788493156433105
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 12,
+        "weight": 0.23529411764705882
+      }
+    ],
+    "object_class": false
+  },
+  "chair_leg": {
+    "form": "wood",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.3333333432674408
+          ],
+          [
+            "top",
+            ">=",
+            0.550000011920929
+          ],
+          [
+            "width",
+            "<=",
+            0.03125
+          ],
+          [
+            "down",
+            ">=",
+            5.42976188659668
+          ]
+        ],
+        "photos": 3,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      },
+      {
+        "all": [
+          [
+            "top",
+            ">=",
+            0.6666666865348816
+          ],
+          [
+            "core",
+            ">=",
+            16.836044311523438
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            10.660714149475098
+          ],
+          [
+            "mirror_error",
+            ">=",
+            33.78125
+          ],
+          [
+            "surround",
+            "<=",
+            -2.4497413635253906
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 5,
+        "weight": 0.4
+      }
+    ],
+    "object_class": false
+  },
+  "chair_slat": {
+    "form": "wood",
+    "positive_photos": 8,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 6,
+        "positive": 26,
+        "negative": 0,
+        "weight": 0.9642857142857143
+      }
+    ],
+    "object_class": false
+  },
+  "chair_spindle": {
+    "form": "wood",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "clock": {
+    "form": "frame",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "across_sides",
+            ">=",
+            12.983217239379883
+          ],
+          [
+            "width",
+            ">=",
+            0.17499999701976776
+          ],
+          [
+            "down_base",
+            ">=",
+            15.856666564941406
+          ],
+          [
+            "rail_balance",
+            "<=",
+            14.576171875
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            24.321428298950195
+          ]
+        ],
+        "photos": 8,
+        "positive": 13,
+        "negative": 2,
+        "weight": 0.8235294117647058
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            14.422916412353516
+          ],
+          [
+            "height",
+            ">=",
+            0.125
+          ],
+          [
+            "down",
+            ">=",
+            10.496354103088379
+          ],
+          [
+            "lower_mirror_error",
+            "<=",
+            36.83333206176758
+          ],
+          [
+            "edges_vertical_difference",
+            "<=",
+            0.871345579624176
+          ]
+        ],
+        "photos": 9,
+        "positive": 16,
+        "negative": 5,
+        "weight": 0.7391304347826086
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3333333432674408
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            0.20282147824764252
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.8072944283485413
+          ],
+          [
+            "down_top",
+            ">=",
+            10.727739334106445
+          ]
+        ],
+        "photos": 5,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "clock_face": {
+        "photos": 17,
+        "center": [
+          0.0,
+          0.0,
+          -0.13975345656837757,
+          -0.13974934720288845
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "clock_face": {
+    "form": "paper",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            14.4375
+          ],
+          [
+            "width",
+            ">=",
+            0.125
+          ],
+          [
+            "across_base",
+            ">=",
+            13.060714721679688
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6341463327407837
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            2.5997462272644043
+          ]
+        ],
+        "photos": 10,
+        "positive": 21,
+        "negative": 2,
+        "weight": 0.88
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            15.159722328186035
+          ],
+          [
+            "width",
+            ">=",
+            0.08749999850988388
+          ],
+          [
+            "edges_vertical_difference",
+            "<=",
+            0.871345579624176
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.2589285671710968
+          ],
+          [
+            "across_top",
+            ">=",
+            13.544270515441895
+          ]
+        ],
+        "photos": 4,
+        "positive": 10,
+        "negative": 2,
+        "weight": 0.7857142857142857
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3125
+          ],
+          [
+            "bottom",
+            "<=",
+            0.4749999940395355
+          ],
+          [
+            "lower_mirror_error",
+            "<=",
+            26.0
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            14.821428298950195
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.375
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 3,
+        "weight": 0.6923076923076923
+      }
+    ],
+    "object_class": false,
+    "relations": {
+      "clock_hand": {
+        "photos": 17,
+        "center": [
+          0.023397235651067244,
+          -0.017408849051887196,
+          -1.555235428036408,
+          -1.4821813819962126
+        ],
+        "scale": [
+          0.10686965446640098,
+          0.08,
+          0.3297142251299006,
+          0.3638256597685142
+        ]
+      }
+    }
+  },
+  "clock_hand": {
+    "form": "detail",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.028301887214183807
+          ],
+          [
+            "height",
+            "<=",
+            0.04672897234559059
+          ],
+          [
+            "across",
+            "<=",
+            19.1011905670166
+          ]
+        ],
+        "photos": 6,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            20.252031326293945
+          ],
+          [
+            "horizontal_turns",
+            "<=",
+            0.2708333432674408
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -2.9277024269104004
+          ],
+          [
+            "uprights",
+            ">=",
+            7.375
+          ],
+          [
+            "above",
+            ">=",
+            15.962969779968262
+          ]
+        ],
+        "photos": 7,
+        "positive": 11,
+        "negative": 6,
+        "weight": 0.631578947368421
+      },
+      {
+        "all": [
+          [
+            "height",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 5,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "closed_eye": {
+    "form": "detail",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "control_panel": {
+    "form": "metal",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            ">=",
+            3.4230222702026367
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            1.0606764554977417
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            -1.613667607307434
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            -2.1770832538604736
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      },
+      {
+        "all": [
+          [
+            "bottom",
+            "<=",
+            0.5
+          ],
+          [
+            "bottom",
+            ">=",
+            0.4833333194255829
+          ],
+          [
+            "across_top",
+            "<=",
+            5.789522171020508
+          ],
+          [
+            "across",
+            ">=",
+            4.487245082855225
+          ],
+          [
+            "side_balance",
+            "<=",
+            2.362499952316284
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 4,
+        "weight": 0.4444444444444444
+      }
+    ],
+    "object_class": false
+  },
+  "countertop": {
+    "form": "slab",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "cup": {
+    "form": "clay",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            15.182812690734863
+          ],
+          [
+            "width",
+            ">=",
+            0.13124999403953552
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.5672190189361572
+          ],
+          [
+            "across_base",
+            ">=",
+            11.037698745727539
+          ],
+          [
+            "across",
+            "<=",
+            13.665631294250488
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      },
+      {
+        "all": [
+          [
+            "above",
+            "<=",
+            11.912349700927734
+          ],
+          [
+            "closure",
+            ">=",
+            4.3660712242126465
+          ],
+          [
+            "bottom",
+            ">=",
+            0.7666666507720947
+          ],
+          [
+            "edges_vertical_difference",
+            ">=",
+            1.0305982828140259
+          ],
+          [
+            "across_base",
+            ">=",
+            7.020833492279053
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 15,
+        "weight": 0.36
+      },
+      {
+        "all": [
+          [
+            "horizontal_coherence",
+            ">=",
+            29.589284896850586
+          ],
+          [
+            "above",
+            "<=",
+            10.535511016845703
+          ],
+          [
+            "across_sides",
+            ">=",
+            11.176566123962402
+          ],
+          [
+            "core",
+            "<=",
+            16.835418701171875
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            1.064788579940796
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true
+  },
+  "cup_handle": {
+    "form": "clay",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "cup_opening": {
+    "form": "bark",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            19.334135055541992
+          ],
+          [
+            "edges",
+            "<=",
+            20.87058448791504
+          ],
+          [
+            "down_sides",
+            ">=",
+            11.038874626159668
+          ]
+        ],
+        "photos": 3,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      },
+      {
+        "all": [
+          [
+            "surround",
+            ">=",
+            3.8317830562591553
+          ],
+          [
+            "width",
+            ">=",
+            0.18333333730697632
+          ],
+          [
+            "rails",
+            ">=",
+            12.107954978942871
+          ],
+          [
+            "width",
+            "<=",
+            0.22499999403953552
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "cup_rim": {
+    "form": "paper",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "rim_strength",
+            ">=",
+            5.345820426940918
+          ],
+          [
+            "width",
+            ">=",
+            0.13124999403953552
+          ],
+          [
+            "surround",
+            "<=",
+            -1.471376657485962
+          ],
+          [
+            "down",
+            "<=",
+            13.049498558044434
+          ],
+          [
+            "upper_mirror_error",
+            "<=",
+            31.41666603088379
+          ]
+        ],
+        "photos": 4,
+        "positive": 11,
+        "negative": 1,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "rails",
+            ">=",
+            10.695478439331055
+          ],
+          [
+            "width",
+            ">=",
+            0.18333333730697632
+          ],
+          [
+            "bottom",
+            ">=",
+            0.7421875
+          ],
+          [
+            "bottom",
+            "<=",
+            0.8187500238418579
+          ],
+          [
+            "across_sides",
+            ">=",
+            14.437079429626465
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 1,
+        "weight": 0.6666666666666666
+      }
+    ],
+    "object_class": false
+  },
+  "curtain": {
+    "form": "fabric",
+    "positive_photos": 13,
+    "clauses": [
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.4462658166885376
+          ],
+          [
+            "top",
+            "<=",
+            0.0062500000931322575
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.08749999850988388
+          ],
+          [
+            "across_sides",
+            ">=",
+            13.477272987365723
+          ]
+        ],
+        "photos": 12,
+        "positive": 23,
+        "negative": 0,
+        "weight": 0.96
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "direction",
+            ">=",
+            0.2355944961309433
+          ],
+          [
+            "uprights",
+            ">=",
+            4.8552632331848145
+          ],
+          [
+            "down_sides",
+            "<=",
+            5.348958492279053
+          ],
+          [
+            "edges_flank_difference",
+            ">=",
+            1.4088408946990967
+          ]
+        ],
+        "photos": 6,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      }
+    ],
+    "object_class": false
+  },
+  "desk": {
+    "form": "bark",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "dining_table": {
+    "form": "wood",
+    "positive_photos": 12,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.71875
+          ],
+          [
+            "across",
+            ">=",
+            6.79060173034668
+          ],
+          [
+            "bottom",
+            ">=",
+            0.800000011920929
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            1.2541884183883667
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            25.053571701049805
+          ]
+        ],
+        "photos": 7,
+        "positive": 14,
+        "negative": 11,
+        "weight": 0.5555555555555556
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "across_sides",
+            ">=",
+            6.299479007720947
+          ],
+          [
+            "across_sides",
+            "<=",
+            7.340863227844238
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -2.686521530151367
+          ],
+          [
+            "down_flank_difference",
+            ">=",
+            0.9119791388511658
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 2,
+        "weight": 0.7692307692307693
+      },
+      {
+        "all": [
+          [
+            "mirror_error",
+            ">=",
+            60.25
+          ],
+          [
+            "height",
+            ">=",
+            0.5420560836791992
+          ],
+          [
+            "top",
+            ">=",
+            0.35624998807907104
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            0.9904729723930359
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            0.8358657360076904
+          ]
+        ],
+        "photos": 4,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      }
+    ],
+    "object_class": true
+  },
+  "dirt_track": {
+    "form": "clay",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "display": {
+    "form": "panel",
+    "positive_photos": 41,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            13.914772987365723
+          ],
+          [
+            "width",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "aspect",
+            ">=",
+            1.0833333730697632
+          ],
+          [
+            "height",
+            ">=",
+            0.11666666716337204
+          ],
+          [
+            "top",
+            ">=",
+            0.12903225421905518
+          ]
+        ],
+        "photos": 24,
+        "positive": 70,
+        "negative": 2,
+        "weight": 0.9594594594594594
+      },
+      {
+        "all": [
+          [
+            "rails",
+            ">=",
+            9.986607551574707
+          ],
+          [
+            "width",
+            ">=",
+            0.19374999403953552
+          ],
+          [
+            "rails",
+            ">=",
+            15.82758617401123
+          ],
+          [
+            "bottom",
+            "<=",
+            0.550000011920929
+          ],
+          [
+            "top",
+            ">=",
+            0.08490566164255142
+          ]
+        ],
+        "photos": 14,
+        "positive": 26,
+        "negative": 2,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            6.693181991577148
+          ],
+          [
+            "width",
+            ">=",
+            0.21875
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.2291666716337204
+          ],
+          [
+            "across_top",
+            "<=",
+            3.513392925262451
+          ]
+        ],
+        "photos": 7,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      }
+    ],
+    "object_class": false
+  },
+  "donut": {
+    "form": "clay",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "across_sides",
+            ">=",
+            9.21267318725586
+          ],
+          [
+            "aspect",
+            ">=",
+            1.1538461446762085
+          ],
+          [
+            "height",
+            ">=",
+            0.08749999850988388
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.17499999701976776
+          ],
+          [
+            "down",
+            "<=",
+            13.24321460723877
+          ]
+        ],
+        "photos": 3,
+        "positive": 18,
+        "negative": 31,
+        "weight": 0.37254901960784315
+      }
+    ],
+    "object_class": true
+  },
+  "door_divider": {
+    "form": "frame",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            10.199999809265137
+          ],
+          [
+            "closure",
+            ">=",
+            2.875
+          ]
+        ],
+        "photos": 4,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "door_frame": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "doorway": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "ear": {
+    "form": "bark",
+    "positive_photos": 21,
+    "clauses": [
+      {
+        "all": [
+          [
+            "bottom",
+            "<=",
+            0.5062500238418579
+          ],
+          [
+            "core",
+            ">=",
+            13.455007553100586
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.34645670652389526
+          ],
+          [
+            "side_balance",
+            ">=",
+            12.118749618530273
+          ],
+          [
+            "height",
+            ">=",
+            0.08264462649822235
+          ]
+        ],
+        "photos": 13,
+        "positive": 20,
+        "negative": 8,
+        "weight": 0.7
+      },
+      {
+        "all": [
+          [
+            "bottom",
+            "<=",
+            0.5
+          ],
+          [
+            "core",
+            ">=",
+            14.13775634765625
+          ],
+          [
+            "above",
+            "<=",
+            8.278202056884766
+          ],
+          [
+            "closure",
+            ">=",
+            5.150000095367432
+          ],
+          [
+            "down",
+            "<=",
+            11.489285469055176
+          ]
+        ],
+        "photos": 6,
+        "positive": 14,
+        "negative": 9,
+        "weight": 0.6
+      },
+      {
+        "all": [
+          [
+            "bottom",
+            "<=",
+            0.38317757844924927
+          ],
+          [
+            "mirror_error",
+            ">=",
+            40.34375
+          ],
+          [
+            "aspect",
+            "<=",
+            0.9666666388511658
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6666666865348816
+          ],
+          [
+            "rails",
+            "<=",
+            7.5625
+          ]
+        ],
+        "photos": 10,
+        "positive": 12,
+        "negative": 4,
+        "weight": 0.7222222222222222
+      }
+    ],
+    "object_class": false
+  },
+  "eye": {
+    "form": "detail",
+    "positive_photos": 22,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            "<=",
+            0.028301887214183807
+          ],
+          [
+            "width",
+            "<=",
+            0.03333333507180214
+          ]
+        ],
+        "photos": 12,
+        "positive": 22,
+        "negative": 0,
+        "weight": 0.9583333333333334
+      },
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            31.13933753967285
+          ],
+          [
+            "height",
+            "<=",
+            0.04672897234559059
+          ],
+          [
+            "top",
+            "<=",
+            0.550000011920929
+          ],
+          [
+            "rail_balance",
+            "<=",
+            11.375
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.21259842813014984
+          ]
+        ],
+        "photos": 11,
+        "positive": 19,
+        "negative": 2,
+        "weight": 0.8695652173913043
+      },
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            12.291666984558105
+          ],
+          [
+            "height",
+            "<=",
+            0.04672897234559059
+          ],
+          [
+            "rim_strength",
+            "<=",
+            6.18959903717041
+          ],
+          [
+            "down_base",
+            ">=",
+            37.5625
+          ]
+        ],
+        "photos": 4,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": false
+  },
+  "floor": {
+    "form": "wood",
+    "positive_photos": 127,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.737500011920929
+          ],
+          [
+            "top",
+            ">=",
+            0.512499988079071
+          ],
+          [
+            "down",
+            "<=",
+            5.82418966293335
+          ],
+          [
+            "across_sides",
+            ">=",
+            2.5145785808563232
+          ],
+          [
+            "edges_vertical_difference",
+            ">=",
+            1.7201287746429443
+          ]
+        ],
+        "photos": 76,
+        "positive": 171,
+        "negative": 6,
+        "weight": 0.9608938547486033
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.5249999761581421
+          ],
+          [
+            "top",
+            ">=",
+            0.4464285671710968
+          ],
+          [
+            "down_base",
+            "<=",
+            3.654101610183716
+          ],
+          [
+            "across_base",
+            ">=",
+            1.8190103769302368
+          ],
+          [
+            "aspect",
+            "<=",
+            4.102564334869385
+          ]
+        ],
+        "photos": 58,
+        "positive": 103,
+        "negative": 13,
+        "weight": 0.8813559322033898
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.2750000059604645
+          ],
+          [
+            "edges_base",
+            "<=",
+            7.5506486892700195
+          ],
+          [
+            "top",
+            ">=",
+            0.4000000059604645
+          ],
+          [
+            "down",
+            "<=",
+            5.313889026641846
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            10.75
+          ]
+        ],
+        "photos": 31,
+        "positive": 50,
+        "negative": 33,
+        "weight": 0.6
+      }
+    ],
+    "object_class": false
+  },
+  "footboard": {
+    "form": "wood",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "footrest": {
+    "form": "paper",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "forearm": {
+    "form": "skin",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "fork": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_vertical_difference",
+            ">=",
+            8.8634614944458
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            1.0040974617004395
+          ],
+          [
+            "surround",
+            ">=",
+            0.9589807391166687
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            4.14722204208374
+          ],
+          [
+            "height",
+            ">=",
+            0.0625
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true
+  },
+  "fork_tine": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            24.834156036376953
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.4166666567325592
+          ],
+          [
+            "horizontal_coherence",
+            "<=",
+            11.071428298950195
+          ],
+          [
+            "mirror_error",
+            ">=",
+            59.59375
+          ],
+          [
+            "width",
+            "<=",
+            0.12142857164144516
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "core",
+            ">=",
+            27.765579223632812
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.4166666567325592
+          ],
+          [
+            "rail_balance",
+            ">=",
+            9.9296875
+          ],
+          [
+            "rail_balance",
+            "<=",
+            17.454166412353516
+          ],
+          [
+            "height",
+            "<=",
+            0.24444444477558136
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 2,
+        "weight": 0.7
+      }
+    ],
+    "object_class": false
+  },
+  "freight_car": {
+    "form": "navy",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "giraffe": {
+    "form": "hide",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5416666865348816
+          ],
+          [
+            "top",
+            ">=",
+            0.6074766516685486
+          ],
+          [
+            "side_balance",
+            ">=",
+            8.046131134033203
+          ],
+          [
+            "width",
+            ">=",
+            0.19374999403953552
+          ],
+          [
+            "down_flank_difference",
+            ">=",
+            2.3948659896850586
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4583333432674408
+          ],
+          [
+            "lower_mirror_error",
+            "<=",
+            34.66666793823242
+          ],
+          [
+            "across_sides",
+            ">=",
+            10.229999542236328
+          ],
+          [
+            "below",
+            "<=",
+            7.0277276039123535
+          ],
+          [
+            "across_top",
+            "<=",
+            14.557291984558105
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true
+  },
+  "giraffe_head": {
+    "form": "clay",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5208333134651184
+          ],
+          [
+            "bottom",
+            "<=",
+            0.4333333373069763
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -3.6668357849121094
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            2.286038875579834
+          ],
+          [
+            "width",
+            ">=",
+            0.16875000298023224
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "giraffe_neck": {
+    "form": "hide",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4375
+          ],
+          [
+            "across",
+            ">=",
+            11.182748794555664
+          ],
+          [
+            "width",
+            ">=",
+            0.22499999403953552
+          ],
+          [
+            "variation",
+            "<=",
+            48.757225036621094
+          ],
+          [
+            "down",
+            ">=",
+            11.03253173828125
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "glass_bowl": {
+    "form": "panel",
+    "positive_photos": 11,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_vertical_difference",
+            "<=",
+            -3.644052743911743
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.2916666567325592
+          ],
+          [
+            "surround",
+            "<=",
+            -1.9532796144485474
+          ],
+          [
+            "aspect",
+            "<=",
+            0.8048780560493469
+          ],
+          [
+            "aspect",
+            ">=",
+            0.7111111283302307
+          ]
+        ],
+        "photos": 7,
+        "positive": 8,
+        "negative": 3,
+        "weight": 0.6923076923076923
+      },
+      {
+        "all": [
+          [
+            "across_vertical_difference",
+            "<=",
+            -0.7853513360023499
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            14.035714149475098
+          ],
+          [
+            "edges_base",
+            "<=",
+            16.043548583984375
+          ],
+          [
+            "across",
+            ">=",
+            7.881927013397217
+          ],
+          [
+            "down_base",
+            ">=",
+            8.125
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 15,
+        "weight": 0.30434782608695654
+      },
+      {
+        "all": [
+          [
+            "below",
+            ">=",
+            13.103612899780273
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.734875500202179
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            -1.3395832777023315
+          ],
+          [
+            "edges",
+            "<=",
+            21.18899917602539
+          ],
+          [
+            "across",
+            ">=",
+            9.091282844543457
+          ]
+        ],
+        "photos": 4,
+        "positive": 5,
+        "negative": 40,
+        "weight": 0.1276595744680851
+      }
+    ],
+    "object_class": false
+  },
+  "glass_foot": {
+    "form": "metal",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "glass_rim": {
+    "form": "paper",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "glass_stem": {
+    "form": "paper",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "ground": {
+    "form": "clay",
+    "positive_photos": 576,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "above",
+            ">=",
+            8.261327743530273
+          ],
+          [
+            "above",
+            ">=",
+            14.187408447265625
+          ],
+          [
+            "lower_mirror_error",
+            "<=",
+            31.83333396911621
+          ],
+          [
+            "above",
+            ">=",
+            17.01118278503418
+          ]
+        ],
+        "photos": 203,
+        "positive": 458,
+        "negative": 7,
+        "weight": 0.9828693790149893
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "above",
+            ">=",
+            7.155850410461426
+          ],
+          [
+            "down_top",
+            ">=",
+            7.391711235046387
+          ],
+          [
+            "variation",
+            "<=",
+            44.11100387573242
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            8.696428298950195
+          ]
+        ],
+        "photos": 200,
+        "positive": 365,
+        "negative": 12,
+        "weight": 0.9656992084432717
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "above",
+            ">=",
+            8.795631408691406
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.2708333432674408
+          ],
+          [
+            "across_sides",
+            "<=",
+            5.96945333480835
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            0.6154622435569763
+          ]
+        ],
+        "photos": 156,
+        "positive": 291,
+        "negative": 17,
+        "weight": 0.9419354838709677
+      }
+    ],
+    "object_class": false,
+    "votes": {
+      "positive_photos": 426,
+      "tests": [
+        [
+          "width",
+          0.956250011920929,
+          1.4516442873992417
+        ],
+        [
+          "above",
+          15.852128982543945,
+          0.5672159561386743
+        ],
+        [
+          "bottom",
+          0.9916666746139526,
+          0.5467876688348309
+        ],
+        [
+          "across_flank_difference",
+          0.013216146267950535,
+          -0.5895083742206519
+        ],
+        [
+          "bottom",
+          0.9798657894134521,
+          0.3557976355017255
+        ],
+        [
+          "direction",
+          -0.22130145132541656,
+          -0.33168889125543116
+        ],
+        [
+          "horizontal_turns",
+          0.3333333432674408,
+          0.25151804125078553
+        ],
+        [
+          "lower_mirror_error",
+          29.08333396911621,
+          -0.2398581808198424
+        ],
+        [
+          "upper_mirror_error",
+          108.33333587646484,
+          0.22188640735874116
+        ],
+        [
+          "width",
+          0.731249988079071,
+          0.33536978825409053
+        ],
+        [
+          "vertical_turns",
+          0.6875,
+          0.2553643080017653
+        ],
+        [
+          "variation",
+          53.55982971191406,
+          -0.25230004745602014
+        ],
+        [
+          "down_top",
+          6.666666507720947,
+          0.23485745817383968
+        ],
+        [
+          "height",
+          0.8691588640213013,
+          0.19683571887006554
+        ],
+        [
+          "width",
+          0.731249988079071,
+          0.23127933814026677
+        ],
+        [
+          "surround",
+          1.4324188232421875,
+          0.20660665963778063
+        ],
+        [
+          "above",
+          8.658534049987793,
+          0.1988239080738751
+        ],
+        [
+          "horizontal_turns",
+          0.5,
+          0.14623441851020566
+        ],
+        [
+          "above",
+          16.883638381958008,
+          -0.17226713599600885
+        ],
+        [
+          "across_flank_difference",
+          1.8555783033370972,
+          0.13631793397591746
+        ],
+        [
+          "height",
+          0.34343433380126953,
+          0.14089684654836282
+        ],
+        [
+          "down_flank_difference",
+          0.11030783504247665,
+          -0.1449973216746391
+        ],
+        [
+          "width",
+          0.731249988079071,
+          0.16917273851620054
+        ],
+        [
+          "edges_vertical_difference",
+          9.468520164489746,
+          0.16392414294955818
+        ]
+      ],
+      "calibration": [
+        3.150952187831669,
+        29,
+        58
+      ],
+      "calibration_total": [
+        116,
+        793
+      ]
+    }
+  },
+  "hand": {
+    "form": "skin",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "headboard": {
+    "form": "wood",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.42500001192092896
+          ],
+          [
+            "rails",
+            ">=",
+            3.807795763015747
+          ],
+          [
+            "bottom",
+            "<=",
+            0.5062500238418579
+          ],
+          [
+            "bottom",
+            ">=",
+            0.4749999940395355
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "horizontal_slats": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "horizontal_coherence",
+            ">=",
+            48.01785659790039
+          ],
+          [
+            "down_sides",
+            ">=",
+            19.675296783447266
+          ],
+          [
+            "width",
+            ">=",
+            0.15887850522994995
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "uprights",
+            ">=",
+            4.946614742279053
+          ],
+          [
+            "direction",
+            "<=",
+            -0.33395981788635254
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "hull": {
+    "form": "bark",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "infield_dirt": {
+    "form": "hide",
+    "positive_photos": 18,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.6688741445541382
+          ],
+          [
+            "mirror_error",
+            "<=",
+            31.34375
+          ],
+          [
+            "down_top",
+            ">=",
+            4.648633003234863
+          ],
+          [
+            "rim_strength",
+            "<=",
+            0.2776334285736084
+          ],
+          [
+            "across_base",
+            "<=",
+            1.950193166732788
+          ]
+        ],
+        "photos": 8,
+        "positive": 22,
+        "negative": 10,
+        "weight": 0.6764705882352942
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.6688741445541382
+          ],
+          [
+            "rails",
+            ">=",
+            3.7926979064941406
+          ],
+          [
+            "side_balance",
+            "<=",
+            1.196969747543335
+          ],
+          [
+            "aspect",
+            ">=",
+            3.9024391174316406
+          ]
+        ],
+        "photos": 6,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.6688741445541382
+          ],
+          [
+            "top",
+            ">=",
+            0.637499988079071
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -4.513543605804443
+          ],
+          [
+            "above",
+            ">=",
+            10.98393726348877
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "keyboard": {
+    "form": "frame",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.5062500238418579
+          ],
+          [
+            "side_balance",
+            ">=",
+            1.0304877758026123
+          ],
+          [
+            "aspect",
+            ">=",
+            1.7916666269302368
+          ],
+          [
+            "below",
+            "<=",
+            1.3600820302963257
+          ],
+          [
+            "width",
+            ">=",
+            0.6312500238418579
+          ]
+        ],
+        "photos": 5,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.5062500238418579
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.03750000149011612
+          ],
+          [
+            "aspect",
+            ">=",
+            1.7916666269302368
+          ],
+          [
+            "edges_flank_difference",
+            ">=",
+            3.363349437713623
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            3.3333332538604736
+          ],
+          [
+            "mirror_error",
+            ">=",
+            53.1875
+          ],
+          [
+            "variation",
+            "<=",
+            49.774715423583984
+          ],
+          [
+            "surround",
+            "<=",
+            0.08969707787036896
+          ],
+          [
+            "down_flank_difference",
+            ">=",
+            1.2227864265441895
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "keycap": {
+        "photos": 6,
+        "center": [
+          -0.07475749803524293,
+          -0.00131514671275945,
+          -3.249717316649102,
+          -2.359264430256938
+        ],
+        "scale": [
+          0.08,
+          0.08385086188354451,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "keycap": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            "<=",
+            0.0416666679084301
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ]
+        ],
+        "photos": 4,
+        "positive": 105,
+        "negative": 0,
+        "weight": 0.9906542056074766
+      },
+      {
+        "all": [
+          [
+            "top",
+            ">=",
+            0.7916666865348816
+          ],
+          [
+            "width",
+            "<=",
+            0.04374999925494194
+          ],
+          [
+            "aspect",
+            ">=",
+            1.2000000476837158
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.6385214924812317
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.41874998807907104
+          ]
+        ],
+        "photos": 3,
+        "positive": 41,
+        "negative": 1,
+        "weight": 0.9545454545454546
+      },
+      {
+        "all": [
+          [
+            "top",
+            ">=",
+            0.7416666746139526
+          ],
+          [
+            "width",
+            "<=",
+            0.04374999925494194
+          ],
+          [
+            "height",
+            "<=",
+            0.05000000074505806
+          ],
+          [
+            "mirror_error",
+            "<=",
+            13.1875
+          ],
+          [
+            "uprights",
+            ">=",
+            5.135416507720947
+          ]
+        ],
+        "photos": 3,
+        "positive": 43,
+        "negative": 13,
+        "weight": 0.7586206896551724
+      }
+    ],
+    "object_class": false
+  },
+  "kite": {
+    "form": "fabric",
+    "positive_photos": 20,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -3.159360647201538
+          ],
+          [
+            "above",
+            "<=",
+            5.054050922393799
+          ],
+          [
+            "variation",
+            "<=",
+            37.69406509399414
+          ],
+          [
+            "top",
+            "<=",
+            0.3684210479259491
+          ],
+          [
+            "below",
+            "<=",
+            4.702963352203369
+          ]
+        ],
+        "photos": 13,
+        "positive": 28,
+        "negative": 1,
+        "weight": 0.9354838709677419
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -5.410547256469727
+          ],
+          [
+            "edges_sides",
+            "<=",
+            23.0156307220459
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            2.444385528564453
+          ],
+          [
+            "top",
+            "<=",
+            0.420560747385025
+          ]
+        ],
+        "photos": 7,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -7.090569019317627
+          ],
+          [
+            "edges_base",
+            "<=",
+            33.118919372558594
+          ],
+          [
+            "uprights",
+            "<=",
+            12.895833015441895
+          ],
+          [
+            "aspect",
+            "<=",
+            1.600000023841858
+          ],
+          [
+            "width",
+            "<=",
+            0.15000000596046448
+          ]
+        ],
+        "photos": 5,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      }
+    ],
+    "object_class": true
+  },
+  "knife": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down",
+            "<=",
+            5.909722328186035
+          ],
+          [
+            "edges_sides",
+            ">=",
+            14.165420532226562
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.0833333358168602
+          ],
+          [
+            "mirror_error",
+            ">=",
+            15.28125
+          ],
+          [
+            "below",
+            "<=",
+            20.164997100830078
+          ]
+        ],
+        "photos": 3,
+        "positive": 15,
+        "negative": 18,
+        "weight": 0.45714285714285713
+      }
+    ],
+    "object_class": true
+  },
+  "laptop": {
+    "form": "metal",
+    "positive_photos": 16,
+    "clauses": [
+      {
+        "all": [
+          [
+            "variation",
+            ">=",
+            66.61957550048828
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8399999737739563
+          ],
+          [
+            "rails",
+            ">=",
+            2.2560763359069824
+          ],
+          [
+            "down",
+            "<=",
+            12.603270530700684
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.05000000074505806
+          ]
+        ],
+        "photos": 10,
+        "positive": 16,
+        "negative": 2,
+        "weight": 0.85
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.17499999701976776
+          ],
+          [
+            "surround",
+            "<=",
+            -1.7450703382492065
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.2083333283662796
+          ],
+          [
+            "aspect",
+            "<=",
+            1.6551724672317505
+          ],
+          [
+            "aspect",
+            ">=",
+            1.0
+          ]
+        ],
+        "photos": 4,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.26249998807907104
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.0625
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -3.6980576515197754
+          ],
+          [
+            "down_sides",
+            "<=",
+            7.406326770782471
+          ],
+          [
+            "across_sides",
+            ">=",
+            6.995728969573975
+          ]
+        ],
+        "photos": 5,
+        "positive": 5,
+        "negative": 1,
+        "weight": 0.75
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "display": {
+        "photos": 16,
+        "center": [
+          0.0016274213647380195,
+          -0.1559309482926229,
+          -0.3004657988955214,
+          -0.5310991249006345
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "laptop_keyboard": {
+        "photos": 7,
+        "center": [
+          0.0047588415035306735,
+          0.2272445933153718,
+          -0.29906312994559436,
+          -1.462871177424879
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.36940785246748065
+        ]
+      }
+    }
+  },
+  "laptop_keyboard": {
+    "form": "frame",
+    "positive_photos": 7,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            1.5161290168762207
+          ],
+          [
+            "surround",
+            ">=",
+            4.182995796203613
+          ],
+          [
+            "width",
+            ">=",
+            0.26875001192092896
+          ],
+          [
+            "down",
+            ">=",
+            7.414731502532959
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            1.5161290168762207
+          ],
+          [
+            "closure",
+            ">=",
+            0.2916666567325592
+          ],
+          [
+            "mirror_error",
+            ">=",
+            52.59375
+          ],
+          [
+            "edges",
+            "<=",
+            16.608097076416016
+          ],
+          [
+            "width",
+            "<=",
+            0.32499998807907104
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            3.4666666984558105
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.08749999850988388
+          ],
+          [
+            "down_sides",
+            "<=",
+            6.383333206176758
+          ],
+          [
+            "rim_strength",
+            ">=",
+            -0.4480102062225342
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "leg": {
+    "form": "navy",
+    "positive_photos": 305,
+    "clauses": [
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.10230249166488647
+          ],
+          [
+            "aspect",
+            "<=",
+            0.4262295067310333
+          ],
+          [
+            "top",
+            ">=",
+            0.3243243098258972
+          ],
+          [
+            "across_sides",
+            ">=",
+            12.53564453125
+          ],
+          [
+            "variation",
+            ">=",
+            47.63416290283203
+          ]
+        ],
+        "photos": 131,
+        "positive": 299,
+        "negative": 20,
+        "weight": 0.9345794392523364
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.5833333134651184
+          ],
+          [
+            "direction",
+            ">=",
+            0.07221022993326187
+          ],
+          [
+            "top",
+            ">=",
+            0.30000001192092896
+          ],
+          [
+            "aspect",
+            "<=",
+            0.3333333432674408
+          ],
+          [
+            "closure",
+            ">=",
+            1.234375
+          ]
+        ],
+        "photos": 110,
+        "positive": 186,
+        "negative": 23,
+        "weight": 0.8862559241706162
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.6153846383094788
+          ],
+          [
+            "direction",
+            ">=",
+            0.04631558433175087
+          ],
+          [
+            "top",
+            ">=",
+            0.28125
+          ],
+          [
+            "variation",
+            ">=",
+            32.52804946899414
+          ],
+          [
+            "below",
+            ">=",
+            5.905304908752441
+          ]
+        ],
+        "photos": 165,
+        "positive": 311,
+        "negative": 156,
+        "weight": 0.6652452025586354
+      }
+    ],
+    "object_class": false
+  },
+  "lower_door": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            2.3914008140563965
+          ],
+          [
+            "side_balance",
+            ">=",
+            9.29861068725586
+          ],
+          [
+            "bottom",
+            ">=",
+            0.893750011920929
+          ]
+        ],
+        "photos": 5,
+        "positive": 10,
+        "negative": 0,
+        "weight": 0.9166666666666666
+      },
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            3.801701068878174
+          ],
+          [
+            "across_sides",
+            ">=",
+            9.090190887451172
+          ],
+          [
+            "edges_top",
+            "<=",
+            10.096033096313477
+          ],
+          [
+            "bottom",
+            ">=",
+            0.6074766516685486
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "microwave": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            8.350911140441895
+          ],
+          [
+            "rails",
+            ">=",
+            8.002016067504883
+          ],
+          [
+            "width",
+            ">=",
+            0.1666666716337204
+          ],
+          [
+            "bottom",
+            "<=",
+            0.518750011920929
+          ],
+          [
+            "across_base",
+            "<=",
+            6.863381385803223
+          ]
+        ],
+        "photos": 3,
+        "positive": 9,
+        "negative": 1,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": true
+  },
+  "microwave_window": {
+    "form": "navy",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "monitor_shelf": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "monitor_stand": {
+    "form": "metal",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "nose": {
+    "form": "bark",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_top",
+            ">=",
+            44.85714340209961
+          ],
+          [
+            "uprights",
+            ">=",
+            30.13888931274414
+          ],
+          [
+            "core",
+            "<=",
+            24.981164932250977
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.2874999940395355
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "down_top",
+            ">=",
+            22.796875
+          ],
+          [
+            "bottom",
+            "<=",
+            0.4392523467540741
+          ],
+          [
+            "horizontal_turns",
+            "<=",
+            0.0625
+          ],
+          [
+            "bottom",
+            ">=",
+            0.3125
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            -2.5173611640930176
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 3,
+        "weight": 0.5555555555555556
+      }
+    ],
+    "object_class": false
+  },
+  "orange": {
+    "form": "gold",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            8.384934425354004
+          ],
+          [
+            "closure",
+            ">=",
+            3.271634578704834
+          ],
+          [
+            "width",
+            ">=",
+            0.10000000149011612
+          ],
+          [
+            "top",
+            ">=",
+            0.4833333194255829
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            11.446428298950195
+          ]
+        ],
+        "photos": 5,
+        "positive": 42,
+        "negative": 10,
+        "weight": 0.7962962962962963
+      },
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            8.873136520385742
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            6.767857074737549
+          ],
+          [
+            "closure",
+            ">=",
+            2.339015245437622
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            0.3767857253551483
+          ],
+          [
+            "width",
+            ">=",
+            0.125
+          ]
+        ],
+        "photos": 4,
+        "positive": 32,
+        "negative": 43,
+        "weight": 0.42857142857142855
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            "<=",
+            0.125
+          ],
+          [
+            "height",
+            ">=",
+            0.10000000149011612
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8108108043670654
+          ],
+          [
+            "across",
+            ">=",
+            6.207291603088379
+          ],
+          [
+            "across_base",
+            "<=",
+            5.887345790863037
+          ]
+        ],
+        "photos": 5,
+        "positive": 11,
+        "negative": 4,
+        "weight": 0.7058823529411765
+      }
+    ],
+    "object_class": true
+  },
+  "outfield_grass": {
+    "form": "green",
+    "positive_photos": 18,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "rails",
+            ">=",
+            5.351171970367432
+          ],
+          [
+            "down",
+            "<=",
+            13.068252563476562
+          ]
+        ],
+        "photos": 13,
+        "positive": 14,
+        "negative": 0,
+        "weight": 0.9375
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "variation",
+            "<=",
+            28.713218688964844
+          ],
+          [
+            "across_top",
+            ">=",
+            2.0558202266693115
+          ],
+          [
+            "edges_vertical_difference",
+            "<=",
+            -0.035802874714136124
+          ],
+          [
+            "variation",
+            "<=",
+            19.42694664001465
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            1.0
+          ],
+          [
+            "across_sides",
+            "<=",
+            3.920454502105713
+          ],
+          [
+            "down",
+            ">=",
+            5.744067192077637
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            2.884592056274414
+          ],
+          [
+            "top",
+            "<=",
+            0.3962264060974121
+          ]
+        ],
+        "photos": 4,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": false
+  },
+  "oven": {
+    "form": "metal",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_vertical_difference",
+            ">=",
+            6.964576721191406
+          ],
+          [
+            "width",
+            ">=",
+            0.13124999403953552
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            1.0688689947128296
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.28125
+          ],
+          [
+            "height",
+            ">=",
+            0.26875001192092896
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 1,
+        "weight": 0.7142857142857143
+      }
+    ],
+    "object_class": true
+  },
+  "oven_door": {
+    "form": "frame",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            4.68712854385376
+          ],
+          [
+            "down_top",
+            ">=",
+            19.08414649963379
+          ],
+          [
+            "width",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "across_base",
+            "<=",
+            4.301682472229004
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "above",
+            ">=",
+            29.67003631591797
+          ],
+          [
+            "width",
+            ">=",
+            0.13124999403953552
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.0833333358168602
+          ],
+          [
+            "rail_balance",
+            "<=",
+            16.7450008392334
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "oven_window": {
+    "form": "navy",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "parcel": {
+    "form": "wood",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "parcel_flap": {
+    "form": "clay",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "person": {
+    "form": "fabric",
+    "positive_photos": 909,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            12.25
+          ],
+          [
+            "aspect",
+            "<=",
+            1.1666666269302368
+          ],
+          [
+            "width",
+            ">=",
+            0.13124999403953552
+          ],
+          [
+            "direction",
+            ">=",
+            0.0790569856762886
+          ],
+          [
+            "rim_strength",
+            ">=",
+            0.842697024345398
+          ]
+        ],
+        "photos": 251,
+        "positive": 456,
+        "negative": 41,
+        "weight": 0.9158316633266533
+      },
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            11.5
+          ],
+          [
+            "aspect",
+            "<=",
+            1.2380952835083008
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.2708333432674408
+          ],
+          [
+            "aspect",
+            ">=",
+            0.44117647409439087
+          ],
+          [
+            "top",
+            "<=",
+            0.5943396091461182
+          ]
+        ],
+        "photos": 467,
+        "positive": 802,
+        "negative": 222,
+        "weight": 0.7826510721247564
+      },
+      {
+        "all": [
+          [
+            "across_top",
+            ">=",
+            10.259176254272461
+          ],
+          [
+            "height",
+            ">=",
+            0.10084033757448196
+          ],
+          [
+            "uprights",
+            ">=",
+            9.884259223937988
+          ],
+          [
+            "edges_top",
+            ">=",
+            30.437950134277344
+          ],
+          [
+            "down_sides",
+            ">=",
+            12.35850715637207
+          ]
+        ],
+        "photos": 113,
+        "positive": 195,
+        "negative": 34,
+        "weight": 0.8484848484848485
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "leg": {
+        "photos": 305,
+        "center": [
+          -0.008152580403889567,
+          0.9355686524370819,
+          -0.5866150973688014,
+          0.33198233134836097
+        ],
+        "scale": [
+          0.20058036643959282,
+          0.12896216309817016,
+          0.32019348481355875,
+          0.24
+        ]
+      },
+      "person_head": {
+        "photos": 870,
+        "center": [
+          -0.001186041809077607,
+          -0.6672473867595818,
+          -0.8416266494236886,
+          -0.8981593499044818
+        ],
+        "scale": [
+          0.08,
+          0.10322999416283452,
+          0.24,
+          0.27339669729608584
+        ]
+      }
+    }
+  },
+  "person_head": {
+    "form": "skin",
+    "positive_photos": 870,
+    "clauses": [
+      {
+        "all": [
+          [
+            "across_sides",
+            ">=",
+            12.80638599395752
+          ],
+          [
+            "bottom",
+            "<=",
+            0.5375000238418579
+          ],
+          [
+            "variation",
+            ">=",
+            38.38679122924805
+          ],
+          [
+            "aspect",
+            ">=",
+            0.7142857313156128
+          ],
+          [
+            "aspect",
+            "<=",
+            0.8888888955116272
+          ]
+        ],
+        "photos": 413,
+        "positive": 610,
+        "negative": 19,
+        "weight": 0.9683042789223455
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            9.754166603088379
+          ],
+          [
+            "bottom",
+            "<=",
+            0.5874999761581421
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            2.5896291732788086
+          ],
+          [
+            "uprights",
+            ">=",
+            15.676470756530762
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ]
+        ],
+        "photos": 70,
+        "positive": 94,
+        "negative": 1,
+        "weight": 0.979381443298969
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            9.409722328186035
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6666666865348816
+          ],
+          [
+            "top",
+            "<=",
+            0.44999998807907104
+          ],
+          [
+            "height",
+            ">=",
+            0.07518796622753143
+          ],
+          [
+            "aspect",
+            "<=",
+            0.9333333373069763
+          ]
+        ],
+        "photos": 206,
+        "positive": 259,
+        "negative": 47,
+        "weight": 0.8441558441558441
+      }
+    ],
+    "object_class": false
+  },
+  "picture_frame": {
+    "form": "frame",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "pillow": {
+    "form": "paper",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.15000000596046448
+          ],
+          [
+            "closure",
+            ">=",
+            4.502604007720947
+          ],
+          [
+            "across",
+            "<=",
+            5.963235378265381
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.3166666626930237
+          ],
+          [
+            "rails",
+            ">=",
+            12.308333396911621
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 1,
+        "weight": 0.75
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.16249999403953552
+          ],
+          [
+            "height",
+            "<=",
+            0.20000000298023224
+          ],
+          [
+            "aspect",
+            "<=",
+            1.545454502105713
+          ],
+          [
+            "above",
+            "<=",
+            8.715120315551758
+          ],
+          [
+            "edges_vertical_difference",
+            ">=",
+            1.7319822311401367
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 4,
+        "weight": 0.5
+      }
+    ],
+    "object_class": false
+  },
+  "pizza": {
+    "form": "clay",
+    "positive_photos": 24,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5208333134651184
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.5208333134651184
+          ],
+          [
+            "height",
+            ">=",
+            0.7083333134651184
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            22.553571701049805
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            2.1656901836395264
+          ]
+        ],
+        "photos": 12,
+        "positive": 22,
+        "negative": 0,
+        "weight": 0.9583333333333334
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4791666567325592
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.4791666567325592
+          ],
+          [
+            "width",
+            ">=",
+            0.38749998807907104
+          ],
+          [
+            "surround",
+            "<=",
+            -0.9737123250961304
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            2.413640022277832
+          ]
+        ],
+        "photos": 14,
+        "positive": 21,
+        "negative": 7,
+        "weight": 0.7333333333333333
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.5
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.4583333432674408
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            1.5548967123031616
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.5625
+          ],
+          [
+            "across_top",
+            "<=",
+            10.5094575881958
+          ]
+        ],
+        "photos": 5,
+        "positive": 8,
+        "negative": 1,
+        "weight": 0.8181818181818182
+      }
+    ],
+    "object_class": true
+  },
+  "plant": {
+    "form": "pine",
+    "positive_photos": 43,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3333333432674408
+          ],
+          [
+            "below",
+            ">=",
+            14.04265308380127
+          ],
+          [
+            "width",
+            ">=",
+            0.20000000298023224
+          ],
+          [
+            "across_base",
+            ">=",
+            13.991155624389648
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            22.85714340209961
+          ]
+        ],
+        "photos": 9,
+        "positive": 14,
+        "negative": 0,
+        "weight": 0.9375
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.3333333432674408
+          ],
+          [
+            "side_balance",
+            ">=",
+            6.164948463439941
+          ],
+          [
+            "width",
+            ">=",
+            0.2916666567325592
+          ],
+          [
+            "bottom",
+            "<=",
+            0.6666666865348816
+          ],
+          [
+            "rim_strength",
+            ">=",
+            1.4419164657592773
+          ]
+        ],
+        "photos": 11,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4166666567325592
+          ],
+          [
+            "below",
+            ">=",
+            9.532608032226562
+          ],
+          [
+            "width",
+            ">=",
+            0.20000000298023224
+          ],
+          [
+            "side_balance",
+            ">=",
+            4.12109375
+          ],
+          [
+            "rails",
+            "<=",
+            4.987069129943848
+          ]
+        ],
+        "photos": 13,
+        "positive": 15,
+        "negative": 5,
+        "weight": 0.7272727272727273
+      }
+    ],
+    "object_class": false,
+    "relations": {
+      "branch": {
+        "photos": 43,
+        "center": [
+          0.04178823529411764,
+          0.6184916666666667,
+          -2.4367626570753043,
+          -1.0220481516848403
+        ],
+        "scale": [
+          0.16477265966386556,
+          0.08,
+          0.4086769904574325,
+          0.36754733393019606
+        ]
+      }
+    }
+  },
+  "plate": {
+    "form": "paper",
+    "positive_photos": 9,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            15.803571701049805
+          ],
+          [
+            "direction",
+            "<=",
+            0.05304890498518944
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.8772204518318176
+          ],
+          [
+            "uprights",
+            ">=",
+            13.7174654006958
+          ],
+          [
+            "width",
+            ">=",
+            0.1214953288435936
+          ]
+        ],
+        "photos": 4,
+        "positive": 14,
+        "negative": 10,
+        "weight": 0.5769230769230769
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.8773584961891174
+          ],
+          [
+            "variation",
+            ">=",
+            59.32378005981445
+          ],
+          [
+            "horizontal_coherence",
+            "<=",
+            24.5
+          ],
+          [
+            "down_top",
+            ">=",
+            6.677018165588379
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            0.8677283525466919
+          ]
+        ],
+        "photos": 4,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.15887850522994995
+          ],
+          [
+            "rails",
+            ">=",
+            11.2822265625
+          ],
+          [
+            "bottom",
+            ">=",
+            0.8500000238418579
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.14018692076206207
+          ],
+          [
+            "direction",
+            ">=",
+            -0.2252526879310608
+          ]
+        ],
+        "photos": 4,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      }
+    ],
+    "object_class": false
+  },
+  "racket_handle": {
+    "form": "wood",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "racket_strings": {
+    "form": "panel",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "racket_throat": {
+    "form": "frame",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "refrigerator": {
+    "form": "metal",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            4.442179203033447
+          ],
+          [
+            "side_balance",
+            ">=",
+            14.413074493408203
+          ],
+          [
+            "height",
+            ">=",
+            0.4579439163208008
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.19166666269302368
+          ]
+        ],
+        "photos": 5,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.8374999761581421
+          ],
+          [
+            "core",
+            "<=",
+            5.603736400604248
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            0.7500621676445007
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "door_divider": {
+        "photos": 6,
+        "center": [
+          0.008359003264085372,
+          -0.13617633127567627,
+          -0.12081961495404375,
+          -3.1842390404678564
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.5142991902853797
+        ]
+      },
+      "lower_door": {
+        "photos": 6,
+        "center": [
+          0.011048272734277512,
+          0.18166171585165608,
+          -0.07442284204097616,
+          -0.45268124505495194
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      },
+      "upper_door": {
+        "photos": 6,
+        "center": [
+          0.009765963342357012,
+          -0.31569872635098434,
+          -0.038136609877337004,
+          -1.0036736487318283
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "remote": {
+    "form": "frame",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": true
+  },
+  "remote_button": {
+    "form": "metal",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "remote_keypad": {
+    "form": "detail",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "road": {
+    "form": "slab",
+    "positive_photos": 12,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            2.5
+          ],
+          [
+            "above",
+            ">=",
+            14.54094123840332
+          ],
+          [
+            "height",
+            ">=",
+            0.34166666865348816
+          ],
+          [
+            "direction",
+            "<=",
+            -0.3051510751247406
+          ],
+          [
+            "across_top",
+            ">=",
+            7.194531440734863
+          ]
+        ],
+        "photos": 10,
+        "positive": 19,
+        "negative": 2,
+        "weight": 0.8695652173913043
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            2.5
+          ],
+          [
+            "above",
+            ">=",
+            15.292518615722656
+          ],
+          [
+            "upper_mirror_error",
+            ">=",
+            49.75
+          ],
+          [
+            "across",
+            "<=",
+            6.059990882873535
+          ],
+          [
+            "height",
+            ">=",
+            0.3333333432674408
+          ]
+        ],
+        "photos": 5,
+        "positive": 10,
+        "negative": 1,
+        "weight": 0.8461538461538461
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            4.705882549285889
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            15.089285850524902
+          ],
+          [
+            "across_base",
+            "<=",
+            2.119687557220459
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            0.7662946581840515
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "seat": {
+    "form": "fabric",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "sheep": {
+    "form": "paper",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_top",
+            ">=",
+            17.04443359375
+          ],
+          [
+            "aspect",
+            ">=",
+            1.399999976158142
+          ],
+          [
+            "height",
+            ">=",
+            0.09345794469118118
+          ],
+          [
+            "closure",
+            ">=",
+            5.695723533630371
+          ],
+          [
+            "rails",
+            "<=",
+            9.654094696044922
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 1,
+        "weight": 0.75
+      }
+    ],
+    "object_class": true
+  },
+  "sheep_leg": {
+    "form": "clay",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "direction",
+            ">=",
+            0.19505128264427185
+          ],
+          [
+            "direction",
+            "<=",
+            0.2439100742340088
+          ],
+          [
+            "aspect",
+            "<=",
+            0.3499999940395355
+          ],
+          [
+            "width",
+            "<=",
+            0.05624999850988388
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.47058823704719543
+          ],
+          [
+            "width",
+            "<=",
+            0.0625
+          ],
+          [
+            "direction",
+            "<=",
+            0.2439100742340088
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.9686945676803589
+          ],
+          [
+            "above",
+            "<=",
+            13.022172927856445
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 2,
+        "weight": 0.625
+      }
+    ],
+    "object_class": false
+  },
+  "shelf": {
+    "form": "wood",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "shipping_label": {
+    "form": "paper",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "side_wall": {
+    "form": "plaster",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "signal_lens": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 5,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      }
+    ],
+    "object_class": false
+  },
+  "signal_visor": {
+    "form": "detail",
+    "positive_photos": 9,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 6,
+        "positive": 30,
+        "negative": 0,
+        "weight": 0.96875
+      },
+      {
+        "all": [
+          [
+            "edges",
+            ">=",
+            23.118391036987305
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.02083333395421505
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.11874999850988388
+          ],
+          [
+            "edges_sides",
+            "<=",
+            31.76369285583496
+          ],
+          [
+            "top",
+            "<=",
+            0.7105262875556946
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "across_top",
+            ">=",
+            21.625
+          ],
+          [
+            "vertical_turns",
+            "<=",
+            0.0833333358168602
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            4.272916793823242
+          ],
+          [
+            "across",
+            "<=",
+            28.566667556762695
+          ],
+          [
+            "height",
+            "<=",
+            0.06666667014360428
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 4,
+        "weight": 0.5
+      }
+    ],
+    "object_class": false
+  },
+  "sink": {
+    "form": "clay",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": true
+  },
+  "sink_basin": {
+    "form": "metal",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "sink_drain": {
+    "form": "detail",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "sky": {
+    "form": "panel",
+    "positive_photos": 191,
+    "clauses": [
+      {
+        "all": [
+          [
+            "edges_top",
+            "<=",
+            3.7813515663146973
+          ],
+          [
+            "across_top",
+            "<=",
+            0.640471339225769
+          ],
+          [
+            "rail_balance",
+            ">=",
+            7.981721878051758
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            38.33333206176758
+          ]
+        ],
+        "photos": 75,
+        "positive": 161,
+        "negative": 0,
+        "weight": 0.9938650306748467
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "across_top",
+            "<=",
+            1.239843726158142
+          ],
+          [
+            "rim_strength",
+            ">=",
+            0.5978388786315918
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            1.9372308254241943
+          ],
+          [
+            "below",
+            ">=",
+            9.722660064697266
+          ]
+        ],
+        "photos": 61,
+        "positive": 121,
+        "negative": 1,
+        "weight": 0.9838709677419355
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "across_top",
+            "<=",
+            1.6390211582183838
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -2.41644549369812
+          ],
+          [
+            "across_top",
+            "<=",
+            0.5107700824737549
+          ],
+          [
+            "down_top",
+            ">=",
+            0.2166914939880371
+          ]
+        ],
+        "photos": 56,
+        "positive": 95,
+        "negative": 4,
+        "weight": 0.9504950495049505
+      }
+    ],
+    "object_class": false,
+    "votes": {
+      "positive_photos": 144,
+      "tests": [
+        [
+          "top",
+          0.0,
+          -1.6145047971054998
+        ],
+        [
+          "across_top",
+          1.0245739221572876,
+          -0.8872872849091832
+        ],
+        [
+          "surround",
+          0.6261574625968933,
+          0.5000337579868033
+        ],
+        [
+          "variation",
+          61.730133056640625,
+          0.5268888403127571
+        ],
+        [
+          "down_vertical_difference",
+          -3.433922290802002,
+          -0.4082280561988235
+        ],
+        [
+          "across",
+          2.4471168518066406,
+          -0.2955553414452386
+        ],
+        [
+          "width",
+          0.375,
+          0.33664704271517865
+        ],
+        [
+          "horizontal_coherence",
+          15.339285850524902,
+          0.3284939042288836
+        ],
+        [
+          "surround",
+          1.502066969871521,
+          0.32628620581226575
+        ],
+        [
+          "rail_balance",
+          11.872159004211426,
+          0.2534340168601345
+        ],
+        [
+          "across_sides",
+          3.620431661605835,
+          -0.28634804849433027
+        ],
+        [
+          "down_base",
+          7.46875,
+          0.26715619830887616
+        ],
+        [
+          "down_flank_difference",
+          0.986501157283783,
+          -0.2063991043504772
+        ],
+        [
+          "below",
+          6.734617233276367,
+          0.20681901717504336
+        ],
+        [
+          "mirror_error",
+          71.4375,
+          0.1949007029255063
+        ],
+        [
+          "edges_top",
+          2.8732404708862305,
+          -0.25296649237156976
+        ],
+        [
+          "across_top",
+          0.9829545617103577,
+          0.25820943663834584
+        ],
+        [
+          "core",
+          6.381061553955078,
+          -0.22139724419177376
+        ],
+        [
+          "horizontal_coherence",
+          15.160714149475098,
+          0.24293088322437395
+        ],
+        [
+          "aspect",
+          1.9512195587158203,
+          0.1930913698423959
+        ],
+        [
+          "edges_sides",
+          4.842731952667236,
+          -0.18586430506504945
+        ],
+        [
+          "down_base",
+          3.904264211654663,
+          0.1856054044810258
+        ],
+        [
+          "side_balance",
+          0.09090909361839294,
+          0.2153177703905465
+        ],
+        [
+          "down",
+          8.31008529663086,
+          -0.17700863553712037
+        ]
+      ],
+      "calibration": [
+        3.972520164804889,
+        29,
+        58
+      ],
+      "calibration_total": [
+        43,
+        634
+      ]
+    },
+    "contour": {
+      "tests": [
+        [
+          "across_top",
+          0.6941440999507904,
+          -0.6323695797710418
+        ],
+        [
+          "inner_intensity",
+          134.23463439941406,
+          0.562784049328319
+        ],
+        [
+          "outer_directional_balance",
+          0.06788633917342621,
+          0.5090251926758307
+        ],
+        [
+          "surround",
+          1.2055937051773071,
+          0.46048945654769236
+        ],
+        [
+          "boundary_falling_fraction",
+          0.628125,
+          0.4786903227127134
+        ],
+        [
+          "inner_fine_detail",
+          0.9481505453586578,
+          -0.3436071954693425
+        ],
+        [
+          "interior_gradient",
+          0.9170396327972412,
+          0.35028461790054083
+        ],
+        [
+          "inner_intensity",
+          117.46315002441406,
+          0.26682093921235217
+        ],
+        [
+          "rim_strength",
+          0.03700391110032797,
+          0.2857504559261354
+        ],
+        [
+          "across_flank_difference",
+          2.332655191421509,
+          0.25307938572425936
+        ],
+        [
+          "outer_horizontal_fraction",
+          0.13913844017866964,
+          0.2483808044591188
+        ],
+        [
+          "across",
+          1.8563278913497925,
+          -0.2801301718254677
+        ]
+      ],
+      "minimum": 1.5
+    }
+  },
+  "spoon": {
+    "form": "metal",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -1.3774125576019287
+          ],
+          [
+            "width",
+            ">=",
+            0.17499999701976776
+          ],
+          [
+            "variation",
+            "<=",
+            54.672855377197266
+          ],
+          [
+            "core",
+            ">=",
+            15.357088088989258
+          ],
+          [
+            "across_flank_difference",
+            ">=",
+            2.12308669090271
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 17,
+        "weight": 0.25
+      },
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            13.482142448425293
+          ],
+          [
+            "across_sides",
+            "<=",
+            9.159821510314941
+          ],
+          [
+            "across",
+            ">=",
+            9.50516128540039
+          ],
+          [
+            "variation",
+            "<=",
+            50.83505630493164
+          ],
+          [
+            "across",
+            "<=",
+            10.774679183959961
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 12,
+        "weight": 0.23529411764705882
+      }
+    ],
+    "object_class": true
+  },
+  "sports_ball": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            21.25
+          ],
+          [
+            "down_top",
+            ">=",
+            54.58333206176758
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            3.7326388359069824
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.01875000074505806
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true
+  },
+  "stop_sign": {
+    "form": "oxblood",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            9.835227012634277
+          ],
+          [
+            "width",
+            ">=",
+            0.16249999403953552
+          ],
+          [
+            "direction",
+            ">=",
+            0.05530817061662674
+          ],
+          [
+            "edges",
+            ">=",
+            18.20954132080078
+          ]
+        ],
+        "photos": 4,
+        "positive": 10,
+        "negative": 0,
+        "weight": 0.9166666666666666
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.30000001192092896
+          ],
+          [
+            "rails",
+            ">=",
+            9.93236255645752
+          ],
+          [
+            "width",
+            ">=",
+            0.33125001192092896
+          ],
+          [
+            "direction",
+            ">=",
+            0.01186441071331501
+          ],
+          [
+            "aspect",
+            ">=",
+            0.800000011920929
+          ]
+        ],
+        "photos": 5,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            10.645270347595215
+          ],
+          [
+            "top",
+            "<=",
+            0.30000001192092896
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            2.0652356147766113
+          ],
+          [
+            "horizontal_coherence",
+            ">=",
+            14.678571701049805
+          ],
+          [
+            "horizontal_coherence",
+            "<=",
+            19.428571701049805
+          ]
+        ],
+        "photos": 7,
+        "positive": 8,
+        "negative": 9,
+        "weight": 0.47368421052631576
+      }
+    ],
+    "object_class": true
+  },
+  "stove_knob": {
+    "form": "frame",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "suitcase": {
+    "form": "navy",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            16.63194465637207
+          ],
+          [
+            "core",
+            "<=",
+            7.711240768432617
+          ],
+          [
+            "top",
+            ">=",
+            0.44999998807907104
+          ],
+          [
+            "rim_strength",
+            "<=",
+            11.34111499786377
+          ],
+          [
+            "height",
+            ">=",
+            0.11249999701976776
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": true
+  },
+  "suitcase_handle": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "across_top",
+            ">=",
+            16.075000762939453
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "suitcase_rail": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.00909090880304575
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": false
+  },
+  "tail_fin": {
+    "form": "blue",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "above",
+            "<=",
+            1.0401225090026855
+          ],
+          [
+            "top",
+            ">=",
+            0.23364485800266266
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            42.08333206176758
+          ],
+          [
+            "width",
+            "<=",
+            0.21250000596046448
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "teddy_bear": {
+    "form": "hide",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.48124998807907104
+          ],
+          [
+            "above",
+            ">=",
+            8.714860916137695
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8125
+          ],
+          [
+            "rim_strength",
+            ">=",
+            1.1282514333724976
+          ],
+          [
+            "edges_flank_difference",
+            ">=",
+            2.186732292175293
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 2,
+        "weight": 0.75
+      }
+    ],
+    "object_class": true
+  },
+  "tennis_racket": {
+    "form": "frame",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": true
+  },
+  "tile_floor": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "toilet": {
+    "form": "clay",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.25833332538604736
+          ],
+          [
+            "closure",
+            ">=",
+            2.9621710777282715
+          ],
+          [
+            "down",
+            "<=",
+            5.129317283630371
+          ],
+          [
+            "surround",
+            "<=",
+            -0.45263898372650146
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.25833332538604736
+          ],
+          [
+            "down_flank_difference",
+            "<=",
+            0.27568885684013367
+          ],
+          [
+            "below",
+            ">=",
+            8.169464111328125
+          ],
+          [
+            "bottom",
+            ">=",
+            0.7943925261497498
+          ],
+          [
+            "direction",
+            ">=",
+            -0.08132869005203247
+          ]
+        ],
+        "photos": 4,
+        "positive": 6,
+        "negative": 3,
+        "weight": 0.6363636363636364
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.675000011920929
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            1.064693570137024
+          ],
+          [
+            "core",
+            "<=",
+            10.938201904296875
+          ],
+          [
+            "across_vertical_difference",
+            "<=",
+            -0.39963623881340027
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            -2.3677797317504883
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 1,
+        "weight": 0.7142857142857143
+      }
+    ],
+    "object_class": true
+  },
+  "toilet_base": {
+    "form": "slab",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "toilet_bowl": {
+    "form": "inset",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "toilet_drain": {
+    "form": "frame",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "toilet_lid": {
+    "form": "inset",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            4.125102996826172
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            10.5
+          ],
+          [
+            "aspect",
+            "<=",
+            1.0526316165924072
+          ],
+          [
+            "bottom",
+            "<=",
+            0.643750011920929
+          ],
+          [
+            "width",
+            ">=",
+            0.25
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": false
+  },
+  "toilet_opening": {
+    "form": "detail",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            3.2619237899780273
+          ],
+          [
+            "closure",
+            ">=",
+            4.375
+          ],
+          [
+            "across_base",
+            "<=",
+            3.0355112552642822
+          ]
+        ],
+        "photos": 3,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      }
+    ],
+    "object_class": false
+  },
+  "toilet_rim": {
+    "form": "paper",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.2916666567325592
+          ],
+          [
+            "closure",
+            ">=",
+            4.216733932495117
+          ],
+          [
+            "edges",
+            "<=",
+            10.811884880065918
+          ],
+          [
+            "bottom",
+            ">=",
+            0.7749999761581421
+          ],
+          [
+            "aspect",
+            "<=",
+            1.3488372564315796
+          ]
+        ],
+        "photos": 3,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      }
+    ],
+    "object_class": false
+  },
+  "traffic_light": {
+    "form": "frame",
+    "positive_photos": 20,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "rim_strength",
+            ">=",
+            9.081896781921387
+          ]
+        ],
+        "photos": 13,
+        "positive": 27,
+        "negative": 0,
+        "weight": 0.9655172413793104
+      },
+      {
+        "all": [
+          [
+            "across",
+            ">=",
+            23.451637268066406
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ],
+          [
+            "height",
+            "<=",
+            0.08490566164255142
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "closure",
+            ">=",
+            9.506250381469727
+          ],
+          [
+            "aspect",
+            "<=",
+            0.5263158082962036
+          ],
+          [
+            "bottom",
+            "<=",
+            0.4833333194255829
+          ],
+          [
+            "horizontal_turns",
+            ">=",
+            0.25
+          ],
+          [
+            "height",
+            "<=",
+            0.20560747385025024
+          ]
+        ],
+        "photos": 6,
+        "positive": 11,
+        "negative": 2,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "signal_lens": {
+        "photos": 6,
+        "center": [
+          4.861795706972682e-05,
+          -0.25796820292141487,
+          -0.5492127056544094,
+          -1.3078184809045608
+        ],
+        "scale": [
+          0.08,
+          0.09122664477277204,
+          0.24,
+          0.2921562615942666
+        ]
+      },
+      "signal_visor": {
+        "photos": 9,
+        "center": [
+          -0.11903122219880499,
+          0.002236398115535944,
+          -0.21139876770215063,
+          -1.0986747906213163
+        ],
+        "scale": [
+          0.7400242673362448,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "train": {
+    "form": "metal",
+    "positive_photos": 13,
+    "clauses": [
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.7547169923782349
+          ],
+          [
+            "direction",
+            "<=",
+            -0.2143203765153885
+          ],
+          [
+            "mirror_error",
+            ">=",
+            43.5
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            0.13523437082767487
+          ]
+        ],
+        "photos": 9,
+        "positive": 17,
+        "negative": 0,
+        "weight": 0.9473684210526315
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.6122449040412903
+          ],
+          [
+            "direction",
+            "<=",
+            -0.2133948802947998
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            45.41666793823242
+          ],
+          [
+            "mirror_error",
+            "<=",
+            51.625
+          ]
+        ],
+        "photos": 5,
+        "positive": 10,
+        "negative": 0,
+        "weight": 0.9166666666666666
+      },
+      {
+        "all": [
+          [
+            "height",
+            ">=",
+            0.6020408272743225
+          ],
+          [
+            "direction",
+            "<=",
+            -0.2133948802947998
+          ],
+          [
+            "mirror_error",
+            ">=",
+            50.8125
+          ],
+          [
+            "across_top",
+            "<=",
+            4.320019721984863
+          ],
+          [
+            "across",
+            ">=",
+            4.265124797821045
+          ]
+        ],
+        "photos": 6,
+        "positive": 9,
+        "negative": 0,
+        "weight": 0.9090909090909091
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "train_undercarriage": {
+        "photos": 6,
+        "center": [
+          0.0,
+          0.2839226331763176,
+          0.0,
+          -0.839335545200925
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "train_undercarriage": {
+    "form": "frame",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            3.3333332538604736
+          ],
+          [
+            "edges_vertical_difference",
+            ">=",
+            3.79286789894104
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            46.0
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            1.8889648914337158
+          ],
+          [
+            "height",
+            ">=",
+            0.26530611515045166
+          ]
+        ],
+        "photos": 6,
+        "positive": 14,
+        "negative": 0,
+        "weight": 0.9375
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            ">=",
+            3.3333332538604736
+          ],
+          [
+            "height",
+            ">=",
+            0.4000000059604645
+          ],
+          [
+            "direction",
+            "<=",
+            -0.46583232283592224
+          ],
+          [
+            "across_top",
+            ">=",
+            3.5296006202697754
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "train_window": {
+    "form": "navy",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            13.15625
+          ],
+          [
+            "mirror_error",
+            "<=",
+            19.9375
+          ],
+          [
+            "rails",
+            ">=",
+            27.75
+          ],
+          [
+            "down_sides",
+            "<=",
+            20.45486068725586
+          ],
+          [
+            "upper_mirror_error",
+            "<=",
+            19.83333396911621
+          ]
+        ],
+        "photos": 3,
+        "positive": 18,
+        "negative": 1,
+        "weight": 0.9047619047619048
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            14.65625
+          ],
+          [
+            "across_top",
+            "<=",
+            10.541666984558105
+          ],
+          [
+            "across_base",
+            "<=",
+            10.850000381469727
+          ],
+          [
+            "width",
+            "<=",
+            0.13750000298023224
+          ],
+          [
+            "down_sides",
+            "<=",
+            15.68055534362793
+          ]
+        ],
+        "photos": 4,
+        "positive": 18,
+        "negative": 5,
+        "weight": 0.76
+      },
+      {
+        "all": [
+          [
+            "across_sides",
+            ">=",
+            18.875
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            6.4285712242126465
+          ],
+          [
+            "width",
+            "<=",
+            0.02500000037252903
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false
+  },
+  "tv": {
+    "form": "frame",
+    "positive_photos": 30,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_base",
+            ">=",
+            16.278697967529297
+          ],
+          [
+            "width",
+            ">=",
+            0.21250000596046448
+          ],
+          [
+            "down_top",
+            ">=",
+            12.261479377746582
+          ],
+          [
+            "down_sides",
+            "<=",
+            12.595946311950684
+          ],
+          [
+            "top",
+            "<=",
+            0.36250001192092896
+          ]
+        ],
+        "photos": 19,
+        "positive": 38,
+        "negative": 1,
+        "weight": 0.9512195121951219
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            24.667856216430664
+          ],
+          [
+            "across_top",
+            "<=",
+            14.676682472229004
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            14.017857551574707
+          ],
+          [
+            "mirror_ratio",
+            ">=",
+            0.7050418257713318
+          ]
+        ],
+        "photos": 7,
+        "positive": 12,
+        "negative": 0,
+        "weight": 0.9285714285714286
+      },
+      {
+        "all": [
+          [
+            "down_base",
+            ">=",
+            11.400866508483887
+          ],
+          [
+            "width",
+            ">=",
+            0.14374999701976776
+          ],
+          [
+            "down_top",
+            ">=",
+            19.565624237060547
+          ],
+          [
+            "direction",
+            ">=",
+            -0.2934335768222809
+          ],
+          [
+            "direction",
+            "<=",
+            -0.18356826901435852
+          ]
+        ],
+        "photos": 9,
+        "positive": 15,
+        "negative": 2,
+        "weight": 0.8421052631578947
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "display": {
+        "photos": 30,
+        "center": [
+          -0.00046971372373564137,
+          -0.002448723414333725,
+          -0.11996832607690205,
+          -0.1622598285765172
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "tv_cabinet": {
+    "form": "inset",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "umbrella": {
+    "form": "fabric",
+    "positive_photos": 15,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.22499999403953552
+          ],
+          [
+            "bottom",
+            "<=",
+            0.644859790802002
+          ],
+          [
+            "down_top",
+            ">=",
+            7.4975409507751465
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.7841174602508545
+          ],
+          [
+            "top",
+            ">=",
+            0.13124999403953552
+          ]
+        ],
+        "photos": 8,
+        "positive": 15,
+        "negative": 8,
+        "weight": 0.64
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.16875000298023224
+          ],
+          [
+            "bottom",
+            "<=",
+            0.6415094137191772
+          ],
+          [
+            "down",
+            ">=",
+            8.706999778747559
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.9431365132331848
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.2916666567325592
+          ]
+        ],
+        "photos": 9,
+        "positive": 13,
+        "negative": 32,
+        "weight": 0.2978723404255319
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.20624999701976776
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.4530894160270691
+          ],
+          [
+            "edges_flank_difference",
+            "<=",
+            0.2807139456272125
+          ],
+          [
+            "lower_mirror_error",
+            ">=",
+            16.33333396911621
+          ],
+          [
+            "across_base",
+            ">=",
+            4.380814075469971
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true
+  },
+  "umbrella_shaft": {
+    "form": "metal",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "upper_cabinets": {
+    "form": "wood",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "upper_door": {
+    "form": "paper",
+    "positive_photos": 6,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            2.5678296089172363
+          ],
+          [
+            "side_balance",
+            ">=",
+            19.160715103149414
+          ],
+          [
+            "aspect",
+            ">=",
+            0.8684210777282715
+          ],
+          [
+            "width",
+            ">=",
+            0.16249999403953552
+          ]
+        ],
+        "photos": 4,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "surround",
+            ">=",
+            2.628927230834961
+          ],
+          [
+            "down_sides",
+            "<=",
+            5.083958148956299
+          ],
+          [
+            "rails",
+            ">=",
+            7.929347991943359
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.16875000298023224
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": false
+  },
+  "utensil_handle": {
+    "form": "metal",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "down_vertical_difference",
+            ">=",
+            1.0069444179534912
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            2.2130682468414307
+          ],
+          [
+            "bottom",
+            "<=",
+            0.7562500238418579
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.22499999403953552
+          ],
+          [
+            "aspect",
+            ">=",
+            0.6000000238418579
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 86,
+        "weight": 0.04395604395604396
+      }
+    ],
+    "object_class": false
+  },
+  "wall": {
+    "form": "plaster",
+    "positive_photos": 323,
+    "clauses": [
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "surround",
+            ">=",
+            0.02318498119711876
+          ],
+          [
+            "height",
+            ">=",
+            0.4124999940395355
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            12.107142448425293
+          ],
+          [
+            "across",
+            "<=",
+            7.300895690917969
+          ]
+        ],
+        "photos": 213,
+        "positive": 440,
+        "negative": 15,
+        "weight": 0.9649890590809628
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "direction",
+            ">=",
+            -0.09321705996990204
+          ],
+          [
+            "across_top",
+            "<=",
+            5.778894901275635
+          ],
+          [
+            "down_vertical_difference",
+            "<=",
+            -2.228435516357422
+          ],
+          [
+            "upper_mirror_error",
+            ">=",
+            15.583333015441895
+          ]
+        ],
+        "photos": 78,
+        "positive": 119,
+        "negative": 11,
+        "weight": 0.9090909090909091
+      },
+      {
+        "all": [
+          [
+            "top",
+            "<=",
+            0.0
+          ],
+          [
+            "height",
+            ">=",
+            0.30000001192092896
+          ],
+          [
+            "horizontal_turns",
+            "<=",
+            0.2916666567325592
+          ],
+          [
+            "direction",
+            ">=",
+            0.03790363296866417
+          ],
+          [
+            "vertical_coherence",
+            ">=",
+            17.125
+          ]
+        ],
+        "photos": 48,
+        "positive": 80,
+        "negative": 7,
+        "weight": 0.9101123595505618
+      }
+    ],
+    "object_class": false
+  },
+  "wall_light": {
+    "form": "frame",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "washing_machine": {
+    "form": "paper",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "washing_machine_door": {
+    "form": "metal",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "washing_machine_window": {
+    "form": "navy",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "water": {
+    "form": "panel",
+    "positive_photos": 34,
+    "clauses": [
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.8999999761581421
+          ],
+          [
+            "direction",
+            "<=",
+            -0.33145949244499207
+          ],
+          [
+            "surround",
+            "<=",
+            0.0
+          ],
+          [
+            "below",
+            "<=",
+            0.8697299957275391
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.3125
+          ]
+        ],
+        "photos": 18,
+        "positive": 41,
+        "negative": 1,
+        "weight": 0.9545454545454546
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.8999999761581421
+          ],
+          [
+            "direction",
+            "<=",
+            -0.3197590708732605
+          ],
+          [
+            "down_top",
+            ">=",
+            3.932874917984009
+          ],
+          [
+            "mirror_error",
+            "<=",
+            20.90625
+          ],
+          [
+            "top",
+            "<=",
+            0.25
+          ]
+        ],
+        "photos": 7,
+        "positive": 18,
+        "negative": 2,
+        "weight": 0.8636363636363636
+      },
+      {
+        "all": [
+          [
+            "width",
+            ">=",
+            0.8999999761581421
+          ],
+          [
+            "direction",
+            "<=",
+            -0.2620834708213806
+          ],
+          [
+            "bottom",
+            ">=",
+            1.0
+          ],
+          [
+            "down_base",
+            ">=",
+            5.935156345367432
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            -0.3520784080028534
+          ]
+        ],
+        "photos": 9,
+        "positive": 21,
+        "negative": 11,
+        "weight": 0.6470588235294118
+      }
+    ],
+    "object_class": false
+  },
+  "wheel": {
+    "form": "frame",
+    "positive_photos": 5,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5
+          ],
+          [
+            "across_sides",
+            ">=",
+            13.041339874267578
+          ],
+          [
+            "width",
+            ">=",
+            0.18125000596046448
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            -0.6720262169837952
+          ],
+          [
+            "down_base",
+            ">=",
+            11.829300880432129
+          ]
+        ],
+        "photos": 4,
+        "positive": 9,
+        "negative": 1,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "rails",
+            ">=",
+            11.75
+          ],
+          [
+            "width",
+            ">=",
+            0.18125000596046448
+          ],
+          [
+            "top",
+            ">=",
+            0.514018714427948
+          ],
+          [
+            "aspect",
+            "<=",
+            1.2608696222305298
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      },
+      {
+        "all": [
+          [
+            "rail_balance",
+            ">=",
+            14.353174209594727
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -2.2186503410339355
+          ],
+          [
+            "uprights",
+            ">=",
+            5.42732572555542
+          ],
+          [
+            "surround",
+            ">=",
+            -0.14408870041370392
+          ],
+          [
+            "down_base",
+            ">=",
+            5.775568008422852
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 4,
+        "weight": 0.5
+      }
+    ],
+    "object_class": false
+  },
+  "window": {
+    "form": "frame",
+    "positive_photos": 11,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_coherence",
+            ">=",
+            18.946428298950195
+          ],
+          [
+            "bottom",
+            "<=",
+            0.6312500238418579
+          ],
+          [
+            "height",
+            ">=",
+            0.4375
+          ],
+          [
+            "surround",
+            "<=",
+            -0.8565823435783386
+          ],
+          [
+            "horizontal_turns",
+            "<=",
+            0.3125
+          ]
+        ],
+        "photos": 6,
+        "positive": 7,
+        "negative": 0,
+        "weight": 0.8888888888888888
+      },
+      {
+        "all": [
+          [
+            "uprights",
+            ">=",
+            38.469905853271484
+          ],
+          [
+            "width",
+            ">=",
+            0.17499999701976776
+          ],
+          [
+            "height",
+            ">=",
+            0.26249998807907104
+          ]
+        ],
+        "photos": 4,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      },
+      {
+        "all": [
+          [
+            "surround",
+            "<=",
+            -3.6892027854919434
+          ],
+          [
+            "width",
+            ">=",
+            0.34166666865348816
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.009433962404727936
+          ]
+        ],
+        "photos": 3,
+        "positive": 4,
+        "negative": 0,
+        "weight": 0.8333333333333334
+      }
+    ],
+    "object_class": false,
+    "relations": {
+      "window_pane": {
+        "photos": 9,
+        "center": [
+          0.03200719500581952,
+          0.000998176171932888,
+          -0.8416398453408604,
+          -0.7948814411623473
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          1.0689056381174085,
+          0.9507838191679147
+        ]
+      }
+    }
+  },
+  "window_blinds": {
+    "form": "clay",
+    "positive_photos": 0,
+    "clauses": [],
+    "object_class": false
+  },
+  "window_mullion": {
+    "form": "frame",
+    "positive_photos": 1,
+    "clauses": [],
+    "object_class": false
+  },
+  "window_pane": {
+    "form": "panel",
+    "positive_photos": 11,
+    "clauses": [
+      {
+        "all": [
+          [
+            "core",
+            "<=",
+            2.0346529483795166
+          ],
+          [
+            "side_margin",
+            ">=",
+            0.28333333134651184
+          ],
+          [
+            "bottom",
+            "<=",
+            0.4333333373069763
+          ]
+        ],
+        "photos": 4,
+        "positive": 19,
+        "negative": 0,
+        "weight": 0.9523809523809523
+      },
+      {
+        "all": [
+          [
+            "rim_strength",
+            ">=",
+            8.28632640838623
+          ],
+          [
+            "height",
+            ">=",
+            0.13333334028720856
+          ],
+          [
+            "rim_strength",
+            ">=",
+            14.514245986938477
+          ],
+          [
+            "across_top",
+            "<=",
+            12.32772445678711
+          ],
+          [
+            "side_margin",
+            "<=",
+            0.3916666805744171
+          ]
+        ],
+        "photos": 5,
+        "positive": 11,
+        "negative": 0,
+        "weight": 0.9230769230769231
+      },
+      {
+        "all": [
+          [
+            "across_flank_difference",
+            ">=",
+            3.687717914581299
+          ],
+          [
+            "core",
+            "<=",
+            2.562119483947754
+          ],
+          [
+            "mirror_ratio",
+            "<=",
+            0.6545159816741943
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 0,
+        "weight": 0.875
+      }
+    ],
+    "object_class": false
+  },
+  "window_sill": {
+    "form": "slab",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "windshield": {
+    "form": "navy",
+    "positive_photos": 3,
+    "clauses": [
+      {
+        "all": [
+          [
+            "above",
+            ">=",
+            39.98245620727539
+          ],
+          [
+            "aspect",
+            ">=",
+            2.8181817531585693
+          ],
+          [
+            "aspect",
+            "<=",
+            4.0
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      }
+    ],
+    "object_class": false
+  },
+  "wine_glass": {
+    "form": "metal",
+    "positive_photos": 11,
+    "clauses": [
+      {
+        "all": [
+          [
+            "horizontal_turns",
+            ">=",
+            0.4375
+          ],
+          [
+            "surround",
+            "<=",
+            -0.9891125559806824
+          ],
+          [
+            "down_top",
+            "<=",
+            8.026522636413574
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.3958333432674408
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            1.6124281883239746
+          ]
+        ],
+        "photos": 5,
+        "positive": 10,
+        "negative": 5,
+        "weight": 0.6470588235294118
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.5
+          ],
+          [
+            "aspect",
+            ">=",
+            0.4084506928920746
+          ],
+          [
+            "down",
+            ">=",
+            9.416325569152832
+          ],
+          [
+            "across_flank_difference",
+            "<=",
+            0.6697823405265808
+          ],
+          [
+            "across_vertical_difference",
+            ">=",
+            0.28835856914520264
+          ]
+        ],
+        "photos": 3,
+        "positive": 6,
+        "negative": 2,
+        "weight": 0.7
+      },
+      {
+        "all": [
+          [
+            "aspect",
+            "<=",
+            0.568965494632721
+          ],
+          [
+            "rim_strength",
+            "<=",
+            -1.8932358026504517
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.2916666567325592
+          ],
+          [
+            "vertical_coherence",
+            "<=",
+            12.535714149475098
+          ],
+          [
+            "surround",
+            "<=",
+            -1.8855515718460083
+          ]
+        ],
+        "photos": 4,
+        "positive": 6,
+        "negative": 10,
+        "weight": 0.3888888888888889
+      }
+    ],
+    "object_class": true,
+    "relations": {
+      "glass_bowl": {
+        "photos": 11,
+        "center": [
+          0.0,
+          -0.1767676767676767,
+          0.0,
+          -0.43623676677491796
+        ],
+        "scale": [
+          0.08,
+          0.08,
+          0.24,
+          0.24
+        ]
+      }
+    }
+  },
+  "wristband": {
+    "form": "metal",
+    "positive_photos": 2,
+    "clauses": [],
+    "object_class": false
+  },
+  "zebra": {
+    "form": "inset",
+    "positive_photos": 17,
+    "clauses": [
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.5208333134651184
+          ],
+          [
+            "across",
+            ">=",
+            13.88974666595459
+          ],
+          [
+            "width",
+            ">=",
+            0.49494948983192444
+          ]
+        ],
+        "photos": 14,
+        "positive": 33,
+        "negative": 0,
+        "weight": 0.9714285714285714
+      },
+      {
+        "all": [
+          [
+            "rim_strength",
+            "<=",
+            -4.101125717163086
+          ],
+          [
+            "height",
+            ">=",
+            0.5714285969734192
+          ],
+          [
+            "across",
+            ">=",
+            12.5700101852417
+          ]
+        ],
+        "photos": 5,
+        "positive": 8,
+        "negative": 0,
+        "weight": 0.9
+      },
+      {
+        "all": [
+          [
+            "vertical_turns",
+            ">=",
+            0.4583333432674408
+          ],
+          [
+            "across",
+            ">=",
+            11.948427200317383
+          ],
+          [
+            "width",
+            ">=",
+            0.4141414165496826
+          ],
+          [
+            "edges_flank_difference",
+            ">=",
+            3.1442370414733887
+          ],
+          [
+            "height",
+            ">=",
+            0.46666666865348816
+          ]
+        ],
+        "photos": 3,
+        "positive": 3,
+        "negative": 0,
+        "weight": 0.8
+      }
+    ],
+    "object_class": true
+  },
+  "zebra_leg": {
+    "form": "detail",
+    "positive_photos": 4,
+    "clauses": [
+      {
+        "all": [
+          [
+            "above",
+            ">=",
+            32.433837890625
+          ],
+          [
+            "height",
+            ">=",
+            0.25
+          ],
+          [
+            "direction",
+            ">=",
+            0.07309505343437195
+          ],
+          [
+            "top",
+            ">=",
+            0.44859811663627625
+          ],
+          [
+            "down_base",
+            ">=",
+            5.8839287757873535
+          ]
+        ],
+        "photos": 4,
+        "positive": 14,
+        "negative": 0,
+        "weight": 0.9375
+      },
+      {
+        "all": [
+          [
+            "above",
+            ">=",
+            27.74886131286621
+          ],
+          [
+            "vertical_turns",
+            ">=",
+            0.3333333432674408
+          ],
+          [
+            "upper_mirror_error",
+            "<=",
+            39.0
+          ],
+          [
+            "down_base",
+            "<=",
+            6.705615997314453
+          ],
+          [
+            "across_top",
+            "<=",
+            17.702272415161133
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 0,
+        "weight": 0.8571428571428571
+      },
+      {
+        "all": [
+          [
+            "above",
+            ">=",
+            16.999256134033203
+          ],
+          [
+            "bottom",
+            ">=",
+            0.8785046935081482
+          ],
+          [
+            "closure",
+            ">=",
+            3.9466912746429443
+          ],
+          [
+            "height",
+            ">=",
+            0.2750000059604645
+          ],
+          [
+            "down_vertical_difference",
+            ">=",
+            0.7170031070709229
+          ]
+        ],
+        "photos": 3,
+        "positive": 5,
+        "negative": 9,
+        "weight": 0.375
+      }
+    ],
+    "object_class": false
+  }
+}

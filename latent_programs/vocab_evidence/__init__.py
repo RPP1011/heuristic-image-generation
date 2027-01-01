@@ -1,39 +1,78 @@
-"""Optional full-frame photo evidence, separate from geometric detections."""
+"""Rule-based whole-image labels. Only grounded observations can cast a vote."""
 
 from functools import lru_cache
 
 import numpy as np
 
 
-def aggregate(raw, w):
-    """VLAD with per-center normalization, trained PCA projection and residuals."""
-    x = (raw - w["mu"]) @ w["proj"]
-    c = w["centers"]
-    labels = (2 * x @ c.T - (c * c).sum(1)).argmax(axis=1)
-    out = np.zeros_like(c)
-    np.add.at(out, labels, x - c[labels])
-    out = out / (np.linalg.norm(out, axis=1, keepdims=True) + 0.001)
-    return (np.sign(out) * np.sqrt(np.abs(out))).ravel()
+def summarize(latent, source):
+    """Order labels by visible support. Scores are footprint fractions, not probabilities."""
+    from shared_vocab.residual import evidence_mask
 
+    x, y, r, b = source["content_box"]
+    groups = {}
+    uncertain = set()
+    for i, entry in enumerate(latent["instances"]):
+        groups[f"/instances/{i}"] = entry["concept"]
+    pieces = latent.get("structure", {}).get("pieces", [])
+    for i, entry in enumerate(pieces):
+        if "role" in entry:
+            groups[f"/structure/pieces/{i}"] = entry["role"]
 
-def normalize(x, weights):
-    return np.clip((x - weights["mean"]) / weights["std"], -4, 4)
+    support = {}
+    for path, measurement in source["measurements"].items():
+        if path not in groups or measurement.get("unverified"):
+            continue
+        if measurement.get("uncertain"):
+            uncertain.add(groups[path])
+        paths = [path]
+        if path.startswith("/structure/pieces/"):
+            part = pieces[int(path.split("/")[-1])]
+            while "parent" in part:
+                paths.append(f"/structure/pieces/{part['parent']}")
+                part = pieces[part["parent"]]
+        for key in paths:
+            if key in groups:
+                support.setdefault(groups[key], []).append(path)
+
+    rows = {}
+    for name, paths in support.items():
+        mask = np.zeros((b - y, r - x), bool)
+        for path in paths:
+            mask |= evidence_mask(source["size"], source["measurements"][path])[
+                y:b, x:r
+            ]
+        if mask.any():
+            rows[name] = {
+                "fraction": float(mask.mean()),
+                "paths": paths,
+                "uncertain": name in uncertain,
+            }
+    scores = {
+        k: rows[k]["fraction"]
+        for k in sorted(rows, key=lambda k: (-rows[k]["fraction"], k))
+    }
+    return {
+        "method": "visible extent of rule detections",
+        "used_for_placement": False,
+        "scored": len(scores),
+        "top_five": dict(list(scores.items())[:5]),
+        "labels": {k: rows[k] for k in scores},
+    }
 
 
 @lru_cache(maxsize=1)
-def _load():
-    from .source import OUT
+def _observer():
+    from shared_vocab.library import Library
+    from shared_vocab.observe import Observer
 
-    with np.load(OUT / "model.npz", allow_pickle=False) as data:
-        return dict(data)
+    return Observer(Library())
 
 
 def rank(rgb_uint8):
-    """Map supported canonical IDs to relative signed scores without making a selection."""
-    from .features import describe
+    """Return supported names only, largest visible footprint first. Blank inputs can abstain."""
+    from .features import content_box
 
-    w = _load()
-    pooled, raw = describe(rgb_uint8)
-    x = np.concatenate([pooled, aggregate(raw, w)])
-    score = normalize(x, w) @ w["coef"]
-    return {str(w["names"][i]): float(score[i]) for i in np.argsort(-score, kind="stable")}
+    content_box(rgb_uint8)
+    _, meta = _observer().encode(rgb_uint8, evidence=True)
+    return {k: v["fraction"] for k, v in meta["global_evidence"]["labels"].items()}

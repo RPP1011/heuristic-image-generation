@@ -1,0 +1,5606 @@
+{
+  "splits": {
+    "development": {
+      "previous": {
+        "photos": 636,
+        "instances": 3621,
+        "blank": 352,
+        "photos_with_proposal": 192,
+        "predictions": 278,
+        "box_hits": 200,
+        "photos_any_box": 148,
+        "photos_all_box": 14,
+        "mask_hits": 177,
+        "photos_any_mask": 135,
+        "photos_all_mask": 14
+      },
+      "current": {
+        "photos": 636,
+        "instances": 3621,
+        "blank": 339,
+        "photos_with_proposal": 206,
+        "predictions": 293,
+        "box_hits": 215,
+        "photos_any_box": 162,
+        "photos_all_box": 17,
+        "mask_hits": 192,
+        "photos_any_mask": 149,
+        "photos_all_mask": 17
+      }
+    },
+    "reserved": {
+      "previous": {
+        "photos": 1364,
+        "instances": 8305,
+        "blank": 810,
+        "photos_with_proposal": 375,
+        "predictions": 496,
+        "box_hits": 314,
+        "photos_any_box": 254,
+        "photos_all_box": 25,
+        "mask_hits": 283,
+        "photos_any_mask": 227,
+        "photos_all_mask": 25
+      },
+      "current": {
+        "photos": 1364,
+        "instances": 8305,
+        "blank": 794,
+        "photos_with_proposal": 386,
+        "predictions": 509,
+        "box_hits": 327,
+        "photos_any_box": 266,
+        "photos_all_box": 26,
+        "mask_hits": 296,
+        "photos_any_mask": 239,
+        "photos_all_mask": 26
+      }
+    },
+    "additional": {
+      "previous": {
+        "photos": 600,
+        "instances": 4096,
+        "blank": 307,
+        "photos_with_proposal": 168,
+        "predictions": 255,
+        "box_hits": 155,
+        "photos_any_box": 115,
+        "photos_all_box": 6,
+        "mask_hits": 131,
+        "photos_any_mask": 105,
+        "photos_all_mask": 6
+      },
+      "current": {
+        "photos": 600,
+        "instances": 4096,
+        "blank": 305,
+        "photos_with_proposal": 169,
+        "predictions": 257,
+        "box_hits": 157,
+        "photos_any_box": 116,
+        "photos_all_box": 6,
+        "mask_hits": 133,
+        "photos_any_mask": 106,
+        "photos_all_mask": 6
+      }
+    },
+    "confirmation": {
+      "previous": {
+        "photos": 400,
+        "instances": 3007,
+        "blank": 198,
+        "photos_with_proposal": 109,
+        "predictions": 167,
+        "box_hits": 97,
+        "photos_any_box": 70,
+        "photos_all_box": 4,
+        "mask_hits": 85,
+        "photos_any_mask": 65,
+        "photos_all_mask": 4
+      },
+      "current": {
+        "photos": 400,
+        "instances": 3007,
+        "blank": 198,
+        "photos_with_proposal": 109,
+        "predictions": 167,
+        "box_hits": 97,
+        "photos_any_box": 70,
+        "photos_all_box": 4,
+        "mask_hits": 85,
+        "photos_any_mask": 65,
+        "photos_all_mask": 4
+      }
+    },
+    "extension": {
+      "previous": {
+        "photos": 1932,
+        "instances": 14049,
+        "blank": 1014,
+        "photos_with_proposal": 536,
+        "predictions": 814,
+        "box_hits": 489,
+        "photos_any_box": 356,
+        "photos_all_box": 21,
+        "mask_hits": 441,
+        "photos_any_mask": 333,
+        "photos_all_mask": 21
+      },
+      "current": {
+        "photos": 1932,
+        "instances": 14049,
+        "blank": 1005,
+        "photos_with_proposal": 542,
+        "predictions": 820,
+        "box_hits": 495,
+        "photos_any_box": 362,
+        "photos_all_box": 25,
+        "mask_hits": 447,
+        "photos_any_mask": 339,
+        "photos_all_mask": 25
+      }
+    },
+    "original35": {
+      "previous": {
+        "photos": 35,
+        "instances": 240,
+        "blank": 0,
+        "photos_with_proposal": 30,
+        "predictions": 47,
+        "box_hits": 40,
+        "photos_any_box": 28,
+        "photos_all_box": 3,
+        "mask_hits": 37,
+        "photos_any_mask": 26,
+        "photos_all_mask": 3
+      },
+      "current": {
+        "photos": 35,
+        "instances": 240,
+        "blank": 0,
+        "photos_with_proposal": 31,
+        "predictions": 49,
+        "box_hits": 42,
+        "photos_any_box": 29,
+        "photos_all_box": 3,
+        "mask_hits": 39,
+        "photos_any_mask": 27,
+        "photos_all_mask": 3
+      }
+    },
+    "all": {
+      "previous": {
+        "photos": 4932,
+        "instances": 33078,
+        "blank": 2681,
+        "photos_with_proposal": 1380,
+        "predictions": 2010,
+        "box_hits": 1255,
+        "photos_any_box": 943,
+        "photos_all_box": 70,
+        "mask_hits": 1117,
+        "photos_any_mask": 865,
+        "photos_all_mask": 70
+      },
+      "current": {
+        "photos": 4932,
+        "instances": 33078,
+        "blank": 2641,
+        "photos_with_proposal": 1412,
+        "predictions": 2046,
+        "box_hits": 1291,
+        "photos_any_box": 976,
+        "photos_all_box": 78,
+        "mask_hits": 1153,
+        "photos_any_mask": 898,
+        "photos_all_mask": 78
+      }
+    }
+  },
+  "changes": {
+    "box": {
+      "gained": [
+        [
+          9413,
+          "332151"
+        ],
+        [
+          15165,
+          "1116057"
+        ],
+        [
+          15197,
+          "1117452"
+        ],
+        [
+          16082,
+          "1115004"
+        ],
+        [
+          19194,
+          "333267"
+        ],
+        [
+          20381,
+          "170915"
+        ],
+        [
+          21313,
+          "1114699"
+        ],
+        [
+          24792,
+          "172273"
+        ],
+        [
+          25846,
+          "1117450"
+        ],
+        [
+          31566,
+          "330815"
+        ],
+        [
+          34169,
+          "172113"
+        ],
+        [
+          35826,
+          "170106"
+        ],
+        [
+          36768,
+          "172186"
+        ],
+        [
+          42277,
+          "330856"
+        ],
+        [
+          43227,
+          "1115491"
+        ],
+        [
+          46731,
+          "1117260"
+        ],
+        [
+          48939,
+          "331884"
+        ],
+        [
+          54562,
+          "174884"
+        ],
+        [
+          58737,
+          "171850"
+        ],
+        [
+          64684,
+          "1116895"
+        ],
+        [
+          65358,
+          "332036"
+        ],
+        [
+          67704,
+          "169603"
+        ],
+        [
+          67948,
+          "171804"
+        ],
+        [
+          74336,
+          "332386"
+        ],
+        [
+          75630,
+          "170087"
+        ],
+        [
+          81033,
+          "1114970"
+        ],
+        [
+          83614,
+          "1115247"
+        ],
+        [
+          86472,
+          "173317"
+        ],
+        [
+          87322,
+          "174195"
+        ],
+        [
+          87503,
+          "170171"
+        ],
+        [
+          89861,
+          "172174"
+        ],
+        [
+          90057,
+          "172044"
+        ],
+        [
+          93236,
+          "171035"
+        ],
+        [
+          94946,
+          "171256"
+        ],
+        [
+          96222,
+          "333053"
+        ],
+        [
+          100918,
+          "173169"
+        ]
+      ],
+      "lost": []
+    },
+    "mask": {
+      "gained": [
+        [
+          9413,
+          "332151"
+        ],
+        [
+          15165,
+          "1116057"
+        ],
+        [
+          15197,
+          "1117452"
+        ],
+        [
+          16082,
+          "1115004"
+        ],
+        [
+          19194,
+          "333267"
+        ],
+        [
+          20381,
+          "170915"
+        ],
+        [
+          21313,
+          "1114699"
+        ],
+        [
+          24792,
+          "172273"
+        ],
+        [
+          25846,
+          "1117450"
+        ],
+        [
+          31566,
+          "330815"
+        ],
+        [
+          34169,
+          "172113"
+        ],
+        [
+          35826,
+          "170106"
+        ],
+        [
+          36768,
+          "172186"
+        ],
+        [
+          42277,
+          "330856"
+        ],
+        [
+          43227,
+          "1115491"
+        ],
+        [
+          46731,
+          "1117260"
+        ],
+        [
+          48939,
+          "331884"
+        ],
+        [
+          54562,
+          "174884"
+        ],
+        [
+          58737,
+          "171850"
+        ],
+        [
+          64684,
+          "1116895"
+        ],
+        [
+          65358,
+          "332036"
+        ],
+        [
+          67704,
+          "169603"
+        ],
+        [
+          67948,
+          "171804"
+        ],
+        [
+          74336,
+          "332386"
+        ],
+        [
+          75630,
+          "170087"
+        ],
+        [
+          81033,
+          "1114970"
+        ],
+        [
+          83614,
+          "1115247"
+        ],
+        [
+          86472,
+          "173317"
+        ],
+        [
+          87322,
+          "174195"
+        ],
+        [
+          87503,
+          "170171"
+        ],
+        [
+          89861,
+          "172174"
+        ],
+        [
+          90057,
+          "172044"
+        ],
+        [
+          93236,
+          "171035"
+        ],
+        [
+          94946,
+          "171256"
+        ],
+        [
+          96222,
+          "333053"
+        ],
+        [
+          100918,
+          "173169"
+        ]
+      ],
+      "lost": []
+    },
+    "photos_with_names": {
+      "gained": [
+        3365,
+        9413,
+        15165,
+        16082,
+        19194,
+        20381,
+        21313,
+        25846,
+        28167,
+        31566,
+        34169,
+        35826,
+        42277,
+        43227,
+        46731,
+        48381,
+        54562,
+        61262,
+        62357,
+        66707,
+        67704,
+        67948,
+        69578,
+        71759,
+        74336,
+        75932,
+        81033,
+        83614,
+        86472,
+        87503,
+        88726,
+        89861,
+        90057,
+        91712,
+        93236,
+        93357,
+        94059,
+        94946,
+        96304,
+        99734
+      ],
+      "lost": []
+    },
+    "box_and_mask": {
+      "gained": [
+        [
+          9413,
+          "332151"
+        ],
+        [
+          15165,
+          "1116057"
+        ],
+        [
+          15197,
+          "1117452"
+        ],
+        [
+          16082,
+          "1115004"
+        ],
+        [
+          19194,
+          "333267"
+        ],
+        [
+          20381,
+          "170915"
+        ],
+        [
+          21313,
+          "1114699"
+        ],
+        [
+          24792,
+          "172273"
+        ],
+        [
+          25846,
+          "1117450"
+        ],
+        [
+          31566,
+          "330815"
+        ],
+        [
+          34169,
+          "172113"
+        ],
+        [
+          35826,
+          "170106"
+        ],
+        [
+          36768,
+          "172186"
+        ],
+        [
+          42277,
+          "330856"
+        ],
+        [
+          43227,
+          "1115491"
+        ],
+        [
+          46731,
+          "1117260"
+        ],
+        [
+          48939,
+          "331884"
+        ],
+        [
+          54562,
+          "174884"
+        ],
+        [
+          58737,
+          "171850"
+        ],
+        [
+          64684,
+          "1116895"
+        ],
+        [
+          65358,
+          "332036"
+        ],
+        [
+          67704,
+          "169603"
+        ],
+        [
+          67948,
+          "171804"
+        ],
+        [
+          74336,
+          "332386"
+        ],
+        [
+          75630,
+          "170087"
+        ],
+        [
+          81033,
+          "1114970"
+        ],
+        [
+          83614,
+          "1115247"
+        ],
+        [
+          86472,
+          "173317"
+        ],
+        [
+          87322,
+          "174195"
+        ],
+        [
+          87503,
+          "170171"
+        ],
+        [
+          89861,
+          "172174"
+        ],
+        [
+          90057,
+          "172044"
+        ],
+        [
+          93236,
+          "171035"
+        ],
+        [
+          94946,
+          "171256"
+        ],
+        [
+          96222,
+          "333053"
+        ],
+        [
+          100918,
+          "173169"
+        ]
+      ],
+      "lost": []
+    }
+  },
+  "classes": {
+    "previous": {
+      "airplane": {
+        "instances": 205,
+        "predictions": 24,
+        "box_hits": 24,
+        "mask_hits": 24
+      },
+      "banana": {
+        "instances": 401,
+        "predictions": 9,
+        "box_hits": 4,
+        "mask_hits": 3
+      },
+      "bed": {
+        "instances": 205,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "bicycle": {
+        "instances": 271,
+        "predictions": 5,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "bird": {
+        "instances": 460,
+        "predictions": 5,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "boat": {
+        "instances": 341,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 2
+      },
+      "book": {
+        "instances": 1218,
+        "predictions": 13,
+        "box_hits": 6,
+        "mask_hits": 8
+      },
+      "bottle": {
+        "instances": 1027,
+        "predictions": 21,
+        "box_hits": 19,
+        "mask_hits": 19
+      },
+      "bowl": {
+        "instances": 666,
+        "predictions": 28,
+        "box_hits": 25,
+        "mask_hits": 25
+      },
+      "bus": {
+        "instances": 186,
+        "predictions": 13,
+        "box_hits": 13,
+        "mask_hits": 13
+      },
+      "car": {
+        "instances": 1264,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "cat": {
+        "instances": 258,
+        "predictions": 32,
+        "box_hits": 16,
+        "mask_hits": 13
+      },
+      "chair": {
+        "instances": 1473,
+        "predictions": 55,
+        "box_hits": 12,
+        "mask_hits": 10
+      },
+      "clock": {
+        "instances": 247,
+        "predictions": 24,
+        "box_hits": 21,
+        "mask_hits": 20
+      },
+      "cup": {
+        "instances": 816,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "dining_table": {
+        "instances": 640,
+        "predictions": 7,
+        "box_hits": 7,
+        "mask_hits": 5
+      },
+      "fork": {
+        "instances": 193,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "giraffe": {
+        "instances": 165,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "laptop": {
+        "instances": 263,
+        "predictions": 10,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "orange": {
+        "instances": 319,
+        "predictions": 42,
+        "box_hits": 26,
+        "mask_hits": 25
+      },
+      "oven": {
+        "instances": 204,
+        "predictions": 12,
+        "box_hits": 12,
+        "mask_hits": 12
+      },
+      "person": {
+        "instances": 9181,
+        "predictions": 1565,
+        "box_hits": 918,
+        "mask_hits": 792
+      },
+      "remote": {
+        "instances": 314,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "sheep": {
+        "instances": 407,
+        "predictions": 6,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "sink": {
+        "instances": 264,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "stop_sign": {
+        "instances": 46,
+        "predictions": 10,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "teddy_bear": {
+        "instances": 247,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "tennis_racket": {
+        "instances": 148,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "toilet": {
+        "instances": 196,
+        "predictions": 12,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "traffic_light": {
+        "instances": 427,
+        "predictions": 21,
+        "box_hits": 21,
+        "mask_hits": 21
+      },
+      "tv": {
+        "instances": 279,
+        "predictions": 20,
+        "box_hits": 16,
+        "mask_hits": 16
+      },
+      "umbrella": {
+        "instances": 416,
+        "predictions": 2,
+        "box_hits": 1,
+        "mask_hits": 2
+      },
+      "wine_glass": {
+        "instances": 270,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "zebra": {
+        "instances": 217,
+        "predictions": 26,
+        "box_hits": 21,
+        "mask_hits": 17
+      }
+    },
+    "current": {
+      "airplane": {
+        "instances": 205,
+        "predictions": 24,
+        "box_hits": 24,
+        "mask_hits": 24
+      },
+      "banana": {
+        "instances": 401,
+        "predictions": 9,
+        "box_hits": 4,
+        "mask_hits": 3
+      },
+      "bed": {
+        "instances": 205,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "bicycle": {
+        "instances": 271,
+        "predictions": 5,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "bird": {
+        "instances": 460,
+        "predictions": 5,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "boat": {
+        "instances": 341,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 2
+      },
+      "book": {
+        "instances": 1218,
+        "predictions": 13,
+        "box_hits": 6,
+        "mask_hits": 8
+      },
+      "bottle": {
+        "instances": 1027,
+        "predictions": 21,
+        "box_hits": 19,
+        "mask_hits": 19
+      },
+      "bowl": {
+        "instances": 666,
+        "predictions": 28,
+        "box_hits": 25,
+        "mask_hits": 25
+      },
+      "bus": {
+        "instances": 186,
+        "predictions": 13,
+        "box_hits": 13,
+        "mask_hits": 13
+      },
+      "car": {
+        "instances": 1264,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "cat": {
+        "instances": 258,
+        "predictions": 32,
+        "box_hits": 16,
+        "mask_hits": 13
+      },
+      "chair": {
+        "instances": 1473,
+        "predictions": 55,
+        "box_hits": 12,
+        "mask_hits": 10
+      },
+      "clock": {
+        "instances": 247,
+        "predictions": 24,
+        "box_hits": 21,
+        "mask_hits": 20
+      },
+      "cup": {
+        "instances": 816,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "dining_table": {
+        "instances": 640,
+        "predictions": 7,
+        "box_hits": 7,
+        "mask_hits": 5
+      },
+      "fork": {
+        "instances": 193,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "giraffe": {
+        "instances": 165,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "keyboard": {
+        "instances": 157,
+        "predictions": 10,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "laptop": {
+        "instances": 263,
+        "predictions": 10,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "orange": {
+        "instances": 319,
+        "predictions": 42,
+        "box_hits": 26,
+        "mask_hits": 25
+      },
+      "oven": {
+        "instances": 204,
+        "predictions": 12,
+        "box_hits": 12,
+        "mask_hits": 12
+      },
+      "person": {
+        "instances": 9181,
+        "predictions": 1565,
+        "box_hits": 918,
+        "mask_hits": 792
+      },
+      "refrigerator": {
+        "instances": 179,
+        "predictions": 8,
+        "box_hits": 8,
+        "mask_hits": 8
+      },
+      "remote": {
+        "instances": 314,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "sheep": {
+        "instances": 407,
+        "predictions": 6,
+        "box_hits": 5,
+        "mask_hits": 5
+      },
+      "sink": {
+        "instances": 264,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "stop_sign": {
+        "instances": 46,
+        "predictions": 10,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "teddy_bear": {
+        "instances": 247,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 3
+      },
+      "tennis_racket": {
+        "instances": 148,
+        "predictions": 4,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "toilet": {
+        "instances": 196,
+        "predictions": 12,
+        "box_hits": 10,
+        "mask_hits": 10
+      },
+      "traffic_light": {
+        "instances": 427,
+        "predictions": 21,
+        "box_hits": 21,
+        "mask_hits": 21
+      },
+      "train": {
+        "instances": 188,
+        "predictions": 18,
+        "box_hits": 18,
+        "mask_hits": 18
+      },
+      "tv": {
+        "instances": 279,
+        "predictions": 20,
+        "box_hits": 16,
+        "mask_hits": 16
+      },
+      "umbrella": {
+        "instances": 416,
+        "predictions": 2,
+        "box_hits": 1,
+        "mask_hits": 2
+      },
+      "wine_glass": {
+        "instances": 270,
+        "predictions": 6,
+        "box_hits": 6,
+        "mask_hits": 6
+      },
+      "zebra": {
+        "instances": 217,
+        "predictions": 26,
+        "box_hits": 21,
+        "mask_hits": 17
+      }
+    }
+  },
+  "parts": {
+    "previous": {
+      "missing_role": 376,
+      "matched": 32,
+      "unmatched": 21,
+      "parent_mismatch": 12
+    },
+    "current": {
+      "missing_role": 376,
+      "matched": 32,
+      "unmatched": 21,
+      "parent_mismatch": 12
+    }
+  },
+  "crowds": {
+    "different_area": 307,
+    "groups": 331,
+    "any_overlap": 51,
+    "covered_at_least_half": 2,
+    "unmatched_inside": 13,
+    "photos": 312
+  },
+  "replay": {
+    "all": {
+      "instances": 33078,
+      "empty_target": 0,
+      "alone_box": 31556,
+      "alone_mask": 32256,
+      "visible_box": 31288,
+      "visible_mask": 31222,
+      "lost_box": 312,
+      "gained_box": 44,
+      "lost_mask": 1105,
+      "gained_mask": 71
+    },
+    "contour": {
+      "instances": 29904,
+      "empty_target": 0,
+      "alone_box": 28426,
+      "alone_mask": 29840,
+      "visible_box": 28180,
+      "visible_mask": 28855,
+      "lost_box": 290,
+      "gained_box": 44,
+      "lost_mask": 985,
+      "gained_mask": 0
+    },
+    "automatic_quantized": {
+      "predictions": 2046,
+      "box_hits": 1284,
+      "mask_hits": 1149
+    },
+    "multipart_hull": {
+      "instances": 3174,
+      "empty_target": 0,
+      "alone_box": 3130,
+      "alone_mask": 2416,
+      "visible_box": 3108,
+      "visible_mask": 2367,
+      "lost_box": 22,
+      "gained_box": 0,
+      "lost_mask": 120,
+      "gained_mask": 71
+    }
+  },
+  "collections": {
+    "groups": 331,
+    "proposals": 3,
+    "sparse": 294,
+    "measured_box": 1,
+    "measured_mask": 0,
+    "replayed_box": 1,
+    "replayed_mask": 0
+  },
+  "faces": {
+    "all": {
+      "photos": 58,
+      "reviewed_heads": 40,
+      "predicted_heads": 33,
+      "head_hits": 32,
+      "ear_visible": 62,
+      "ear_within_tenth": 50,
+      "eye_visible": 61,
+      "eye_within_tenth": 50
+    },
+    "landmarks": {
+      "photos": 14,
+      "reviewed_heads": 14,
+      "predicted_heads": 12,
+      "head_hits": 12,
+      "ear_visible": 23,
+      "ear_within_tenth": 19,
+      "eye_visible": 22,
+      "eye_within_tenth": 21
+    },
+    "other": {
+      "photos": 44,
+      "reviewed_heads": 26,
+      "predicted_heads": 21,
+      "head_hits": 20,
+      "ear_visible": 39,
+      "ear_within_tenth": 31,
+      "eye_visible": 39,
+      "eye_within_tenth": 29
+    }
+  },
+  "scope": "Local development with all inventory splits inspected. References scored only after inference. The multiscale water votes use 389 manually marked development photographs. A separate review with hidden predictions covers 60 further photographs including all added water detections.",
+  "accuracy": {
+    "photos": 4932,
+    "noncrowd_objects": 33078,
+    "proposals": 2046,
+    "photos_with_object_proposal": 1412,
+    "no_visible_name": 2641,
+    "objects_in_unnamed_photos": 15642,
+    "classes_with_targets": 80,
+    "classes_with_predictions": 37,
+    "targets_without_any_class_predictions": 9320,
+    "box": {
+      "hits": 1291,
+      "recall": 0.03902896184775379,
+      "precision": 0.6309872922776149,
+      "unmatched_predictions": 755,
+      "photos_with_any_hit": 976,
+      "photos_with_all_hits": 78,
+      "photos_with_all_hits_and_no_extra_predictions": 73,
+      "misses": {
+        "no_same_class_candidate_in_photo": 19419,
+        "class_absent_across_inventory": 9320,
+        "wrong_location_or_count": 2985,
+        "experimental_only": 63
+      },
+      "integer_replay_hits": 1284,
+      "lost_on_replay": 12,
+      "gained_on_replay": 5
+    },
+    "mask": {
+      "hits": 1153,
+      "recall": 0.034857004655662376,
+      "precision": 0.5635386119257088,
+      "unmatched_predictions": 893,
+      "photos_with_any_hit": 898,
+      "photos_with_all_hits": 78,
+      "photos_with_all_hits_and_no_extra_predictions": 73,
+      "misses": {
+        "no_same_class_candidate_in_photo": 19419,
+        "class_absent_across_inventory": 9320,
+        "wrong_location_or_count": 3123,
+        "experimental_only": 63
+      },
+      "integer_replay_hits": 1149,
+      "lost_on_replay": 11,
+      "gained_on_replay": 7
+    },
+    "box_and_mask": {
+      "hits": 1067,
+      "recall": 0.03225708930406917,
+      "precision": 0.521505376344086,
+      "unmatched_predictions": 979,
+      "photos_with_any_hit": 836,
+      "photos_with_all_hits": 78,
+      "photos_with_all_hits_and_no_extra_predictions": 73,
+      "misses": {
+        "no_same_class_candidate_in_photo": 19419,
+        "class_absent_across_inventory": 9320,
+        "wrong_location_or_count": 3209,
+        "experimental_only": 63
+      },
+      "integer_replay_hits": 1064,
+      "lost_on_replay": 12,
+      "gained_on_replay": 9
+    },
+    "by_class": {
+      "airplane": {
+        "instances": 205,
+        "in_unnamed_photos": 110,
+        "predictions": 24,
+        "box": {
+          "hits": 24,
+          "precision": 1.0,
+          "recall": 0.11707317073170732
+        },
+        "mask": {
+          "hits": 24,
+          "precision": 1.0,
+          "recall": 0.11707317073170732
+        },
+        "box_and_mask": {
+          "hits": 24,
+          "precision": 1.0,
+          "recall": 0.11707317073170732
+        }
+      },
+      "apple": {
+        "instances": 214,
+        "in_unnamed_photos": 127,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "backpack": {
+        "instances": 344,
+        "in_unnamed_photos": 138,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "banana": {
+        "instances": 401,
+        "in_unnamed_photos": 165,
+        "predictions": 9,
+        "box": {
+          "hits": 4,
+          "precision": 0.4444444444444444,
+          "recall": 0.00997506234413965
+        },
+        "mask": {
+          "hits": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.007481296758104738
+        },
+        "box_and_mask": {
+          "hits": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.007481296758104738
+        }
+      },
+      "baseball_bat": {
+        "instances": 115,
+        "in_unnamed_photos": 52,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "baseball_glove": {
+        "instances": 107,
+        "in_unnamed_photos": 41,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "bear": {
+        "instances": 56,
+        "in_unnamed_photos": 39,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "bed": {
+        "instances": 205,
+        "in_unnamed_photos": 124,
+        "predictions": 4,
+        "box": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.01951219512195122
+        },
+        "mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.01951219512195122
+        },
+        "box_and_mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.01951219512195122
+        }
+      },
+      "bench": {
+        "instances": 335,
+        "in_unnamed_photos": 140,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "bicycle": {
+        "instances": 271,
+        "in_unnamed_photos": 129,
+        "predictions": 5,
+        "box": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.01845018450184502
+        },
+        "mask": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.01845018450184502
+        },
+        "box_and_mask": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.01845018450184502
+        }
+      },
+      "bird": {
+        "instances": 460,
+        "in_unnamed_photos": 232,
+        "predictions": 5,
+        "box": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.010869565217391304
+        },
+        "mask": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.010869565217391304
+        },
+        "box_and_mask": {
+          "hits": 5,
+          "precision": 1.0,
+          "recall": 0.010869565217391304
+        }
+      },
+      "boat": {
+        "instances": 341,
+        "in_unnamed_photos": 126,
+        "predictions": 3,
+        "box": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.008797653958944282
+        },
+        "mask": {
+          "hits": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.005865102639296188
+        },
+        "box_and_mask": {
+          "hits": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.005865102639296188
+        }
+      },
+      "book": {
+        "instances": 1218,
+        "in_unnamed_photos": 583,
+        "predictions": 13,
+        "box": {
+          "hits": 6,
+          "precision": 0.46153846153846156,
+          "recall": 0.0049261083743842365
+        },
+        "mask": {
+          "hits": 8,
+          "precision": 0.6153846153846154,
+          "recall": 0.006568144499178982
+        },
+        "box_and_mask": {
+          "hits": 6,
+          "precision": 0.46153846153846156,
+          "recall": 0.0049261083743842365
+        }
+      },
+      "bottle": {
+        "instances": 1027,
+        "in_unnamed_photos": 501,
+        "predictions": 21,
+        "box": {
+          "hits": 19,
+          "precision": 0.9047619047619048,
+          "recall": 0.018500486854917234
+        },
+        "mask": {
+          "hits": 19,
+          "precision": 0.9047619047619048,
+          "recall": 0.018500486854917234
+        },
+        "box_and_mask": {
+          "hits": 19,
+          "precision": 0.9047619047619048,
+          "recall": 0.018500486854917234
+        }
+      },
+      "bowl": {
+        "instances": 666,
+        "in_unnamed_photos": 360,
+        "predictions": 28,
+        "box": {
+          "hits": 25,
+          "precision": 0.8928571428571429,
+          "recall": 0.03753753753753754
+        },
+        "mask": {
+          "hits": 25,
+          "precision": 0.8928571428571429,
+          "recall": 0.03753753753753754
+        },
+        "box_and_mask": {
+          "hits": 25,
+          "precision": 0.8928571428571429,
+          "recall": 0.03753753753753754
+        }
+      },
+      "broccoli": {
+        "instances": 402,
+        "in_unnamed_photos": 176,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "bus": {
+        "instances": 186,
+        "in_unnamed_photos": 76,
+        "predictions": 13,
+        "box": {
+          "hits": 13,
+          "precision": 1.0,
+          "recall": 0.06989247311827956
+        },
+        "mask": {
+          "hits": 13,
+          "precision": 1.0,
+          "recall": 0.06989247311827956
+        },
+        "box_and_mask": {
+          "hits": 13,
+          "precision": 1.0,
+          "recall": 0.06989247311827956
+        }
+      },
+      "cake": {
+        "instances": 279,
+        "in_unnamed_photos": 156,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "car": {
+        "instances": 1264,
+        "in_unnamed_photos": 601,
+        "predictions": 6,
+        "box": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.004746835443037975
+        },
+        "mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.004746835443037975
+        },
+        "box_and_mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.004746835443037975
+        }
+      },
+      "carrot": {
+        "instances": 456,
+        "in_unnamed_photos": 231,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "cat": {
+        "instances": 258,
+        "in_unnamed_photos": 172,
+        "predictions": 32,
+        "box": {
+          "hits": 16,
+          "precision": 0.5,
+          "recall": 0.06201550387596899
+        },
+        "mask": {
+          "hits": 13,
+          "precision": 0.40625,
+          "recall": 0.050387596899224806
+        },
+        "box_and_mask": {
+          "hits": 12,
+          "precision": 0.375,
+          "recall": 0.046511627906976744
+        }
+      },
+      "cell_phone": {
+        "instances": 221,
+        "in_unnamed_photos": 99,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "chair": {
+        "instances": 1473,
+        "in_unnamed_photos": 685,
+        "predictions": 55,
+        "box": {
+          "hits": 12,
+          "precision": 0.21818181818181817,
+          "recall": 0.008146639511201629
+        },
+        "mask": {
+          "hits": 10,
+          "precision": 0.18181818181818182,
+          "recall": 0.006788866259334691
+        },
+        "box_and_mask": {
+          "hits": 10,
+          "precision": 0.18181818181818182,
+          "recall": 0.006788866259334691
+        }
+      },
+      "clock": {
+        "instances": 247,
+        "in_unnamed_photos": 117,
+        "predictions": 24,
+        "box": {
+          "hits": 21,
+          "precision": 0.875,
+          "recall": 0.08502024291497975
+        },
+        "mask": {
+          "hits": 20,
+          "precision": 0.8333333333333334,
+          "recall": 0.08097165991902834
+        },
+        "box_and_mask": {
+          "hits": 20,
+          "precision": 0.8333333333333334,
+          "recall": 0.08097165991902834
+        }
+      },
+      "couch": {
+        "instances": 277,
+        "in_unnamed_photos": 137,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "cow": {
+        "instances": 272,
+        "in_unnamed_photos": 171,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "cup": {
+        "instances": 816,
+        "in_unnamed_photos": 377,
+        "predictions": 6,
+        "box": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.007352941176470588
+        },
+        "mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.007352941176470588
+        },
+        "box_and_mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.007352941176470588
+        }
+      },
+      "dining_table": {
+        "instances": 640,
+        "in_unnamed_photos": 320,
+        "predictions": 7,
+        "box": {
+          "hits": 7,
+          "precision": 1.0,
+          "recall": 0.0109375
+        },
+        "mask": {
+          "hits": 5,
+          "precision": 0.7142857142857143,
+          "recall": 0.0078125
+        },
+        "box_and_mask": {
+          "hits": 5,
+          "precision": 0.7142857142857143,
+          "recall": 0.0078125
+        }
+      },
+      "dog": {
+        "instances": 271,
+        "in_unnamed_photos": 183,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "donut": {
+        "instances": 316,
+        "in_unnamed_photos": 164,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "elephant": {
+        "instances": 168,
+        "in_unnamed_photos": 96,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "fire_hydrant": {
+        "instances": 53,
+        "in_unnamed_photos": 31,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "fork": {
+        "instances": 193,
+        "in_unnamed_photos": 89,
+        "predictions": 3,
+        "box": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.015544041450777202
+        },
+        "mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.015544041450777202
+        },
+        "box_and_mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.015544041450777202
+        }
+      },
+      "frisbee": {
+        "instances": 74,
+        "in_unnamed_photos": 31,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "giraffe": {
+        "instances": 165,
+        "in_unnamed_photos": 78,
+        "predictions": 6,
+        "box": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.03636363636363636
+        },
+        "mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.03636363636363636
+        },
+        "box_and_mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.03636363636363636
+        }
+      },
+      "hair_drier": {
+        "instances": 12,
+        "in_unnamed_photos": 11,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "handbag": {
+        "instances": 498,
+        "in_unnamed_photos": 211,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "horse": {
+        "instances": 244,
+        "in_unnamed_photos": 129,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "hot_dog": {
+        "instances": 89,
+        "in_unnamed_photos": 47,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "keyboard": {
+        "instances": 157,
+        "in_unnamed_photos": 69,
+        "predictions": 10,
+        "box": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.06369426751592357
+        },
+        "mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.06369426751592357
+        },
+        "box_and_mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.06369426751592357
+        }
+      },
+      "kite": {
+        "instances": 303,
+        "in_unnamed_photos": 96,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "knife": {
+        "instances": 448,
+        "in_unnamed_photos": 245,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "laptop": {
+        "instances": 263,
+        "in_unnamed_photos": 136,
+        "predictions": 10,
+        "box": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.03802281368821293
+        },
+        "mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.03802281368821293
+        },
+        "box_and_mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.03802281368821293
+        }
+      },
+      "microwave": {
+        "instances": 120,
+        "in_unnamed_photos": 63,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "motorcycle": {
+        "instances": 272,
+        "in_unnamed_photos": 132,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "mouse": {
+        "instances": 144,
+        "in_unnamed_photos": 60,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "orange": {
+        "instances": 319,
+        "in_unnamed_photos": 153,
+        "predictions": 42,
+        "box": {
+          "hits": 26,
+          "precision": 0.6190476190476191,
+          "recall": 0.08150470219435736
+        },
+        "mask": {
+          "hits": 25,
+          "precision": 0.5952380952380952,
+          "recall": 0.07836990595611286
+        },
+        "box_and_mask": {
+          "hits": 25,
+          "precision": 0.5952380952380952,
+          "recall": 0.07836990595611286
+        }
+      },
+      "oven": {
+        "instances": 204,
+        "in_unnamed_photos": 121,
+        "predictions": 12,
+        "box": {
+          "hits": 12,
+          "precision": 1.0,
+          "recall": 0.058823529411764705
+        },
+        "mask": {
+          "hits": 12,
+          "precision": 1.0,
+          "recall": 0.058823529411764705
+        },
+        "box_and_mask": {
+          "hits": 12,
+          "precision": 1.0,
+          "recall": 0.058823529411764705
+        }
+      },
+      "parking_meter": {
+        "instances": 44,
+        "in_unnamed_photos": 23,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "person": {
+        "instances": 9181,
+        "in_unnamed_photos": 3918,
+        "predictions": 1565,
+        "box": {
+          "hits": 918,
+          "precision": 0.5865814696485623,
+          "recall": 0.09998910794031152
+        },
+        "mask": {
+          "hits": 792,
+          "precision": 0.5060702875399361,
+          "recall": 0.08626511273281777
+        },
+        "box_and_mask": {
+          "hits": 711,
+          "precision": 0.45431309904153355,
+          "recall": 0.07744254438514322
+        }
+      },
+      "pizza": {
+        "instances": 244,
+        "in_unnamed_photos": 147,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "potted_plant": {
+        "instances": 370,
+        "in_unnamed_photos": 160,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "refrigerator": {
+        "instances": 179,
+        "in_unnamed_photos": 96,
+        "predictions": 8,
+        "box": {
+          "hits": 8,
+          "precision": 1.0,
+          "recall": 0.0446927374301676
+        },
+        "mask": {
+          "hits": 8,
+          "precision": 1.0,
+          "recall": 0.0446927374301676
+        },
+        "box_and_mask": {
+          "hits": 8,
+          "precision": 1.0,
+          "recall": 0.0446927374301676
+        }
+      },
+      "remote": {
+        "instances": 314,
+        "in_unnamed_photos": 115,
+        "predictions": 3,
+        "box": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.009554140127388535
+        },
+        "mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.009554140127388535
+        },
+        "box_and_mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.009554140127388535
+        }
+      },
+      "sandwich": {
+        "instances": 112,
+        "in_unnamed_photos": 71,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "scissors": {
+        "instances": 121,
+        "in_unnamed_photos": 92,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "sheep": {
+        "instances": 407,
+        "in_unnamed_photos": 261,
+        "predictions": 6,
+        "box": {
+          "hits": 5,
+          "precision": 0.8333333333333334,
+          "recall": 0.012285012285012284
+        },
+        "mask": {
+          "hits": 5,
+          "precision": 0.8333333333333334,
+          "recall": 0.012285012285012284
+        },
+        "box_and_mask": {
+          "hits": 5,
+          "precision": 0.8333333333333334,
+          "recall": 0.012285012285012284
+        }
+      },
+      "sink": {
+        "instances": 264,
+        "in_unnamed_photos": 169,
+        "predictions": 4,
+        "box": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.015151515151515152
+        },
+        "mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.015151515151515152
+        },
+        "box_and_mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.015151515151515152
+        }
+      },
+      "skateboard": {
+        "instances": 231,
+        "in_unnamed_photos": 126,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "skis": {
+        "instances": 175,
+        "in_unnamed_photos": 83,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "snowboard": {
+        "instances": 52,
+        "in_unnamed_photos": 36,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "spoon": {
+        "instances": 248,
+        "in_unnamed_photos": 138,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "sports_ball": {
+        "instances": 180,
+        "in_unnamed_photos": 80,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "stop_sign": {
+        "instances": 46,
+        "in_unnamed_photos": 18,
+        "predictions": 10,
+        "box": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.21739130434782608
+        },
+        "mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.21739130434782608
+        },
+        "box_and_mask": {
+          "hits": 10,
+          "precision": 1.0,
+          "recall": 0.21739130434782608
+        }
+      },
+      "suitcase": {
+        "instances": 245,
+        "in_unnamed_photos": 134,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "surfboard": {
+        "instances": 246,
+        "in_unnamed_photos": 110,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "teddy_bear": {
+        "instances": 247,
+        "in_unnamed_photos": 137,
+        "predictions": 3,
+        "box": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.012145748987854251
+        },
+        "mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.012145748987854251
+        },
+        "box_and_mask": {
+          "hits": 3,
+          "precision": 1.0,
+          "recall": 0.012145748987854251
+        }
+      },
+      "tennis_racket": {
+        "instances": 148,
+        "in_unnamed_photos": 57,
+        "predictions": 4,
+        "box": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.02702702702702703
+        },
+        "mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.02702702702702703
+        },
+        "box_and_mask": {
+          "hits": 4,
+          "precision": 1.0,
+          "recall": 0.02702702702702703
+        }
+      },
+      "tie": {
+        "instances": 304,
+        "in_unnamed_photos": 88,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "toaster": {
+        "instances": 13,
+        "in_unnamed_photos": 10,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "toilet": {
+        "instances": 196,
+        "in_unnamed_photos": 136,
+        "predictions": 12,
+        "box": {
+          "hits": 10,
+          "precision": 0.8333333333333334,
+          "recall": 0.05102040816326531
+        },
+        "mask": {
+          "hits": 10,
+          "precision": 0.8333333333333334,
+          "recall": 0.05102040816326531
+        },
+        "box_and_mask": {
+          "hits": 10,
+          "precision": 0.8333333333333334,
+          "recall": 0.05102040816326531
+        }
+      },
+      "toothbrush": {
+        "instances": 88,
+        "in_unnamed_photos": 49,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "traffic_light": {
+        "instances": 427,
+        "in_unnamed_photos": 196,
+        "predictions": 21,
+        "box": {
+          "hits": 21,
+          "precision": 1.0,
+          "recall": 0.04918032786885246
+        },
+        "mask": {
+          "hits": 21,
+          "precision": 1.0,
+          "recall": 0.04918032786885246
+        },
+        "box_and_mask": {
+          "hits": 21,
+          "precision": 1.0,
+          "recall": 0.04918032786885246
+        }
+      },
+      "train": {
+        "instances": 188,
+        "in_unnamed_photos": 93,
+        "predictions": 18,
+        "box": {
+          "hits": 18,
+          "precision": 1.0,
+          "recall": 0.09574468085106383
+        },
+        "mask": {
+          "hits": 18,
+          "precision": 1.0,
+          "recall": 0.09574468085106383
+        },
+        "box_and_mask": {
+          "hits": 18,
+          "precision": 1.0,
+          "recall": 0.09574468085106383
+        }
+      },
+      "truck": {
+        "instances": 318,
+        "in_unnamed_photos": 136,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "tv": {
+        "instances": 279,
+        "in_unnamed_photos": 116,
+        "predictions": 20,
+        "box": {
+          "hits": 16,
+          "precision": 0.8,
+          "recall": 0.05734767025089606
+        },
+        "mask": {
+          "hits": 16,
+          "precision": 0.8,
+          "recall": 0.05734767025089606
+        },
+        "box_and_mask": {
+          "hits": 16,
+          "precision": 0.8,
+          "recall": 0.05734767025089606
+        }
+      },
+      "umbrella": {
+        "instances": 416,
+        "in_unnamed_photos": 195,
+        "predictions": 2,
+        "box": {
+          "hits": 1,
+          "precision": 0.5,
+          "recall": 0.002403846153846154
+        },
+        "mask": {
+          "hits": 2,
+          "precision": 1.0,
+          "recall": 0.004807692307692308
+        },
+        "box_and_mask": {
+          "hits": 1,
+          "precision": 0.5,
+          "recall": 0.002403846153846154
+        }
+      },
+      "vase": {
+        "instances": 239,
+        "in_unnamed_photos": 114,
+        "predictions": 0,
+        "box": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "box_and_mask": {
+          "hits": 0,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "wine_glass": {
+        "instances": 270,
+        "in_unnamed_photos": 90,
+        "predictions": 6,
+        "box": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.022222222222222223
+        },
+        "mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.022222222222222223
+        },
+        "box_and_mask": {
+          "hits": 6,
+          "precision": 1.0,
+          "recall": 0.022222222222222223
+        }
+      },
+      "zebra": {
+        "instances": 217,
+        "in_unnamed_photos": 118,
+        "predictions": 26,
+        "box": {
+          "hits": 21,
+          "precision": 0.8076923076923077,
+          "recall": 0.0967741935483871
+        },
+        "mask": {
+          "hits": 17,
+          "precision": 0.6538461538461539,
+          "recall": 0.07834101382488479
+        },
+        "box_and_mask": {
+          "hits": 16,
+          "precision": 0.6153846153846154,
+          "recall": 0.07373271889400922
+        }
+      }
+    }
+  },
+  "edits": {
+    "54562": {
+      "selector": "train",
+      "shift": [
+        0,
+        -20
+      ],
+      "affected": [
+        "piece_3",
+        "piece_4",
+        "piece_5",
+        "piece_6",
+        "piece_7",
+        "piece_8",
+        "piece_9",
+        "piece_10",
+        "piece_11",
+        "piece_12"
+      ],
+      "fixed": [
+        "piece_1",
+        "piece_2"
+      ]
+    },
+    "65358": {
+      "selector": "refrigerator",
+      "shift": [
+        24,
+        0
+      ],
+      "affected": [
+        "piece_7",
+        "piece_8",
+        "piece_9",
+        "piece_10"
+      ],
+      "fixed": [
+        "piece_1",
+        "piece_2",
+        "piece_3",
+        "piece_4",
+        "piece_5",
+        "piece_6"
+      ]
+    },
+    "31566": {
+      "selector": "upper door",
+      "shift": [
+        12,
+        -16
+      ],
+      "affected": [
+        "piece_5"
+      ],
+      "fixed": [
+        "piece_1",
+        "piece_2",
+        "piece_3",
+        "piece_4",
+        "piece_6",
+        "piece_7",
+        "piece_8"
+      ]
+    },
+    "21313": {
+      "selector": "external keyboard",
+      "shift": [
+        0,
+        -24
+      ],
+      "affected": [
+        "piece_1",
+        "piece_2",
+        "piece_3",
+        "piece_4",
+        "piece_5",
+        "piece_6",
+        "piece_7",
+        "piece_8",
+        "piece_9",
+        "piece_10",
+        "piece_11",
+        "piece_12",
+        "piece_13",
+        "piece_14",
+        "piece_15",
+        "piece_16",
+        "piece_17",
+        "piece_18",
+        "piece_19",
+        "piece_20",
+        "piece_21",
+        "piece_22",
+        "piece_23",
+        "piece_24",
+        "piece_25",
+        "piece_26"
+      ],
+      "fixed": []
+    },
+    "99734": {
+      "selector": "water",
+      "shift": [
+        0,
+        20
+      ],
+      "affected": [
+        "piece_1"
+      ],
+      "fixed": []
+    }
+  },
+  "sky": {
+    "open region above a continuous skyline": {
+      "photos": 84,
+      "marked": 84,
+      "proposed": 84,
+      "matches": 84,
+      "replay_matches": 84
+    },
+    "all": {
+      "photos": 270,
+      "marked": 250,
+      "proposed": 247,
+      "matches": 234,
+      "replay_matches": 234
+    },
+    "outside_fit/open region above a continuous skyline": {
+      "photos": 79,
+      "marked": 79,
+      "proposed": 79,
+      "matches": 79,
+      "replay_matches": 79
+    },
+    "upper band votes and supported skyline": {
+      "photos": 158,
+      "marked": 150,
+      "proposed": 158,
+      "matches": 145,
+      "replay_matches": 145
+    },
+    "outside_fit/upper band votes and supported skyline": {
+      "photos": 141,
+      "marked": 133,
+      "proposed": 141,
+      "matches": 130,
+      "replay_matches": 130
+    },
+    "rough ridge below a narrow upper opening": {
+      "photos": 5,
+      "marked": 5,
+      "proposed": 5,
+      "matches": 5,
+      "replay_matches": 5
+    },
+    "outside_fit/rough ridge below a narrow upper opening": {
+      "photos": 5,
+      "marked": 5,
+      "proposed": 5,
+      "matches": 5,
+      "replay_matches": 5
+    },
+    "controls": {
+      "photos": 23,
+      "marked": 11
+    },
+    "outside_fit/controls": {
+      "photos": 23,
+      "marked": 11
+    }
+  },
+  "water": {
+    "fit": {
+      "all": {
+        "photos": 245,
+        "marked": 77,
+        "proposed": 28,
+        "water_present": 28,
+        "matches": 25,
+        "integer_matches": 25
+      },
+      "inside_fit": {
+        "photos": 245,
+        "marked": 77,
+        "proposed": 28,
+        "water_present": 28,
+        "matches": 25,
+        "integer_matches": 25
+      }
+    },
+    "check": {
+      "all": {
+        "photos": 115,
+        "marked": 63,
+        "proposed": 20,
+        "water_present": 20,
+        "matches": 17,
+        "integer_matches": 17
+      },
+      "outside_fit": {
+        "photos": 115,
+        "marked": 63,
+        "proposed": 20,
+        "water_present": 20,
+        "matches": 17,
+        "integer_matches": 17
+      }
+    },
+    "review": {
+      "all": {
+        "photos": 60,
+        "marked": 44,
+        "proposed": 34,
+        "water_present": 34,
+        "matches": 29,
+        "integer_matches": 29
+      },
+      "inside_fit": {
+        "photos": 22,
+        "marked": 22,
+        "proposed": 19,
+        "water_present": 19,
+        "matches": 15,
+        "integer_matches": 15
+      },
+      "outside_fit": {
+        "photos": 38,
+        "marked": 22,
+        "proposed": 15,
+        "water_present": 15,
+        "matches": 14,
+        "integer_matches": 14
+      }
+    },
+    "swell": {
+      "all": {
+        "photos": 60,
+        "marked": 32,
+        "proposed": 19,
+        "water_present": 19,
+        "matches": 14,
+        "integer_matches": 14
+      },
+      "outside_fit": {
+        "photos": 38,
+        "marked": 13,
+        "proposed": 8,
+        "water_present": 8,
+        "matches": 4,
+        "integer_matches": 4
+      },
+      "inside_fit": {
+        "photos": 22,
+        "marked": 19,
+        "proposed": 11,
+        "water_present": 11,
+        "matches": 10,
+        "integer_matches": 10
+      }
+    }
+  },
+  "extra_reviews": {
+    "scene_notes35": {
+      "relief": {
+        "missing_role": 376,
+        "matched": 32,
+        "unmatched": 21,
+        "parent_mismatch": 12,
+        "only_via_ancestor": 6
+      },
+      "swell": {
+        "missing_role": 376,
+        "matched": 32,
+        "unmatched": 21,
+        "parent_mismatch": 12,
+        "only_via_ancestor": 6
+      }
+    },
+    "omissions24": {
+      "relief": {
+        "missing_role": 194,
+        "group_pending": 36,
+        "unmatched": 3,
+        "matched": 6
+      },
+      "swell": {
+        "missing_role": 192,
+        "group_pending": 36,
+        "unmatched": 4,
+        "matched": 7
+      }
+    },
+    "wing_review": {
+      "relief": {
+        "matched": 17,
+        "missing_role": 32,
+        "unmatched": 9
+      },
+      "swell": {
+        "matched": 17,
+        "missing_role": 32,
+        "unmatched": 9
+      }
+    }
+  },
+  "controls": {
+    "rail_probe": {
+      "results": {
+        "36768": 1,
+        "54562": 1,
+        "58737": 1,
+        "67704": 1,
+        "67948": 1,
+        "86472": 1,
+        "75630": 1,
+        "24792": 1,
+        "20381": 1,
+        "35826": 1,
+        "34169": 1,
+        "87322": 1,
+        "87503": 1,
+        "89861": 1,
+        "90057": 1,
+        "93236": 1,
+        "94946": 1,
+        "100918": 1
+      },
+      "flip": {
+        "36768": 1,
+        "54562": 1,
+        "58737": 1,
+        "67704": 1,
+        "67948": 1,
+        "86472": 1,
+        "75630": 1,
+        "24792": 1,
+        "20381": 1,
+        "35826": 1,
+        "34169": 1,
+        "87322": 1,
+        "87503": 1,
+        "89861": 1,
+        "90057": 1,
+        "93236": 1,
+        "94946": 1,
+        "100918": 1
+      },
+      "blur": {
+        "36768": 1,
+        "54562": 1,
+        "58737": 1,
+        "67704": 1,
+        "67948": 1,
+        "86472": 1,
+        "75630": 1,
+        "24792": 1,
+        "35826": 1,
+        "34169": 1,
+        "87322": 1,
+        "87503": 1,
+        "89861": 1,
+        "90057": 1,
+        "93236": 1,
+        "94946": 1
+      },
+      "gain": {
+        "36768": 1,
+        "54562": 1,
+        "58737": 1,
+        "67704": 1,
+        "67948": 1,
+        "86472": 1,
+        "75630": 1,
+        "24792": 1,
+        "20381": 1,
+        "35826": 1,
+        "34169": 1,
+        "87322": 1,
+        "87503": 1,
+        "89861": 1,
+        "90057": 1,
+        "93236": 1,
+        "94946": 1,
+        "100063": 1
+      }
+    },
+    "key_probe": {
+      "results": {
+        "15165": 1,
+        "15197": 1,
+        "21313": 1,
+        "25846": 1,
+        "43227": 1,
+        "81033": 1,
+        "83614": 1,
+        "46731": 1,
+        "16082": 1,
+        "64684": 1
+      },
+      "flip": {
+        "15165": 1,
+        "15197": 1,
+        "21313": 1,
+        "25846": 1,
+        "43227": 1,
+        "83614": 1,
+        "46731": 1,
+        "16082": 1,
+        "64684": 1
+      },
+      "blur": {
+        "21313": 1,
+        "25846": 2,
+        "83614": 1,
+        "46731": 1,
+        "16082": 1
+      },
+      "gain": {
+        "15165": 1,
+        "15197": 1,
+        "21313": 1,
+        "25846": 1,
+        "43227": 1,
+        "83614": 1,
+        "46731": 1,
+        "16082": 1
+      }
+    },
+    "pantry_probe": {
+      "results": {
+        "19194": 1,
+        "65358": 1,
+        "9413": 1,
+        "74336": 1,
+        "31566": 1,
+        "42277": 1,
+        "48939": 1,
+        "96222": 1
+      },
+      "flip": {
+        "19194": 1,
+        "65358": 1,
+        "9413": 1,
+        "74336": 1,
+        "31566": 1,
+        "42277": 1,
+        "48939": 1,
+        "96222": 1
+      },
+      "blur": {
+        "19194": 1,
+        "65358": 1,
+        "9413": 1,
+        "31566": 1,
+        "42277": 1,
+        "48939": 1,
+        "96222": 1
+      },
+      "gain": {
+        "19194": 1,
+        "65358": 1,
+        "9413": 1,
+        "74336": 1,
+        "31566": 1,
+        "42277": 1,
+        "48939": 1,
+        "96222": 1
+      }
+    },
+    "marine": {
+      "base": {
+        "5394": {
+          "water": [
+            0,
+            114,
+            21.752661830357145,
+            1.526806640625,
+            0.625
+          ]
+        },
+        "8058": {
+          "water": [
+            54,
+            107,
+            9.912407924107143,
+            1.28740234375,
+            0.7321428571428571
+          ]
+        },
+        "39081": {
+          "water": [
+            24,
+            108,
+            6.472716238839286,
+            1.1552734375,
+            0.4732142857142857
+          ]
+        },
+        "43133": {
+          "water": [
+            0,
+            109,
+            12.818421456473214,
+            0.220751953125,
+            0.7857142857142857
+          ],
+          "boat": [
+            [
+              43.0,
+              29.999999999999996
+            ],
+            [
+              68.2,
+              32.8
+            ],
+            [
+              105.0,
+              32.8
+            ],
+            [
+              127.0,
+              29.999999999999996
+            ],
+            [
+              125.0,
+              48.0
+            ],
+            [
+              117.0,
+              61.0
+            ],
+            [
+              105.0,
+              63.0
+            ],
+            [
+              59.4,
+              61.4
+            ],
+            [
+              45.0,
+              48.0
+            ]
+          ]
+        },
+        "60145": {
+          "water": [
+            64,
+            106,
+            7.484227818080358,
+            1.1304931640625,
+            0.8214285714285714
+          ]
+        },
+        "66502": {
+          "water": [
+            0,
+            107,
+            2.3975870408218034,
+            0.93818359375,
+            0.33035714285714285,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "69578": {
+          "water": [
+            42,
+            106,
+            2.0821380437605095,
+            1.030029296875,
+            0.5571428571428572,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "70896": {
+          "water": [
+            53,
+            106,
+            5.481911969866072,
+            1.144775390625,
+            0.5714285714285714
+          ]
+        },
+        "71218": {
+          "water": [
+            0,
+            96,
+            13.841924525669643,
+            1.37933349609375,
+            0.5714285714285714
+          ]
+        },
+        "71759": {
+          "water": [
+            0,
+            43,
+            2.212998046875,
+            1.2864990234375,
+            0.5357142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "76776": {
+          "water": [
+            0,
+            107,
+            13.31294642857143,
+            1.090380859375,
+            0.49107142857142855
+          ]
+        },
+        "42793": {
+          "water": [
+            32,
+            160,
+            11.156253487723216,
+            1.17999267578125,
+            0.3791208791208791
+          ]
+        },
+        "75948": {
+          "water": [
+            0,
+            54,
+            9.850214146205358,
+            1.2357421875,
+            0.6607142857142857
+          ]
+        },
+        "72909": {
+          "water": [
+            0,
+            107,
+            13.766782226562501,
+            1.068505859375,
+            0.3705357142857143
+          ]
+        },
+        "62347": {
+          "water": [
+            0,
+            126,
+            14.950456891741071,
+            1.18841552734375,
+            0.5879120879120879
+          ]
+        },
+        "26647": {
+          "water": [
+            48,
+            120,
+            2.5236761118159086,
+            1.2102864583333333,
+            0.40714285714285714,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "28167": {
+          "water": [
+            21,
+            106,
+            2.0408524205013725,
+            0.90155029296875,
+            0.29120879120879123,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "45994": {
+          "water": [
+            0,
+            84,
+            11.183461216517859,
+            1.3905436197916667,
+            0.7142857142857143
+          ],
+          "boat": [
+            [
+              56.075,
+              51.305
+            ],
+            [
+              80.33,
+              54.0
+            ],
+            [
+              115.75,
+              54.0
+            ],
+            [
+              136.925,
+              51.305
+            ],
+            [
+              135.0,
+              65.0
+            ],
+            [
+              127.3,
+              77.705
+            ],
+            [
+              115.75,
+              79.63
+            ],
+            [
+              71.86,
+              78.08999999999999
+            ],
+            [
+              58.0,
+              65.0
+            ]
+          ]
+        },
+        "3365": {
+          "water": [
+            0,
+            107,
+            2.1533134442209056,
+            0.8609375,
+            0.5580357142857143,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "66707": {
+          "water": [
+            0,
+            90,
+            2.3424633530932826,
+            0.920751953125,
+            0.4732142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "19129": {
+          "water": [
+            0,
+            102,
+            11.418051060267857,
+            1.10908203125,
+            0.26785714285714285
+          ]
+        },
+        "33702": {
+          "water": [
+            43,
+            107,
+            5.819434988839286,
+            1.2298828125,
+            0.375
+          ]
+        },
+        "50756": {
+          "water": [
+            0,
+            107,
+            16.641770368303575,
+            1.18642578125,
+            0.29910714285714285
+          ]
+        },
+        "62357": {
+          "water": [
+            0,
+            106,
+            1.7612713065662422,
+            0.736962890625,
+            0.3482142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "58577": {
+          "water": [
+            60,
+            120,
+            6.196659458705357,
+            1.1749267578125,
+            0.6071428571428571
+          ]
+        },
+        "3920": {
+          "water": [
+            0,
+            43,
+            6.469864676339287,
+            1.195068359375,
+            0.6071428571428571
+          ]
+        },
+        "57201": {
+          "water": [
+            0,
+            106,
+            17.84850167410714,
+            0.870166015625,
+            0.7633928571428571
+          ]
+        },
+        "48381": {
+          "water": [
+            0,
+            54,
+            1.6556074406062404,
+            0.92041015625,
+            0.5535714285714286,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "61262": {
+          "water": [
+            74,
+            106,
+            1.9364576108813847,
+            1.2980143229166667,
+            0.32857142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "75932": {
+          "water": [
+            0,
+            128,
+            1.9013194431762386,
+            0.78125,
+            0.6160714285714286,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93773": {
+          "water": [
+            46,
+            114,
+            8.051060267857144,
+            1.12548828125,
+            0.5285714285714286
+          ],
+          "boat": [
+            [
+              35.875,
+              71.425
+            ],
+            [
+              50.05,
+              73.0
+            ],
+            [
+              70.75,
+              73.0
+            ],
+            [
+              83.125,
+              71.425
+            ],
+            [
+              82.0,
+              77.0
+            ],
+            [
+              77.5,
+              82.875
+            ],
+            [
+              70.75,
+              84.0
+            ],
+            [
+              45.1,
+              83.1
+            ],
+            [
+              37.0,
+              77.0
+            ]
+          ]
+        },
+        "92761": {
+          "water": [
+            24,
+            120,
+            13.779729352678574,
+            1.5757533482142858,
+            0.6948051948051948
+          ]
+        },
+        "97916": {
+          "water": [
+            12,
+            120,
+            12.30077845982143,
+            0.9772135416666666,
+            0.4846938775510204
+          ]
+        },
+        "91712": {
+          "water": [
+            75,
+            107,
+            1.600139802705982,
+            1.1038411458333333,
+            0.8428571428571429,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "96304": {
+          "water": [
+            64,
+            107,
+            1.8487402343750001,
+            1.1043701171875,
+            0.3333333333333333,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "94004": {
+          "water": [
+            0,
+            107,
+            15.475806361607145,
+            0.8314453125,
+            0.71875
+          ]
+        },
+        "101435": {
+          "water": [
+            18,
+            90,
+            11.595159737723217,
+            1.1677594866071428,
+            0.6753246753246753
+          ]
+        },
+        "87740": {
+          "water": [
+            72,
+            120,
+            8.696347656250001,
+            1.29833984375,
+            0.8095238095238095
+          ]
+        },
+        "87364": {
+          "water": [
+            9,
+            92,
+            11.834275948660716,
+            1.0131293402777777,
+            0.25510204081632654
+          ]
+        },
+        "87726": {
+          "water": [
+            0,
+            106,
+            9.866690150669644,
+            1.137060546875,
+            0.20089285714285715
+          ]
+        },
+        "88726": {
+          "water": [
+            74,
+            106,
+            2.2437387600106287,
+            1.4754231770833333,
+            0.9,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "89915": {
+          "water": [
+            36,
+            120,
+            12.009861886160715,
+            1.4637044270833333,
+            0.5928571428571429
+          ]
+        },
+        "92335": {
+          "water": [
+            0,
+            82,
+            13.191170479910717,
+            0.91943359375,
+            0.44642857142857145
+          ]
+        },
+        "92656": {
+          "water": [
+            64,
+            160,
+            10.28051478794643,
+            1.3308919270833333,
+            0.2
+          ]
+        },
+        "93357": {
+          "water": [
+            13,
+            77,
+            1.7554007087427062,
+            0.9650390625,
+            0.7321428571428571,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93493": {
+          "water": [
+            11,
+            106,
+            10.878687220982144,
+            1.3097873263888888,
+            0.45408163265306123
+          ]
+        },
+        "94059": {
+          "water": [
+            49,
+            81,
+            1.6253515625000001,
+            0.99267578125,
+            0.7142857142857143,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "95864": {
+          "water": [
+            64,
+            107,
+            2.7203222656250006,
+            1.5401611328125,
+            0.42857142857142855,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "96660": {
+          "water": [
+            73,
+            122,
+            1.6805273437500001,
+            1.020263671875,
+            0.7023809523809523,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "98619": {
+          "water": [
+            0,
+            46,
+            9.802205636160716,
+            1.2337890625,
+            0.33035714285714285
+          ]
+        },
+        "99734": {
+          "water": [
+            64,
+            107,
+            2.3133398437500006,
+            1.336669921875,
+            0.4880952380952381,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "100081": {
+          "water": [
+            48,
+            120,
+            8.600217633928573,
+            1.23046875,
+            0.26785714285714285
+          ]
+        }
+      },
+      "flip": {
+        "5394": {
+          "water": [
+            0,
+            114,
+            21.752661830357145,
+            1.526806640625,
+            0.625
+          ]
+        },
+        "8058": {
+          "water": [
+            54,
+            107,
+            9.912407924107143,
+            1.28740234375,
+            0.7321428571428571
+          ]
+        },
+        "39081": {
+          "water": [
+            24,
+            108,
+            6.472716238839286,
+            1.1552734375,
+            0.4732142857142857
+          ]
+        },
+        "43133": {
+          "water": [
+            0,
+            109,
+            12.818421456473214,
+            0.220751953125,
+            0.7857142857142857
+          ],
+          "boat": [
+            [
+              33.025,
+              30.225
+            ],
+            [
+              57.91,
+              32.99
+            ],
+            [
+              94.25,
+              32.99
+            ],
+            [
+              115.975,
+              30.225
+            ],
+            [
+              114.0,
+              48.0
+            ],
+            [
+              106.1,
+              61.025
+            ],
+            [
+              94.25,
+              63.0
+            ],
+            [
+              49.22,
+              61.42
+            ],
+            [
+              35.0,
+              48.0
+            ]
+          ]
+        },
+        "60145": {
+          "water": [
+            64,
+            106,
+            7.484227818080358,
+            1.1304931640625,
+            0.8214285714285714
+          ]
+        },
+        "66502": {
+          "water": [
+            0,
+            107,
+            2.5212679200110064,
+            0.977294921875,
+            0.33035714285714285,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "69578": {
+          "water": [
+            42,
+            106,
+            2.0414726867025856,
+            1.013427734375,
+            0.5571428571428572,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "70896": {
+          "water": [
+            53,
+            106,
+            5.481911969866072,
+            1.144775390625,
+            0.5714285714285714
+          ]
+        },
+        "71218": {
+          "water": [
+            0,
+            96,
+            13.841924525669643,
+            1.37933349609375,
+            0.5714285714285714
+          ]
+        },
+        "71759": {
+          "water": [
+            0,
+            43,
+            2.212998046875,
+            1.2864990234375,
+            0.5357142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "76776": {
+          "water": [
+            0,
+            107,
+            13.31294642857143,
+            1.090380859375,
+            0.49107142857142855
+          ]
+        },
+        "42793": {
+          "water": [
+            32,
+            160,
+            11.156253487723216,
+            1.17999267578125,
+            0.3791208791208791
+          ]
+        },
+        "75948": {
+          "water": [
+            0,
+            54,
+            9.850214146205358,
+            1.2357421875,
+            0.6607142857142857
+          ]
+        },
+        "72909": {
+          "water": [
+            0,
+            107,
+            13.766782226562501,
+            1.068505859375,
+            0.3705357142857143
+          ]
+        },
+        "62347": {
+          "water": [
+            0,
+            126,
+            14.950456891741071,
+            1.18841552734375,
+            0.5879120879120879
+          ]
+        },
+        "26647": {
+          "water": [
+            48,
+            120,
+            2.3701843229208035,
+            1.1476236979166667,
+            0.40714285714285714,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "28167": {
+          "water": [
+            21,
+            106,
+            1.9065435641138888,
+            0.85406494140625,
+            0.29120879120879123,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "45994": {
+          "water": [
+            0,
+            84,
+            11.183461216517859,
+            1.3905436197916667,
+            0.7142857142857143
+          ],
+          "boat": [
+            [
+              23.075,
+              51.305
+            ],
+            [
+              47.33,
+              54.0
+            ],
+            [
+              82.75,
+              54.0
+            ],
+            [
+              103.925,
+              51.305
+            ],
+            [
+              102.0,
+              65.0
+            ],
+            [
+              94.3,
+              77.705
+            ],
+            [
+              82.75,
+              79.63
+            ],
+            [
+              38.86,
+              78.08999999999999
+            ],
+            [
+              25.0,
+              65.0
+            ]
+          ]
+        },
+        "3365": {
+          "water": [
+            0,
+            107,
+            2.155320749376286,
+            0.861572265625,
+            0.5580357142857143,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "66707": {
+          "water": [
+            0,
+            90,
+            2.287802889631388,
+            0.903466796875,
+            0.4732142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "19129": {
+          "water": [
+            0,
+            102,
+            11.418051060267857,
+            1.10908203125,
+            0.26785714285714285
+          ]
+        },
+        "33702": {
+          "water": [
+            43,
+            107,
+            5.819434988839286,
+            1.2298828125,
+            0.375
+          ]
+        },
+        "50756": {
+          "water": [
+            0,
+            107,
+            16.641770368303575,
+            1.18642578125,
+            0.29910714285714285
+          ]
+        },
+        "58577": {
+          "water": [
+            60,
+            120,
+            6.196659458705357,
+            1.1749267578125,
+            0.6071428571428571
+          ]
+        },
+        "3920": {
+          "water": [
+            0,
+            43,
+            6.469864676339287,
+            1.195068359375,
+            0.6071428571428571
+          ]
+        },
+        "57201": {
+          "water": [
+            0,
+            106,
+            17.84850167410714,
+            0.870166015625,
+            0.7633928571428571
+          ]
+        },
+        "48381": {
+          "water": [
+            0,
+            32,
+            1.980999282039568,
+            1.32373046875,
+            0.7857142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "61262": {
+          "water": [
+            74,
+            106,
+            1.8163642443409644,
+            1.2286783854166667,
+            0.32857142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "75932": {
+          "water": [
+            0,
+            102,
+            1.9752516937311366,
+            0.87835693359375,
+            0.6208791208791209,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93773": {
+          "water": [
+            46,
+            114,
+            8.051060267857144,
+            1.12548828125,
+            0.5285714285714286
+          ],
+          "boat": [
+            [
+              76.875,
+              71.425
+            ],
+            [
+              91.05,
+              73.0
+            ],
+            [
+              111.75,
+              73.0
+            ],
+            [
+              124.125,
+              71.425
+            ],
+            [
+              123.0,
+              77.0
+            ],
+            [
+              118.5,
+              82.875
+            ],
+            [
+              111.75,
+              84.0
+            ],
+            [
+              86.1,
+              83.1
+            ],
+            [
+              78.0,
+              77.0
+            ]
+          ]
+        },
+        "92761": {
+          "water": [
+            24,
+            120,
+            13.779729352678574,
+            1.5757533482142858,
+            0.6948051948051948
+          ]
+        },
+        "97916": {
+          "water": [
+            12,
+            120,
+            12.30077845982143,
+            0.9772135416666666,
+            0.4846938775510204
+          ]
+        },
+        "91712": {
+          "water": [
+            75,
+            107,
+            1.8555496385877208,
+            1.2513020833333333,
+            0.8428571428571429,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "94004": {
+          "water": [
+            0,
+            107,
+            15.475806361607145,
+            0.8314453125,
+            0.71875
+          ]
+        },
+        "101435": {
+          "water": [
+            18,
+            90,
+            11.595159737723217,
+            1.1677594866071428,
+            0.6753246753246753
+          ]
+        },
+        "87740": {
+          "water": [
+            72,
+            120,
+            8.696347656250001,
+            1.29833984375,
+            0.8095238095238095
+          ]
+        },
+        "87364": {
+          "water": [
+            9,
+            92,
+            11.834275948660716,
+            1.0131293402777777,
+            0.25510204081632654
+          ]
+        },
+        "87726": {
+          "water": [
+            0,
+            106,
+            9.866690150669644,
+            1.137060546875,
+            0.20089285714285715
+          ]
+        },
+        "88726": {
+          "water": [
+            74,
+            106,
+            2.188202625718463,
+            1.443359375,
+            0.9,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "89915": {
+          "water": [
+            36,
+            120,
+            12.009861886160715,
+            1.4637044270833333,
+            0.5928571428571429
+          ]
+        },
+        "92335": {
+          "water": [
+            0,
+            82,
+            13.191170479910717,
+            0.91943359375,
+            0.44642857142857145
+          ]
+        },
+        "92656": {
+          "water": [
+            64,
+            160,
+            10.28051478794643,
+            1.3308919270833333,
+            0.2
+          ]
+        },
+        "93357": {
+          "water": [
+            13,
+            77,
+            1.8250594670261469,
+            0.99619140625,
+            0.7321428571428571,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93493": {
+          "water": [
+            11,
+            106,
+            10.878687220982144,
+            1.3097873263888888,
+            0.45408163265306123
+          ]
+        },
+        "95864": {
+          "water": [
+            64,
+            107,
+            2.7698828125000006,
+            1.56494140625,
+            0.42857142857142855,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "98619": {
+          "water": [
+            0,
+            46,
+            9.802205636160716,
+            1.2337890625,
+            0.33035714285714285
+          ]
+        },
+        "99734": {
+          "water": [
+            64,
+            107,
+            2.2247167968750006,
+            1.2923583984375,
+            0.4880952380952381,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "100081": {
+          "water": [
+            48,
+            120,
+            8.600217633928573,
+            1.23046875,
+            0.26785714285714285
+          ]
+        }
+      },
+      "gain": {
+        "5394": {
+          "water": [
+            0,
+            114,
+            21.518339146205356,
+            1.517919921875,
+            0.6517857142857143
+          ]
+        },
+        "8058": {
+          "water": [
+            54,
+            107,
+            9.606390206473215,
+            1.157421875,
+            0.7321428571428571
+          ]
+        },
+        "43133": {
+          "water": [
+            0,
+            109,
+            12.688836495535714,
+            0.1935546875,
+            0.7901785714285714
+          ],
+          "boat": [
+            [
+              43.0,
+              29.999999999999996
+            ],
+            [
+              68.2,
+              32.8
+            ],
+            [
+              105.0,
+              32.8
+            ],
+            [
+              127.0,
+              29.999999999999996
+            ],
+            [
+              125.0,
+              48.0
+            ],
+            [
+              117.0,
+              61.0
+            ],
+            [
+              105.0,
+              63.0
+            ],
+            [
+              59.4,
+              61.4
+            ],
+            [
+              45.0,
+              48.0
+            ]
+          ]
+        },
+        "66502": {
+          "water": [
+            0,
+            107,
+            2.141578429466375,
+            0.8572265625,
+            0.33482142857142855,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "69578": {
+          "water": [
+            42,
+            106,
+            2.022136708101514,
+            1.0055338541666667,
+            0.5571428571428572,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "70896": {
+          "water": [
+            74,
+            106,
+            2.083332361978941,
+            1.3828125,
+            0.6285714285714286,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "71218": {
+          "water": [
+            0,
+            96,
+            13.685659877232144,
+            1.3233642578125,
+            0.5714285714285714
+          ]
+        },
+        "76776": {
+          "water": [
+            0,
+            107,
+            12.944992327008931,
+            1.040625,
+            0.49107142857142855
+          ]
+        },
+        "42793": {
+          "water": [
+            32,
+            160,
+            11.19986258370536,
+            1.24212646484375,
+            0.3956043956043956
+          ]
+        },
+        "84683": {
+          "water": [
+            75,
+            107,
+            5.366101422991072,
+            1.2576497395833333,
+            0.6857142857142857
+          ]
+        },
+        "75948": {
+          "water": [
+            0,
+            54,
+            10.098358677455357,
+            1.3259765625,
+            0.6875
+          ]
+        },
+        "72909": {
+          "water": [
+            0,
+            107,
+            12.473635602678572,
+            0.8294921875,
+            0.38392857142857145
+          ]
+        },
+        "13031": {
+          "water": [
+            53,
+            106,
+            1.851263388637473,
+            1.00791015625,
+            0.5892857142857143,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "62347": {
+          "water": [
+            0,
+            126,
+            15.063484235491071,
+            1.23455810546875,
+            0.5989010989010989
+          ]
+        },
+        "26647": {
+          "water": [
+            48,
+            120,
+            2.384138121911268,
+            1.1533203125,
+            0.42857142857142855,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "28167": {
+          "water": [
+            21,
+            106,
+            2.1358008408267146,
+            0.93511962890625,
+            0.2967032967032967,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "18935": {
+          "water": [
+            0,
+            77,
+            9.372687639508932,
+            1.164794921875,
+            0.4785714285714286
+          ]
+        },
+        "45994": {
+          "water": [
+            0,
+            84,
+            11.383803013392859,
+            1.4512532552083333,
+            0.7142857142857143
+          ],
+          "boat": [
+            [
+              56.075,
+              51.305
+            ],
+            [
+              80.33,
+              54.0
+            ],
+            [
+              115.75,
+              54.0
+            ],
+            [
+              136.925,
+              51.305
+            ],
+            [
+              135.0,
+              65.0
+            ],
+            [
+              127.3,
+              77.705
+            ],
+            [
+              115.75,
+              79.63
+            ],
+            [
+              71.86,
+              78.08999999999999
+            ],
+            [
+              58.0,
+              65.0
+            ]
+          ]
+        },
+        "66707": {
+          "water": [
+            0,
+            81,
+            2.0640039062500004,
+            0.8680013020833334,
+            0.47959183673469385,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "19129": {
+          "water": [
+            0,
+            102,
+            11.526859654017857,
+            1.10068359375,
+            0.27232142857142855
+          ]
+        },
+        "33702": {
+          "water": [
+            43,
+            107,
+            5.805974469866071,
+            1.18291015625,
+            0.38392857142857145
+          ]
+        },
+        "50756": {
+          "water": [
+            0,
+            107,
+            16.584332449776785,
+            1.197021484375,
+            0.33482142857142855
+          ]
+        },
+        "57201": {
+          "water": [
+            0,
+            106,
+            17.307632533482142,
+            0.77177734375,
+            0.7633928571428571
+          ]
+        },
+        "48381": {
+          "water": [
+            0,
+            54,
+            6.183934151785715,
+            1.2911376953125,
+            0.5714285714285714
+          ]
+        },
+        "75932": {
+          "water": [
+            0,
+            102,
+            1.9391712940075068,
+            0.8656005859375,
+            0.6208791208791209,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "92761": {
+          "water": [
+            24,
+            120,
+            13.539641462053572,
+            1.4966517857142858,
+            0.7012987012987013
+          ]
+        },
+        "97916": {
+          "water": [
+            12,
+            120,
+            11.950313197544643,
+            0.9479709201388888,
+            0.49489795918367346
+          ]
+        },
+        "96304": {
+          "water": [
+            64,
+            107,
+            1.7867285156250001,
+            1.0733642578125,
+            0.3333333333333333,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "94004": {
+          "water": [
+            0,
+            107,
+            15.452852260044645,
+            0.830908203125,
+            0.7232142857142857
+          ]
+        },
+        "100658": {
+          "water": [
+            84,
+            120,
+            5.370198102678572,
+            1.1295572916666667,
+            0.34285714285714286
+          ]
+        },
+        "101435": {
+          "water": [
+            18,
+            90,
+            11.655820312500001,
+            1.1534598214285714,
+            0.6818181818181818
+          ]
+        },
+        "87740": {
+          "water": [
+            72,
+            120,
+            8.920590820312501,
+            1.4002685546875,
+            0.8214285714285714
+          ]
+        },
+        "87364": {
+          "water": [
+            9,
+            92,
+            11.642908761160715,
+            1.0469292534722223,
+            0.2857142857142857
+          ]
+        },
+        "88726": {
+          "water": [
+            74,
+            106,
+            2.184537804673802,
+            1.4412434895833333,
+            0.9,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "89915": {
+          "water": [
+            36,
+            120,
+            11.882391183035715,
+            1.4694010416666667,
+            0.6214285714285714
+          ]
+        },
+        "92335": {
+          "water": [
+            0,
+            82,
+            2.042602844497238,
+            0.825927734375,
+            0.6116071428571429,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "92656": {
+          "water": [
+            64,
+            160,
+            9.81144740513393,
+            1.3251139322916667,
+            0.21428571428571427
+          ]
+        },
+        "93357": {
+          "water": [
+            13,
+            77,
+            2.035782669983891,
+            1.0904296875,
+            0.7232142857142857,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93493": {
+          "water": [
+            11,
+            106,
+            11.02250558035714,
+            1.29248046875,
+            0.46938775510204084
+          ]
+        },
+        "95864": {
+          "water": [
+            64,
+            107,
+            2.7652441406250006,
+            1.5626220703125,
+            0.40476190476190477,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "96660": {
+          "water": [
+            73,
+            122,
+            1.6707617187500003,
+            1.015380859375,
+            0.7023809523809523,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "98619": {
+          "water": [
+            0,
+            46,
+            9.831792689732143,
+            1.2845703125,
+            0.36607142857142855
+          ]
+        },
+        "99734": {
+          "water": [
+            64,
+            107,
+            2.2234960937500006,
+            1.291748046875,
+            0.5119047619047619,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "100081": {
+          "water": [
+            48,
+            120,
+            8.520892857142858,
+            1.225,
+            0.2767857142857143
+          ]
+        }
+      },
+      "blur": {
+        "5394": {
+          "water": [
+            23,
+            114,
+            7.668601422991073,
+            1.4305245535714286,
+            0.2662337662337662
+          ]
+        },
+        "8058": {
+          "water": [
+            54,
+            107,
+            8.907130998883929,
+            1.4918212890625,
+            0.7142857142857143,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "43133": {
+          "water": [
+            0,
+            109,
+            13.075507812500001,
+            0.335546875,
+            0.75,
+            "broad wave profile confirmed after recovering fine contrast"
+          ],
+          "boat": [
+            [
+              44.0,
+              29.999999999999996
+            ],
+            [
+              69.2,
+              32.8
+            ],
+            [
+              106.0,
+              32.8
+            ],
+            [
+              128.0,
+              29.999999999999996
+            ],
+            [
+              126.0,
+              48.0
+            ],
+            [
+              118.0,
+              61.0
+            ],
+            [
+              106.0,
+              63.0
+            ],
+            [
+              60.4,
+              61.4
+            ],
+            [
+              46.0,
+              48.0
+            ]
+          ]
+        },
+        "69578": {
+          "water": [
+            53,
+            106,
+            1.893408029229021,
+            1.0267578125,
+            0.5,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "71218": {
+          "water": [
+            0,
+            108,
+            10.887603934151786,
+            1.23565673828125,
+            0.35714285714285715,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "42793": {
+          "water": [
+            32,
+            160,
+            10.493359375000002,
+            1.1064453125,
+            0.33516483516483514,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "72909": {
+          "water": [
+            0,
+            107,
+            11.082523716517857,
+            0.83916015625,
+            0.22321428571428573,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "62347": {
+          "water": [
+            0,
+            112,
+            14.547045898437501,
+            1.12432861328125,
+            0.532967032967033,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "45994": {
+          "water": [
+            0,
+            84,
+            10.743994140625002,
+            1.4881184895833333,
+            0.6857142857142857,
+            "broad wave profile confirmed after recovering fine contrast"
+          ],
+          "boat": [
+            [
+              56.075,
+              51.305
+            ],
+            [
+              80.33,
+              54.0
+            ],
+            [
+              115.75,
+              54.0
+            ],
+            [
+              136.925,
+              51.305
+            ],
+            [
+              135.0,
+              65.0
+            ],
+            [
+              127.3,
+              77.705
+            ],
+            [
+              115.75,
+              79.63
+            ],
+            [
+              71.86,
+              78.08999999999999
+            ],
+            [
+              58.0,
+              65.0
+            ]
+          ]
+        },
+        "50756": {
+          "water": [
+            0,
+            107,
+            17.086176060267857,
+            1.21982421875,
+            0.21875,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "57201": {
+          "water": [
+            0,
+            106,
+            1.8787758622004282,
+            0.77412109375,
+            0.7366071428571429,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "75932": {
+          "water": [
+            0,
+            128,
+            11.102735770089286,
+            0.8177734375,
+            0.42857142857142855,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "92761": {
+          "water": [
+            36,
+            120,
+            2.2771104538641653,
+            1.0406668526785714,
+            0.6623376623376623,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "97916": {
+          "water": [
+            48,
+            120,
+            2.3582239237861207,
+            1.1427408854166667,
+            0.5571428571428572,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "94004": {
+          "water": [
+            0,
+            107,
+            1.8187111156278948,
+            0.755126953125,
+            0.7008928571428571,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "87740": {
+          "water": [
+            72,
+            120,
+            7.5531703404017865,
+            1.2579345703125,
+            0.6904761904761905,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "88726": {
+          "water": [
+            64,
+            106,
+            1.8482519531250006,
+            1.1041259765625,
+            0.7142857142857143,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "89915": {
+          "water": [
+            48,
+            120,
+            2.3486556044783735,
+            1.1388346354166667,
+            0.37142857142857144,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "92335": {
+          "water": [
+            0,
+            82,
+            2.248892051234784,
+            0.891162109375,
+            0.5089285714285714,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        },
+        "93493": {
+          "water": [
+            11,
+            106,
+            12.0599658203125,
+            1.4044053819444444,
+            0.40816326530612246,
+            "broad wave profile confirmed after recovering fine contrast"
+          ]
+        },
+        "98619": {
+          "water": [
+            0,
+            76,
+            1.787675089763937,
+            0.7453125,
+            0.28125,
+            "ridges at multiple spacings with broad patch support"
+          ]
+        }
+      },
+      "turn": {}
+    }
+  },
+  "water_controls": {
+    "base": {
+      "photos": 52,
+      "boats": 3,
+      "retained_original33": 33,
+      "retained_clean": 52,
+      "reviewed": 52,
+      "matches": 42,
+      "footprint": {
+        "5394": 1.0,
+        "8058": 0.98148,
+        "39081": 0.42857,
+        "43133": 1.0,
+        "60145": 0.49412,
+        "66502": 1.0,
+        "69578": 0.86486,
+        "70896": 0.71622,
+        "71218": 1.0,
+        "71759": 0.40187,
+        "76776": 1.0,
+        "42793": 0.375,
+        "75948": 0.98148,
+        "72909": 1.0,
+        "62347": 0.8,
+        "26647": 0.85714,
+        "28167": 1.0,
+        "45994": 1.0,
+        "3365": 1.0,
+        "66707": 1.0,
+        "19129": 1.0,
+        "33702": 0.85333,
+        "50756": 1.0,
+        "62357": 1.0,
+        "58577": 0.55556,
+        "3920": 0.40187,
+        "57201": 1.0,
+        "48381": 0.50467,
+        "61262": 0.7619,
+        "75932": 1.0,
+        "93773": 0.83824,
+        "92761": 1.0,
+        "97916": 0.88889,
+        "91712": 0.37209,
+        "96304": 0.5,
+        "94004": 1.0,
+        "101435": 0.75,
+        "87740": 1.0,
+        "87364": 1.0,
+        "87726": 1.0,
+        "88726": 0.60377,
+        "89915": 0.85714,
+        "92335": 1.0,
+        "92656": 1.0,
+        "93357": 0.62745,
+        "93493": 0.89623,
+        "94059": 0.43836,
+        "95864": 0.44792,
+        "96660": 0.43529,
+        "98619": 0.60526,
+        "99734": 0.67188,
+        "100081": 0.33333
+      }
+    },
+    "flip": {
+      "photos": 48,
+      "boats": 3,
+      "retained_original33": 33,
+      "retained_clean": 48,
+      "reviewed": 48,
+      "matches": 39,
+      "footprint": {
+        "5394": 1.0,
+        "8058": 0.98148,
+        "39081": 0.42857,
+        "43133": 1.0,
+        "60145": 0.49412,
+        "66502": 1.0,
+        "69578": 0.86486,
+        "70896": 0.71622,
+        "71218": 1.0,
+        "71759": 0.40187,
+        "76776": 1.0,
+        "42793": 0.375,
+        "75948": 0.98148,
+        "72909": 1.0,
+        "62347": 0.8,
+        "26647": 0.85714,
+        "28167": 1.0,
+        "45994": 1.0,
+        "3365": 1.0,
+        "66707": 1.0,
+        "19129": 1.0,
+        "33702": 0.85333,
+        "50756": 1.0,
+        "58577": 0.55556,
+        "3920": 0.40187,
+        "57201": 1.0,
+        "48381": 0.29907,
+        "61262": 0.7619,
+        "75932": 0.79688,
+        "93773": 0.83824,
+        "92761": 1.0,
+        "97916": 0.88889,
+        "91712": 0.37209,
+        "94004": 1.0,
+        "101435": 0.75,
+        "87740": 1.0,
+        "87364": 1.0,
+        "87726": 1.0,
+        "88726": 0.60377,
+        "89915": 0.85714,
+        "92335": 1.0,
+        "92656": 1.0,
+        "93357": 0.62745,
+        "93493": 0.89623,
+        "95864": 0.44792,
+        "98619": 0.60526,
+        "99734": 0.67188,
+        "100081": 0.33333
+      }
+    },
+    "gain": {
+      "photos": 44,
+      "boats": 2,
+      "retained_original33": 27,
+      "retained_clean": 40,
+      "reviewed": 42,
+      "matches": 37,
+      "footprint": {
+        "5394": 1.0,
+        "8058": 0.98148,
+        "43133": 1.0,
+        "66502": 1.0,
+        "69578": 0.86486,
+        "70896": 0.43243,
+        "71218": 1.0,
+        "76776": 1.0,
+        "42793": 0.375,
+        "84683": null,
+        "75948": 0.98148,
+        "72909": 1.0,
+        "13031": 1.0,
+        "62347": 0.8,
+        "26647": 0.85714,
+        "28167": 1.0,
+        "18935": 1.0,
+        "45994": 1.0,
+        "66707": 0.9,
+        "19129": 1.0,
+        "33702": 0.85333,
+        "50756": 1.0,
+        "57201": 1.0,
+        "48381": 0.50467,
+        "75932": 0.79688,
+        "92761": 1.0,
+        "97916": 0.88889,
+        "96304": 0.5,
+        "94004": 1.0,
+        "100658": null,
+        "101435": 0.75,
+        "87740": 1.0,
+        "87364": 1.0,
+        "88726": 0.60377,
+        "89915": 0.85714,
+        "92335": 1.0,
+        "92656": 1.0,
+        "93357": 0.62745,
+        "93493": 0.89623,
+        "95864": 0.44792,
+        "96660": 0.43529,
+        "98619": 0.60526,
+        "99734": 0.67188,
+        "100081": 0.33333
+      }
+    },
+    "blur": {
+      "photos": 21,
+      "boats": 2,
+      "retained_original33": 18,
+      "retained_clean": 21,
+      "reviewed": 21,
+      "matches": 20,
+      "footprint": {
+        "5394": 0.79825,
+        "8058": 0.98148,
+        "43133": 1.0,
+        "69578": 0.71622,
+        "71218": 0.88889,
+        "42793": 0.375,
+        "72909": 1.0,
+        "62347": 0.7,
+        "45994": 1.0,
+        "50756": 1.0,
+        "57201": 1.0,
+        "75932": 1.0,
+        "92761": 0.875,
+        "97916": 0.75,
+        "94004": 1.0,
+        "87740": 1.0,
+        "88726": 0.79245,
+        "89915": 1.0,
+        "92335": 1.0,
+        "93493": 0.89623,
+        "98619": 1.0
+      }
+    },
+    "turn": {
+      "photos": 0,
+      "boats": 0,
+      "retained_original33": 0,
+      "retained_clean": 0,
+      "reviewed": 0,
+      "matches": 0,
+      "footprint": {}
+    }
+  },
+  "rechecks": {
+    "initial_frames": 327,
+    "three_modes": "Fresh integrated three-mode replay 157 of 157"
+  },
+  "observer": {
+    "photos": 18,
+    "same_latent": 14,
+    "role_differences": {
+      "90057": {
+        "same": false,
+        "observer_only": [
+          "canopy"
+        ],
+        "audit_only": []
+      },
+      "100918": {
+        "same": false,
+        "observer_only": [
+          "canopy"
+        ],
+        "audit_only": []
+      }
+    }
+  },
+  "additional_bindings": {
+    "water": 19,
+    "train": 18,
+    "refrigerator": 8,
+    "upper_door": 8,
+    "lower_door": 8,
+    "door_divider": 8,
+    "keyboard": 10,
+    "keycap": 294,
+    "train_undercarriage": 8,
+    "train_window": 42,
+    "adjacent_panel": 1
+  },
+  "original35": {
+    "box": [
+      40,
+      42
+    ],
+    "mask": [
+      37,
+      39
+    ],
+    "box_and_mask": [
+      36,
+      38
+    ]
+  },
+  "verified_new_photos": {
+    "box": 25,
+    "mask": 25,
+    "box_and_mask": 25,
+    "water_footprint": 12,
+    "water_only_name": 15
+  },
+  "by_rule": {
+    "box": {
+      "train": 18,
+      "keyboard": 10,
+      "refrigerator": 8
+    },
+    "mask": {
+      "train": 18,
+      "keyboard": 10,
+      "refrigerator": 8
+    },
+    "box_and_mask": {
+      "train": 18,
+      "keyboard": 10,
+      "refrigerator": 8
+    }
+  }
+}

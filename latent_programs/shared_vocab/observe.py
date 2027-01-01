@@ -7,8 +7,7 @@ from PIL import Image, ImageOps
 SIDE = 256
 
 
-def support_threshold(strong):
-    return 0.72 if strong else 0.955
+MIN_REGION_DICE = 0.955
 
 
 def read_image(path):
@@ -30,6 +29,34 @@ def box(mask):
     if len(x) == 0:
         return None
     return int(x.min()), int(y.min()), int(x.max() + 1), int(y.max() + 1)
+
+
+def framed_scene(rgb, mask):
+    """A thin uniform frame can surround a full photograph.
+
+    Look for a nearly rectangular foreground reaching all four sides, with
+    edges spread across its interior. Keep isolated silhouettes and flat
+    rectangular patches on the ordinary plain-background path.
+    """
+    h, w = mask.shape
+    if min(h, w) < 36 or mask.mean() < 0.65:
+        return False
+    x, y, r, b = box(mask)
+    if max(x / w, y / h, 1 - r / w, 1 - b / h) > 0.12:
+        return False
+    patch = mask[y:b, x:r]
+    if patch.mean() < 0.85:
+        return False
+    tiles = cv2.resize(patch.astype("f"), (6, 6), interpolation=cv2.INTER_AREA)
+    corners = tiles[[0, 0, -1, -1], [0, -1, 0, -1]]
+    if np.count_nonzero(corners >= 0.5) < 3:
+        return False
+    gray = cv2.cvtColor(rgb[y:b, x:r], cv2.COLOR_RGB2GRAY)
+    edges = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0.7), 40, 100)
+    fractions = cv2.resize(
+        (edges > 0).astype("f"), (6, 6), interpolation=cv2.INTER_AREA
+    )
+    return bool(np.count_nonzero(fractions[1:-1, 1:-1] > 0.025) >= 8)
 
 
 def windows(mask):
@@ -175,10 +202,8 @@ class Observer:
         intersection = self.alpha @ b
         return 2 * intersection / (self.area + b @ b), intersection
 
-    def support(self, rgb, ranked):
-        """Test a tag against all available outlines on RGB-only regions.
-        A tag can corroborate one placement. It cannot supply its coordinates.
-        """
+    def support(self, rgb):
+        """Require both local silhouette and appearance agreement for a region."""
         from vocab_evidence.saliency import masks
 
         regions = masks(rgb)
@@ -188,27 +213,17 @@ class Observer:
             img = normalize(rgb, mask)
             for flip, obs in [(False, img), (True, img[:, ::-1])]:
                 shape, _ = self.similarity(obs)
-                # An exceptionally close silhouette also works for subjects
-                # outside the separate, smaller tag model.
                 for i in np.argsort(-shape):
-                    row = self.rows[i]
-                    if "part" in row:
+                    if shape[i] < MIN_REGION_DICE:
+                        break
+                    if "part" in self.rows[i]:
                         continue
-                    strong = (
-                        ranked
-                        and row["concept"] == ranked[0][0]
-                        and ranked[0][1] >= 1.0
-                    )
-                    if not strong and shape[i] < 0.955:
+                    alpha = obs[:, :, 3] * self.norms[i, :, :, 3]
+                    mae = (
+                        np.abs(obs[:, :, :3] - self.norms[i, :, :, :3]).mean(2) * alpha
+                    ).sum() / alpha.sum()
+                    if mae > 0.09:
                         continue
-                    if not strong:
-                        alpha = obs[:, :, 3] * self.norms[i, :, :, 3]
-                        mae = (
-                            np.abs(obs[:, :, :3] - self.norms[i, :, :, :3]).mean(2)
-                            * alpha
-                        ).sum() / alpha.sum()
-                        if mae > 0.09:
-                            continue
                     candidate = (
                         float(shape[i]),
                         int(i),
@@ -216,7 +231,7 @@ class Observer:
                         [(x + r) / 2, (y + t) / 2],
                         max(r - x, t - y),
                         (x, y, r, t),
-                        bool(strong),
+                        float(mae),
                     )
                     if best is None or candidate[0] > best[0]:
                         best = candidate
@@ -325,7 +340,16 @@ class Observer:
             for s, j, f, c, w, _ in proposals
         )
 
-    def encode(self, rgb, *, evidence=False, include_unverified=False, detail=False):
+    def encode(
+        self,
+        rgb,
+        *,
+        evidence=False,
+        include_unverified=False,
+        detail=False,
+        parts=0,
+        refine_frames=True,
+    ):
         from vocab_evidence.features import content_box
 
         from .grounding import source_map
@@ -348,6 +372,9 @@ class Observer:
         # Preserve pale details on perfectly uniform backgrounds.
         limit = 6 if np.quantile(deviation, 0.95) < 2 else 20
         mask = np.max(abs(observed - color), axis=2) > limit
+        framed = plain and framed_scene(observed, mask)
+        if framed:
+            plain = False
         proposals = self.isolate(observed, mask) if plain else self.scan(observed)
         accepted = []
         diagnostics = []
@@ -433,69 +460,37 @@ class Observer:
                 r for j, r in enumerate(diagnostics) if j < 8 or r["accepted"]
             ],
         }
-        # Do not turn an isolated flat symbol into a textured object based on a tag.
+        if framed:
+            meta["framed_scene"] = True
         photographic = not plain or (
             not accepted and mask.any() and np.max(np.std(observed[mask], axis=0)) > 8
         )
-        if evidence or photographic:
-            from vocab_evidence import rank
-
-            ranked = [
-                (k, v) for k, v in rank(rgb).items() if k in self.library.concepts
-            ]
-            meta["global_evidence"] = {
-                "scored": len(ranked),
-                "top_five": dict(ranked[:5]),
-                "used_for_placement": False,
-            }
-            if photographic:
-                best, n = self.support(observed, ranked)
-                meta["regions"] = n
-                if n:
-                    meta["tested"] = len(self.rows)
-                if best and not accepted:
-                    score, i, flip, center, size, bounds, strong = best
-                    threshold = support_threshold(strong)
-                    ok = score >= threshold
-                    meta["region_match"] = {
+        if photographic and not accepted:
+            best, n = self.support(observed)
+            meta["regions"] = n
+            if n:
+                meta["tested"] = len(self.rows)
+            if best:
+                score, i, flip, center, size, bounds, mae = best
+                meta["region_match"] = {
+                    **self.rows[i],
+                    "dice": round(score, 4),
+                    "threshold": MIN_REGION_DICE,
+                    "color_error": round(mae, 4),
+                    "accepted": True,
+                    "bounds": (np.array(bounds) + np.tile(offset, 2)).round(2).tolist(),
+                }
+                meta.update(decision="matches", method="shape-and-color")
+                trace["/instances/0"] = {"method": meta["method"], "box": bounds}
+                latent["instances"].append(
+                    {
                         **self.rows[i],
-                        "dice": round(score, 4),
-                        "threshold": threshold,
-                        "strong_tag": strong,
-                        "accepted": ok,
-                        "bounds": (np.array(bounds) + np.tile(offset, 2))
-                        .round(2)
-                        .tolist(),
+                        "position": (np.array(center) + offset).round(3).tolist(),
+                        "size": size,
+                        "mirror": flip,
                     }
-                    if ok:
-                        meta.update(
-                            decision="matches",
-                            method="tag-and-shape" if strong else "shape-and-color",
-                        )
-                        meta["global_evidence"]["used_for_placement"] = strong
-                        trace["/instances/0"] = {
-                            "method": meta["method"],
-                            "box": bounds,
-                            **(
-                                {"matched_part": self.rows[i]["part"]}
-                                if "part" in self.rows[i]
-                                else {}
-                            ),
-                        }
-                        latent["instances"].append(
-                            {
-                                **self.rows[i],
-                                "position": (np.array(center) + offset)
-                                .round(3)
-                                .tolist(),
-                                "size": size,
-                                "mirror": flip,
-                            }
-                        )
-        # A global label plus silhouette can name an object without explaining
-        # the observed material or placement. Keep such hypotheses in the
-        # trace and let unclaimed regions participate in the scene fit.
-        if not plain and meta["method"] in ("tag-and-shape", "shape-and-color"):
+                )
+        if not plain and meta["method"] == "shape-and-color":
             from .environment import check_proposal
 
             test = check_proposal(self.library, latent, observed, offset)
@@ -506,6 +501,14 @@ class Observer:
                 trace.clear()
             elif not test["accepted"]:
                 trace["/instances/0"]["unverified"] = True
+
+        def finish():
+            if evidence or photographic:
+                from vocab_evidence import summarize
+
+                meta["global_evidence"] = summarize(latent, meta["source"])
+            return latent, meta
+
         if not detail:
             from .environment import visible_frame
             from .structure import structural_latent
@@ -521,6 +524,27 @@ class Observer:
             )
             meta["encoding"] = "structure"
             meta["source"] = source_map(rgb, crop, observed, offset, trace, latent)
+            # A single frame is weak evidence. Let independent part relations
+            # support a room reading even if no closed frames survive.
+            if refine_frames and photographic and not latent["instances"]:
+                from .frames import outline_encoding
+
+                candidate, source = outline_encoding(
+                    rgb, self.library.version, rules=True
+                )
+                tests = source["rule_tests"]
+                meta["rule_tests"] = tests
+                named = any(
+                    p.get("role") for p in candidate["structure"].get("pieces", [])
+                )
+                if named or (
+                    tests.get("frames", 0) >= 3
+                    and len(latent["structure"].get("panels", [])) >= 2
+                ):
+                    latent, meta["source"] = candidate, source
+                    meta["geometry"] = "RGB rules" if named else "closed frames"
+                    if named:
+                        meta.update(decision="rules", method="RGB rules")
             if any("motif" in c["variants"] for c in self.library.concepts.values()):
                 from .motifs import attach
 
@@ -529,7 +553,13 @@ class Observer:
                 )
                 if meta["residual_matches"] and meta["decision"] != "matches":
                     meta["decision"] = "motifs"
-            return latent, meta
+            if parts:
+                from .faces import attach as add_surfaces
+
+                meta["surfaces"] = add_surfaces(rgb, latent, meta["source"], parts)
+            return finish()
+        if parts:
+            raise ValueError("Surface discovery requires the structural encoder")
         meta["encoding"] = "detail"
         if photographic:
             from .environment import fit_environment, visible_frame
@@ -548,4 +578,4 @@ class Observer:
                     "regions": len(env.get("regions", [])),
                 }
         meta["source"] = source_map(rgb, crop, observed, offset, trace, latent)
-        return latent, meta
+        return finish()

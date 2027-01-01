@@ -1,0 +1,956 @@
+{
+  "split": "3,200 training photos with automatic targets from Cove, 1,732 comparison photos using the earlier Harbor split. These are development results.",
+  "proposals": 900119,
+  "comparison_proposals": 485411,
+  "roles": 215,
+  "learned": 83,
+  "features": 76,
+  "hashes": {
+    "shared_vocab/branch_detector.py": "a7a7cf3903762553c5e32581de81d5a2cafdbe2da37c9dab52b342ae24f86705",
+    "shared_vocab/branch_probe.py": "b3640fe83f25be85cce5fbe24a78b4bbcdca17a8f9db2e8b00de4120f9e967e7",
+    "shared_vocab/learn_branches.py": "4001586092120ee2da71b7440080696fee8608333fcedea921cd2e105be37fdf",
+    "shared_vocab/region_profiles.py": "c210b48c633c9a691b59706fb7a48a055b8c940b2ef8ad201e5984f8bd9e7066",
+    "shared_vocab/region_primitives.py": "e21689bb33aac167f2d0f40143a8dccec6db5800b9bbc69f1ee7acef07763de1",
+    "shared_vocab/proposal_outline.py": "1bd173ebe5fd76008a230479f470432bbd42b448fb00297b4fb29a14a25ae72a",
+    "shared_vocab/span_profile.py": "d5a22f8078c9e03955bfe8d7695a1ccca89f56f0079e5ca8b282440340fc1ac9",
+    "run/shared_vocab/branch_rules.json": "0995eb3786fbaf5af40bc25a02b85905382139ceb6f58528271dae09ddf68e15",
+    "run/shared_vocab/branch_parts.json": "5c1da6b458e4d6f8127ee80cb6fa3b8f3c15a659c4f69dbc119606138ba9c581",
+    "run/shared_vocab/branch_inventory.json": "18d9f63dfd2c31a642456d01117e1698ee79dad9083d1a2f9f860090c089df88"
+  },
+  "plain": {
+    "one": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 174,
+        "mask": 117,
+        "joint": 91,
+        "additional": 43
+      },
+      "correct": {
+        "person": 82,
+        "airplane": 6,
+        "kite": 1,
+        "zebra": 1,
+        "tv": 1
+      },
+      "proposed": {
+        "person": 1673,
+        "train": 11,
+        "tv": 18,
+        "airplane": 14,
+        "kite": 3,
+        "zebra": 6,
+        "pizza": 2,
+        "bed": 5
+      }
+    },
+    "500": {
+      "total": {
+        "photos": 349,
+        "predictions": 500,
+        "box": 69,
+        "mask": 50,
+        "joint": 42,
+        "additional": 13
+      },
+      "correct": {
+        "tv": 2,
+        "person": 38,
+        "airplane": 1,
+        "zebra": 1
+      },
+      "proposed": {
+        "tv": 12,
+        "zebra": 6,
+        "person": 481,
+        "airplane": 1
+      }
+    },
+    "100": {
+      "total": {
+        "photos": 87,
+        "predictions": 100,
+        "box": 24,
+        "mask": 22,
+        "joint": 18,
+        "additional": 5
+      },
+      "correct": {
+        "tv": 1,
+        "person": 15,
+        "airplane": 1,
+        "zebra": 1
+      },
+      "proposed": {
+        "tv": 5,
+        "zebra": 5,
+        "person": 89,
+        "airplane": 1
+      }
+    },
+    "half": {
+      "total": {
+        "photos": 27,
+        "predictions": 27,
+        "box": 9,
+        "mask": 7,
+        "joint": 6,
+        "additional": 3
+      },
+      "correct": {
+        "person": 5,
+        "tv": 1
+      },
+      "proposed": {
+        "person": 21,
+        "zebra": 3,
+        "tv": 3
+      }
+    },
+    "quarter": {
+      "total": {
+        "photos": 1533,
+        "predictions": 4868,
+        "box": 326,
+        "mask": 169,
+        "joint": 139,
+        "additional": 64
+      },
+      "correct": {
+        "person": 126,
+        "tv": 5,
+        "airplane": 7,
+        "zebra": 1
+      },
+      "proposed": {
+        "person": 4784,
+        "train": 6,
+        "tv": 35,
+        "zebra": 11,
+        "airplane": 17,
+        "stop_sign": 2,
+        "pizza": 4,
+        "bowl": 6,
+        "clock": 1,
+        "laptop": 1,
+        "bed": 1
+      }
+    },
+    "four": {
+      "total": {
+        "photos": 1732,
+        "predictions": 6928,
+        "box": 364,
+        "mask": 186,
+        "joint": 149,
+        "additional": 70
+      },
+      "correct": {
+        "person": 129,
+        "tv": 5,
+        "kite": 3,
+        "airplane": 11,
+        "zebra": 1
+      },
+      "proposed": {
+        "person": 6668,
+        "train": 26,
+        "tv": 50,
+        "bed": 59,
+        "zebra": 11,
+        "kite": 17,
+        "airplane": 52,
+        "pizza": 13,
+        "stop_sign": 5,
+        "toilet": 1,
+        "bowl": 7,
+        "umbrella": 3,
+        "banana": 2,
+        "refrigerator": 3,
+        "chair": 1,
+        "clock": 2,
+        "orange": 4,
+        "laptop": 3,
+        "bus": 1
+      }
+    },
+    "json": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 172,
+        "mask": 117,
+        "joint": 87,
+        "additional": 40
+      },
+      "correct": {
+        "person": 78,
+        "airplane": 6,
+        "kite": 1,
+        "zebra": 1,
+        "tv": 1
+      },
+      "proposed": {
+        "person": 1673,
+        "train": 11,
+        "tv": 18,
+        "airplane": 14,
+        "kite": 3,
+        "zebra": 6,
+        "pizza": 2,
+        "bed": 5
+      }
+    }
+  },
+  "enriched": {
+    "one": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 196,
+        "mask": 134,
+        "joint": 104,
+        "additional": 49
+      },
+      "correct": {
+        "person": 84,
+        "airplane": 9,
+        "kite": 3,
+        "tv": 4,
+        "stop_sign": 2,
+        "train": 1,
+        "zebra": 1
+      },
+      "proposed": {
+        "person": 1622,
+        "kite": 12,
+        "tv": 23,
+        "train": 17,
+        "pizza": 9,
+        "airplane": 13,
+        "zebra": 10,
+        "bed": 14,
+        "bowl": 5,
+        "bus": 2,
+        "stop_sign": 2,
+        "umbrella": 2,
+        "donut": 1
+      }
+    },
+    "500": {
+      "total": {
+        "photos": 364,
+        "predictions": 500,
+        "box": 102,
+        "mask": 71,
+        "joint": 55,
+        "additional": 20
+      },
+      "correct": {
+        "tv": 2,
+        "airplane": 3,
+        "person": 45,
+        "kite": 2,
+        "stop_sign": 2,
+        "zebra": 1
+      },
+      "proposed": {
+        "tv": 11,
+        "airplane": 5,
+        "zebra": 7,
+        "person": 465,
+        "bowl": 2,
+        "kite": 6,
+        "stop_sign": 2,
+        "bed": 1,
+        "train": 1
+      }
+    },
+    "100": {
+      "total": {
+        "photos": 88,
+        "predictions": 100,
+        "box": 35,
+        "mask": 30,
+        "joint": 25,
+        "additional": 6
+      },
+      "correct": {
+        "tv": 1,
+        "airplane": 2,
+        "person": 20,
+        "kite": 1,
+        "stop_sign": 1
+      },
+      "proposed": {
+        "tv": 7,
+        "airplane": 2,
+        "zebra": 3,
+        "person": 84,
+        "bowl": 1,
+        "kite": 2,
+        "stop_sign": 1
+      }
+    },
+    "half": {
+      "total": {
+        "photos": 90,
+        "predictions": 102,
+        "box": 35,
+        "mask": 30,
+        "joint": 25,
+        "additional": 6
+      },
+      "correct": {
+        "person": 20,
+        "airplane": 2,
+        "kite": 1,
+        "tv": 1,
+        "stop_sign": 1
+      },
+      "proposed": {
+        "kite": 2,
+        "person": 85,
+        "zebra": 3,
+        "tv": 7,
+        "airplane": 3,
+        "bowl": 1,
+        "stop_sign": 1
+      }
+    },
+    "quarter": {
+      "total": {
+        "photos": 1562,
+        "predictions": 5076,
+        "box": 331,
+        "mask": 182,
+        "joint": 140,
+        "additional": 67
+      },
+      "correct": {
+        "person": 119,
+        "kite": 5,
+        "tv": 4,
+        "airplane": 7,
+        "stop_sign": 2,
+        "zebra": 1,
+        "pizza": 1,
+        "bowl": 1
+      },
+      "proposed": {
+        "person": 4935,
+        "kite": 20,
+        "tv": 38,
+        "train": 10,
+        "clock": 1,
+        "pizza": 6,
+        "airplane": 16,
+        "zebra": 17,
+        "bowl": 19,
+        "stop_sign": 2,
+        "bed": 4,
+        "bird": 1,
+        "orange": 1,
+        "umbrella": 1,
+        "refrigerator": 1,
+        "laptop": 3,
+        "bus": 1
+      }
+    },
+    "four": {
+      "total": {
+        "photos": 1732,
+        "predictions": 6928,
+        "box": 366,
+        "mask": 197,
+        "joint": 151,
+        "additional": 73
+      },
+      "correct": {
+        "person": 125,
+        "airplane": 9,
+        "kite": 7,
+        "tv": 4,
+        "stop_sign": 2,
+        "train": 1,
+        "zebra": 1,
+        "pizza": 1,
+        "bowl": 1
+      },
+      "proposed": {
+        "person": 6589,
+        "kite": 45,
+        "tv": 46,
+        "train": 36,
+        "clock": 3,
+        "pizza": 25,
+        "bed": 76,
+        "giraffe": 1,
+        "airplane": 28,
+        "umbrella": 9,
+        "zebra": 17,
+        "bowl": 32,
+        "bus": 4,
+        "microwave": 1,
+        "stop_sign": 2,
+        "banana": 1,
+        "bird": 3,
+        "traffic_light": 1,
+        "orange": 1,
+        "car": 1,
+        "dining_table": 1,
+        "refrigerator": 1,
+        "laptop": 4,
+        "donut": 1
+      }
+    },
+    "json": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 197,
+        "mask": 133,
+        "joint": 104,
+        "additional": 49
+      },
+      "correct": {
+        "person": 84,
+        "airplane": 9,
+        "kite": 3,
+        "tv": 4,
+        "stop_sign": 2,
+        "train": 1,
+        "zebra": 1
+      },
+      "proposed": {
+        "person": 1622,
+        "kite": 12,
+        "tv": 23,
+        "train": 17,
+        "pizza": 9,
+        "airplane": 13,
+        "zebra": 10,
+        "bed": 14,
+        "bowl": 5,
+        "bus": 2,
+        "stop_sign": 2,
+        "umbrella": 2,
+        "donut": 1
+      }
+    }
+  },
+  "balance": {
+    "0": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 196,
+        "mask": 134,
+        "joint": 104,
+        "additional": 49
+      },
+      "correct": {
+        "person": 84,
+        "airplane": 9,
+        "kite": 3,
+        "tv": 4,
+        "stop_sign": 2,
+        "train": 1,
+        "zebra": 1
+      },
+      "proposed": {
+        "person": 1622,
+        "kite": 12,
+        "tv": 23,
+        "train": 17,
+        "pizza": 9,
+        "airplane": 13,
+        "zebra": 10,
+        "bed": 14,
+        "stop_sign": 2,
+        "bowl": 5,
+        "umbrella": 2,
+        "donut": 1,
+        "bus": 2
+      }
+    },
+    "0.125": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 209,
+        "mask": 147,
+        "joint": 117,
+        "additional": 55
+      },
+      "correct": {
+        "person": 81,
+        "airplane": 10,
+        "kite": 7,
+        "tv": 9,
+        "stop_sign": 2,
+        "train": 1,
+        "zebra": 1,
+        "pizza": 3,
+        "refrigerator": 1,
+        "bowl": 1,
+        "laptop": 1
+      },
+      "proposed": {
+        "person": 1451,
+        "kite": 25,
+        "tv": 41,
+        "cup": 1,
+        "train": 36,
+        "giraffe": 2,
+        "bowl": 28,
+        "zebra": 31,
+        "pizza": 29,
+        "airplane": 19,
+        "bed": 30,
+        "banana": 3,
+        "bicycle": 1,
+        "traffic_light": 1,
+        "bird": 2,
+        "umbrella": 7,
+        "dining_table": 1,
+        "cat": 1,
+        "microwave": 2,
+        "stop_sign": 3,
+        "motorcycle": 1,
+        "bus": 9,
+        "car": 1,
+        "orange": 2,
+        "refrigerator": 1,
+        "laptop": 2,
+        "donut": 1,
+        "teddy_bear": 1
+      }
+    },
+    "0.25": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 202,
+        "mask": 147,
+        "joint": 126,
+        "additional": 62
+      },
+      "correct": {
+        "person": 71,
+        "tv": 15,
+        "airplane": 10,
+        "kite": 10,
+        "bowl": 3,
+        "traffic_light": 3,
+        "stop_sign": 2,
+        "bus": 1,
+        "train": 1,
+        "zebra": 1,
+        "pizza": 4,
+        "bed": 1,
+        "sports_ball": 1,
+        "refrigerator": 1,
+        "laptop": 1,
+        "dining_table": 1
+      },
+      "proposed": {
+        "person": 925,
+        "kite": 55,
+        "tv": 79,
+        "clock": 12,
+        "cup": 7,
+        "banana": 19,
+        "train": 65,
+        "traffic_light": 32,
+        "giraffe": 18,
+        "bowl": 65,
+        "zebra": 49,
+        "pizza": 71,
+        "airplane": 30,
+        "toilet": 12,
+        "car": 9,
+        "book": 9,
+        "bed": 54,
+        "cat": 16,
+        "donut": 8,
+        "teddy_bear": 19,
+        "refrigerator": 29,
+        "bicycle": 8,
+        "bird": 11,
+        "umbrella": 16,
+        "motorcycle": 9,
+        "laptop": 11,
+        "orange": 10,
+        "bus": 33,
+        "bottle": 6,
+        "microwave": 12,
+        "dining_table": 8,
+        "stop_sign": 8,
+        "wine_glass": 4,
+        "chair": 2,
+        "spoon": 2,
+        "keyboard": 3,
+        "suitcase": 2,
+        "sports_ball": 4
+      }
+    },
+    "0.5": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 62,
+        "mask": 47,
+        "joint": 45,
+        "additional": 23
+      },
+      "correct": {
+        "toilet": 2,
+        "kite": 7,
+        "tv": 7,
+        "bowl": 3,
+        "airplane": 9,
+        "traffic_light": 3,
+        "microwave": 1,
+        "stop_sign": 2,
+        "bus": 1,
+        "zebra": 1,
+        "pizza": 3,
+        "sports_ball": 1,
+        "refrigerator": 2,
+        "laptop": 1,
+        "cup": 1,
+        "dining_table": 1
+      },
+      "proposed": {
+        "microwave": 84,
+        "kite": 65,
+        "refrigerator": 92,
+        "cat": 49,
+        "car": 60,
+        "sports_ball": 60,
+        "wine_glass": 24,
+        "tv": 44,
+        "suitcase": 36,
+        "clock": 21,
+        "spoon": 47,
+        "motorcycle": 33,
+        "cup": 36,
+        "banana": 30,
+        "donut": 27,
+        "train": 56,
+        "bottle": 66,
+        "toilet": 53,
+        "book": 46,
+        "traffic_light": 69,
+        "giraffe": 65,
+        "bowl": 55,
+        "zebra": 45,
+        "bus": 99,
+        "teddy_bear": 100,
+        "bicycle": 60,
+        "airplane": 25,
+        "bird": 72,
+        "keyboard": 32,
+        "pizza": 55,
+        "stop_sign": 18,
+        "carrot": 7,
+        "umbrella": 32,
+        "laptop": 22,
+        "orange": 8,
+        "bed": 17,
+        "dining_table": 18,
+        "chair": 4
+      }
+    },
+    "1.0": {
+      "total": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 29,
+        "mask": 24,
+        "joint": 23,
+        "additional": 11
+      },
+      "correct": {
+        "toilet": 2,
+        "kite": 6,
+        "traffic_light": 2,
+        "microwave": 1,
+        "stop_sign": 2,
+        "airplane": 3,
+        "bus": 1,
+        "pizza": 1,
+        "sports_ball": 2,
+        "refrigerator": 1,
+        "tv": 1,
+        "laptop": 1
+      },
+      "proposed": {
+        "microwave": 152,
+        "kite": 23,
+        "refrigerator": 99,
+        "bus": 189,
+        "car": 65,
+        "sports_ball": 185,
+        "bicycle": 100,
+        "spoon": 164,
+        "suitcase": 84,
+        "motorcycle": 20,
+        "cup": 13,
+        "bottle": 113,
+        "train": 7,
+        "toilet": 35,
+        "laptop": 18,
+        "book": 42,
+        "giraffe": 96,
+        "traffic_light": 33,
+        "bird": 111,
+        "teddy_bear": 90,
+        "keyboard": 29,
+        "cat": 10,
+        "donut": 15,
+        "zebra": 10,
+        "umbrella": 10,
+        "stop_sign": 4,
+        "airplane": 4,
+        "wine_glass": 4,
+        "pizza": 1,
+        "bowl": 3,
+        "banana": 1,
+        "carrot": 1,
+        "tv": 1
+      }
+    }
+  },
+  "binding": {
+    "normal_full": {
+      "50": {
+        "photos": 50,
+        "predictions": 50,
+        "box": 22,
+        "mask": 10,
+        "joint": 9,
+        "additional": 2
+      },
+      "500": {
+        "photos": 500,
+        "predictions": 500,
+        "box": 77,
+        "mask": 49,
+        "joint": 38,
+        "additional": 15
+      },
+      "null": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 170,
+        "mask": 97,
+        "joint": 72,
+        "additional": 38
+      }
+    },
+    "normal_p": {
+      "50": {
+        "photos": 50,
+        "predictions": 50,
+        "box": 19,
+        "mask": 16,
+        "joint": 13,
+        "additional": 3
+      },
+      "500": {
+        "photos": 500,
+        "predictions": 500,
+        "box": 99,
+        "mask": 66,
+        "joint": 51,
+        "additional": 21
+      },
+      "null": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 174,
+        "mask": 114,
+        "joint": 84,
+        "additional": 42
+      }
+    },
+    "normal_mixed": {
+      "50": {
+        "photos": 50,
+        "predictions": 50,
+        "box": 23,
+        "mask": 11,
+        "joint": 10,
+        "additional": 2
+      },
+      "500": {
+        "photos": 500,
+        "predictions": 500,
+        "box": 82,
+        "mask": 51,
+        "joint": 41,
+        "additional": 17
+      },
+      "null": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 182,
+        "mask": 109,
+        "joint": 81,
+        "additional": 40
+      }
+    },
+    "normal_h": {
+      "50": {
+        "photos": 50,
+        "predictions": 50,
+        "box": 14,
+        "mask": 5,
+        "joint": 4,
+        "additional": 2
+      },
+      "500": {
+        "photos": 500,
+        "predictions": 500,
+        "box": 70,
+        "mask": 41,
+        "joint": 33,
+        "additional": 12
+      },
+      "null": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 168,
+        "mask": 93,
+        "joint": 71,
+        "additional": 38
+      }
+    },
+    "flip_full": {
+      "50": {
+        "photos": 50,
+        "predictions": 50,
+        "box": 1,
+        "mask": 3,
+        "joint": 1,
+        "additional": 1
+      },
+      "500": {
+        "photos": 500,
+        "predictions": 500,
+        "box": 27,
+        "mask": 15,
+        "joint": 9,
+        "additional": 3
+      },
+      "null": {
+        "photos": 1732,
+        "predictions": 1732,
+        "box": 127,
+        "mask": 75,
+        "joint": 55,
+        "additional": 30
+      }
+    }
+  },
+  "pose": {
+    "photos": 870,
+    "center": [
+      -0.00010859595970379147,
+      -0.3968682625508785,
+      -0.8723092380449258,
+      -1.5887607844138443
+    ],
+    "scale": [
+      0.08,
+      0.08,
+      0.24,
+      0.3266362944391945
+    ]
+  },
+  "controls": {
+    "votes": {
+      "photos": 43,
+      "predictions": 51,
+      "gained": 8,
+      "lost": 5
+    },
+    "integrated": {
+      "photos": 8,
+      "predictions": 8,
+      "gained": 7,
+      "lost": 0
+    },
+    "shape": {
+      "photos": 2879,
+      "predictions": 5214,
+      "gained": 6,
+      "lost": 61
+    }
+  },
+  "capacity": {
+    "original": {
+      "all": 240,
+      "box": 93,
+      "mask": 81,
+      "joint": 60
+    },
+    "priority": {
+      "all": 698,
+      "box": 214,
+      "mask": 149,
+      "joint": 117
+    }
+  },
+  "refit": {
+    "airplane": {
+      "differences": {
+        "threshold": 10
+      },
+      "max_delta": 2.1014541307096124e-07
+    },
+    "person_head": {
+      "differences": {
+        "threshold": 33
+      },
+      "max_delta": 1.0049961964853082e-06
+    },
+    "person": {
+      "differences": {
+        "threshold": 66
+      },
+      "max_delta": 2.7935014230706656e-06
+    },
+    "sky": {
+      "differences": {
+        "threshold": 37
+      },
+      "max_delta": 6.477389860037874e-07
+    }
+  },
+  "stability": {
+    "original": 24,
+    "mirror": 24,
+    "dim": 20,
+    "blur": 19,
+    "rows": 1
+  },
+  "raw_replay": {
+    "checked": 1732,
+    "differences": 0
+  },
+  "weighted_replay": {
+    "checked": 1732,
+    "differences": 0,
+    "joint": 126
+  },
+  "part_box_agreement": {
+    "targets": 2697,
+    "guesses": 168334,
+    "matches": 1031,
+    "photos": 1855
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "development": {
+    "images": 636,
+    "positive_images": 81,
+    "images_with_proposal": 2,
+    "images_with_box_hit": 2,
+    "images_with_mask_hit": 1,
+    "above_2_5_percent": 53,
+    "above_2_5_with_box_hit": 2,
+    "instances": 138,
+    "predictions": 2,
+    "box_hits": 2,
+    "mask_hits": 1,
+    "proposed": [
+      {
+        "id": 51403,
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.10147,
+          "box_hits": 1,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                4,
+                31,
+                43,
+                82
+              ],
+              "best_box_iou": 0.9103,
+              "best_mask_iou": 0.3519
+            }
+          ]
+        }
+      },
+      {
+        "id": 54427,
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.08993,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                111,
+                18,
+                158,
+                79
+              ],
+              "best_box_iou": 0.672,
+              "best_mask_iou": 0.5749
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "reserved": {
+    "images": 1364,
+    "positive_images": 150,
+    "images_with_proposal": 5,
+    "images_with_box_hit": 0,
+    "images_with_mask_hit": 0,
+    "above_2_5_percent": 93,
+    "above_2_5_with_box_hit": 0,
+    "instances": 397,
+    "predictions": 5,
+    "box_hits": 0,
+    "mask_hits": 0,
+    "proposed": [
+      {
+        "id": 58928,
+        "chair": {
+          "instances": 13,
+          "area_fraction": 0.06089,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                71,
+                35,
+                107,
+                73
+              ],
+              "best_box_iou": 0.1284,
+              "best_mask_iou": 0.0249
+            }
+          ]
+        }
+      },
+      {
+        "id": 63845,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                91,
+                81,
+                115,
+                117
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 74502,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                92,
+                62,
+                137,
+                111
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 85452,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                51,
+                89,
+                111,
+                155
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 22621,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                26,
+                44,
+                73,
+                117
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "additional": {
+    "images": 600,
+    "positive_images": 69,
+    "images_with_proposal": 1,
+    "images_with_box_hit": 0,
+    "images_with_mask_hit": 0,
+    "above_2_5_percent": 46,
+    "above_2_5_with_box_hit": 0,
+    "instances": 169,
+    "predictions": 1,
+    "box_hits": 0,
+    "mask_hits": 0,
+    "proposed": [
+      {
+        "id": 96757,
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01764,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                89,
+                24,
+                136,
+                83
+              ],
+              "best_box_iou": 0.0125,
+              "best_mask_iou": 0.0125
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "confirmation": {
+    "images": 400,
+    "positive_images": 51,
+    "images_with_proposal": 3,
+    "images_with_box_hit": 0,
+    "images_with_mask_hit": 0,
+    "above_2_5_percent": 31,
+    "above_2_5_with_box_hit": 0,
+    "instances": 167,
+    "predictions": 3,
+    "box_hits": 0,
+    "mask_hits": 0,
+    "proposed": [
+      {
+        "id": 88902,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                70,
+                69,
+                92,
+                90
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 93403,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                93,
+                57,
+                134,
+                106
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 95989,
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired supports and upper rail",
+              "box": [
+                115,
+                21,
+                139,
+                43
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

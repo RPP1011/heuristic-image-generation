@@ -26,6 +26,10 @@ def save(out, lib, latent, *, plan=None, decisions=None, source=None):
         source = decisions.pop("source")
         check_source(source, latent)
     if source is not None:
+        if latent.get("structure", {}).get("views"):
+            from .grounding import project_views
+
+            project_views(source, report)
         source = bind_source(source, latent, report["entities"])
     scene = report["scene"]
     rgb = signal(scene)
@@ -33,7 +37,15 @@ def save(out, lib, latent, *, plan=None, decisions=None, source=None):
     out.mkdir(exist_ok=True, parents=True)
     for name, data in [
         ("latent", latent),
-        ("entities", report["entities"]),
+        (
+            "entities",
+            [
+                {k: v for k, v in row.items() if k != "evidence"}
+                for row in source["entities"]
+            ]
+            if source
+            else report["entities"],
+        ),
         ("source", source),
         ("plan", plan),
         ("decisions", decisions),
@@ -48,13 +60,16 @@ def save(out, lib, latent, *, plan=None, decisions=None, source=None):
     Image.fromarray(decode(grid)).save(out / "decoded.png")
 
 
-def from_photo(photo, out, lib=None, *, evidence=False, proposals=False, detail=False):
+def from_photo(
+    photo, out, lib=None, *, evidence=False, proposals=False, detail=False, parts=0
+):
     lib = lib or Library()
     latent, meta = Observer(lib).encode(
         read_image(photo),
         evidence=evidence,
         include_unverified=proposals,
         detail=detail,
+        parts=parts,
     )
     save(out, lib, latent, decisions=meta)
     return {"decision": meta["decision"], **latent}
@@ -79,7 +94,7 @@ def main():
         "--photo", type=Path, help="Original RGB input for a diagnostic overlay."
     )
     where.add_argument(
-        "--overlay", type=Path, help="Write a numbered PNG of measured regions."
+        "--overlay", type=Path, help="Mark the input evidence of one or more entities."
     )
     gaps = modes.add_parser(
         "unmapped", help="Export the unclaimed pixels of an encoding for inspection."
@@ -87,8 +102,37 @@ def main():
     gaps.add_argument("latent", type=Path)
     gaps.add_argument("photo", type=Path)
     gaps.add_argument("out", type=Path)
+    pixel = modes.add_parser(
+        "pixel", help="Trace a 256-square output pixel through geometry and codec."
+    )
+    pixel.add_argument("latent", type=Path)
+    pixel.add_argument("x", type=int)
+    pixel.add_argument("y", type=int)
+    select = modes.add_parser(
+        "select", help="Select physical frames or load reviewed, attached outlines."
+    )
+    select.add_argument("photo", type=Path)
+    select.add_argument("out", type=Path)
+    selection = select.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--rules",
+        action="store_true",
+        help="Trace room and part rules directly from RGB.",
+    )
+    selection.add_argument(
+        "--guide", type=Path, help="Explicit, photo-specific reviewed part geometry."
+    )
+    parts = modes.add_parser(
+        "parts",
+        help="Find supported faces in the unclaimed area of a structural encoding.",
+    )
+    parts.add_argument("latent", type=Path)
+    parts.add_argument("photo", type=Path)
+    parts.add_argument("out", type=Path)
+    parts.add_argument("--budget", type=int, default=128)
     edit = modes.add_parser(
-        "edit", help="Address a subject, panel, repeat or boundary by ID or name."
+        "edit",
+        help="Address a subject, surface, panel, repeat or boundary by ID or name.",
     )
     edit.add_argument("latent", type=Path)
     edit.add_argument("selector")
@@ -108,7 +152,15 @@ def main():
             )
             p.add_argument("--seed", type=int, default=2)
         if cmd == "encode":
-            p.add_argument(
+            choice = p.add_mutually_exclusive_group()
+            choice.add_argument(
+                "--parts",
+                type=int,
+                metavar="BUDGET",
+                default=0,
+                help="Fit supported surfaces with 2 to 256 cells.",
+            )
+            choice.add_argument(
                 "--detail",
                 action="store_true",
                 help="Fit an appearance reconstruction instead of the bounded structural code.",
@@ -116,12 +168,12 @@ def main():
             p.add_argument(
                 "--proposals",
                 action="store_true",
-                help="Also render unverified tag-and-shape proposals.",
+                help="Also render unverified shape-and-color proposals.",
             )
             p.add_argument(
                 "--evidence",
                 action="store_true",
-                help="Include independent whole-frame top-five hypotheses in decisions.json.",
+                help="Report visible extent and source paths of detected labels even on plain backgrounds.",
             )
     args = cli.parse_args()
     lib = Library(args.catalog)
@@ -151,6 +203,29 @@ def main():
             result = export_residual(
                 locate(args.latent, lib), read_image(args.photo), args.out
             )
+        elif args.mode == "pixel":
+            from .pixel import trace_pixel
+
+            result = trace_pixel(
+                lib.describe(json.loads(args.latent.read_bytes())), args.x, args.y
+            )
+        elif args.mode == "select":
+            from .frames import outline_encoding
+
+            guide = json.loads(args.guide.read_bytes()) if args.guide else None
+            result, source = outline_encoding(
+                read_image(args.photo), lib.version, guide, rules=args.rules
+            )
+            save(args.out, lib, result, source=source)
+        elif args.mode == "parts":
+            from .faces import attach
+
+            result = json.loads(args.latent.read_bytes())
+            source = read_source(args.latent, result)
+            if source is None:
+                raise ValueError("Need latent.json with original source measurements")
+            attach(read_image(args.photo), result, source, args.budget)
+            save(args.out, lib, result, source=source)
         elif args.mode == "edit":
             old = json.loads(args.latent.read_bytes())
             edits = {
@@ -170,6 +245,7 @@ def main():
                 evidence=args.evidence,
                 proposals=args.proposals,
                 detail=args.detail,
+                parts=args.parts,
             )
         elif args.mode == "plan":
             spec = lib.plan(args.prompt, args.seed, planner=args.planner)

@@ -68,7 +68,7 @@ def poly(obj):
     return curve(pts, True) if obj.get("smooth") else pts
 
 
-def visibility(p, *, size=256):
+def visibility(p, *, size=256, observe=None):
     # Only integer surface IDs are resolved here. No RGB surfaces are created.
     if not isinstance(size, int) or size < 1:
         raise ValueError("Image size must be a positive integer")
@@ -87,9 +87,11 @@ def visibility(p, *, size=256):
             if obj.get("smooth"):
                 raise ValueError("A text frame must have four straight edges")
             write_ids(ids, i, scale * xy - 0.5, obj["text"])
-            continue
-        pts = np.rint((scale * xy - 0.5) * 256).astype("i4")
-        cv2.fillPoly(ids, [pts], i, shift=8)
+        else:
+            pts = np.rint((scale * xy - 0.5) * 256).astype("i4")
+            cv2.fillPoly(ids, [pts], i, shift=8)
+        if observe is not None:
+            observe(i, ids)
     if ids.min() < 1:
         raise ValueError("Unspecified view rays")
     return ids
@@ -236,12 +238,12 @@ def terms(obj, xy, ij, cast):
     return cols
 
 
-def signal(p, *, marks=True, texture=True, size=256):
+def signal(p, *, marks=True, texture=True, size=256, probe=None):
     """Resample the scene at two samples per axis per output pixel.
 
     Rest coordinates and material parameters remain in 256-unit scene space.
     """
-    ids = visibility(p, size=size)
+    ids = visibility(p, size=size, observe=probe.layer if probe else None)
     cast = shadow_field(p, ids)
     field = np.empty((*ids.shape, 3), dtype=np.float32)
     patterns = {k: pattern_for(p, o) for k, o in p["surfaces"].items()}
@@ -263,6 +265,8 @@ def signal(p, *, marks=True, texture=True, size=256):
                 values += stripe[:, None] * delta
         if texture and "grain" in o:
             values += grain(xy, o["grain"])
+        if probe is not None:
+            probe.material(name, o, ij, values, None if "section" in o else cols)
         field[ij] = values
     return field.clip(0, 255).reshape(size, S, size, S, 3).mean((1, 3))
 

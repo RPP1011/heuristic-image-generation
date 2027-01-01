@@ -1,0 +1,667 @@
+{
+  "description": "RGB structural pass at longest side 160. One-to-one box and mask IoU >= 0.5 separately. Reference and supplemental rows are evaluation inputs only.",
+  "protocol": "shared_vocab/COVERAGE.md",
+  "splits": {
+    "development": {
+      "before": {
+        "photos": 636,
+        "instances": 3621,
+        "blank": 497,
+        "photos_with_proposal": 65,
+        "predictions": 77,
+        "box_hits": 47,
+        "photos_any_box": 41,
+        "photos_all_box": 0,
+        "mask_hits": 41,
+        "photos_any_mask": 38,
+        "photos_all_mask": 0
+      },
+      "after": {
+        "photos": 636,
+        "instances": 3621,
+        "blank": 478,
+        "photos_with_proposal": 74,
+        "predictions": 86,
+        "box_hits": 56,
+        "photos_any_box": 50,
+        "photos_all_box": 7,
+        "mask_hits": 48,
+        "photos_any_mask": 45,
+        "photos_all_mask": 7
+      },
+      "all_candidates": {
+        "photos": 636,
+        "instances": 3621,
+        "blank": 468,
+        "photos_with_proposal": 84,
+        "predictions": 99,
+        "box_hits": 68,
+        "photos_any_box": 61,
+        "photos_all_box": 10,
+        "mask_hits": 60,
+        "photos_any_mask": 56,
+        "photos_all_mask": 10
+      }
+    },
+    "reserved": {
+      "before": {
+        "photos": 1364,
+        "instances": 8305,
+        "blank": 1028,
+        "photos_with_proposal": 174,
+        "predictions": 196,
+        "box_hits": 77,
+        "photos_any_box": 72,
+        "photos_all_box": 0,
+        "mask_hits": 73,
+        "photos_any_mask": 68,
+        "photos_all_mask": 0
+      },
+      "after": {
+        "photos": 1364,
+        "instances": 8305,
+        "blank": 1011,
+        "photos_with_proposal": 182,
+        "predictions": 204,
+        "box_hits": 84,
+        "photos_any_box": 79,
+        "photos_all_box": 6,
+        "mask_hits": 79,
+        "photos_any_mask": 74,
+        "photos_all_mask": 6
+      },
+      "all_candidates": {
+        "photos": 1364,
+        "instances": 8305,
+        "blank": 1001,
+        "photos_with_proposal": 193,
+        "predictions": 215,
+        "box_hits": 90,
+        "photos_any_box": 85,
+        "photos_all_box": 7,
+        "mask_hits": 85,
+        "photos_any_mask": 80,
+        "photos_all_mask": 7
+      }
+    },
+    "additional": {
+      "before": {
+        "photos": 600,
+        "instances": 4096,
+        "blank": 409,
+        "photos_with_proposal": 79,
+        "predictions": 92,
+        "box_hits": 39,
+        "photos_any_box": 34,
+        "photos_all_box": 0,
+        "mask_hits": 28,
+        "photos_any_mask": 27,
+        "photos_all_mask": 0
+      },
+      "after": {
+        "photos": 600,
+        "instances": 4096,
+        "blank": 395,
+        "photos_with_proposal": 84,
+        "predictions": 97,
+        "box_hits": 43,
+        "photos_any_box": 38,
+        "photos_all_box": 3,
+        "mask_hits": 32,
+        "photos_any_mask": 31,
+        "photos_all_mask": 3
+      },
+      "all_candidates": {
+        "photos": 600,
+        "instances": 4096,
+        "blank": 394,
+        "photos_with_proposal": 85,
+        "predictions": 98,
+        "box_hits": 44,
+        "photos_any_box": 39,
+        "photos_all_box": 4,
+        "mask_hits": 33,
+        "photos_any_mask": 32,
+        "photos_all_mask": 4
+      }
+    },
+    "confirmation": {
+      "before": {
+        "photos": 400,
+        "instances": 3007,
+        "blank": 266,
+        "photos_with_proposal": 49,
+        "predictions": 59,
+        "box_hits": 27,
+        "photos_any_box": 24,
+        "photos_all_box": 0,
+        "mask_hits": 20,
+        "photos_any_mask": 19,
+        "photos_all_mask": 0
+      },
+      "after": {
+        "photos": 400,
+        "instances": 3007,
+        "blank": 258,
+        "photos_with_proposal": 54,
+        "predictions": 64,
+        "box_hits": 31,
+        "photos_any_box": 28,
+        "photos_all_box": 2,
+        "mask_hits": 24,
+        "photos_any_mask": 23,
+        "photos_all_mask": 2
+      },
+      "all_candidates": {
+        "photos": 400,
+        "instances": 3007,
+        "blank": 257,
+        "photos_with_proposal": 55,
+        "predictions": 65,
+        "box_hits": 31,
+        "photos_any_box": 28,
+        "photos_all_box": 2,
+        "mask_hits": 24,
+        "photos_any_mask": 23,
+        "photos_all_mask": 2
+      }
+    },
+    "extension": {
+      "before": {
+        "photos": 1932,
+        "instances": 14049,
+        "blank": 1335,
+        "photos_with_proposal": 229,
+        "predictions": 275,
+        "box_hits": 113,
+        "photos_any_box": 101,
+        "photos_all_box": 1,
+        "mask_hits": 105,
+        "photos_any_mask": 96,
+        "photos_all_mask": 1
+      },
+      "after": {
+        "photos": 1932,
+        "instances": 14049,
+        "blank": 1291,
+        "photos_with_proposal": 243,
+        "predictions": 292,
+        "box_hits": 127,
+        "photos_any_box": 115,
+        "photos_all_box": 8,
+        "mask_hits": 118,
+        "photos_any_mask": 109,
+        "photos_all_mask": 8
+      },
+      "all_candidates": {
+        "photos": 1932,
+        "instances": 14049,
+        "blank": 1288,
+        "photos_with_proposal": 249,
+        "predictions": 298,
+        "box_hits": 128,
+        "photos_any_box": 116,
+        "photos_all_box": 8,
+        "mask_hits": 119,
+        "photos_any_mask": 110,
+        "photos_all_mask": 8
+      }
+    },
+    "original35": {
+      "before": {
+        "photos": 35,
+        "instances": 240,
+        "blank": 23,
+        "photos_with_proposal": 10,
+        "predictions": 13,
+        "box_hits": 12,
+        "photos_any_box": 10,
+        "photos_all_box": 0,
+        "mask_hits": 8,
+        "photos_any_mask": 7,
+        "photos_all_mask": 0
+      },
+      "after": {
+        "photos": 35,
+        "instances": 240,
+        "blank": 18,
+        "photos_with_proposal": 12,
+        "predictions": 15,
+        "box_hits": 14,
+        "photos_any_box": 12,
+        "photos_all_box": 2,
+        "mask_hits": 10,
+        "photos_any_mask": 9,
+        "photos_all_mask": 2
+      },
+      "all_candidates": {
+        "photos": 35,
+        "instances": 240,
+        "blank": 17,
+        "photos_with_proposal": 13,
+        "predictions": 16,
+        "box_hits": 15,
+        "photos_any_box": 13,
+        "photos_all_box": 3,
+        "mask_hits": 11,
+        "photos_any_mask": 10,
+        "photos_all_mask": 3
+      }
+    },
+    "all": {
+      "before": {
+        "photos": 4932,
+        "instances": 33078,
+        "blank": 3535,
+        "photos_with_proposal": 596,
+        "predictions": 699,
+        "box_hits": 303,
+        "photos_any_box": 272,
+        "photos_all_box": 1,
+        "mask_hits": 267,
+        "photos_any_mask": 248,
+        "photos_all_mask": 1
+      },
+      "after": {
+        "photos": 4932,
+        "instances": 33078,
+        "blank": 3433,
+        "photos_with_proposal": 637,
+        "predictions": 743,
+        "box_hits": 341,
+        "photos_any_box": 310,
+        "photos_all_box": 26,
+        "mask_hits": 301,
+        "photos_any_mask": 282,
+        "photos_all_mask": 26
+      },
+      "all_candidates": {
+        "photos": 4932,
+        "instances": 33078,
+        "blank": 3408,
+        "photos_with_proposal": 666,
+        "predictions": 775,
+        "box_hits": 361,
+        "photos_any_box": 329,
+        "photos_all_box": 31,
+        "mask_hits": 321,
+        "photos_any_mask": 301,
+        "photos_all_mask": 31
+      }
+    }
+  },
+  "per_class": {
+    "airplane": {
+      "instances": 205
+    },
+    "apple": {
+      "instances": 214
+    },
+    "backpack": {
+      "instances": 344
+    },
+    "banana": {
+      "instances": 401
+    },
+    "baseball_bat": {
+      "instances": 115
+    },
+    "baseball_glove": {
+      "instances": 107
+    },
+    "bear": {
+      "instances": 56
+    },
+    "bed": {
+      "instances": 205
+    },
+    "bench": {
+      "instances": 335
+    },
+    "bicycle": {
+      "instances": 271
+    },
+    "bird": {
+      "instances": 460
+    },
+    "boat": {
+      "instances": 341
+    },
+    "book": {
+      "instances": 1218
+    },
+    "bottle": {
+      "instances": 1027
+    },
+    "bowl": {
+      "instances": 666
+    },
+    "broccoli": {
+      "instances": 402
+    },
+    "bus": {
+      "instances": 186
+    },
+    "cake": {
+      "instances": 279
+    },
+    "car": {
+      "instances": 1264
+    },
+    "carrot": {
+      "instances": 456
+    },
+    "cat": {
+      "instances": 258
+    },
+    "cell_phone": {
+      "instances": 221
+    },
+    "chair": {
+      "instances": 1473,
+      "predictions": 46,
+      "box_hits": 3,
+      "mask_hits": 1
+    },
+    "clock": {
+      "instances": 247
+    },
+    "couch": {
+      "instances": 277
+    },
+    "cow": {
+      "instances": 272
+    },
+    "cup": {
+      "instances": 816
+    },
+    "dining_table": {
+      "instances": 640
+    },
+    "dog": {
+      "instances": 271
+    },
+    "donut": {
+      "instances": 316
+    },
+    "elephant": {
+      "instances": 168
+    },
+    "fire_hydrant": {
+      "instances": 53
+    },
+    "fork": {
+      "instances": 193
+    },
+    "frisbee": {
+      "instances": 74
+    },
+    "giraffe": {
+      "instances": 165
+    },
+    "hair_drier": {
+      "instances": 12
+    },
+    "handbag": {
+      "instances": 498
+    },
+    "horse": {
+      "instances": 244
+    },
+    "hot_dog": {
+      "instances": 89
+    },
+    "keyboard": {
+      "instances": 157
+    },
+    "kite": {
+      "instances": 303
+    },
+    "knife": {
+      "instances": 448
+    },
+    "laptop": {
+      "instances": 263
+    },
+    "microwave": {
+      "instances": 120
+    },
+    "motorcycle": {
+      "instances": 272
+    },
+    "mouse": {
+      "instances": 144
+    },
+    "orange": {
+      "instances": 319
+    },
+    "oven": {
+      "instances": 204
+    },
+    "parking_meter": {
+      "instances": 44
+    },
+    "person": {
+      "instances": 9181,
+      "predictions": 653,
+      "box_hits": 300,
+      "mask_hits": 266
+    },
+    "pizza": {
+      "instances": 244
+    },
+    "potted_plant": {
+      "instances": 370
+    },
+    "refrigerator": {
+      "instances": 179
+    },
+    "remote": {
+      "instances": 314
+    },
+    "sandwich": {
+      "instances": 112
+    },
+    "scissors": {
+      "instances": 121
+    },
+    "sheep": {
+      "instances": 407
+    },
+    "sink": {
+      "instances": 264
+    },
+    "skateboard": {
+      "instances": 231
+    },
+    "skis": {
+      "instances": 175
+    },
+    "snowboard": {
+      "instances": 52
+    },
+    "spoon": {
+      "instances": 248
+    },
+    "sports_ball": {
+      "instances": 180
+    },
+    "stop_sign": {
+      "instances": 46,
+      "predictions": 10,
+      "box_hits": 10,
+      "mask_hits": 10
+    },
+    "suitcase": {
+      "instances": 245
+    },
+    "surfboard": {
+      "instances": 246
+    },
+    "teddy_bear": {
+      "instances": 247
+    },
+    "tennis_racket": {
+      "instances": 148
+    },
+    "tie": {
+      "instances": 304
+    },
+    "toaster": {
+      "instances": 13
+    },
+    "toilet": {
+      "instances": 196,
+      "predictions": 5,
+      "box_hits": 4,
+      "mask_hits": 4
+    },
+    "toothbrush": {
+      "instances": 88
+    },
+    "traffic_light": {
+      "instances": 427,
+      "predictions": 3,
+      "box_hits": 3,
+      "mask_hits": 3
+    },
+    "train": {
+      "instances": 188
+    },
+    "truck": {
+      "instances": 318
+    },
+    "tv": {
+      "instances": 279
+    },
+    "umbrella": {
+      "instances": 416
+    },
+    "vase": {
+      "instances": 239
+    },
+    "wine_glass": {
+      "instances": 270
+    },
+    "zebra": {
+      "instances": 217,
+      "predictions": 26,
+      "box_hits": 21,
+      "mask_hits": 17
+    }
+  },
+  "replay": {
+    "all": {
+      "instances": 33078,
+      "empty_target": 0,
+      "alone_box": 31556,
+      "alone_mask": 32256,
+      "visible_box": 31288,
+      "visible_mask": 31222,
+      "lost_box": 312,
+      "gained_box": 44,
+      "lost_mask": 1105,
+      "gained_mask": 71
+    },
+    "contour": {
+      "instances": 29904,
+      "empty_target": 0,
+      "alone_box": 28426,
+      "alone_mask": 29840,
+      "visible_box": 28180,
+      "visible_mask": 28855,
+      "lost_box": 290,
+      "gained_box": 44,
+      "lost_mask": 985,
+      "gained_mask": 0
+    },
+    "automatic_quantized": {
+      "predictions": 743,
+      "box_hits": 339,
+      "mask_hits": 301
+    },
+    "multipart_hull": {
+      "instances": 3174,
+      "empty_target": 0,
+      "alone_box": 3130,
+      "alone_mask": 2416,
+      "visible_box": 3108,
+      "visible_mask": 2367,
+      "lost_box": 22,
+      "gained_box": 0,
+      "lost_mask": 120,
+      "gained_mask": 71
+    }
+  },
+  "references": {
+    "images": 4932,
+    "annotations": 33409,
+    "counts": {
+      "contour": 29904,
+      "quantized_extent": 18,
+      "multipart_hull": 3174,
+      "agent_review": 441,
+      "crowd_extent": 331
+    }
+  },
+  "supplemental": {
+    "missing_role": 433,
+    "matched": 5,
+    "unmatched": 3
+  },
+  "queue": {
+    "no_proposal": 31399,
+    "experimental_only": 27,
+    "localization_or_count": 1389,
+    "rounding": 1
+  },
+  "observer_original35_blank": {
+    "before": 23,
+    "after": 18
+  },
+  "edits": [
+    {
+      "archive": "references",
+      "uid": 82568,
+      "role": "cat",
+      "move": [
+        8,
+        4
+      ],
+      "changed": [
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "unchanged": 7
+    },
+    {
+      "archive": "automatic",
+      "uid": 63958,
+      "role": "zebra",
+      "move": [
+        8,
+        4
+      ],
+      "changed": [
+        0,
+        1,
+        2
+      ],
+      "unchanged": 0
+    }
+  ],
+  "crowds": {
+    "different_area": 307,
+    "groups": 331,
+    "any_overlap": 11,
+    "covered_at_least_half": 0,
+    "unmatched_inside": 1,
+    "photos": 312
+  }
+}

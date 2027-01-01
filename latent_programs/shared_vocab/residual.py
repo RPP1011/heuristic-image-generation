@@ -25,7 +25,10 @@ def evidence_mask(size, measurement):
             max(0, math.floor(x)) : max(0, math.ceil(r)),
         ] = True
 
-    if "box" in measurement:
+    if "spans" in measurement:
+        for y, a, b in measurement["spans"]:
+            mask[y, a:b] = True
+    elif "box" in measurement:
         fill(*measurement["box"])
     elif "bands" in measurement:
         for band in measurement["bands"]:
@@ -51,7 +54,11 @@ def reverse_map(source):
         else (e["evidence"] for e in source["entities"])
     )
     for measurement in rows:
-        free &= ~evidence_mask((w, h), measurement)
+        if "spans" in measurement:
+            for row, l, u in measurement["spans"]:
+                free[row, l:u] = False
+        else:
+            free &= ~evidence_mask((w, h), measurement)
     return free
 
 

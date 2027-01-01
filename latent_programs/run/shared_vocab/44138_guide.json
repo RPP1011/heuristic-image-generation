@@ -1,0 +1,30 @@
+{
+  "size": [640,480],
+  "inputs": ["d0fe78a130926068d6a45b1a507dc64cde409cf9a0d62bf05c373ea7da7bfe55","e7faa7d55ec679562e3b36cf9216f60c45e7b8aeda00009786c6b4463db76b99"],
+  "pieces": [
+    {"role":"picture_frame","form":"frame","outline":[509,50,591,29,578,130,502,133]},
+    {"role":"framed_print","parent":0,"form":"inset","outline":[513,54,585,35,574,125,506,129]},
+    {"role":"desk","form":"slab","outline":[0,327,310,275,447,343,446,357,0,449]},
+    {"role":"desk_leg","parent":2,"form":"support","outline":[74,434,212,406,211,480,79,480]},
+    {"role":"desk_leg","parent":2,"form":"support","outline":[297,390,379,372,372,480,295,480]},
+    {"role":"shelf","form":"slab","outline":[0,248,277,237,359,258,360,265,0,295]},
+    {"role":"monitor","form":"frame","outline":[0,38,203,65,207,69,201,235,0,243]},
+    {"role":"monitor_screen","parent":6,"form":"panel","outline":[5,51,196,74,191,208,10,212]},
+    {"role":"display_stand","parent":6,"form":"support","outline":[85,239,113,238,117,254,154,254,157,261,51,262,51,255,84,252]},
+    {"role":"monitor","form":"frame","outline":[262,109,398,117,394,216,259,214]},
+    {"role":"monitor_screen","parent":9,"form":"panel","outline":[272,118,390,125,387,194,269,191]},
+    {"role":"display_stand","parent":9,"form":"support","outline":[313,214,337,214,336,229,374,235,365,241,280,239,279,232,308,228]},
+    {"role":"monitor","form":"frame","outline":[495,168,610,172,602,267,488,265]},
+    {"role":"monitor_screen","parent":12,"form":"panel","outline":[502,172,603,176,597,245,497,243]},
+    {"role":"display_stand","parent":12,"form":"support","outline":[530,266,565,266,583,280,544,285,511,276]},
+    {"role":"keyboard","form":"detail","outline":[0,327,100,309,115,337,0,369]},
+    {"role":"laptop","form":"slab","outline":[105,333,281,317,340,363,339,373,126,403,118,399]},
+    {"role":"laptop_keyboard","parent":16,"form":"detail","outline":[122,343,271,324,306,350,134,369]},
+    {"role":"trackpad","parent":16,"form":"inset","outline":[189,366,237,360,251,377,197,384]},
+    {"role":"lid","parent":16,"form":"inset","outline":[100,198,105,193,271,194,277,200,285,313,279,321,111,335,104,328]},
+    {"role":"laptop_screen","parent":19,"form":"panel","outline":[107,205,272,205,278,302,112,315]},
+    {"role":"screen_detail","parent":20,"form":"detail","outline":[143,235,207,234,209,284,146,290]},
+    {"role":"mouse","form":"detail","outline":[338,326,341,323,352,322,371,325,381,335,381,342,375,347,360,348,349,343]},
+    {"role":"remote","form":"inset","outline":[466,294,484,292,501,324,486,327]}
+  ]
+}

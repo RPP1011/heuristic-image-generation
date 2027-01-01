@@ -1,3 +1,5 @@
+import { viewCompiler } from "./views.mjs";
+import { partition } from "./faces.mjs";
 import { checkRole } from "./entities.mjs";
 // The background and each inferred region are ordinary, editable world-space
 // surfaces. Parent transforms also move any details inferred inside the region.
@@ -77,7 +79,7 @@ export function structuralEnvironment(latent,bindings) {
       (row.part===undefined || typeof row.part==="string") && pair(row.position,-256,512) && quant(row.size,4,768));
   }
   const s=latent.structure;
-  fields(s,["split","splitRole","panels","repeats"]);
+  fields(s,["split","splitRole","panels","repeats","view","cuts","faces","pieces","views"]);
   check(s.splitRole===undefined || s.split!==undefined);
   checkRole("split",s.splitRole);
   const {split,panels=[],repeats=[]}=s;
@@ -86,10 +88,18 @@ export function structuralEnvironment(latent,bindings) {
   // Record the exact groups emitted here, including every member of a repeat.
   const bind=(kind,index,n=1)=>bindings?.push({kind,index,
     roots:Array.from({length:n},(_,i)=>"environment."+(regions.length+i))});
+  if(s.faces!==undefined || s.cuts!==undefined || s.view!==undefined) {
+    partition(s,(index,region)=>{
+      bind("face",index);
+      regions.push(region);
+    });
+  }
   if(split!==undefined) {
     check(quant(split,4,252));
     bind("split",0);
-    regions.push({box:[-1,split,257,257],base:[157,151,138],down:[-24,-24,-24]});
+    // Keep the observed horizon visible even when faces fill both sides.
+    regions.push(s.faces ? {box:[-1,split-1,257,split+1],base:[95,101,105]} :
+      {box:[-1,split,257,257],base:[157,151,138],down:[-24,-24,-24]});
   }
   for(const [index,line] of repeats.entries()) {
     fields(line,["axis","origin","count","length","spacing","role"]);
@@ -111,6 +121,34 @@ export function structuralEnvironment(latent,bindings) {
     check(pair(panel.position,0,256) && pair(panel.size,4,256));
     const [x,y]=panel.position,[w,h]=panel.size.map(v=>v/2);
     regions.push({box:[x-w,y-h,x+w,y+h],rim:[3,64,72,81],base:[190,209,215]});
+  }
+  if(s.pieces!==undefined || s.views!==undefined) {
+    // Corners carry perspective. Parent indices refer to earlier pieces,
+    // never absolute renderer indices, even when diagnostics are present.
+    const roots=[];
+    const forms={panel:[168,198,211],frame:[53,69,80],slab:[169,157,133],
+      detail:[87,105,118],inset:[217,225,229],support:[104,102,98],
+      paper:[248,249,246],blue:[44,103,175],gold:[236,185,64],green:[78,121,89],
+      plaster:[201,198,190],clay:[179,179,171],carpet:[150,123,89],fabric:[246,221,157],
+      leather:[98,60,40],hide:[145,97,61],wood:[155,88,47],skin:[183,117,78],metal:[200,196,179],
+      oxblood:[100,45,44],navy:[28,40,60],pine:[33,66,49],moss:[60,93,48],bark:[67,44,31]};
+    const views=viewCompiler(s.views,forms,regions,bindings);
+    check(Array.isArray(s.pieces)&&s.pieces.length<=96);
+    for(const [index,piece] of s.pieces.entries()) {
+      fields(piece,["outline","role","form","parent","shift","view","offsets"]);
+      const {outline,form,parent,shift=[0,0]}=piece;
+      checkRole("piece",piece.role);
+      check(typeof form==="string" && Object.hasOwn(forms,form));
+      check(Array.isArray(outline)&&outline.length>=6&&outline.length<=24&&
+        outline.length%2===0&&outline.every(v=>Number.isInteger(v)&&v>=0&&v<=256));
+      check(parent===undefined || (Number.isInteger(parent)&&parent>=0&&parent<index));
+      check(pair(shift,-256,256));
+      bind("piece",index);
+      roots.push(regions.length);
+      regions.push({outline,shift,base:forms[form],parent:parent===undefined?undefined:roots[parent]});
+      views.attach(piece,index,roots[index]);
+    }
+    views.finish();
   }
   return {base:[226,222,211],regions};
 }

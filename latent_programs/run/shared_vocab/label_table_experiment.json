@@ -1,0 +1,1342 @@
+{
+  "provenance": "Shared primitive measurements on 3,200 automatic RGB teaching photos. Evaluation on 1,732 different photos previously visited during development. One object proposal per photo. Separate from default results.",
+  "hashes": {
+    "run/shared_vocab/label_tables.json": "bb3b85c13d27d515d2e5bb513f0113544a0904a633a9682b1e2a01a087580f18",
+    "shared_vocab/label_tables.py": "1067153853ea86405f8a8dd0c07cb6a785a0a5d6e13600e4014a7f35a3c3b36c",
+    "shared_vocab/table_probe.py": "c078aa870616fb37ba6630fbb2018ff09609a1fcf86ae11c5682a4f1a51600a7",
+    "shared_vocab/label_reliability.py": "27f617bc5cdeafd3b2a2b5779a603d0cb2e5ded3bc507ec39af39ececd42b1b8",
+    "shared_vocab/proposal_outline.py": "1bd173ebe5fd76008a230479f470432bbd42b448fb00297b4fb29a14a25ae72a",
+    "shared_vocab/region_primitives.py": "e21689bb33aac167f2d0f40143a8dccec6db5800b9bbc69f1ee7acef07763de1",
+    "cache/duets/decisions.json": "dd16f2fedfe9eeedce101db6cf84fb9e280bc3c8aa0cb1e9d9effbe13fcb6cc9"
+  },
+  "inventory": {
+    "roles": {
+      "roles": 214,
+      "automatic": 157,
+      "support": 83,
+      "active": 83,
+      "calibrated": 33,
+      "contour": 15
+    },
+    "objects": {
+      "roles": 80,
+      "automatic": 47,
+      "support": 39,
+      "active": 39,
+      "calibrated": 16,
+      "contour": 9
+    }
+  },
+  "windows": 900119,
+  "observed": 7708,
+  "matched": 4486,
+  "trials": {
+    "geometry": {
+      "predictions": 1732,
+      "box": 43,
+      "mask": 17,
+      "hits": 17,
+      "additional": 10
+    },
+    "single": {
+      "predictions": 1732,
+      "box": 35,
+      "mask": 18,
+      "hits": 18,
+      "additional": 9
+    },
+    "coupled": {
+      "predictions": 1732,
+      "box": 76,
+      "mask": 32,
+      "hits": 31,
+      "additional": 14
+    },
+    "coupled_json": {
+      "predictions": 1732,
+      "box": 76,
+      "mask": 32,
+      "hits": 31,
+      "additional": 14
+    },
+    "frequency": {
+      "predictions": 1732,
+      "box": 60,
+      "mask": 31,
+      "hits": 28,
+      "additional": 10
+    },
+    "weak": {
+      "predictions": 1732,
+      "box": 70,
+      "mask": 29,
+      "hits": 28,
+      "additional": 11
+    },
+    "person_geometry": {
+      "predictions": 1732,
+      "box": 119,
+      "mask": 69,
+      "hits": 50,
+      "additional": 25
+    },
+    "person_single": {
+      "predictions": 1700,
+      "box": 139,
+      "mask": 56,
+      "hits": 40,
+      "additional": 21
+    },
+    "person_coupled": {
+      "predictions": 1681,
+      "box": 156,
+      "mask": 98,
+      "hits": 68,
+      "additional": 35
+    },
+    "chair_geometry": {
+      "predictions": 1732,
+      "box": 8,
+      "mask": 5,
+      "hits": 3,
+      "additional": 3
+    },
+    "chair_single": {
+      "predictions": 1730,
+      "box": 8,
+      "mask": 2,
+      "hits": 2,
+      "additional": 2
+    },
+    "chair_coupled": {
+      "predictions": 1730,
+      "box": 1,
+      "mask": 2,
+      "hits": 0,
+      "additional": 0
+    },
+    "motorcycle_geometry": {
+      "predictions": 1732,
+      "box": 7,
+      "mask": 3,
+      "hits": 3,
+      "additional": 3
+    },
+    "motorcycle_single": {
+      "predictions": 1710,
+      "box": 7,
+      "mask": 4,
+      "hits": 3,
+      "additional": 3
+    },
+    "motorcycle_coupled": {
+      "predictions": 1622,
+      "box": 9,
+      "mask": 4,
+      "hits": 3,
+      "additional": 3
+    }
+  },
+  "uncompressed": {
+    "calibrated": {
+      "predictions": 1732,
+      "box": 174,
+      "mask": 103,
+      "hits": 74,
+      "additional": 35
+    },
+    "calibrated_json": {
+      "predictions": 1732,
+      "box": 173,
+      "mask": 101,
+      "hits": 74,
+      "additional": 36
+    },
+    "quarter": {
+      "predictions": 3,
+      "box": 3,
+      "mask": 0,
+      "hits": 0,
+      "additional": 0
+    },
+    "quarter_json": {
+      "predictions": 3,
+      "box": 3,
+      "mask": 0,
+      "hits": 0,
+      "additional": 0
+    },
+    "half": {
+      "predictions": 0,
+      "box": 0,
+      "mask": 0,
+      "hits": 0,
+      "additional": 0
+    },
+    "half_json": {
+      "predictions": 0,
+      "box": 0,
+      "mask": 0,
+      "hits": 0,
+      "additional": 0
+    }
+  },
+  "always_trace": {
+    "full_all": {
+      "offers": 1732,
+      "changed": 254,
+      "box": 173,
+      "mask": 108,
+      "base": 74,
+      "hits": 83,
+      "gained": 18,
+      "lost": 9,
+      "additional": 40
+    },
+    "full_person": {
+      "offers": 1551,
+      "changed": 149,
+      "box": 146,
+      "mask": 86,
+      "base": 63,
+      "hits": 61,
+      "gained": 4,
+      "lost": 6,
+      "additional": 34
+    },
+    "json_all": {
+      "offers": 1732,
+      "changed": 254,
+      "box": 173,
+      "mask": 105,
+      "base": 74,
+      "hits": 82,
+      "gained": 17,
+      "lost": 9,
+      "additional": 40
+    },
+    "json_person": {
+      "offers": 1551,
+      "changed": 149,
+      "box": 146,
+      "mask": 83,
+      "base": 62,
+      "hits": 60,
+      "gained": 4,
+      "lost": 6,
+      "additional": 34
+    },
+    "full_kite": {
+      "offers": 70,
+      "changed": 47,
+      "box": 6,
+      "mask": 6,
+      "base": 2,
+      "hits": 6,
+      "gained": 4,
+      "lost": 0,
+      "additional": 2
+    },
+    "json_kite": {
+      "offers": 70,
+      "changed": 47,
+      "box": 6,
+      "mask": 6,
+      "base": 2,
+      "hits": 6,
+      "gained": 4,
+      "lost": 0,
+      "additional": 2
+    },
+    "full_airplane": {
+      "offers": 65,
+      "changed": 30,
+      "box": 13,
+      "mask": 10,
+      "base": 1,
+      "hits": 10,
+      "gained": 10,
+      "lost": 1,
+      "additional": 4
+    },
+    "json_airplane": {
+      "offers": 65,
+      "changed": 30,
+      "box": 13,
+      "mask": 10,
+      "base": 2,
+      "hits": 10,
+      "gained": 9,
+      "lost": 1,
+      "additional": 4
+    },
+    "full_tv": {
+      "offers": 31,
+      "changed": 25,
+      "box": 8,
+      "mask": 6,
+      "base": 8,
+      "hits": 6,
+      "gained": 0,
+      "lost": 2,
+      "additional": 0
+    },
+    "json_tv": {
+      "offers": 31,
+      "changed": 25,
+      "box": 8,
+      "mask": 6,
+      "base": 8,
+      "hits": 6,
+      "gained": 0,
+      "lost": 2,
+      "additional": 0
+    },
+    "full_train": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_train": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_bed": {
+      "offers": 7,
+      "changed": 2,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_bed": {
+      "offers": 7,
+      "changed": 2,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_orange": {
+      "offers": 1,
+      "changed": 1,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_orange": {
+      "offers": 1,
+      "changed": 1,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    }
+  },
+  "compressed_top_changes": [
+    "1505",
+    "95422",
+    "98046"
+  ],
+  "learned_shape": {
+    "full_all": {
+      "offers": 1732,
+      "changed": 79,
+      "box": 175,
+      "mask": 116,
+      "base": 74,
+      "hits": 87,
+      "gained": 14,
+      "lost": 1,
+      "additional": 40
+    },
+    "full_person": {
+      "offers": 1548,
+      "changed": 0,
+      "box": 148,
+      "mask": 92,
+      "base": 63,
+      "hits": 63,
+      "gained": 0,
+      "lost": 0,
+      "additional": 34
+    },
+    "full_original": {
+      "offers": 35,
+      "changed": 1,
+      "box": 3,
+      "mask": 2,
+      "base": 2,
+      "hits": 2,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_all": {
+      "offers": 1732,
+      "changed": 79,
+      "box": 174,
+      "mask": 113,
+      "base": 74,
+      "hits": 86,
+      "gained": 13,
+      "lost": 1,
+      "additional": 40
+    },
+    "json_person": {
+      "offers": 1548,
+      "changed": 0,
+      "box": 147,
+      "mask": 89,
+      "base": 62,
+      "hits": 62,
+      "gained": 0,
+      "lost": 0,
+      "additional": 34
+    },
+    "json_original": {
+      "offers": 35,
+      "changed": 1,
+      "box": 3,
+      "mask": 2,
+      "base": 2,
+      "hits": 2,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_kite": {
+      "offers": 73,
+      "changed": 49,
+      "box": 6,
+      "mask": 6,
+      "base": 2,
+      "hits": 6,
+      "gained": 4,
+      "lost": 0,
+      "additional": 2
+    },
+    "json_kite": {
+      "offers": 73,
+      "changed": 49,
+      "box": 6,
+      "mask": 6,
+      "base": 2,
+      "hits": 6,
+      "gained": 4,
+      "lost": 0,
+      "additional": 2
+    },
+    "full_airplane": {
+      "offers": 65,
+      "changed": 30,
+      "box": 13,
+      "mask": 10,
+      "base": 1,
+      "hits": 10,
+      "gained": 10,
+      "lost": 1,
+      "additional": 4
+    },
+    "json_airplane": {
+      "offers": 65,
+      "changed": 30,
+      "box": 13,
+      "mask": 10,
+      "base": 2,
+      "hits": 10,
+      "gained": 9,
+      "lost": 1,
+      "additional": 4
+    },
+    "full_tv": {
+      "offers": 31,
+      "changed": 0,
+      "box": 8,
+      "mask": 8,
+      "base": 8,
+      "hits": 8,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_tv": {
+      "offers": 31,
+      "changed": 0,
+      "box": 8,
+      "mask": 8,
+      "base": 8,
+      "hits": 8,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_priority": {
+      "offers": 35,
+      "changed": 2,
+      "box": 3,
+      "mask": 2,
+      "base": 1,
+      "hits": 1,
+      "gained": 0,
+      "lost": 0,
+      "additional": 1
+    },
+    "json_priority": {
+      "offers": 35,
+      "changed": 2,
+      "box": 3,
+      "mask": 2,
+      "base": 1,
+      "hits": 1,
+      "gained": 0,
+      "lost": 0,
+      "additional": 1
+    },
+    "full_train": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_train": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_reserved": {
+      "offers": 1662,
+      "changed": 76,
+      "box": 169,
+      "mask": 112,
+      "base": 71,
+      "hits": 84,
+      "gained": 14,
+      "lost": 1,
+      "additional": 39
+    },
+    "json_reserved": {
+      "offers": 1662,
+      "changed": 76,
+      "box": 168,
+      "mask": 109,
+      "base": 71,
+      "hits": 83,
+      "gained": 13,
+      "lost": 1,
+      "additional": 39
+    },
+    "full_bed": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_bed": {
+      "offers": 7,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "full_orange": {
+      "offers": 1,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    },
+    "json_orange": {
+      "offers": 1,
+      "changed": 0,
+      "box": 0,
+      "mask": 0,
+      "base": 0,
+      "hits": 0,
+      "gained": 0,
+      "lost": 0,
+      "additional": 0
+    }
+  },
+  "perturbation": {
+    "all": {
+      "stats": {
+        "n": 1732,
+        "full": {
+          "hits": 87,
+          "additional": 40,
+          "boxes": 74
+        },
+        "json": {
+          "hits": 86,
+          "additional": 40,
+          "boxes": 74
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 65,
+          "full": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 2
+          }
+        },
+        "bed": {
+          "n": 7,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 73,
+          "full": {
+            "hits": 6,
+            "additional": 2,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 6,
+            "additional": 2,
+            "boxes": 2
+          }
+        },
+        "orange": {
+          "n": 1,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "person": {
+          "n": 1548,
+          "full": {
+            "hits": 63,
+            "additional": 34,
+            "boxes": 63
+          },
+          "json": {
+            "hits": 62,
+            "additional": 34,
+            "boxes": 62
+          }
+        },
+        "train": {
+          "n": 7,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 31,
+          "full": {
+            "hits": 8,
+            "additional": 0,
+            "boxes": 8
+          },
+          "json": {
+            "hits": 8,
+            "additional": 0,
+            "boxes": 8
+          }
+        }
+      }
+    },
+    "mirror": {
+      "stats": {
+        "n": 1559,
+        "full": {
+          "hits": 80,
+          "additional": 34,
+          "boxes": 67
+        },
+        "json": {
+          "hits": 79,
+          "additional": 34,
+          "boxes": 67
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 64,
+          "full": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 2
+          }
+        },
+        "bed": {
+          "n": 7,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 70,
+          "full": {
+            "hits": 6,
+            "additional": 2,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 6,
+            "additional": 2,
+            "boxes": 2
+          }
+        },
+        "orange": {
+          "n": 1,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "person": {
+          "n": 1381,
+          "full": {
+            "hits": 56,
+            "additional": 28,
+            "boxes": 56
+          },
+          "json": {
+            "hits": 55,
+            "additional": 28,
+            "boxes": 55
+          }
+        },
+        "train": {
+          "n": 6,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 30,
+          "full": {
+            "hits": 8,
+            "additional": 0,
+            "boxes": 8
+          },
+          "json": {
+            "hits": 8,
+            "additional": 0,
+            "boxes": 8
+          }
+        }
+      }
+    },
+    "dim": {
+      "stats": {
+        "n": 1072,
+        "full": {
+          "hits": 62,
+          "additional": 25,
+          "boxes": 52
+        },
+        "json": {
+          "hits": 61,
+          "additional": 25,
+          "boxes": 52
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 44,
+          "full": {
+            "hits": 9,
+            "additional": 4,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 9,
+            "additional": 4,
+            "boxes": 2
+          }
+        },
+        "bed": {
+          "n": 7,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 34,
+          "full": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 2
+          }
+        },
+        "person": {
+          "n": 967,
+          "full": {
+            "hits": 43,
+            "additional": 20,
+            "boxes": 43
+          },
+          "json": {
+            "hits": 42,
+            "additional": 20,
+            "boxes": 42
+          }
+        },
+        "train": {
+          "n": 5,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 15,
+          "full": {
+            "hits": 6,
+            "additional": 0,
+            "boxes": 6
+          },
+          "json": {
+            "hits": 6,
+            "additional": 0,
+            "boxes": 6
+          }
+        }
+      }
+    },
+    "blur": {
+      "stats": {
+        "n": 700,
+        "full": {
+          "hits": 49,
+          "additional": 22,
+          "boxes": 38
+        },
+        "json": {
+          "hits": 49,
+          "additional": 22,
+          "boxes": 39
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 25,
+          "full": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 1
+          }
+        },
+        "bed": {
+          "n": 5,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 11,
+          "full": {
+            "hits": 2,
+            "additional": 1,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 2,
+            "additional": 1,
+            "boxes": 1
+          }
+        },
+        "person": {
+          "n": 649,
+          "full": {
+            "hits": 35,
+            "additional": 17,
+            "boxes": 35
+          },
+          "json": {
+            "hits": 35,
+            "additional": 17,
+            "boxes": 35
+          }
+        },
+        "train": {
+          "n": 2,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 8,
+          "full": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 2
+          }
+        }
+      }
+    },
+    "majority": {
+      "stats": {
+        "n": 1177,
+        "full": {
+          "hits": 69,
+          "additional": 28,
+          "boxes": 58
+        },
+        "json": {
+          "hits": 68,
+          "additional": 28,
+          "boxes": 58
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 46,
+          "full": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 10,
+            "additional": 4,
+            "boxes": 2
+          }
+        },
+        "bed": {
+          "n": 7,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 36,
+          "full": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 2
+          }
+        },
+        "person": {
+          "n": 1067,
+          "full": {
+            "hits": 49,
+            "additional": 23,
+            "boxes": 49
+          },
+          "json": {
+            "hits": 48,
+            "additional": 23,
+            "boxes": 48
+          }
+        },
+        "train": {
+          "n": 4,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 17,
+          "full": {
+            "hits": 6,
+            "additional": 0,
+            "boxes": 6
+          },
+          "json": {
+            "hits": 6,
+            "additional": 0,
+            "boxes": 6
+          }
+        }
+      }
+    },
+    "unanimous": {
+      "stats": {
+        "n": 508,
+        "full": {
+          "hits": 38,
+          "additional": 16,
+          "boxes": 28
+        },
+        "json": {
+          "hits": 38,
+          "additional": 16,
+          "boxes": 29
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 23,
+          "full": {
+            "hits": 9,
+            "additional": 4,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 9,
+            "additional": 4,
+            "boxes": 1
+          }
+        },
+        "bed": {
+          "n": 5,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 8,
+          "full": {
+            "hits": 2,
+            "additional": 1,
+            "boxes": 1
+          },
+          "json": {
+            "hits": 2,
+            "additional": 1,
+            "boxes": 1
+          }
+        },
+        "person": {
+          "n": 464,
+          "full": {
+            "hits": 25,
+            "additional": 11,
+            "boxes": 25
+          },
+          "json": {
+            "hits": 25,
+            "additional": 11,
+            "boxes": 25
+          }
+        },
+        "train": {
+          "n": 2,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "tv": {
+          "n": 6,
+          "full": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 2
+          },
+          "json": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 2
+          }
+        }
+      }
+    },
+    "unanimous_10": {
+      "stats": {
+        "n": 53,
+        "full": {
+          "hits": 10,
+          "additional": 4,
+          "boxes": 4
+        },
+        "json": {
+          "hits": 10,
+          "additional": 4,
+          "boxes": 4
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 11,
+          "full": {
+            "hits": 6,
+            "additional": 3,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 6,
+            "additional": 3,
+            "boxes": 0
+          }
+        },
+        "kite": {
+          "n": 4,
+          "full": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 0,
+            "additional": 0,
+            "boxes": 0
+          }
+        },
+        "person": {
+          "n": 38,
+          "full": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 4
+          },
+          "json": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 4
+          }
+        }
+      }
+    },
+    "unanimous_15": {
+      "stats": {
+        "n": 7,
+        "full": {
+          "hits": 4,
+          "additional": 1,
+          "boxes": 0
+        },
+        "json": {
+          "hits": 4,
+          "additional": 1,
+          "boxes": 0
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 7,
+          "full": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 4,
+            "additional": 1,
+            "boxes": 0
+          }
+        }
+      }
+    },
+    "unanimous_20": {
+      "stats": {
+        "n": 3,
+        "full": {
+          "hits": 2,
+          "additional": 0,
+          "boxes": 0
+        },
+        "json": {
+          "hits": 2,
+          "additional": 0,
+          "boxes": 0
+        }
+      },
+      "roles": {
+        "airplane": {
+          "n": 3,
+          "full": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 0
+          },
+          "json": {
+            "hits": 2,
+            "additional": 0,
+            "boxes": 0
+          }
+        }
+      }
+    }
+  },
+  "replayed_examples": [
+    3823,
+    5991,
+    21215,
+    35763,
+    36533,
+    43876,
+    74576,
+    87348,
+    87726,
+    90169,
+    91118,
+    95410,
+    96211,
+    97754,
+    99354
+  ]
+}

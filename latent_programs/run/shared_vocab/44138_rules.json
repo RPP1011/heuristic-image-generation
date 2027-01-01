@@ -1,0 +1,362 @@
+{
+  "rgb_sha256": "d0fe78a130926068d6a45b1a507dc64cde409cf9a0d62bf05c373ea7da7bfe55",
+  "compact_bytes": 1968,
+  "frame_only": {
+    "chair": null,
+    "person": null,
+    "foliage": null,
+    "left curtain": null,
+    "right curtain": null,
+    "left wall": null,
+    "right wall": null,
+    "watch": null,
+    "Where is the watch?": null,
+    "bottle": null
+  },
+  "rules": {
+    "chair": "chair",
+    "person": "person",
+    "foliage": "plant",
+    "left curtain": "curtain",
+    "right curtain": "curtain",
+    "left wall": "wall",
+    "right wall": "wall",
+    "watch": "wristband",
+    "Where is the watch?": null,
+    "bottle": null
+  },
+  "whole_image": {
+    "method": "visible extent of rule detections",
+    "used_for_placement": false,
+    "scored": 12,
+    "top_five": {
+      "wall": 0.15189453125,
+      "chair": 0.07438151041666667,
+      "curtain": 0.042548828125,
+      "plant": 0.03809244791666667,
+      "person": 0.029462890625
+    },
+    "labels": {
+      "wall": {
+        "fraction": 0.15189453125,
+        "paths": [
+          "/structure/pieces/0",
+          "/structure/pieces/1"
+        ],
+        "uncertain": false
+      },
+      "chair": {
+        "fraction": 0.07438151041666667,
+        "paths": [
+          "/structure/pieces/11",
+          "/structure/pieces/12"
+        ],
+        "uncertain": false
+      },
+      "curtain": {
+        "fraction": 0.042548828125,
+        "paths": [
+          "/structure/pieces/2",
+          "/structure/pieces/3"
+        ],
+        "uncertain": false
+      },
+      "plant": {
+        "fraction": 0.03809244791666667,
+        "paths": [
+          "/structure/pieces/4",
+          "/structure/pieces/5"
+        ],
+        "uncertain": false
+      },
+      "person": {
+        "fraction": 0.029462890625,
+        "paths": [
+          "/structure/pieces/13",
+          "/structure/pieces/14",
+          "/structure/pieces/15",
+          "/structure/pieces/16",
+          "/structure/pieces/17",
+          "/structure/pieces/18"
+        ],
+        "uncertain": false
+      },
+      "armrest": {
+        "fraction": 0.00755859375,
+        "paths": [
+          "/structure/pieces/12"
+        ],
+        "uncertain": false
+      },
+      "forearm": {
+        "fraction": 0.005152994791666666,
+        "paths": [
+          "/structure/pieces/16",
+          "/structure/pieces/17",
+          "/structure/pieces/18"
+        ],
+        "uncertain": false
+      },
+      "clothing": {
+        "fraction": 0.00453125,
+        "paths": [
+          "/structure/pieces/14"
+        ],
+        "uncertain": false
+      },
+      "knee": {
+        "fraction": 0.00197265625,
+        "paths": [
+          "/structure/pieces/15"
+        ],
+        "uncertain": false
+      },
+      "branch": {
+        "fraction": 0.0011458333333333333,
+        "paths": [
+          "/structure/pieces/5"
+        ],
+        "uncertain": false
+      },
+      "hand": {
+        "fraction": 0.000703125,
+        "paths": [
+          "/structure/pieces/17"
+        ],
+        "uncertain": false
+      },
+      "wristband": {
+        "fraction": 0.00037760416666666666,
+        "paths": [
+          "/structure/pieces/18"
+        ],
+        "uncertain": true
+      }
+    }
+  },
+  "rule_tests": {
+    "frames": 5,
+    "fold_counts": [
+      11,
+      11
+    ],
+    "upper_planes": 1,
+    "corner_run": 43,
+    "canopies": [
+      {
+        "tips": 7,
+        "solidity": 0.764
+      }
+    ],
+    "body": {
+      "seated": true,
+      "transverse_band": true,
+      "passes": [
+        {
+          "strips": 1,
+          "sleeve_contacts": 1,
+          "aligned_hands": 1
+        }
+      ]
+    }
+  },
+  "controls": {
+    "mirror": [
+      "wall",
+      "wall",
+      "curtain",
+      "curtain",
+      "plant",
+      "branch",
+      "chair",
+      "armrest",
+      "person",
+      "clothing",
+      "knee",
+      "forearm",
+      "hand",
+      "wristband"
+    ],
+    "dimmer": [
+      "wall",
+      "wall",
+      "curtain",
+      "curtain",
+      "plant",
+      "branch",
+      "chair",
+      "armrest",
+      "person",
+      "clothing",
+      "knee",
+      "forearm",
+      "hand",
+      "wristband"
+    ],
+    "half": [
+      "wall",
+      "curtain",
+      "curtain",
+      "canopy",
+      "chair",
+      "armrest",
+      "person",
+      "forearm",
+      "hand",
+      "wristband"
+    ],
+    "gray": [
+      "wall",
+      "wall",
+      "curtain",
+      "curtain"
+    ],
+    "shuffled": [],
+    "hide_detected_band": [
+      "wall",
+      "wall",
+      "curtain",
+      "curtain",
+      "plant",
+      "branch",
+      "chair",
+      "armrest",
+      "person",
+      "clothing",
+      "knee",
+      "forearm",
+      "hand"
+    ],
+    "relocate_highlight": [
+      "wall",
+      "wall",
+      "curtain",
+      "curtain",
+      "plant",
+      "branch",
+      "chair",
+      "armrest",
+      "person",
+      "clothing",
+      "knee",
+      "forearm",
+      "hand"
+    ]
+  },
+  "small": {
+    "answers": {
+      "chair": "chair",
+      "person": "person",
+      "foliage": "canopy",
+      "left curtain": "curtain",
+      "right curtain": "curtain",
+      "left wall": null,
+      "right wall": null,
+      "watch": "wristband",
+      "Where is the watch?": null,
+      "bottle": null
+    },
+    "rule_tests": {
+      "frames": 5,
+      "fold_counts": [
+        8,
+        7
+      ],
+      "upper_planes": 1,
+      "canopies": [
+        {
+          "tips": 4,
+          "solidity": 0.826
+        }
+      ],
+      "body": {
+        "seated": true,
+        "transverse_band": true,
+        "passes": [
+          {
+            "strips": 13,
+            "sleeve_contacts": 2,
+            "aligned_hands": 0
+          },
+          {
+            "strips": 1,
+            "sleeve_contacts": 1,
+            "aligned_hands": 1
+          }
+        ]
+      }
+    }
+  },
+  "other_rule_detections": {
+    "23163": [],
+    "66253": [],
+    "57673": [],
+    "55398": [],
+    "69768": [],
+    "11398": [],
+    "1573": [],
+    "49573": [
+      "wall"
+    ],
+    "52068": [],
+    "10008": [],
+    "82568": [],
+    "11638": [],
+    "79873": [],
+    "3823": [
+      "wall"
+    ],
+    "49183": [],
+    "65358": [],
+    "64463": [],
+    "57138": [],
+    "63648": [],
+    "51643": [
+      "canopy"
+    ],
+    "38808": [],
+    "63958": [],
+    "64423": [],
+    "28978": [],
+    "3093": [],
+    "47178": [],
+    "36768": [],
+    "77123": [],
+    "54163": [],
+    "33753": [],
+    "43133": [],
+    "64348": [],
+    "67178": [],
+    "6033": [
+      "wall"
+    ],
+    "29643": []
+  },
+  "reviewed": {
+    "chair": "chair",
+    "person": "person",
+    "foliage": "plant",
+    "left curtain": "curtain",
+    "right curtain": "curtain",
+    "left wall": "wall",
+    "right wall": "wall",
+    "watch": "watch",
+    "Where is the watch?": null,
+    "bottle": null
+  },
+  "reviewed_iou": {
+    "chair": 0.834,
+    "person": 0.687,
+    "foliage": 0.633,
+    "left curtain": 0.864,
+    "right curtain": 0.76,
+    "left wall": 0.778,
+    "right wall": 0.806,
+    "watch": 0.554
+  },
+  "coco_iou": {
+    "person": 0.628,
+    "chair": 0.825,
+    "foliage": 0.61
+  }
+}

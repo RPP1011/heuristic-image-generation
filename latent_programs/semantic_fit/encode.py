@@ -268,7 +268,7 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path)
     cli.add_argument("--model", type=Path, help="Explicit six-class legacy model")
     cli.add_argument("--legacy", action="store_true", help="Reproduce the six-class experiment")
-    cli.add_argument("--evidence", action="store_true", help="Also rank whole-frame photo tags in shared mode")
+    cli.add_argument("--evidence", action="store_true", help="Report grounded whole-frame labels in shared mode")
     args = cli.parse_args()
     if args.out.exists() and any(args.out.iterdir()):
         cli.error("Use a new output directory")

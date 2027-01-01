@@ -1,0 +1,8074 @@
+{
+  "method": "35 development photos via Observer.encode. All other groups use the rules-only selector. No external models. COCO train2017 categories 1 and 62, all non-crowd instances, no area filter. Bounding boxes and visible source masks each matched one-to-one at IoU >= 0.5. All masks include attached parts. Scores measure the encoder before rounding the latent.",
+  "baseline": "44138_rules.json other_rule_detections",
+  "summary": {
+    "initially_empty": {
+      "images": 31,
+      "images_no_labels": 24,
+      "images_with_box_hit": 7,
+      "images_with_mask_hit": 5,
+      "person": {
+        "positive_images": 9,
+        "images_with_proposal": 4,
+        "images_with_box_hit": 4,
+        "images_with_mask_hit": 4,
+        "above_2_5_percent": 8,
+        "above_2_5_with_box_hit": 4,
+        "instances": 38,
+        "predictions": 5,
+        "box_hits": 4,
+        "mask_hits": 4
+      },
+      "chair": {
+        "positive_images": 6,
+        "images_with_proposal": 3,
+        "images_with_box_hit": 3,
+        "images_with_mask_hit": 1,
+        "above_2_5_percent": 4,
+        "above_2_5_with_box_hit": 3,
+        "instances": 9,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 1
+      }
+    },
+    "other_development": {
+      "images": 4,
+      "images_no_labels": 0,
+      "images_with_box_hit": 2,
+      "images_with_mask_hit": 1,
+      "person": {
+        "positive_images": 2,
+        "images_with_proposal": 2,
+        "images_with_box_hit": 2,
+        "images_with_mask_hit": 1,
+        "above_2_5_percent": 2,
+        "above_2_5_with_box_hit": 2,
+        "instances": 7,
+        "predictions": 2,
+        "box_hits": 2,
+        "mask_hits": 1
+      },
+      "chair": {
+        "positive_images": 1,
+        "images_with_proposal": 0,
+        "images_with_box_hit": 0,
+        "images_with_mask_hit": 0,
+        "above_2_5_percent": 0,
+        "above_2_5_with_box_hit": 0,
+        "instances": 1,
+        "predictions": 0,
+        "box_hits": 0,
+        "mask_hits": 0
+      }
+    },
+    "error_analysis": {
+      "images": 100,
+      "images_no_labels": 77,
+      "images_with_box_hit": 3,
+      "images_with_mask_hit": 4,
+      "person": {
+        "positive_images": 53,
+        "images_with_proposal": 9,
+        "images_with_box_hit": 3,
+        "images_with_mask_hit": 4,
+        "above_2_5_percent": 41,
+        "above_2_5_with_box_hit": 3,
+        "instances": 171,
+        "predictions": 11,
+        "box_hits": 4,
+        "mask_hits": 5
+      },
+      "chair": {
+        "positive_images": 8,
+        "images_with_proposal": 0,
+        "images_with_box_hit": 0,
+        "images_with_mask_hit": 0,
+        "above_2_5_percent": 6,
+        "above_2_5_with_box_hit": 0,
+        "instances": 12,
+        "predictions": 0,
+        "box_hits": 0,
+        "mask_hits": 0
+      }
+    },
+    "transfer": {
+      "images": 222,
+      "images_no_labels": 162,
+      "images_with_box_hit": 7,
+      "images_with_mask_hit": 6,
+      "person": {
+        "positive_images": 102,
+        "images_with_proposal": 24,
+        "images_with_box_hit": 7,
+        "images_with_mask_hit": 6,
+        "above_2_5_percent": 88,
+        "above_2_5_with_box_hit": 7,
+        "instances": 258,
+        "predictions": 26,
+        "box_hits": 7,
+        "mask_hits": 6
+      },
+      "chair": {
+        "positive_images": 24,
+        "images_with_proposal": 8,
+        "images_with_box_hit": 0,
+        "images_with_mask_hit": 0,
+        "above_2_5_percent": 12,
+        "above_2_5_with_box_hit": 0,
+        "instances": 60,
+        "predictions": 9,
+        "box_hits": 0,
+        "mask_hits": 0
+      }
+    },
+    "development": {
+      "images": 35,
+      "images_no_labels": 24,
+      "images_with_box_hit": 9,
+      "images_with_mask_hit": 6,
+      "person": {
+        "positive_images": 11,
+        "images_with_proposal": 6,
+        "images_with_box_hit": 6,
+        "images_with_mask_hit": 5,
+        "above_2_5_percent": 10,
+        "above_2_5_with_box_hit": 6,
+        "instances": 45,
+        "predictions": 7,
+        "box_hits": 6,
+        "mask_hits": 5
+      },
+      "chair": {
+        "positive_images": 7,
+        "images_with_proposal": 3,
+        "images_with_box_hit": 3,
+        "images_with_mask_hit": 1,
+        "above_2_5_percent": 4,
+        "above_2_5_with_box_hit": 3,
+        "instances": 10,
+        "predictions": 3,
+        "box_hits": 3,
+        "mask_hits": 1
+      }
+    },
+    "extended": {
+      "images": 1142,
+      "images_no_labels": 868,
+      "images_with_box_hit": 29,
+      "images_with_mask_hit": 26,
+      "person": {
+        "positive_images": 567,
+        "images_with_proposal": 121,
+        "images_with_box_hit": 29,
+        "images_with_mask_hit": 26,
+        "above_2_5_percent": 448,
+        "above_2_5_with_box_hit": 29,
+        "instances": 1854,
+        "predictions": 137,
+        "box_hits": 31,
+        "mask_hits": 28
+      },
+      "chair": {
+        "positive_images": 126,
+        "images_with_proposal": 16,
+        "images_with_box_hit": 0,
+        "images_with_mask_hit": 0,
+        "above_2_5_percent": 81,
+        "above_2_5_with_box_hit": 0,
+        "instances": 337,
+        "predictions": 16,
+        "box_hits": 0,
+        "mask_hits": 0
+      }
+    }
+  },
+  "cases": {
+    "initially_empty": [
+      {
+        "id": 23163,
+        "labels": [
+          "chair",
+          "chair_slat"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.84716,
+          "box_hits": 1,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "convergent backrest slats",
+              "box": [
+                2,
+                4,
+                150,
+                103
+              ],
+              "best_box_iou": 0.8869,
+              "best_mask_iou": 0.3111
+            }
+          ]
+        },
+        "before": [],
+        "tests": {
+          "contours": 220,
+          "padded_panel": false,
+          "slats": 6,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 130,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 9,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 66253,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 58,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 81,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 57673,
+        "labels": [
+          "chair",
+          "chair_slat"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 4,
+          "area_fraction": 0.04503,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "arched rail above repeated gaps",
+              "box": [
+                24,
+                62,
+                46,
+                80
+              ],
+              "best_box_iou": 0.6019,
+              "best_mask_iou": 0.6813
+            }
+          ]
+        },
+        "before": [],
+        "tests": {
+          "contours": 37,
+          "padded_panel": false,
+          "slats": 4,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 60,
+          "neck_openings": 0,
+          "closed_heads": 2,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 55398,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.1033,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 44,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 71,
+          "neck_openings": 0,
+          "closed_heads": 4,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "person",
+            "automatic": null,
+            "one_named_reference_box": "person"
+          }
+        ]
+      },
+      {
+        "id": 69768,
+        "labels": [
+          "chair",
+          "chair_back"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.06325,
+          "box_hits": 1,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "back flares to seat over recessed support",
+              "box": [
+                33,
+                67,
+                77,
+                106
+              ],
+              "best_box_iou": 0.6786,
+              "best_mask_iou": 0.4836
+            }
+          ]
+        },
+        "before": [],
+        "tests": {
+          "contours": 97,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 13,
+          "body_profiles": 0,
+          "crowns": 92,
+          "neck_openings": 1,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 11398,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01364,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 103,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 95,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "chair",
+            "automatic": null,
+            "one_named_reference_box": "chair"
+          }
+        ]
+      },
+      {
+        "id": 1573,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.06226,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 107,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 100,
+          "neck_openings": 0,
+          "closed_heads": 2,
+          "cropped_heads": 6,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "chair",
+            "automatic": null,
+            "one_named_reference_box": "chair"
+          }
+        ]
+      },
+      {
+        "id": 52068,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 117,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 2,
+          "crowns": 103,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 10008,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 34,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 30,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 2,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 82568,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 62,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 43,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 11638,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0918,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 125,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 78,
+          "neck_openings": 0,
+          "closed_heads": 2,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "person",
+            "automatic": null,
+            "one_named_reference_box": "person"
+          }
+        ]
+      },
+      {
+        "id": 79873,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.29605,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                11,
+                1,
+                80,
+                160
+              ],
+              "best_box_iou": 0.8843,
+              "best_mask_iou": 0.6468
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 121,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 3,
+          "crowns": 115,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 49183,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 39,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 77,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 65358,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 91,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 2,
+          "crowns": 71,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 64463,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 55,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 31,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 57138,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 137,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 71,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 63648,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.19324,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 92,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 108,
+          "neck_openings": 0,
+          "closed_heads": 4,
+          "cropped_heads": 2,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "person",
+            "automatic": null,
+            "one_named_reference_box": "person"
+          }
+        ]
+      },
+      {
+        "id": 38808,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.08277,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                100,
+                8,
+                128,
+                63
+              ],
+              "best_box_iou": 0.6847,
+              "best_mask_iou": 0.3164
+            },
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                59,
+                9,
+                73,
+                50
+              ],
+              "best_box_iou": 0.4299,
+              "best_mask_iou": 0.5047
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 48,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 1,
+          "body_profiles": 0,
+          "crowns": 44,
+          "neck_openings": 7,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 3
+        }
+      },
+      {
+        "id": 63958,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 46,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 64,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 64423,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 66,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 1,
+          "body_profiles": 0,
+          "crowns": 118,
+          "neck_openings": 1,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 28978,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 71,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 1,
+          "crowns": 135,
+          "neck_openings": 0,
+          "closed_heads": 3,
+          "cropped_heads": 2,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 3093,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 59,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 25,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 47178,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 77,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 159,
+          "neck_openings": 0,
+          "closed_heads": 5,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 36768,
+        "labels": [],
+        "person": {
+          "instances": 8,
+          "area_fraction": 0.02513,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 36,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 47,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "person",
+            "automatic": null,
+            "one_named_reference_box": "person"
+          }
+        ]
+      },
+      {
+        "id": 77123,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 39,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 54,
+          "neck_openings": 1,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 54163,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 8,
+          "area_fraction": 0.22382,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                87,
+                14,
+                139,
+                94
+              ],
+              "best_box_iou": 0.773,
+              "best_mask_iou": 0.6999
+            }
+          ]
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.00567,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 91,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 80,
+          "neck_openings": 1,
+          "closed_heads": 5,
+          "cropped_heads": 1,
+          "upper_bodies": 1
+        }
+      },
+      {
+        "id": 33753,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 110,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 64,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 43133,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.07257,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                110,
+                24,
+                128,
+                49
+              ],
+              "best_box_iou": 0.5452,
+              "best_mask_iou": 0.5404
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 45,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 18,
+          "neck_openings": 3,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 2
+        }
+      },
+      {
+        "id": 64348,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 13,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 36,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      },
+      {
+        "id": 67178,
+        "labels": [],
+        "person": {
+          "instances": 11,
+          "area_fraction": 0.01339,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 107,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 85,
+          "neck_openings": 2,
+          "closed_heads": 2,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": [
+          {
+            "selector": "person",
+            "automatic": null,
+            "one_named_reference_box": "person"
+          }
+        ]
+      },
+      {
+        "id": 29643,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [],
+        "tests": {
+          "contours": 93,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 55,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        },
+        "selector_controls": []
+      }
+    ],
+    "other_development": [
+      {
+        "id": 49573,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01788,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [
+          "wall"
+        ],
+        "tests": {
+          "contours": 24,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 22,
+          "neck_openings": 0,
+          "closed_heads": 1,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 3823,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [
+          "wall"
+        ],
+        "tests": {
+          "contours": 70,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 42,
+          "neck_openings": 1,
+          "closed_heads": 0,
+          "cropped_heads": 0,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 51643,
+        "labels": [
+          "canopy",
+          "leg",
+          "person"
+        ],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.09503,
+          "box_hits": 1,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                76,
+                12,
+                113,
+                92
+              ],
+              "best_box_iou": 0.6544,
+              "best_mask_iou": 0.4515
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [
+          "canopy"
+        ],
+        "tests": {
+          "contours": 143,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 3,
+          "crowns": 73,
+          "neck_openings": 0,
+          "closed_heads": 0,
+          "cropped_heads": 1,
+          "upper_bodies": 0
+        }
+      },
+      {
+        "id": 6033,
+        "labels": [
+          "leg",
+          "person",
+          "person_head",
+          "wall"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.14745,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                52,
+                21,
+                91,
+                113
+              ],
+              "best_box_iou": 0.7386,
+              "best_mask_iou": 0.628
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "before": [
+          "wall"
+        ],
+        "tests": {
+          "contours": 84,
+          "padded_panel": false,
+          "slats": 0,
+          "side_profiles": 0,
+          "body_profiles": 0,
+          "crowns": 155,
+          "neck_openings": 1,
+          "closed_heads": 3,
+          "cropped_heads": 0,
+          "upper_bodies": 1
+        }
+      }
+    ],
+    "error_analysis": [
+      {
+        "id": 12428,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52448,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16838,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 20268,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 77648,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.06512,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 33998,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 21313,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 81323,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.03978,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 50568,
+        "labels": [],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.06287,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 9698,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.57024,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 57353,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0145,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 46298,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 29913,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 3353,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.22771,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 18903,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 51403,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.10147,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 20188,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.52128,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 71218,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00402,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 6748,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.05246,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26583,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.23252,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 81743,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.51917,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 42288,
+        "labels": [],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.09232,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 20438,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 33663,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 86168,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 37968,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.00467,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16963,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45183,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 73808,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 56323,
+        "labels": [],
+        "person": {
+          "instances": 11,
+          "area_fraction": 0.03646,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 17873,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 38488,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43773,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.11668,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43558,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 7103,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.70061,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43393,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 79853,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.31851,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                31,
+                13,
+                102,
+                107
+              ],
+              "best_box_iou": 0.5321,
+              "best_mask_iou": 0.6821
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58248,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 13463,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 7398,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 9768,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 72998,
+        "labels": [],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.00369,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 28658,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.01291,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 25148,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.02977,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 13473,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.53851,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45058,
+        "labels": [
+          "canopy",
+          "person",
+          "person_head",
+          "wall"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.44112,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                18,
+                9,
+                85,
+                128
+              ],
+              "best_box_iou": 0.7758,
+              "best_mask_iou": 0.6386
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 66328,
+        "labels": [],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.03416,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 64218,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 42003,
+        "labels": [
+          "person",
+          "person_head",
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                15,
+                3,
+                47,
+                71
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            },
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                57,
+                106,
+                74,
+                126
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 67573,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 78633,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.2289,
+          "box_hits": 0,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                111,
+                14,
+                148,
+                78
+              ],
+              "best_box_iou": 0.4184,
+              "best_mask_iou": 0.5509
+            }
+          ]
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.00243,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84283,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 23363,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 19238,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 11968,
+        "labels": [],
+        "person": {
+          "instances": 7,
+          "area_fraction": 0.00338,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 30668,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00729,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26263,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0954,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 56118,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.03055,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 23093,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 32668,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.1243,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 5643,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.04223,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 20403,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 37468,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.21029,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                5,
+                51,
+                76,
+                160
+              ],
+              "best_box_iou": 0.487,
+              "best_mask_iou": 0.2942
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 79883,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.29685,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 46223,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.4196,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 86208,
+        "labels": [],
+        "person": {
+          "instances": 8,
+          "area_fraction": 0.35376,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 27778,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.01836,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 27438,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 3703,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26978,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 29153,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.33036,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                65,
+                38,
+                84,
+                82
+              ],
+              "best_box_iou": 0.2924,
+              "best_mask_iou": 0.0577
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 67948,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55728,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.21742,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 12678,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.1236,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59933,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00549,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 1888,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.04366,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 54738,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.30623,
+          "box_hits": 2,
+          "mask_hits": 2,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                37,
+                25,
+                79,
+                100
+              ],
+              "best_box_iou": 0.6846,
+              "best_mask_iou": 0.6596
+            },
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                73,
+                24,
+                135,
+                120
+              ],
+              "best_box_iou": 0.8775,
+              "best_mask_iou": 0.7431
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 70718,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.45375,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01159,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 22963,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 75563,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43073,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.36678,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 32738,
+        "labels": [],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.6817,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 21003,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.08826,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.12505,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 69578,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.02536,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 82418,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 8593,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.08873,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 8058,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00327,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 13843,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 25388,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 77873,
+        "labels": [],
+        "person": {
+          "instances": 11,
+          "area_fraction": 0.64145,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 33683,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.00154,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 46818,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.35719,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.04463,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 57198,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.44813,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 5288,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.10998,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                49,
+                11,
+                89,
+                87
+              ],
+              "best_box_iou": 0.0204,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 42293,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.60471,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                0,
+                12,
+                79,
+                131
+              ],
+              "best_box_iou": 0.4961,
+              "best_mask_iou": 0.4023
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 24823,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 56753,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 21963,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.02335,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 32708,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.41189,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 62263,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      }
+    ],
+    "transfer": [
+      {
+        "id": 6658,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.32827,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                46,
+                61,
+                72,
+                160
+              ],
+              "best_box_iou": 0.4252,
+              "best_mask_iou": 0.327
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44993,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 77858,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                17,
+                8,
+                55,
+                140
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 32513,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.16274,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16098,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.30962,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 61488,
+        "labels": [],
+        "person": {
+          "instances": 9,
+          "area_fraction": 0.1007,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 64183,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 12,
+          "area_fraction": 0.08154,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                69,
+                48,
+                87,
+                89
+              ],
+              "best_box_iou": 0.7903,
+              "best_mask_iou": 0.6579
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 19463,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.02917,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 27883,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 25193,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59918,
+        "labels": [
+          "branch",
+          "plant"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 3,
+          "area_fraction": 0.00445,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 75033,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.12444,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43813,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.32374,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 46848,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 38438,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68788,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.05047,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 24498,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58253,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68418,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                85,
+                21,
+                120,
+                96
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26108,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.02001,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52978,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 29473,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84258,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.9083,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 85483,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 66853,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 54918,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 12448,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.52634,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68688,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.06846,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 113,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.42427,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.02542,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 34938,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 51943,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.23029,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68953,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.32096,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59483,
+        "labels": [
+          "armrest",
+          "chair"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "sloping side with double seam",
+              "box": [
+                0,
+                46,
+                61,
+                107
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 27578,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.41152,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                45,
+                6,
+                102,
+                81
+              ],
+              "best_box_iou": 0.6625,
+              "best_mask_iou": 0.5626
+            },
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                15,
+                0,
+                45,
+                108
+              ],
+              "best_box_iou": 0.2817,
+              "best_mask_iou": 0.4563
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 63698,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.25432,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.19932,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44478,
+        "labels": [
+          "chair",
+          "chair_back"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "back flares to seat over recessed support",
+              "box": [
+                25,
+                67,
+                60,
+                97
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 35318,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 83658,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 1108,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.04534,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59318,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10743,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0447,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 37698,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.34609,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55223,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.13764,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.04802,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 47403,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 39913,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                41,
+                32,
+                102,
+                160
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 49123,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.10723,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 47718,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                78,
+                19,
+                101,
+                87
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84128,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 12,
+          "area_fraction": 0.41535,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                52,
+                36,
+                85,
+                111
+              ],
+              "best_box_iou": 0.7656,
+              "best_mask_iou": 0.542
+            }
+          ]
+        },
+        "chair": {
+          "instances": 8,
+          "area_fraction": 0.03932,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 18563,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.17857,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 27063,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 18873,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 72583,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10428,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 64148,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.3936,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 48408,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.32105,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 25343,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00177,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 39403,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 21718,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 73453,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                54,
+                13,
+                97,
+                116
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 56478,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 15468,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 50018,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 25003,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.04285,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44668,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 69873,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 42793,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.00529,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 19358,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 40143,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 54533,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 48573,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 86008,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 3048,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.1745,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                25,
+                37,
+                82,
+                125
+              ],
+              "best_box_iou": 0.6856,
+              "best_mask_iou": 0.5816
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 31113,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.18501,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 86243,
+        "labels": [
+          "canopy",
+          "wall"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.13319,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 80733,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.19,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55418,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55788,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 57503,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                10,
+                28,
+                36,
+                119
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 76988,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55318,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.03337,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45463,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00815,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 66988,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 80053,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.48414,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58143,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.04789,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 66708,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 9668,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 35423,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 82438,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.17984,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 12153,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.27822,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                54,
+                21,
+                121,
+                107
+              ],
+              "best_box_iou": 0.6539,
+              "best_mask_iou": 0.5784
+            }
+          ]
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.1139,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84683,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 61308,
+        "labels": [],
+        "person": {
+          "instances": 10,
+          "area_fraction": 0.74223,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84268,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.6649,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 7288,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26348,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 14168,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58338,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 4608,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.16436,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                91,
+                70,
+                133,
+                120
+              ],
+              "best_box_iou": 0.3572,
+              "best_mask_iou": 0.2135
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 75948,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 74223,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.53476,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 11258,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.47802,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 55768,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00521,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26378,
+        "labels": [
+          "armrest",
+          "branch",
+          "chair",
+          "plant"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.15502,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "sloping side with double seam",
+              "box": [
+                0,
+                69,
+                57,
+                120
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 49603,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.04184,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44998,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68198,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01807,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45063,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01987,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58928,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.0031,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 13,
+          "area_fraction": 0.06089,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59868,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 13383,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16468,
+        "labels": [
+          "canopy",
+          "person"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.36352,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                31,
+                0,
+                57,
+                79
+              ],
+              "best_box_iou": 0.2129,
+              "best_mask_iou": 0.0006
+            }
+          ]
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.01325,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36228,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.16252,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16448,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.18013,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43308,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                21,
+                31,
+                38,
+                79
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52383,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.03125,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 11643,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10393,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.21418,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43033,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.06466,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 62763,
+        "labels": [
+          "canopy",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.20224,
+          "box_hits": 1,
+          "mask_hits": 1,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                2,
+                29,
+                55,
+                128
+              ],
+              "best_box_iou": 0.8836,
+              "best_mask_iou": 0.7476
+            }
+          ]
+        },
+        "chair": {
+          "instances": 2,
+          "area_fraction": 0.01478,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 18233,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36068,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 86133,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26388,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.20429,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84273,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 74743,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 63143,
+        "labels": [
+          "person",
+          "person_head",
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                100,
+                40,
+                112,
+                65
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 14113,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.01141,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52938,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 49068,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.10803,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 50618,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00509,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 20613,
+        "labels": [
+          "armrest",
+          "chair"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "sloping side with double seam",
+              "box": [
+                8,
+                49,
+                48,
+                93
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 14253,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.32337,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 40138,
+        "labels": [
+          "chair",
+          "chair_slat"
+        ],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.00483,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "arched rail above repeated gaps",
+              "box": [
+                17,
+                37,
+                38,
+                49
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 5038,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.05724,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52928,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 7,
+          "area_fraction": 0.39157,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                13,
+                48,
+                29,
+                92
+              ],
+              "best_box_iou": 0.4803,
+              "best_mask_iou": 0.4012
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45768,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43383,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84803,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.10437,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 84103,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 67078,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.17591,
+          "box_hits": 1,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                87,
+                14,
+                151,
+                122
+              ],
+              "best_box_iou": 0.5942,
+              "best_mask_iou": 0.2717
+            },
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                115,
+                33,
+                151,
+                97
+              ],
+              "best_box_iou": 0.5108,
+              "best_mask_iou": 0.4838
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 15883,
+        "labels": [],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.65613,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36448,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00073,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 67988,
+        "labels": [],
+        "person": {
+          "instances": 4,
+          "area_fraction": 0.35191,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.02391,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 64028,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.16206,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 35438,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 16173,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.26792,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 15388,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 38823,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 70508,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.12599,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 79193,
+        "labels": [
+          "chair",
+          "chair_back"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "back flares to seat over recessed support",
+              "box": [
+                125,
+                66,
+                160,
+                110
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 80613,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.4232,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 74963,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 74253,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 31653,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.11893,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 62623,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.28594,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 34013,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 81683,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 35303,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 19428,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.00872,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 72753,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36713,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 41018,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.02509,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 43753,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.35385,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 27763,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10243,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.22879,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.03168,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 37678,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.01112,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 12873,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.36831,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45148,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.06191,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 78663,
+        "labels": [
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 12228,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 57593,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0488,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10303,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44613,
+        "labels": [],
+        "person": {
+          "instances": 6,
+          "area_fraction": 0.01089,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 79783,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.26603,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 49428,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 9413,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                55,
+                45,
+                94,
+                121
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 6148,
+        "labels": [],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.02416,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 29323,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 59383,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44328,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.04227,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 3,
+          "area_fraction": 0.02306,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36488,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.39603,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 14723,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.04986,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 34343,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 13783,
+        "labels": [
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.32323,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                18,
+                31,
+                60,
+                118
+              ],
+              "best_box_iou": 0.195,
+              "best_mask_iou": 0.2101
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10478,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 72573,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.0162,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 65883,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.24548,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                56,
+                0,
+                91,
+                78
+              ],
+              "best_box_iou": 0.2052,
+              "best_mask_iou": 0.0038
+            }
+          ]
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.14717,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 35413,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26768,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.00486,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 68048,
+        "labels": [
+          "armrest",
+          "chair",
+          "chair_back"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "sloping side with double seam",
+              "box": [
+                86,
+                48,
+                160,
+                107
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            },
+            {
+              "rule": "back flares to seat over recessed support",
+              "box": [
+                33,
+                62,
+                70,
+                92
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 47833,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 80853,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 10463,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.10084,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 7753,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 443,
+        "labels": [],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.45643,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 34183,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52128,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.27584,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 8733,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 58758,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.00259,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 33798,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 7,
+          "area_fraction": 0.04346,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 31358,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.02812,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 52153,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 36693,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 75698,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 44003,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 62778,
+        "labels": [],
+        "person": {
+          "instances": 13,
+          "area_fraction": 0.16621,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 33883,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.01113,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 28953,
+        "labels": [
+          "leg",
+          "person",
+          "person_head"
+        ],
+        "person": {
+          "instances": 9,
+          "area_fraction": 0.36259,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "paired shoulders below crown",
+              "box": [
+                98,
+                66,
+                128,
+                157
+              ],
+              "best_box_iou": 0.4724,
+              "best_mask_iou": 0.4683
+            }
+          ]
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 45923,
+        "labels": [],
+        "person": {
+          "instances": 2,
+          "area_fraction": 0.06763,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 70133,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 82313,
+        "labels": [],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.00632,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 60213,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 47388,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 8708,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.15903,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 693,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 1,
+          "area_fraction": 0.10788,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 67373,
+        "labels": [
+          "armrest",
+          "chair"
+        ],
+        "person": {
+          "instances": 3,
+          "area_fraction": 0.11417,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "sloping side with double seam",
+              "box": [
+                33,
+                67,
+                120,
+                153
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 49853,
+        "labels": [
+          "canopy"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 62193,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 15558,
+        "labels": [],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 7603,
+        "labels": [],
+        "person": {
+          "instances": 5,
+          "area_fraction": 0.6826,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 74583,
+        "labels": [
+          "person"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": [
+            {
+              "rule": "narrow head, torso and tapering stance",
+              "box": [
+                100,
+                34,
+                132,
+                105
+              ],
+              "best_box_iou": 0.0,
+              "best_mask_iou": 0.0
+            }
+          ]
+        },
+        "chair": {
+          "instances": 1,
+          "area_fraction": 0.06419,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 78003,
+        "labels": [
+          "curtain",
+          "wall"
+        ],
+        "person": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 0,
+          "area_fraction": 0.0,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      },
+      {
+        "id": 26913,
+        "labels": [],
+        "person": {
+          "instances": 8,
+          "area_fraction": 0.29791,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        },
+        "chair": {
+          "instances": 3,
+          "area_fraction": 0.03171,
+          "box_hits": 0,
+          "mask_hits": 0,
+          "proposals": []
+        }
+      }
+    ]
+  },
+  "extended_note": "Only totals for the extended group are stored in this file. Pass --extended for all per-image traces."
+}

@@ -8,10 +8,23 @@ def content_box(image):
     if image.dtype != np.uint8 or image.ndim != 3 or image.shape[-1] != 3 or min(image.shape[:2]) == 0:
         raise ValueError("Expected a nonempty H × W × 3 RGB8 image")
     if image.shape[0] == image.shape[1]:
-        # Only remove the legacy frame exporter's exact constant padding.
-        y, x = np.where(np.any(image != [241, 237, 222], axis=-1))
+        # Legacy exports have symmetric, constant letterboxing. A grayscale
+        # conversion changes the padding too. Only recognize the gray version
+        # on monochrome inputs with matching bars on two opposite sides.
+        padding = np.array([241, 237, 222], dtype=np.uint8)
+        monochrome = np.all(image == image[:, :, :1])
+        if monochrome:
+            padding = cv2.cvtColor(padding[None, None], cv2.COLOR_RGB2GRAY).item()
+        y, x = np.where(np.any(image != padding, axis=-1))
         if len(y):
-            return [int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1]
+            left, t, r, b = int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1
+            if not monochrome:
+                return [left, t, r, b]
+            h, w = image.shape[:2]
+            if (left == 0 and r == w and t > 0 and b < h and abs(t - (h - b)) <= 1) or (
+                t == 0 and b == h and left > 0 and r < w and abs(left - (w - r)) <= 1
+            ):
+                return [left, t, r, b]
     return [0, 0, image.shape[1], image.shape[0]]
 
 

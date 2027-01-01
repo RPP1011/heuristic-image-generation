@@ -1,0 +1,2908 @@
+{
+  "totals": {
+    "individual": {
+      "aligned_box": 6265,
+      "first_ten_box": 2830,
+      "aligned_mask": 2825,
+      "first_ten_mask": 1412,
+      "half_turn_box": 3369,
+      "half_turn_mask": 628,
+      "photos": 4932,
+      "targets": 33078,
+      "proposals": 359099
+    },
+    "blank": {
+      "aligned_box": 3863,
+      "first_ten_box": 1839,
+      "aligned_mask": 1770,
+      "first_ten_mask": 922,
+      "half_turn_box": 2140,
+      "half_turn_mask": 403,
+      "photos": 3086,
+      "targets": 19182,
+      "proposals": 221010
+    },
+    "development35": {
+      "aligned_box": 51,
+      "first_ten_box": 16,
+      "aligned_mask": 16,
+      "first_ten_mask": 7,
+      "half_turn_box": 26,
+      "half_turn_mask": 8,
+      "photos": 35,
+      "targets": 240,
+      "proposals": 2652
+    },
+    "original35": {
+      "aligned_box": 127,
+      "first_ten_box": 53,
+      "aligned_mask": 83,
+      "first_ten_mask": 39,
+      "half_turn_box": 73,
+      "half_turn_mask": 16,
+      "photos": 35,
+      "targets": 441,
+      "proposals": 2652
+    },
+    "group": {
+      "aligned_box": 86,
+      "first_ten_box": 49,
+      "aligned_mask": 4,
+      "first_ten_mask": 4,
+      "half_turn_box": 93,
+      "half_turn_mask": 4,
+      "photos": 312,
+      "targets": 331,
+      "proposals": 26091
+    },
+    "omissions24": {
+      "aligned_box": 75,
+      "first_ten_box": 43,
+      "aligned_mask": 42,
+      "first_ten_mask": 28,
+      "half_turn_box": 50,
+      "half_turn_mask": 16,
+      "photos": 24,
+      "targets": 239,
+      "proposals": 2207
+    }
+  },
+  "by_review": {
+    "original35/floor": {
+      "targets": 6,
+      "aligned_box": 2,
+      "first_ten_box": 2,
+      "aligned_mask": 2,
+      "first_ten_mask": 2,
+      "half_turn_box": 4,
+      "half_turn_mask": 0
+    },
+    "original35/back_wall": {
+      "targets": 3,
+      "aligned_box": 2,
+      "first_ten_box": 2,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/backsplash": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/stovetop": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/control_panel": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/oven_door": {
+      "targets": 4,
+      "aligned_box": 3,
+      "first_ten_box": 1,
+      "aligned_mask": 3,
+      "first_ten_mask": 2,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cooking_pot": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/pot_lid": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/pot_handle": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/round_container": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/container_lid": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/box": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/backdrop": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bowl_interior": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bowl_rim": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bowl_foot": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/fruit_stem": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wall": {
+      "targets": 16,
+      "aligned_box": 12,
+      "first_ten_box": 6,
+      "aligned_mask": 5,
+      "first_ten_mask": 2,
+      "half_turn_box": 10,
+      "half_turn_mask": 2
+    },
+    "original35/window": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/blinds": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/picture_frame": {
+      "targets": 3,
+      "aligned_box": 3,
+      "first_ten_box": 1,
+      "aligned_mask": 2,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/desk": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/monitor_shelf": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/monitor_stand": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/display": {
+      "targets": 2,
+      "aligned_box": 2,
+      "first_ten_box": 1,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/laptop_keyboard": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/desk_lamp": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lamp_stand": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/speaker": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/ground": {
+      "targets": 3,
+      "aligned_box": 3,
+      "first_ten_box": 1,
+      "aligned_mask": 2,
+      "first_ten_mask": 1,
+      "half_turn_box": 3,
+      "half_turn_mask": 2
+    },
+    "original35/bus_window": {
+      "targets": 3,
+      "aligned_box": 2,
+      "first_ten_box": 1,
+      "aligned_mask": 2,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/body_stripe": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bus_wheel": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/person_head": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shirt": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/trousers": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/person_arm": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sheep_head": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sheep_leg": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/foliage": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/window_mullion": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/window_sill": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/curtain": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shelving": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/pillow": {
+      "targets": 6,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/mattress": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/headboard_rail": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/blanket": {
+      "targets": 4,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/fabric_fold": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cat_head": {
+      "targets": 4,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/cat_ear": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cat_muzzle": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cat_tail": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cat_paw": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/mirror": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/mirror_frame": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/handrail": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bucket": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/bucket_rim": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/paper_roll": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sink_basin": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sink_drain": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/toilet_drain": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shoe": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "omissions24/background": {
+      "targets": 51,
+      "aligned_box": 30,
+      "first_ten_box": 23,
+      "aligned_mask": 20,
+      "first_ten_mask": 17,
+      "half_turn_box": 22,
+      "half_turn_mask": 6
+    },
+    "omissions24/object": {
+      "targets": 87,
+      "aligned_box": 28,
+      "first_ten_box": 13,
+      "aligned_mask": 16,
+      "first_ten_mask": 8,
+      "half_turn_box": 15,
+      "half_turn_mask": 6
+    },
+    "omissions24/part": {
+      "targets": 65,
+      "aligned_box": 10,
+      "first_ten_box": 3,
+      "aligned_mask": 3,
+      "first_ten_mask": 0,
+      "half_turn_box": 6,
+      "half_turn_mask": 2
+    },
+    "original35/chair_seat": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/back_rail": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/chair_post": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/chair_spindle": {
+      "targets": 4,
+      "aligned_box": 2,
+      "first_ten_box": 2,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/cat_back": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cat_leg": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lens_cap": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lens_cap_rim": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/mouse_button": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/scroll_wheel": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/keycap": {
+      "targets": 4,
+      "aligned_box": 4,
+      "first_ten_box": 1,
+      "aligned_mask": 2,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/remote_button": {
+      "targets": 4,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/picture": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/paper_stack": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/cover_panel": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/torso": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/head": {
+      "targets": 10,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 1
+    },
+    "original35/ear": {
+      "targets": 10,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/closed_eye": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/muzzle": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/nose": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/paw": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lawn": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/paving": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/armrest": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/armrest_brace": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/back_slat": {
+      "targets": 5,
+      "aligned_box": 4,
+      "first_ten_box": 2,
+      "aligned_mask": 3,
+      "first_ten_mask": 1,
+      "half_turn_box": 2,
+      "half_turn_mask": 1
+    },
+    "original35/seat": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/navigation_pad": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/keypad": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sky": {
+      "targets": 6,
+      "aligned_box": 4,
+      "first_ten_box": 2,
+      "aligned_mask": 4,
+      "first_ten_mask": 3,
+      "half_turn_box": 3,
+      "half_turn_mask": 2
+    },
+    "original35/snow": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/utility_pole": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/freight_car": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cargo_door": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/snowmobile": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/windshield": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/snowmobile_hood": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/snowmobile_track": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/ski_runner": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/road": {
+      "targets": 3,
+      "aligned_box": 2,
+      "first_ten_box": 2,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/distant_building": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/parked_car": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sidecar": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sidecar_chassis": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/front_wheel": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/headlight": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/water": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wake": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/boat_reflection": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bow": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/hull": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/gunwale": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/arm": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/leg": {
+      "targets": 3,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wrapping": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bear_head": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/eye": {
+      "targets": 7,
+      "aligned_box": 2,
+      "first_ten_box": 0,
+      "aligned_mask": 2,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/side_wall": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/tile_floor": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/bucket_opening": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/waste_bin": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/tissue": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/floor_drain": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/toilet_base": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/footrest": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/toilet_bowl": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/drain": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/door_frame": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/doorway": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wall_art": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/tv_cabinet": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/drawer": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/screen": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/person_on_screen": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/chair_back": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/duvet": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/market_stall": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/awning": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/stall_post": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/basket_stack": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/market_table": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cargo_bed": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/rear_wheel": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/handlebar": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cap": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shrub": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/wooden_platform": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/clamp": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/support_leg": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/seat_frame": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lid": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/seat_ring": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/seat_opening": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/outfield_grass": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/infield_dirt": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/dirt_track": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/field_fence": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/advertising_banner": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/batting_helmet": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/catcher_helmet": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/face_guard": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shin_guard": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/cleat": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/ceiling": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/kitchen_cabinets": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shelving_unit": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/shelf": {
+      "targets": 5,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wall_light": {
+      "targets": 4,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/countertop": {
+      "targets": 5,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/pot": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cutting_board": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/oven_window": {
+      "targets": 4,
+      "aligned_box": 3,
+      "first_ten_box": 2,
+      "aligned_mask": 3,
+      "first_ten_mask": 2,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/leaf_stalk": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/leaf": {
+      "targets": 3,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/dried_leaf": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/flower_bract": {
+      "targets": 2,
+      "aligned_box": 2,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/banana_flower": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/upper_cabinets": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/base_cabinets": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/foreground_counter": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/door_divider": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/ice_dispenser": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/door_note": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/microwave_window": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/drink": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/backrest": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/piano": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/music_stand": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/piano_bench": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bench_leg": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/parcel": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/parcel_flap": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/shipping_label": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/packing_tape": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/hair": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sweater": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/earth_bank": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/rock_pile": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/stone_ledge": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/tail": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/mane": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/foreleg": {
+      "targets": 6,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/hindleg": {
+      "targets": 5,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/pasture": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/grass_tuft": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/suitcase_lid": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/lining": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/suitcase_front": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/strap": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/chest": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/window_pane": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/headboard": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cabinet": {
+      "targets": 4,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/floor_debris": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/paper_note": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cushion": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/quilt": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/building": {
+      "targets": 3,
+      "aligned_box": 3,
+      "first_ten_box": 0,
+      "aligned_mask": 2,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/crosswalk": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/streetlight": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/wheel": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/bookcase": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/drawer_unit": {
+      "targets": 2,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/monitor_screen": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/terminal": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/tarmac": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 1,
+      "aligned_mask": 1,
+      "first_ten_mask": 1,
+      "half_turn_box": 1,
+      "half_turn_mask": 1
+    },
+    "original35/aircraft_wing": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/jet_engine": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/engine_intake": {
+      "targets": 1,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 1,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/landing_gear": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cabin_window": {
+      "targets": 4,
+      "aligned_box": 2,
+      "first_ten_box": 1,
+      "aligned_mask": 2,
+      "first_ten_mask": 1,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/coffee_maker": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/coffee_pot": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/cooktop": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 1,
+      "half_turn_mask": 0
+    },
+    "original35/burner": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/hat": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/sleeve": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/window_blinds": {
+      "targets": 2,
+      "aligned_box": 1,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 2,
+      "half_turn_mask": 0
+    },
+    "original35/collar_tag": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "original35/table_leg": {
+      "targets": 1,
+      "aligned_box": 0,
+      "first_ten_box": 0,
+      "aligned_mask": 0,
+      "first_ten_mask": 0,
+      "half_turn_box": 0,
+      "half_turn_mask": 0
+    },
+    "omissions24/group": {
+      "targets": 36,
+      "aligned_box": 7,
+      "first_ten_box": 4,
+      "aligned_mask": 3,
+      "first_ten_mask": 3,
+      "half_turn_box": 7,
+      "half_turn_mask": 2
+    }
+  },
+  "scope": "Class-blind oracle assignments to isolated candidate shapes after quantization. No predicted names or visible layered masks.",
+  "by_class": {
+    "airplane": {
+      "targets": 205,
+      "automatic": 0,
+      "aligned": 68,
+      "rotated": 6,
+      "missed_with_outline": 68
+    },
+    "apple": {
+      "targets": 214,
+      "automatic": 0,
+      "aligned": 27,
+      "rotated": 7,
+      "missed_with_outline": 27
+    },
+    "backpack": {
+      "targets": 344,
+      "automatic": 0,
+      "aligned": 34,
+      "rotated": 3,
+      "missed_with_outline": 34
+    },
+    "banana": {
+      "targets": 401,
+      "automatic": 3,
+      "aligned": 23,
+      "rotated": 2,
+      "missed_with_outline": 23
+    },
+    "baseball_bat": {
+      "targets": 115,
+      "automatic": 0,
+      "aligned": 2,
+      "rotated": 0,
+      "missed_with_outline": 2
+    },
+    "baseball_glove": {
+      "targets": 107,
+      "automatic": 0,
+      "aligned": 5,
+      "rotated": 0,
+      "missed_with_outline": 5
+    },
+    "bear": {
+      "targets": 56,
+      "automatic": 0,
+      "aligned": 11,
+      "rotated": 2,
+      "missed_with_outline": 11
+    },
+    "bed": {
+      "targets": 205,
+      "automatic": 0,
+      "aligned": 37,
+      "rotated": 23,
+      "missed_with_outline": 37
+    },
+    "bench": {
+      "targets": 335,
+      "automatic": 0,
+      "aligned": 24,
+      "rotated": 4,
+      "missed_with_outline": 24
+    },
+    "bicycle": {
+      "targets": 271,
+      "automatic": 0,
+      "aligned": 9,
+      "rotated": 3,
+      "missed_with_outline": 9
+    },
+    "bird": {
+      "targets": 460,
+      "automatic": 0,
+      "aligned": 45,
+      "rotated": 2,
+      "missed_with_outline": 45
+    },
+    "boat": {
+      "targets": 341,
+      "automatic": 0,
+      "aligned": 26,
+      "rotated": 7,
+      "missed_with_outline": 26
+    },
+    "book": {
+      "targets": 1218,
+      "automatic": 0,
+      "aligned": 58,
+      "rotated": 7,
+      "missed_with_outline": 58
+    },
+    "bottle": {
+      "targets": 1027,
+      "automatic": 4,
+      "aligned": 49,
+      "rotated": 6,
+      "missed_with_outline": 49
+    },
+    "bowl": {
+      "targets": 666,
+      "automatic": 4,
+      "aligned": 85,
+      "rotated": 31,
+      "missed_with_outline": 84
+    },
+    "broccoli": {
+      "targets": 402,
+      "automatic": 0,
+      "aligned": 45,
+      "rotated": 9,
+      "missed_with_outline": 45
+    },
+    "bus": {
+      "targets": 186,
+      "automatic": 13,
+      "aligned": 26,
+      "rotated": 14,
+      "missed_with_outline": 25
+    },
+    "cake": {
+      "targets": 279,
+      "automatic": 0,
+      "aligned": 35,
+      "rotated": 9,
+      "missed_with_outline": 35
+    },
+    "car": {
+      "targets": 1264,
+      "automatic": 0,
+      "aligned": 48,
+      "rotated": 18,
+      "missed_with_outline": 48
+    },
+    "carrot": {
+      "targets": 456,
+      "automatic": 0,
+      "aligned": 33,
+      "rotated": 2,
+      "missed_with_outline": 33
+    },
+    "cat": {
+      "targets": 258,
+      "automatic": 13,
+      "aligned": 33,
+      "rotated": 12,
+      "missed_with_outline": 27
+    },
+    "cell_phone": {
+      "targets": 221,
+      "automatic": 0,
+      "aligned": 15,
+      "rotated": 5,
+      "missed_with_outline": 15
+    },
+    "chair": {
+      "targets": 1473,
+      "automatic": 1,
+      "aligned": 127,
+      "rotated": 27,
+      "missed_with_outline": 127
+    },
+    "clock": {
+      "targets": 247,
+      "automatic": 0,
+      "aligned": 52,
+      "rotated": 15,
+      "missed_with_outline": 52
+    },
+    "couch": {
+      "targets": 277,
+      "automatic": 0,
+      "aligned": 53,
+      "rotated": 9,
+      "missed_with_outline": 53
+    },
+    "cow": {
+      "targets": 272,
+      "automatic": 0,
+      "aligned": 19,
+      "rotated": 2,
+      "missed_with_outline": 19
+    },
+    "cup": {
+      "targets": 816,
+      "automatic": 0,
+      "aligned": 86,
+      "rotated": 18,
+      "missed_with_outline": 86
+    },
+    "dining_table": {
+      "targets": 640,
+      "automatic": 0,
+      "aligned": 103,
+      "rotated": 51,
+      "missed_with_outline": 103
+    },
+    "dog": {
+      "targets": 271,
+      "automatic": 0,
+      "aligned": 39,
+      "rotated": 8,
+      "missed_with_outline": 39
+    },
+    "donut": {
+      "targets": 316,
+      "automatic": 0,
+      "aligned": 26,
+      "rotated": 5,
+      "missed_with_outline": 26
+    },
+    "elephant": {
+      "targets": 168,
+      "automatic": 0,
+      "aligned": 11,
+      "rotated": 4,
+      "missed_with_outline": 11
+    },
+    "fire_hydrant": {
+      "targets": 53,
+      "automatic": 0,
+      "aligned": 3,
+      "rotated": 2,
+      "missed_with_outline": 3
+    },
+    "fork": {
+      "targets": 193,
+      "automatic": 0,
+      "aligned": 10,
+      "rotated": 0,
+      "missed_with_outline": 10
+    },
+    "frisbee": {
+      "targets": 74,
+      "automatic": 0,
+      "aligned": 14,
+      "rotated": 0,
+      "missed_with_outline": 14
+    },
+    "giraffe": {
+      "targets": 165,
+      "automatic": 0,
+      "aligned": 3,
+      "rotated": 1,
+      "missed_with_outline": 3
+    },
+    "hair_drier": {
+      "targets": 12,
+      "automatic": 0,
+      "aligned": 0,
+      "rotated": 0,
+      "missed_with_outline": 0
+    },
+    "handbag": {
+      "targets": 498,
+      "automatic": 0,
+      "aligned": 27,
+      "rotated": 5,
+      "missed_with_outline": 27
+    },
+    "horse": {
+      "targets": 244,
+      "automatic": 0,
+      "aligned": 17,
+      "rotated": 3,
+      "missed_with_outline": 17
+    },
+    "hot_dog": {
+      "targets": 89,
+      "automatic": 0,
+      "aligned": 10,
+      "rotated": 0,
+      "missed_with_outline": 10
+    },
+    "keyboard": {
+      "targets": 157,
+      "automatic": 0,
+      "aligned": 41,
+      "rotated": 9,
+      "missed_with_outline": 41
+    },
+    "kite": {
+      "targets": 303,
+      "automatic": 0,
+      "aligned": 71,
+      "rotated": 1,
+      "missed_with_outline": 71
+    },
+    "knife": {
+      "targets": 448,
+      "automatic": 0,
+      "aligned": 7,
+      "rotated": 1,
+      "missed_with_outline": 7
+    },
+    "laptop": {
+      "targets": 263,
+      "automatic": 0,
+      "aligned": 45,
+      "rotated": 13,
+      "missed_with_outline": 45
+    },
+    "microwave": {
+      "targets": 120,
+      "automatic": 0,
+      "aligned": 17,
+      "rotated": 4,
+      "missed_with_outline": 17
+    },
+    "motorcycle": {
+      "targets": 272,
+      "automatic": 0,
+      "aligned": 16,
+      "rotated": 6,
+      "missed_with_outline": 16
+    },
+    "mouse": {
+      "targets": 144,
+      "automatic": 0,
+      "aligned": 27,
+      "rotated": 5,
+      "missed_with_outline": 27
+    },
+    "orange": {
+      "targets": 319,
+      "automatic": 0,
+      "aligned": 52,
+      "rotated": 10,
+      "missed_with_outline": 52
+    },
+    "oven": {
+      "targets": 204,
+      "automatic": 8,
+      "aligned": 29,
+      "rotated": 11,
+      "missed_with_outline": 26
+    },
+    "parking_meter": {
+      "targets": 44,
+      "automatic": 0,
+      "aligned": 4,
+      "rotated": 1,
+      "missed_with_outline": 4
+    },
+    "person": {
+      "targets": 9181,
+      "automatic": 498,
+      "aligned": 553,
+      "rotated": 107,
+      "missed_with_outline": 503
+    },
+    "pizza": {
+      "targets": 244,
+      "automatic": 0,
+      "aligned": 39,
+      "rotated": 21,
+      "missed_with_outline": 39
+    },
+    "potted_plant": {
+      "targets": 370,
+      "automatic": 0,
+      "aligned": 15,
+      "rotated": 4,
+      "missed_with_outline": 15
+    },
+    "refrigerator": {
+      "targets": 179,
+      "automatic": 0,
+      "aligned": 45,
+      "rotated": 18,
+      "missed_with_outline": 45
+    },
+    "remote": {
+      "targets": 314,
+      "automatic": 3,
+      "aligned": 14,
+      "rotated": 1,
+      "missed_with_outline": 12
+    },
+    "sandwich": {
+      "targets": 112,
+      "automatic": 0,
+      "aligned": 9,
+      "rotated": 1,
+      "missed_with_outline": 9
+    },
+    "scissors": {
+      "targets": 121,
+      "automatic": 0,
+      "aligned": 9,
+      "rotated": 2,
+      "missed_with_outline": 9
+    },
+    "sheep": {
+      "targets": 407,
+      "automatic": 5,
+      "aligned": 38,
+      "rotated": 5,
+      "missed_with_outline": 37
+    },
+    "sink": {
+      "targets": 264,
+      "automatic": 4,
+      "aligned": 32,
+      "rotated": 1,
+      "missed_with_outline": 30
+    },
+    "skateboard": {
+      "targets": 231,
+      "automatic": 0,
+      "aligned": 3,
+      "rotated": 0,
+      "missed_with_outline": 3
+    },
+    "skis": {
+      "targets": 175,
+      "automatic": 0,
+      "aligned": 0,
+      "rotated": 0,
+      "missed_with_outline": 0
+    },
+    "snowboard": {
+      "targets": 52,
+      "automatic": 0,
+      "aligned": 2,
+      "rotated": 0,
+      "missed_with_outline": 2
+    },
+    "spoon": {
+      "targets": 248,
+      "automatic": 0,
+      "aligned": 7,
+      "rotated": 0,
+      "missed_with_outline": 7
+    },
+    "sports_ball": {
+      "targets": 180,
+      "automatic": 0,
+      "aligned": 13,
+      "rotated": 2,
+      "missed_with_outline": 13
+    },
+    "stop_sign": {
+      "targets": 46,
+      "automatic": 10,
+      "aligned": 9,
+      "rotated": 6,
+      "missed_with_outline": 4
+    },
+    "suitcase": {
+      "targets": 245,
+      "automatic": 0,
+      "aligned": 38,
+      "rotated": 4,
+      "missed_with_outline": 38
+    },
+    "surfboard": {
+      "targets": 246,
+      "automatic": 0,
+      "aligned": 12,
+      "rotated": 2,
+      "missed_with_outline": 12
+    },
+    "teddy_bear": {
+      "targets": 247,
+      "automatic": 3,
+      "aligned": 18,
+      "rotated": 7,
+      "missed_with_outline": 17
+    },
+    "tennis_racket": {
+      "targets": 148,
+      "automatic": 0,
+      "aligned": 8,
+      "rotated": 3,
+      "missed_with_outline": 8
+    },
+    "tie": {
+      "targets": 304,
+      "automatic": 0,
+      "aligned": 18,
+      "rotated": 1,
+      "missed_with_outline": 18
+    },
+    "toaster": {
+      "targets": 13,
+      "automatic": 0,
+      "aligned": 5,
+      "rotated": 0,
+      "missed_with_outline": 5
+    },
+    "toilet": {
+      "targets": 196,
+      "automatic": 10,
+      "aligned": 39,
+      "rotated": 6,
+      "missed_with_outline": 34
+    },
+    "toothbrush": {
+      "targets": 88,
+      "automatic": 0,
+      "aligned": 0,
+      "rotated": 0,
+      "missed_with_outline": 0
+    },
+    "traffic_light": {
+      "targets": 427,
+      "automatic": 3,
+      "aligned": 32,
+      "rotated": 3,
+      "missed_with_outline": 32
+    },
+    "train": {
+      "targets": 188,
+      "automatic": 0,
+      "aligned": 29,
+      "rotated": 15,
+      "missed_with_outline": 29
+    },
+    "truck": {
+      "targets": 318,
+      "automatic": 0,
+      "aligned": 30,
+      "rotated": 10,
+      "missed_with_outline": 30
+    },
+    "tv": {
+      "targets": 279,
+      "automatic": 0,
+      "aligned": 74,
+      "rotated": 12,
+      "missed_with_outline": 74
+    },
+    "umbrella": {
+      "targets": 416,
+      "automatic": 0,
+      "aligned": 41,
+      "rotated": 8,
+      "missed_with_outline": 41
+    },
+    "vase": {
+      "targets": 239,
+      "automatic": 0,
+      "aligned": 15,
+      "rotated": 5,
+      "missed_with_outline": 15
+    },
+    "wine_glass": {
+      "targets": 270,
+      "automatic": 0,
+      "aligned": 10,
+      "rotated": 1,
+      "missed_with_outline": 10
+    },
+    "zebra": {
+      "targets": 217,
+      "automatic": 17,
+      "aligned": 21,
+      "rotated": 0,
+      "missed_with_outline": 16
+    }
+  },
+  "overlap": {
+    "all": {
+      "photos": 4932,
+      "with_outline": 2007,
+      "with_new_outline": 1953,
+      "both": 82,
+      "automatic_only": 517,
+      "outline_only": 2743,
+      "neither": 29736,
+      "group_frames": 312
+    },
+    "blank": {
+      "photos": 3086,
+      "with_outline": 1264,
+      "with_new_outline": 1264,
+      "both": 0,
+      "automatic_only": 0,
+      "outline_only": 1770,
+      "neither": 17412,
+      "group_frames": 187
+    },
+    "named": {
+      "photos": 1846,
+      "with_outline": 743,
+      "with_new_outline": 689,
+      "both": 82,
+      "automatic_only": 517,
+      "outline_only": 973,
+      "neither": 12324,
+      "group_frames": 125
+    }
+  }
+}

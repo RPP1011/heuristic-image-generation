@@ -19,6 +19,8 @@ The [reverse map](residual.py) starts from the oriented input's content rectangl
 
 Across the [36 previously inspected photos](../run/shared_vocab/residual_coverage.json), 592,039 of 663,040 content pixels (89.3%) fell outside the recorded measurements. This measures evidence coverage. Large empty walls count, and a bad match can still hide a useful area. It does not measure reconstruction error or the proportion of unrecognized objects.
 
+The optional [surface pass](SURFACES.md) reduces unmapped area on these same photos to 16.0%. It retains the previous measurements and records exact additional inliers in the source index.
+
 ## Use the learned shapes
 
 ```sh

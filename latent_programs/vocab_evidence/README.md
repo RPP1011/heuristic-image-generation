@@ -1,15 +1,20 @@
-# Photo evidence for shared subjects
+# Rule-based whole-image labels
 
-`rank` maps one full RGB image to 57 shared subject IDs, ordered by signed
-score. Scores are relative evidence within the frame. They are uncalibrated
-and even a blank image gets a ranking. Keep these as optional suggestions.
-This module does no localization or scene construction.
+`rank` runs the [shared RGB encoder](../shared_vocab/observe.py). A label must have a localized catalog match or a part recognized by [geometry and contact rules](../shared_vocab/room_rules.py). An image without supported names returns an empty mapping. Placement runs first. Ranking never feeds back into placement.
 
 ```python
 from vocab_evidence import rank
 
-suggestions = list(rank(rgb_uint8).items())[:5]
+labels = rank(rgb_uint8)
 ```
+
+The score is the fraction of the unpadded image covered by the union of a label’s accepted footprints. Catalog matches contribute detection boxes. Structural parts contribute the visible portions of their fitted polygons. A parent includes its descendants, so fractions can overlap. A large wall can outrank a small object even if the small object is easier to recognize. Use these fractions to sort by extent only.
+
+For a trace, run `python3 -B -m shared_vocab encode image.jpg out --evidence` from `latent_programs/`. Look in `decisions.json` under `global_evidence.labels` for fraction, uncertainty flag and source paths. Inspect `source.json` for the rules and their measurements. No per-image annotations or classifier weights are needed by this path. The catalog and codebook are still shared assets.
+
+## Historical 57-label experiment
+
+The remaining sections describe the archived ridge classifier. To reproduce its old scores in the research checkout, import `rank` from `vocab_evidence.legacy`. The runtime bundle excludes the module and weights. The old scores used signed evidence and could assign names to a blank image.
 
 The 847 KiB [model](../run/vocab_evidence/model.npz) contains a PCA basis,
 80 cluster centers, feature normalization statistics, shared names and a

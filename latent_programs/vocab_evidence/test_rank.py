@@ -5,7 +5,7 @@ import unittest
 import cv2
 import numpy as np
 
-from . import rank
+from .legacy import rank
 from .features import unpad
 from .source import FRAMES, OUT
 from .train import read, splits
