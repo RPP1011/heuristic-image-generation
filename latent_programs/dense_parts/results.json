@@ -1,0 +1,782 @@
+{
+  "pin_images": [
+    1440,
+    360
+  ],
+  "pin": {
+    "fit": 8146,
+    "test": 2029,
+    "labels": 50,
+    "majority": 185,
+    "size_only": 602,
+    "spatial": 758
+  },
+  "pin_conditional": {
+    "test": 2029,
+    "known_parent": 2029,
+    "parent_majority": 776,
+    "parent_spatial": 1501
+  },
+  "ade_images": [
+    81,
+    18
+  ],
+  "ade_parts": {
+    "fit": 463,
+    "test": 120,
+    "labels": 88,
+    "majority": 28,
+    "size_only": 27,
+    "spatial": 11
+  },
+  "pooled_on_ade": {
+    "fit": 8609,
+    "test": 120,
+    "labels": 127,
+    "majority": 9,
+    "size_only": 16,
+    "spatial": 10
+  },
+  "ade_conditional": {
+    "test": 120,
+    "known_parent": 93,
+    "parent_majority": 57,
+    "parent_spatial": 56
+  },
+  "joint_conditional": {
+    "test": 120,
+    "known_parent": 93,
+    "parent_majority": 49,
+    "parent_spatial": 47
+  },
+  "ade_masks": {
+    "labels": {
+      "wall": {
+        "training_images": 39,
+        "positive_samples": 3291,
+        "position": [
+          117,
+          3364
+        ],
+        "edges": [
+          358,
+          3877
+        ],
+        "balanced_position": [
+          2382,
+          10588
+        ],
+        "balanced_edges": [
+          2688,
+          10986
+        ]
+      },
+      "floor": {
+        "training_images": 33,
+        "positive_samples": 1158,
+        "position": [
+          0,
+          1196
+        ],
+        "edges": [
+          24,
+          1306
+        ],
+        "balanced_position": [
+          853,
+          6532
+        ],
+        "balanced_edges": [
+          953,
+          6415
+        ]
+      },
+      "sky": {
+        "training_images": 31,
+        "positive_samples": 3482,
+        "position": [
+          123,
+          3506
+        ],
+        "edges": [
+          1802,
+          3903
+        ],
+        "balanced_position": [
+          2945,
+          10531
+        ],
+        "balanced_edges": [
+          2797,
+          6585
+        ]
+      },
+      "tree": {
+        "training_images": 25,
+        "positive_samples": 248,
+        "position": [
+          0,
+          248
+        ],
+        "edges": [
+          0,
+          248
+        ],
+        "balanced_position": [
+          222,
+          9988
+        ],
+        "balanced_edges": [
+          124,
+          5670
+        ]
+      },
+      "person": {
+        "training_images": 24,
+        "positive_samples": 3,
+        "position": [
+          0,
+          3
+        ],
+        "edges": [
+          0,
+          37
+        ],
+        "balanced_position": [
+          3,
+          10409
+        ],
+        "balanced_edges": [
+          1,
+          6307
+        ]
+      },
+      "building": {
+        "training_images": 24,
+        "positive_samples": 4474,
+        "position": [
+          0,
+          4474
+        ],
+        "edges": [
+          21,
+          4584
+        ],
+        "balanced_position": [
+          3609,
+          15872
+        ],
+        "balanced_edges": [
+          1923,
+          8611
+        ]
+      },
+      "ceiling": {
+        "training_images": 21,
+        "positive_samples": 508,
+        "position": [
+          0,
+          508
+        ],
+        "edges": [
+          13,
+          544
+        ],
+        "balanced_position": [
+          481,
+          5689
+        ],
+        "balanced_edges": [
+          441,
+          4828
+        ]
+      },
+      "door": {
+        "training_images": 15,
+        "positive_samples": 55,
+        "position": [
+          0,
+          55
+        ],
+        "edges": [
+          0,
+          55
+        ],
+        "balanced_position": [
+          41,
+          7601
+        ],
+        "balanced_edges": [
+          45,
+          6522
+        ]
+      },
+      "plant": {
+        "training_images": 15,
+        "positive_samples": 126,
+        "position": [
+          0,
+          126
+        ],
+        "edges": [
+          0,
+          126
+        ],
+        "balanced_position": [
+          46,
+          8289
+        ],
+        "balanced_edges": [
+          41,
+          4795
+        ]
+      },
+      "signboard": {
+        "training_images": 15,
+        "positive_samples": 38,
+        "position": [
+          0,
+          38
+        ],
+        "edges": [
+          0,
+          38
+        ],
+        "balanced_position": [
+          17,
+          4755
+        ],
+        "balanced_edges": [
+          25,
+          3707
+        ]
+      },
+      "car": {
+        "training_images": 15,
+        "positive_samples": 24,
+        "position": [
+          0,
+          24
+        ],
+        "edges": [
+          0,
+          24
+        ],
+        "balanced_position": [
+          24,
+          7610
+        ],
+        "balanced_edges": [
+          20,
+          4034
+        ]
+      },
+      "painting": {
+        "training_images": 14,
+        "positive_samples": 108,
+        "position": [
+          0,
+          108
+        ],
+        "edges": [
+          0,
+          108
+        ],
+        "balanced_position": [
+          37,
+          9950
+        ],
+        "balanced_edges": [
+          91,
+          8121
+        ]
+      },
+      "table": {
+        "training_images": 13,
+        "positive_samples": 1176,
+        "position": [
+          0,
+          1176
+        ],
+        "edges": [
+          0,
+          1176
+        ],
+        "balanced_position": [
+          319,
+          6211
+        ],
+        "balanced_edges": [
+          240,
+          4933
+        ]
+      },
+      "cabinet": {
+        "training_images": 12,
+        "positive_samples": 201,
+        "position": [
+          0,
+          201
+        ],
+        "edges": [
+          0,
+          201
+        ],
+        "balanced_position": [
+          61,
+          5659
+        ],
+        "balanced_edges": [
+          78,
+          5505
+        ]
+      },
+      "windowpane": {
+        "training_images": 12,
+        "positive_samples": 217,
+        "position": [
+          0,
+          217
+        ],
+        "edges": [
+          8,
+          230
+        ],
+        "balanced_position": [
+          156,
+          9845
+        ],
+        "balanced_edges": [
+          143,
+          6016
+        ]
+      },
+      "earth": {
+        "training_images": 12,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          18
+        ],
+        "balanced_position": [
+          0,
+          9972
+        ],
+        "balanced_edges": [
+          0,
+          8816
+        ]
+      },
+      "sidewalk": {
+        "training_images": 12,
+        "positive_samples": 271,
+        "position": [
+          0,
+          271
+        ],
+        "edges": [
+          0,
+          271
+        ],
+        "balanced_position": [
+          209,
+          4992
+        ],
+        "balanced_edges": [
+          171,
+          4639
+        ]
+      },
+      "road": {
+        "training_images": 11,
+        "positive_samples": 590,
+        "position": [
+          0,
+          590
+        ],
+        "edges": [
+          9,
+          817
+        ],
+        "balanced_position": [
+          558,
+          6479
+        ],
+        "balanced_edges": [
+          589,
+          3981
+        ]
+      },
+      "chair": {
+        "training_images": 10,
+        "positive_samples": 104,
+        "position": [
+          0,
+          104
+        ],
+        "edges": [
+          0,
+          104
+        ],
+        "balanced_position": [
+          85,
+          9041
+        ],
+        "balanced_edges": [
+          78,
+          4830
+        ]
+      },
+      "lamp": {
+        "training_images": 10,
+        "positive_samples": 11,
+        "position": [
+          0,
+          11
+        ],
+        "edges": [
+          0,
+          11
+        ],
+        "balanced_position": [
+          10,
+          8007
+        ],
+        "balanced_edges": [
+          5,
+          4818
+        ]
+      },
+      "mountain": {
+        "training_images": 10,
+        "positive_samples": 2311,
+        "position": [
+          0,
+          2311
+        ],
+        "edges": [
+          0,
+          2345
+        ],
+        "balanced_position": [
+          2284,
+          12595
+        ],
+        "balanced_edges": [
+          1766,
+          8936
+        ]
+      },
+      "curtain": {
+        "training_images": 9,
+        "positive_samples": 254,
+        "position": [
+          0,
+          254
+        ],
+        "edges": [
+          0,
+          254
+        ],
+        "balanced_position": [
+          250,
+          12268
+        ],
+        "balanced_edges": [
+          167,
+          4575
+        ]
+      },
+      "light": {
+        "training_images": 9,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          3402
+        ],
+        "balanced_edges": [
+          0,
+          1326
+        ]
+      },
+      "vase": {
+        "training_images": 8,
+        "positive_samples": 2,
+        "position": [
+          0,
+          2
+        ],
+        "edges": [
+          0,
+          2
+        ],
+        "balanced_position": [
+          0,
+          2154
+        ],
+        "balanced_edges": [
+          0,
+          950
+        ]
+      },
+      "rug": {
+        "training_images": 7,
+        "positive_samples": 141,
+        "position": [
+          0,
+          141
+        ],
+        "edges": [
+          0,
+          141
+        ],
+        "balanced_position": [
+          110,
+          5388
+        ],
+        "balanced_edges": [
+          109,
+          4850
+        ]
+      },
+      "pot": {
+        "training_images": 7,
+        "positive_samples": 16,
+        "position": [
+          0,
+          16
+        ],
+        "edges": [
+          0,
+          16
+        ],
+        "balanced_position": [
+          0,
+          3217
+        ],
+        "balanced_edges": [
+          11,
+          2324
+        ]
+      },
+      "rock": {
+        "training_images": 7,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          18122
+        ],
+        "balanced_edges": [
+          0,
+          4251
+        ]
+      },
+      "flower": {
+        "training_images": 6,
+        "positive_samples": 4,
+        "position": [
+          0,
+          4
+        ],
+        "edges": [
+          0,
+          4
+        ],
+        "balanced_position": [
+          0,
+          1586
+        ],
+        "balanced_edges": [
+          0,
+          674
+        ]
+      },
+      "wall socket": {
+        "training_images": 6,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          1460
+        ],
+        "balanced_edges": [
+          0,
+          1365
+        ]
+      },
+      "chandelier": {
+        "training_images": 6,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          2291
+        ],
+        "balanced_edges": [
+          0,
+          1025
+        ]
+      },
+      "stairs": {
+        "training_images": 6,
+        "positive_samples": 1,
+        "position": [
+          0,
+          1
+        ],
+        "edges": [
+          0,
+          1
+        ],
+        "balanced_position": [
+          0,
+          5039
+        ],
+        "balanced_edges": [
+          0,
+          1531
+        ]
+      },
+      "column": {
+        "training_images": 6,
+        "positive_samples": 75,
+        "position": [
+          0,
+          75
+        ],
+        "edges": [
+          0,
+          75
+        ],
+        "balanced_position": [
+          34,
+          5853
+        ],
+        "balanced_edges": [
+          51,
+          2993
+        ]
+      },
+      "box": {
+        "training_images": 6,
+        "positive_samples": 14,
+        "position": [
+          0,
+          14
+        ],
+        "edges": [
+          0,
+          14
+        ],
+        "balanced_position": [
+          6,
+          5538
+        ],
+        "balanced_edges": [
+          2,
+          1128
+        ]
+      },
+      "truck": {
+        "training_images": 6,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          6551
+        ],
+        "balanced_edges": [
+          0,
+          3007
+        ]
+      },
+      "water": {
+        "training_images": 6,
+        "positive_samples": 54,
+        "position": [
+          0,
+          54
+        ],
+        "edges": [
+          0,
+          54
+        ],
+        "balanced_position": [
+          30,
+          8566
+        ],
+        "balanced_edges": [
+          39,
+          6015
+        ]
+      },
+      "van": {
+        "training_images": 6,
+        "positive_samples": 0,
+        "position": [
+          0,
+          0
+        ],
+        "edges": [
+          0,
+          0
+        ],
+        "balanced_position": [
+          0,
+          3112
+        ],
+        "balanced_edges": [
+          0,
+          3278
+        ]
+      }
+    },
+    "mean_iou": {
+      "position": 0.0024090599698736374,
+      "edges": 0.022299621480442188,
+      "balanced_position": 0.04966222145221662,
+      "balanced_edges": 0.06097446247098287
+    }
+  }
+}
