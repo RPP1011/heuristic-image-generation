@@ -75,11 +75,12 @@ function fish(p, spec, index, position, color) {
     [37,-2],[38,1],[34,2.4],[36,3.4],[26,11],[14,15],[1,17],[-12,14],[-25,6],[-31,4]];
   a.shape(profile,ink,{smooth:true,name:"outline"});
   a.shape(profile.map(([x,y])=>[x*0.974, y*0.94]),bright,
-    {to:shade, smooth:true, grain:3.4, name:"body", spots:{flank:[4,-6,18,8,[14,8,-4]]}});
+    {to:shade, smooth:true, grain:3.4, name:"body",
+      pattern:spec.resolved.fish_striped ? a.stripes(color,13,76,.15) : undefined, spots:{flank:[4,-6,18,8,[14,8,-4]]}});
   // Curved bands run gill to belly in the same body coordinates.
   const bands = tang ? [[-18,9,2,-3],[-8,14,1.4,-4],[4,16,1.4,-5],[23,11.5,3.7,3]]
     : [[-23,6.2,2.5,-1],[-6,15,6,-4],[16,14.8,4.9,3]];
-  for (const [i,[u,h,w,bend]] of bands.entries()) {
+  if (!spec.resolved.fish_striped) for (const [i,[u,h,w,bend]] of bands.entries()) {
     const band = (k,t) => [
       [u-w*k,-h*t], [u+w*k,-h*t], [u+w*k+bend,0], [u+w*k*0.84,h*t],
       [u-w*k*0.86,h*t], [u-w*k+bend,1],

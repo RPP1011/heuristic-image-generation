@@ -1,0 +1,914 @@
+{
+  "bank_sha256": "8e4f3faae0c2c790710dfd96f59fef9a7fa98f84428134f6a6db842e2ebbe60b",
+  "gallery_subjects": 84,
+  "gallery_drawings_per_subject": 48,
+  "initial": {
+    "neutral_top1_top5": [
+      0.55,
+      0.9
+    ],
+    "mixed_top1_top5": [
+      0.4875,
+      0.85
+    ],
+    "predictions": {
+      "spoon": [
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        }
+      ],
+      "knife": [
+        {
+          "rank": 2.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 3.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 2.0,
+          "top": "candle"
+        },
+        {
+          "rank": 1.0,
+          "top": "knife"
+        },
+        {
+          "rank": 1.0,
+          "top": "knife"
+        }
+      ],
+      "screwdriver": [
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 4.0,
+          "top": "violin"
+        },
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        }
+      ],
+      "saw": [
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 16.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 2.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 14.0,
+          "top": "guitar"
+        }
+      ],
+      "train": [
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        }
+      ],
+      "truck": [
+        {
+          "rank": 2.0,
+          "top": "bus"
+        },
+        {
+          "rank": 1.0,
+          "top": "truck"
+        },
+        {
+          "rank": 1.0,
+          "top": "truck"
+        },
+        {
+          "rank": 2.0,
+          "top": "piano"
+        },
+        {
+          "rank": 6.0,
+          "top": "bus"
+        }
+      ],
+      "tractor": [
+        {
+          "rank": 6.0,
+          "top": "bus"
+        },
+        {
+          "rank": 1.0,
+          "top": "tractor"
+        },
+        {
+          "rank": 2.0,
+          "top": "train"
+        },
+        {
+          "rank": 3.0,
+          "top": "bench"
+        },
+        {
+          "rank": 12.0,
+          "top": "piano"
+        }
+      ],
+      "skateboard": [
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 2.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 2.0,
+          "top": "toothbrush"
+        }
+      ],
+      "violin": [
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 1.0,
+          "top": "violin"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        }
+      ],
+      "trumpet": [
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 6.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 2.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "trumpet"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        }
+      ],
+      "drums": [
+        {
+          "rank": 1.0,
+          "top": "drums"
+        },
+        {
+          "rank": 1.0,
+          "top": "drums"
+        },
+        {
+          "rank": 1.0,
+          "top": "drums"
+        },
+        {
+          "rank": 2.0,
+          "top": "bus"
+        },
+        {
+          "rank": 1.0,
+          "top": "drums"
+        }
+      ],
+      "light bulb": [
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        }
+      ],
+      "rabbit": [
+        {
+          "rank": 2.0,
+          "top": "owl"
+        },
+        {
+          "rank": 1.0,
+          "top": "rabbit"
+        },
+        {
+          "rank": 1.0,
+          "top": "rabbit"
+        },
+        {
+          "rank": 1.0,
+          "top": "rabbit"
+        },
+        {
+          "rank": 2.0,
+          "top": "cat"
+        }
+      ],
+      "pig": [
+        {
+          "rank": 1.0,
+          "top": "pig"
+        },
+        {
+          "rank": 1.0,
+          "top": "pig"
+        },
+        {
+          "rank": 1.0,
+          "top": "pig"
+        },
+        {
+          "rank": 2.0,
+          "top": "cat"
+        },
+        {
+          "rank": 1.0,
+          "top": "pig"
+        }
+      ],
+      "snake": [
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 6.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        }
+      ],
+      "whale": [
+        {
+          "rank": 1.0,
+          "top": "whale"
+        },
+        {
+          "rank": 2.0,
+          "top": "fish"
+        },
+        {
+          "rank": 2.0,
+          "top": "fish"
+        },
+        {
+          "rank": 2.0,
+          "top": "fish"
+        },
+        {
+          "rank": 1.0,
+          "top": "whale"
+        }
+      ],
+      "lobster": [
+        {
+          "rank": 26.0,
+          "top": "train"
+        },
+        {
+          "rank": 24.0,
+          "top": "train"
+        },
+        {
+          "rank": 28.0,
+          "top": "train"
+        },
+        {
+          "rank": 23.0,
+          "top": "train"
+        },
+        {
+          "rank": 25.0,
+          "top": "train"
+        }
+      ],
+      "bench": [
+        {
+          "rank": 1.0,
+          "top": "bench"
+        },
+        {
+          "rank": 2.0,
+          "top": "bridge"
+        },
+        {
+          "rank": 16.0,
+          "top": "snake"
+        },
+        {
+          "rank": 19.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "bench"
+        }
+      ],
+      "bed": [
+        {
+          "rank": 2.0,
+          "top": "bus"
+        },
+        {
+          "rank": 4.0,
+          "top": "bus"
+        },
+        {
+          "rank": 2.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "bed"
+        },
+        {
+          "rank": 4.0,
+          "top": "couch"
+        }
+      ],
+      "toothbrush": [
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        }
+      ]
+    }
+  },
+  "expanded": {
+    "neutral_top1_top5": [
+      0.5,
+      0.95
+    ],
+    "mixed_top1_top5": [
+      0.5,
+      0.85
+    ],
+    "predictions": {
+      "spoon": [
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 1.0,
+          "top": "spoon"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 2.0,
+          "top": "knife"
+        }
+      ],
+      "knife": [
+        {
+          "rank": 2.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 3.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 2.0,
+          "top": "candle"
+        },
+        {
+          "rank": 1.0,
+          "top": "knife"
+        },
+        {
+          "rank": 1.0,
+          "top": "knife"
+        }
+      ],
+      "screwdriver": [
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 5.0,
+          "top": "violin"
+        },
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 1.0,
+          "top": "screwdriver"
+        },
+        {
+          "rank": 4.0,
+          "top": "violin"
+        }
+      ],
+      "saw": [
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 1.0,
+          "top": "saw"
+        },
+        {
+          "rank": 1.0,
+          "top": "saw"
+        }
+      ],
+      "train": [
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        },
+        {
+          "rank": 1.0,
+          "top": "train"
+        }
+      ],
+      "truck": [
+        {
+          "rank": 2.0,
+          "top": "bus"
+        },
+        {
+          "rank": 1.0,
+          "top": "truck"
+        },
+        {
+          "rank": 1.0,
+          "top": "truck"
+        },
+        {
+          "rank": 2.0,
+          "top": "piano"
+        },
+        {
+          "rank": 5.0,
+          "top": "bus"
+        }
+      ],
+      "tractor": [
+        {
+          "rank": 1.0,
+          "top": "tractor"
+        },
+        {
+          "rank": 1.0,
+          "top": "tractor"
+        },
+        {
+          "rank": 1.0,
+          "top": "tractor"
+        },
+        {
+          "rank": 5.0,
+          "top": "ambulance"
+        },
+        {
+          "rank": 3.0,
+          "top": "basketball"
+        }
+      ],
+      "skateboard": [
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 2.0,
+          "top": "train"
+        }
+      ],
+      "violin": [
+        {
+          "rank": 1.0,
+          "top": "violin"
+        },
+        {
+          "rank": 1.0,
+          "top": "violin"
+        },
+        {
+          "rank": 1.0,
+          "top": "violin"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 1.0,
+          "top": "violin"
+        }
+      ],
+      "trumpet": [
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 3.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 2.0,
+          "top": "guitar"
+        },
+        {
+          "rank": 1.0,
+          "top": "trumpet"
+        },
+        {
+          "rank": 3.0,
+          "top": "skateboard"
+        }
+      ],
+      "drums": [
+        {
+          "rank": 2.0,
+          "top": "train"
+        },
+        {
+          "rank": 6.0,
+          "top": "bus"
+        },
+        {
+          "rank": 9.0,
+          "top": "train"
+        },
+        {
+          "rank": 5.0,
+          "top": "train"
+        },
+        {
+          "rank": 6.0,
+          "top": "train"
+        }
+      ],
+      "light bulb": [
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        },
+        {
+          "rank": 1.0,
+          "top": "light bulb"
+        }
+      ],
+      "rabbit": [
+        {
+          "rank": 2.0,
+          "top": "owl"
+        },
+        {
+          "rank": 1.0,
+          "top": "rabbit"
+        },
+        {
+          "rank": 1.0,
+          "top": "rabbit"
+        },
+        {
+          "rank": 2.0,
+          "top": "owl"
+        },
+        {
+          "rank": 2.0,
+          "top": "cat"
+        }
+      ],
+      "pig": [
+        {
+          "rank": 2.0,
+          "top": "cow"
+        },
+        {
+          "rank": 1.0,
+          "top": "pig"
+        },
+        {
+          "rank": 1.0,
+          "top": "pig"
+        },
+        {
+          "rank": 2.0,
+          "top": "cow"
+        },
+        {
+          "rank": 2.0,
+          "top": "cow"
+        }
+      ],
+      "snake": [
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        },
+        {
+          "rank": 6.0,
+          "top": "knife"
+        },
+        {
+          "rank": 4.0,
+          "top": "knife"
+        }
+      ],
+      "whale": [
+        {
+          "rank": 2.0,
+          "top": "bus"
+        },
+        {
+          "rank": 17.0,
+          "top": "skateboard"
+        },
+        {
+          "rank": 1.0,
+          "top": "whale"
+        },
+        {
+          "rank": 2.0,
+          "top": "shoe"
+        },
+        {
+          "rank": 11.0,
+          "top": "train"
+        }
+      ],
+      "lobster": [
+        {
+          "rank": 28.0,
+          "top": "train"
+        },
+        {
+          "rank": 26.0,
+          "top": "train"
+        },
+        {
+          "rank": 26.0,
+          "top": "train"
+        },
+        {
+          "rank": 30.0,
+          "top": "train"
+        },
+        {
+          "rank": 22.0,
+          "top": "train"
+        }
+      ],
+      "bench": [
+        {
+          "rank": 1.0,
+          "top": "bench"
+        },
+        {
+          "rank": 2.0,
+          "top": "bridge"
+        },
+        {
+          "rank": 18.0,
+          "top": "snake"
+        },
+        {
+          "rank": 19.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "bench"
+        }
+      ],
+      "bed": [
+        {
+          "rank": 3.0,
+          "top": "bus"
+        },
+        {
+          "rank": 4.0,
+          "top": "bus"
+        },
+        {
+          "rank": 4.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "bed"
+        },
+        {
+          "rank": 4.0,
+          "top": "couch"
+        }
+      ],
+      "toothbrush": [
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        },
+        {
+          "rank": 1.0,
+          "top": "toothbrush"
+        }
+      ]
+    }
+  },
+  "mixed_top1_difference": 0.0125,
+  "paired_ci95": [
+    -0.1125,
+    0.1375
+  ]
+}

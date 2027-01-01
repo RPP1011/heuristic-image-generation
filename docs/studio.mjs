@@ -1,3 +1,4 @@
+import { vocabulary } from "./generator/vocabulary.mjs";
 import { subjects, inspectSubject } from "./mapping.mjs";
 import { plan, build } from "./generator/index.mjs";
 import { render } from "./renderer.mjs";
@@ -32,7 +33,26 @@ async function asset(path) {
 const fonts = Promise.all([400,700].map(w => document.fonts.load(w + ' 16px "Poster Sans"')));
 const charset = asset("fonts/codepoints.txt").then(r=>r.text())
   .then(t=>new Set(t.trim().split(/\s+/).map(v=>parseInt(v,16))));
-let patterns, memory;
+let patterns, memory, dictionary;
+async function catalog() {
+  return dictionary ??= vocabulary(await (await asset("vocabulary.json")).json());
+}
+async function generate(prompt,seed,style) {
+  // Preserve complete poster layouts. A shared subject can also stand alone,
+  // or appear alongside a noun the narrower poster planner already handles.
+  if (!/^(subjects?|sketch)\b/i.test(prompt)) {
+    try {
+      const spec=plan(prompt,seed,style);
+      if (spec.unparsed.length) await catalog();
+      if (!spec.unparsed.length || !spec.unparsed.some((w,i)=>dictionary?.contains(w) ||
+          dictionary?.contains(spec.unparsed.slice(i,i+2).join(" ")))) return [build(spec),spec];
+    } catch(error) {
+      if (!error.message.startsWith("Name a lighthouse")) throw error;
+    }
+  }
+  const engine=await catalog(), spec=engine.plan(prompt,seed);
+  return [engine.build(spec),spec];
+}
 async function loadBook() {
   const data = await (await asset("book.npy")).arrayBuffer();
   return new Float32Array(data, 10 + new DataView(data).getUint16(8,true), 4096);
@@ -62,6 +82,7 @@ function refresh() {
   buttonText("save",lab ? "Save plan" : "Download PNG");
   $("save").title = lab ? "Download the generated prompt and evidence as JSON" : "Download the visible poster";
   $("source").options[2].disabled = !poster?.tokens;
+  $("source").options[3].disabled = !poster?.spec.latent;
   for (const [i,button] of [...$("examples").children].entries())
     button.setAttribute("aria-pressed",String($("prompt").value===examples[i][1]));
 }
@@ -112,7 +133,7 @@ async function draw(scene, spec, manual) {
   display($("image"),bytes,size);
   $("image").setAttribute("aria-label",spec.prompt);
   poster = {scene, spec, tokens, size};
-  $("caption").textContent = [size+" × "+size, "Seed "+spec.seed, ({neon:"Neon",paper:"Cut paper",ink:"Ink"})[spec.resolved.style], codec && "Codec", manual && "Edited"]
+  $("caption").textContent = [size+" × "+size, "Seed "+spec.seed, ({neon:"Neon",paper:"Cut paper",ink:"Ink",vocabulary:"Shared subjects"})[spec.resolved.style], codec && "Codec", manual && "Edited"]
     .filter(Boolean).join("  ·  ");
   message("notes",spec.unparsed.length ? "Unrecognized words — " + spec.unparsed.join(", ") : "");
 }
@@ -165,9 +186,9 @@ async function run(scroll = false) {
       memory ??= await (await asset("prompt-memory.json")).json();
       write($("idea").value, seed);
     } else {
-      const spec = plan($("prompt").value.trim(), seed, $("style").value);
+      const [scene,spec] = await generate($("prompt").value.trim(), seed, $("style").value);
       buttonText("make","Rendering…");
-      await draw(build(spec),spec,false);
+      await draw(scene,spec,false);
     }
     if (scroll && matchMedia("(max-width:820px)").matches)
       window.scrollTo({top:0,behavior:"smooth"});
@@ -217,20 +238,24 @@ $("zoom").onclick = ()=>{
   $("enlarged").showModal();
 };
 for (const b of document.querySelectorAll("[data-dismiss]")) b.onclick = ()=>b.closest("dialog").close();
-let edits;
+let edits, latentEdits;
 function showJson() {
   const key = $("source").value;
-  $("json").value = key==="scene" ? edits : key==="plan" ? pretty(poster.spec) : JSON.stringify({tokens:poster.tokens});
-  $("json").readOnly = $("apply").hidden = key!=="scene";
+  $("json").value = key==="scene" ? edits : key==="latent" ? latentEdits : key==="plan" ? pretty(poster.spec) : JSON.stringify({tokens:poster.tokens});
+  $("json").readOnly = $("apply").hidden = key!=="scene" && key!=="latent";
   message("editError");
 }
 $("inspect").onclick = ()=>{
   edits = pretty(poster.scene);
+  latentEdits = poster.spec.latent && pretty(poster.spec.latent);
   $("source").value = "scene";
   showJson();
   $("editor").showModal();
 };
-$("json").oninput = ()=>{edits = $("json").value;};
+$("json").oninput = ()=>{
+  if ($("source").value==="latent") latentEdits=$("json").value;
+  else edits=$("json").value;
+};
 $("source").onchange = showJson;
 $("export").onclick = ()=>jsonFile($("json").value,$("source").value);
 $("apply").onclick = async ()=>{
@@ -238,7 +263,12 @@ $("apply").onclick = async ()=>{
   $("apply").disabled = $("source").disabled = true;
   refresh();
   try {
-    await draw(JSON.parse(edits),poster.spec,true);
+    const data=JSON.parse($("source").value==="latent"?latentEdits:edits);
+    if (data.vocabulary && data.instances) {
+      const engine=await catalog();
+      const spec={...poster.spec,source:"vocabulary",latent:data,resolved:{kind:"subjects",style:"vocabulary"}};
+      await draw(engine.expand(data),spec,true);
+    } else await draw(data,poster.spec,true);
     $("editor").close();
   } catch (error) {message("editError",error.message);}
   finally {
@@ -280,7 +310,7 @@ $("trace").onclick = ()=>{
     });
   };
   select("All fields",()=>({
-    explicit:spec.explicit,controls:spec.controls,defaults:spec.defaults,seed:spec.seed,
+    latent:spec.latent,refinement:spec.refinement,explicit:spec.explicit,controls:spec.controls,defaults:spec.defaults,seed:spec.seed,
     resolved:{style:"poster",...spec.resolved},rules:spec.rules,geometry:spec.geometry,
     groups:Object.keys(scene.groups),surface_count:Object.keys(scene.surfaces).length,
   }));

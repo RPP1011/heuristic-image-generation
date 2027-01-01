@@ -40,3 +40,19 @@ test("COCO label coverage requires a matching, visible subject", t=>{
   t.diagnostic(accepted.length+"/"+labels.length+" visible subjects: "+accepted.join(", "));
   assert.deepEqual(accepted,Object.keys(targets));
 });
+
+import { readFileSync } from "node:fs";
+import { vocabulary } from "../docs/generator/vocabulary.mjs";
+
+test("COCO label coverage through the shared dictionary",t=>{
+  const lib=vocabulary(JSON.parse(readFileSync(new URL("../docs/vocabulary.json",import.meta.url))));
+  const accepted=labels.filter(noun=>lib.contains(noun));
+  for(const noun of accepted) {
+    const spec=lib.plan(noun);
+    assert.equal(spec.latent.instances.length,1);
+    assert.deepEqual(spec.unparsed,[]);
+    assert.ok(visibility(lib.build(spec),128).ids.filter(id=>id>1).length>20,noun);
+  }
+  t.diagnostic(accepted.length+"/"+labels.length+" have a visible catalog entry");
+  assert.ok(accepted.length>=69);
+});

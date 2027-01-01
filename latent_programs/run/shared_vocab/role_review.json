@@ -1,0 +1,24 @@
+{
+  "description": "Manual interpretations of the first 36 saved structural encodings. Keys refer to slots in structure_audit.json. Omitted slots have no assigned semantic role. Gaps mark negative space. No input to RGB inference.",
+  "assignments": {
+    "23163": {"repeat_1":"chair_slats"},
+    "66253": {"split":"bed_edge"},
+    "57673": {"panel_1":"microwave_front","split":"counter_edge"},
+    "55398": {"panel_1":"oven_door"},
+    "69768": {"repeat_1":"shelves"},
+    "49573": {"panel_1":"tv_screen","split":"bed_edge"},
+    "44138": {"panel_1":"monitor_screen","panel_2":"monitor_screen","panel_3":"screen_detail"},
+    "82568": {"repeat_1":"blind_slats","split":"table_edge"},
+    "3823": {"panel_1":"monitor_screen","panel_2":"laptop_screen","split":"desk_edge"},
+    "65358": {"panel_1":"oven_door","split":"floor_edge"},
+    "64463": {"panel_1":"window_pane","split":"bed_edge"},
+    "63648": {"panel_1":"box_face"},
+    "51643": {"panel_1":"gap","panel_3":"gap"},
+    "38808": {"split":"ground_edge"},
+    "63958": {"panel_1":"gap"},
+    "28978": {"panel_1":"keycap","panel_2":"keycap","panel_3":"button"},
+    "36768": {"split":"ground_edge"},
+    "77123": {"panel_1":"engine_intake"},
+    "43133": {"repeat_1":"ripples"}
+  }
+}

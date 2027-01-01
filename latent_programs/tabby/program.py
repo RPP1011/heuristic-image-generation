@@ -15,6 +15,7 @@ from confluence.code import book, decode
 from sill.program import basis, coordinates, falloff
 
 from .lettering import write_ids
+from .patterns import coverage, pattern_for
 
 S = 2
 N = S * 256
@@ -32,6 +33,10 @@ def transform(group, groups):
         m = cv2.getRotationMatrix2D(
             tuple(g["pivot"]), g.get("turn_deg", 0), g.get("scale", 1)
         )
+        if g.get("mirror", False):
+            # Reflect through the local pivot before the ordinary pose.
+            m[:, 2] += 2 * g["pivot"][0] * m[:, 0]
+            m[:, 0] *= -1
         m[:, 2] += g.get("shift", [0, 0])
         mat = np.vstack([m, [0, 0, 1]]) @ mat
         group = g.get("parent")
@@ -239,7 +244,8 @@ def signal(p, *, marks=True, texture=True, size=256):
     ids = visibility(p, size=size)
     cast = shadow_field(p, ids)
     field = np.empty((*ids.shape, 3), dtype=np.float32)
-    for _, o, ij, xy in samples(p, ids):
+    patterns = {k: pattern_for(p, o) for k, o in p["surfaces"].items()}
+    for name, o, ij, xy in samples(p, ids):
         if "section" in o:
             values = illumination(xy, o)
         else:
@@ -249,6 +255,12 @@ def signal(p, *, marks=True, texture=True, size=256):
             values = np.stack(list(cols.values()), 1) @ np.array(
                 [o["tone"][k] for k in cols]
             )
+            if (pattern := patterns[name]) is not None:
+                mat = transform(o["parent"], p["groups"])
+                step = 256 / (size * S * np.linalg.norm(mat[:2, 0]))
+                stripe = coverage(pattern, xy, step)
+                delta = np.array(pattern[0]["color"]) - o["tone"]["base"]
+                values += stripe[:, None] * delta
         if texture and "grain" in o:
             values += grain(xy, o["grain"])
         field[ij] = values

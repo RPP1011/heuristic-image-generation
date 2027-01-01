@@ -110,6 +110,7 @@
     <div class="row"><h1>Prompt guide</h1><button aria-label="Close guide" data-dismiss><svg><use href="#close"/></svg></button></div>
     <p>Choose a setting. Add a time of day, a side for the main subject and a title in quotes after “titled” or “called”.</p>
     <dl>
+      <dt>Shared subjects</dt><dd>Try “Subjects: two red pandas on a tree branch” or “Sketch: a dog and a bicycle”. Edit the compact latent in the JSON editor. These subjects use the catalog styles and a plain background.</dd>
       <dt>Coast</dt><dd>One lighthouse or cottage, up to three sailboats opposite it and five gulls.</dd>
       <dt>Alpine</dt><dd>A train with one to five carriages on a viaduct.</dd>
       <dt>Reef</dt><dd>One to eight fish among corals.</dd>
@@ -117,6 +118,7 @@
       <dt>Desert</dt><dd>One to four hot air balloons above mesas.</dd>
       <dt>Still life</dt><dd>Mix a vase, up to seven daisies, two coffee mugs and three apples. Flowers come with a vase.</dd>
       <dt>Space</dt><dd>A ringed planet with an optional rocket and up to three moons.</dd>
+      <dt>Stripes</dt><dd>Try “a striped blue vase and two striped mugs”. Fish, apples and rockets also accept “striped”.</dd>
       <dt>Style</dt><dd>Auto recognizes “ink”, “cut paper” and “neon”. Otherwise you get a vintage print. Choose a style in the menu to override the prompt.</dd>
       <dt>Light</dt><dd>Dawn, day, sunset or night.</dd>
       <dt>Color</dt><dd>Red, orange, yellow, green, teal, blue, white or black before the subject.</dd>
@@ -137,7 +139,7 @@
   <dialog id="editor">
     <div class="row"><h1>Scene JSON</h1><button data-dismiss aria-label="Close editor"><svg><use href="#close"/></svg></button></div>
     <p>Edit a group's <code>shift</code> or <code>turn_deg</code>, a surface's <code>tone</code> or the title. Changing style or generating from the prompt resets manual edits.</p>
-    <div class="row"><label for="source">View</label><select id="source"><option value="scene">Scene</option><option value="plan">Original plan</option><option value="tokens">Token grid</option></select></div>
+    <div class="row"><label for="source">View</label><select id="source"><option value="scene">Scene</option><option value="plan">Original plan</option><option value="tokens">Token grid</option><option value="latent">Subject latent</option></select></div>
     <textarea id="json" wrap="off" spellcheck="false" aria-label="JSON"></textarea>
     <p id="editError" role="alert" hidden></p>
     <div class="row"><button id="export" class="link"><svg><use href="#download"/></svg>Save JSON</button><button id="apply" class="dark">Render edits</button></div>

@@ -120,6 +120,41 @@ interpolate stops in increasing `offset_px` order. Each stop has `name`,
 `on`, an `interval_px` relative to the axis center's x coordinate,
 `transition_px` and `drop`. Set `drop` to zero for no darkening.
 
+## Shared stripes
+
+One entry under `patterns` describes a repeat. Attach it to an existing
+group or surface. For example, add this top-level field to a scene.
+
+```json
+{
+  "patterns": {
+    "fabric": {"type": "stripes", "color": [246, 238, 214], "pitch": 12, "duty": 0.36}
+  }
+}
+```
+
+- Set `"pattern": "fabric"` on a group to span all its ordinary surfaces.
+  The stripes line up across pieces in their rest positions and follow
+  each piece when it moves, rotates or scales. No new geometry is added.
+- Set `"pattern": {"use": "fabric", "angle": 80, "pitch": 7, "bend": 0.1}`
+  on a single surface to give it independent placement. A surface binding
+  uses the pivot of its immediate parent. A group binding uses its own
+  pivot. The closest binding wins. Use `"pattern": null` to opt out.
+- Required `color` replaces the base RGB inside the bands, preserving
+  shading and grain. Required `pitch` is the distance between bands in
+  scene units. The colored fraction `duty` lies strictly between 0 and 1
+  and defaults to 0.5. Share color and duty through the definition.
+- The placement fields are `pitch`, `angle` (counterclockwise degrees from
+  horizontal), `phase` (cycles) and `bend` (sinusoidal displacement in pitch
+  units with wavelength four pitches). The last three default to zero.
+  At phase zero the pivot lies on a stripe centerline.
+
+The [browser](../docs/patterns.mjs) and [Python](tabby/patterns.py)
+evaluate the same pattern on the winning sample before compression. The
+Python-only `section` mode has no base color and cannot take a pattern.
+See [the zebra experiment](stripes/README.md#one-reusable-stripe-rule)
+for a fitted scene and its limitations.
+
 ## Editable text
 
 Add a named entry under `surfaces` with a `text` object. For example, the

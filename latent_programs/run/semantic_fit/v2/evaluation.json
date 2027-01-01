@@ -1,0 +1,5290 @@
+{
+  "image": {
+    "correct": 0.875,
+    "subject_iou": 0.6101397557223239,
+    "links_f1": 0.8459221334221333,
+    "placed_f1": 0.4592143967143967,
+    "soft_f1": 0.3019081596463707
+  },
+  "prior": {
+    "correct": 0.875,
+    "subject_iou": 0.43411353245422496,
+    "links_f1": 0.8320332445332447,
+    "placed_f1": 0.24417526917526922,
+    "soft_f1": 0.15829390636509236
+  },
+  "supplied_label": {
+    "correct": 1.0,
+    "subject_iou": 0.691338474579096,
+    "links_f1": 0.9630873755873756,
+    "placed_f1": 0.5478896103896104,
+    "soft_f1": 0.3589513998987428
+  },
+  "supplied_prior": {
+    "correct": 1.0,
+    "subject_iou": 0.502464219591939,
+    "links_f1": 0.9491984866984867,
+    "placed_f1": 0.3056068931068931,
+    "soft_f1": 0.1936351819601305
+  },
+  "intervals": {
+    "accuracy": [
+      0.75,
+      1.0
+    ],
+    "soft_f1_gain": [
+      0.0908130330583045,
+      0.19612449045798921
+    ]
+  },
+  "edit": {
+    "available": true,
+    "changed": 987,
+    "outside_head_blocks": 0,
+    "changed_in_child_blocks": {
+      "eye": 64,
+      "bill": 416
+    }
+  },
+  "storage": {
+    "individual_shapes": 20,
+    "shared_shapes": 6,
+    "uses": {
+      "0": 8,
+      "1": 39,
+      "2": 2,
+      "3": 15,
+      "4": 12,
+      "5": 9
+    },
+    "model_bytes": 296551
+  },
+  "cases": [
+    {
+      "uid": 40971,
+      "fold": 0,
+      "truth": "bird",
+      "prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.9333333333333333,
+        "placed_f1": 0.26666666666666666,
+        "soft_f1": 0.16225696264878453,
+        "subject_iou": 0.6614402416782813,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "foot": "raised_leg"
+        },
+        "inferred": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.6614402416782813,
+            "pivot_error": 20.67015481315995
+          },
+          "wing": {
+            "box_iou": 0.4187620090764248,
+            "pivot_error": 6.045113729285826
+          },
+          "head": {
+            "box_iou": 0.13672496911117785,
+            "pivot_error": 19.56834688981162
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 30.981647793492193
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 27.293398469226947
+          },
+          "planted_leg": {
+            "box_iou": 0.0,
+            "pivot_error": 14.858509346499055
+          },
+          "raised_leg": {
+            "box_iou": 0.0,
+            "pivot_error": 26.073994707370804
+          }
+        }
+      },
+      "image": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.9333333333333333,
+        "placed_f1": 0.9333333333333333,
+        "soft_f1": 0.6135867800445838,
+        "subject_iou": 0.7925573933544223,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "foot": "raised_leg"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7925573933544223,
+            "pivot_error": 6.486670948953714
+          },
+          "wing": {
+            "box_iou": 0.5368228077913214,
+            "pivot_error": 26.005491727710137
+          },
+          "head": {
+            "box_iou": 0.7826281351620958,
+            "pivot_error": 7.6506208898363255
+          },
+          "bill": {
+            "box_iou": 0.8893824894328819,
+            "pivot_error": 1.3647344063956235
+          },
+          "eye": {
+            "box_iou": 0.6933667910324569,
+            "pivot_error": 0.38078865529320516
+          },
+          "planted_leg": {
+            "box_iou": 0.5582609593137086,
+            "pivot_error": 2.229282395749791
+          },
+          "raised_leg": {
+            "box_iou": 0.34888227424749163,
+            "pivot_error": 7.303019923292019
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.9333333333333333,
+        "placed_f1": 0.9333333333333333,
+        "soft_f1": 0.6135867800445838,
+        "subject_iou": 0.7925573933544223,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "foot": "raised_leg"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7925573933544223,
+            "pivot_error": 6.486670948953714
+          },
+          "wing": {
+            "box_iou": 0.5368228077913214,
+            "pivot_error": 26.005491727710137
+          },
+          "head": {
+            "box_iou": 0.7826281351620958,
+            "pivot_error": 7.6506208898363255
+          },
+          "bill": {
+            "box_iou": 0.8893824894328819,
+            "pivot_error": 1.3647344063956235
+          },
+          "eye": {
+            "box_iou": 0.6933667910324569,
+            "pivot_error": 0.38078865529320516
+          },
+          "planted_leg": {
+            "box_iou": 0.5582609593137086,
+            "pivot_error": 2.229282395749791
+          },
+          "raised_leg": {
+            "box_iou": 0.34888227424749163,
+            "pivot_error": 7.303019923292019
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.9333333333333333,
+        "placed_f1": 0.26666666666666666,
+        "soft_f1": 0.16225696264878453,
+        "subject_iou": 0.6614402416782813,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "foot": "raised_leg"
+        },
+        "inferred": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.6614402416782813,
+            "pivot_error": 20.67015481315995
+          },
+          "wing": {
+            "box_iou": 0.4187620090764248,
+            "pivot_error": 6.045113729285826
+          },
+          "head": {
+            "box_iou": 0.13672496911117785,
+            "pivot_error": 19.56834688981162
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 30.981647793492193
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 27.293398469226947
+          },
+          "planted_leg": {
+            "box_iou": 0.0,
+            "pivot_error": 14.858509346499055
+          },
+          "raised_leg": {
+            "box_iou": 0.0,
+            "pivot_error": 26.073994707370804
+          }
+        }
+      }
+    },
+    {
+      "uid": 29160,
+      "fold": 1,
+      "truth": "bird",
+      "prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.03456487674933721,
+        "subject_iou": 0.20738926049602327,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.20738926049602327,
+            "pivot_error": 60.97013039185663
+          },
+          "wing": {
+            "box_iou": 0.0,
+            "pivot_error": 67.92368438181192
+          },
+          "head": {
+            "box_iou": 0.0,
+            "pivot_error": 44.51557255612917
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 39.787862470859125
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 43.01589008726891
+          }
+        }
+      },
+      "image": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5714285714285714,
+        "soft_f1": 0.39741628399289936,
+        "subject_iou": 0.7372449220555302,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7372449220555302,
+            "pivot_error": 14.726146814425007
+          },
+          "planted_leg": {
+            "box_iou": 0.0373380274044839,
+            "pivot_error": 5.953032840493992
+          },
+          "raised_leg": {
+            "box_iou": 0.1392536096838722,
+            "pivot_error": 4.242793890822411
+          },
+          "wing": {
+            "box_iou": 0.3580451638234977,
+            "pivot_error": 36.08623698863599
+          },
+          "head": {
+            "box_iou": 0.8361369618825066,
+            "pivot_error": 2.7182715096178334
+          },
+          "bill": {
+            "box_iou": 0.44673132781410374,
+            "pivot_error": 10.097727467108626
+          },
+          "eye": {
+            "box_iou": 0.22716397528630117,
+            "pivot_error": 2.0890428430264487
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5714285714285714,
+        "soft_f1": 0.39741628399289936,
+        "subject_iou": 0.7372449220555302,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7372449220555302,
+            "pivot_error": 14.726146814425007
+          },
+          "planted_leg": {
+            "box_iou": 0.0373380274044839,
+            "pivot_error": 5.953032840493992
+          },
+          "raised_leg": {
+            "box_iou": 0.1392536096838722,
+            "pivot_error": 4.242793890822411
+          },
+          "wing": {
+            "box_iou": 0.3580451638234977,
+            "pivot_error": 36.08623698863599
+          },
+          "head": {
+            "box_iou": 0.8361369618825066,
+            "pivot_error": 2.7182715096178334
+          },
+          "bill": {
+            "box_iou": 0.44673132781410374,
+            "pivot_error": 10.097727467108626
+          },
+          "eye": {
+            "box_iou": 0.22716397528630117,
+            "pivot_error": 2.0890428430264487
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.03456487674933721,
+        "subject_iou": 0.20738926049602327,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.20738926049602327,
+            "pivot_error": 60.97013039185663
+          },
+          "wing": {
+            "box_iou": 0.0,
+            "pivot_error": 67.92368438181192
+          },
+          "head": {
+            "box_iou": 0.0,
+            "pivot_error": 44.51557255612917
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 39.787862470859125
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 43.01589008726891
+          }
+        }
+      }
+    },
+    {
+      "uid": 29853,
+      "fold": 2,
+      "truth": "bird",
+      "prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.045965815756953236,
+        "subject_iou": 0.2705644512353771,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.2705644512353771,
+            "pivot_error": 40.205255875320574
+          },
+          "wing": {
+            "box_iou": 0.00022817192125183507,
+            "pivot_error": 85.82423900041292
+          },
+          "head": {
+            "box_iou": 0.005002271385090501,
+            "pivot_error": 23.584378304292855
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 45.21691829393065
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 35.48493342251045
+          }
+        }
+      },
+      "image": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.060975120691335295,
+        "subject_iou": 0.2607012941415715,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.2607012941415715,
+            "pivot_error": 37.40974471979193
+          },
+          "wing": {
+            "box_iou": 0.00893244789629034,
+            "pivot_error": 88.15343101660878
+          },
+          "head": {
+            "box_iou": 0.09621698211014997,
+            "pivot_error": 16.05052647111615
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 37.07783839438324
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 28.785254905940995
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.060975120691335295,
+        "subject_iou": 0.2607012941415715,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.2607012941415715,
+            "pivot_error": 37.40974471979193
+          },
+          "wing": {
+            "box_iou": 0.00893244789629034,
+            "pivot_error": 88.15343101660878
+          },
+          "head": {
+            "box_iou": 0.09621698211014997,
+            "pivot_error": 16.05052647111615
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 37.07783839438324
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 28.785254905940995
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.0,
+        "soft_f1": 0.045965815756953236,
+        "subject_iou": 0.2705644512353771,
+        "expected": {
+          "bird": "setting",
+          "planted_leg": "bird",
+          "raised_leg": "bird",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.2705644512353771,
+            "pivot_error": 40.205255875320574
+          },
+          "wing": {
+            "box_iou": 0.00022817192125183507,
+            "pivot_error": 85.82423900041292
+          },
+          "head": {
+            "box_iou": 0.005002271385090501,
+            "pivot_error": 23.584378304292855
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 45.21691829393065
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 35.48493342251045
+          }
+        }
+      }
+    },
+    {
+      "uid": 20446,
+      "fold": 3,
+      "truth": "bird",
+      "prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.16666666666666666,
+        "soft_f1": 0.06907501921982369,
+        "subject_iou": 0.4144501153189421,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.4144501153189421,
+            "pivot_error": 28.59531605001071
+          },
+          "wing": {
+            "box_iou": 0.0,
+            "pivot_error": 27.318530341143898
+          },
+          "head": {
+            "box_iou": 0.0,
+            "pivot_error": 37.281469928102354
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 29.339742670991516
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 33.98908648375241
+          }
+        }
+      },
+      "image": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4246321238259778,
+        "subject_iou": 0.7443301271889838,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7443301271889838,
+            "pivot_error": 9.491137971813508
+          },
+          "wing": {
+            "box_iou": 0.3350123324144049,
+            "pivot_error": 23.305252626822124
+          },
+          "head": {
+            "box_iou": 0.6079303273222275,
+            "pivot_error": 11.418756499724473
+          },
+          "bill": {
+            "box_iou": 0.4358878322042729,
+            "pivot_error": 6.840467820259083
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 7.038501260921954
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4246321238259778,
+        "subject_iou": 0.7443301271889838,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.7443301271889838,
+            "pivot_error": 9.491137971813508
+          },
+          "wing": {
+            "box_iou": 0.3350123324144049,
+            "pivot_error": 23.305252626822124
+          },
+          "head": {
+            "box_iou": 0.6079303273222275,
+            "pivot_error": 11.418756499724473
+          },
+          "bill": {
+            "box_iou": 0.4358878322042729,
+            "pivot_error": 6.840467820259083
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 7.038501260921954
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "bird",
+        "correct": 1,
+        "links_f1": 0.8333333333333334,
+        "placed_f1": 0.16666666666666666,
+        "soft_f1": 0.06907501921982369,
+        "subject_iou": 0.4144501153189421,
+        "expected": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "bird": "setting",
+          "wing": "bird",
+          "head": "bird",
+          "bill": "head",
+          "eye": "head",
+          "planted_leg": "bird",
+          "raised_leg": "bird"
+        },
+        "matching": {
+          "bird": {
+            "box_iou": 0.4144501153189421,
+            "pivot_error": 28.59531605001071
+          },
+          "wing": {
+            "box_iou": 0.0,
+            "pivot_error": 27.318530341143898
+          },
+          "head": {
+            "box_iou": 0.0,
+            "pivot_error": 37.281469928102354
+          },
+          "bill": {
+            "box_iou": 0.0,
+            "pivot_error": 29.339742670991516
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 33.98908648375241
+          }
+        }
+      }
+    },
+    {
+      "uid": 12138,
+      "fold": 0,
+      "truth": "airplane",
+      "prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.4,
+        "soft_f1": 0.16603855728493538,
+        "subject_iou": 0.4907611948528309,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.4907611948528309,
+            "pivot_error": 12.750882322412052
+          },
+          "tail": {
+            "box_iou": 0.0,
+            "pivot_error": 40.98695524188154
+          },
+          "wing": {
+            "box_iou": 0.33943159157184616,
+            "pivot_error": 22.79895173028795
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 12.750882322412052
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 15.708959227141689
+          }
+        }
+      },
+      "image": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.31235107067133966,
+        "subject_iou": 0.6429261620847926,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.6429261620847926,
+            "pivot_error": 3.427783540423758
+          },
+          "tail": {
+            "box_iou": 0.22422550273098593,
+            "pivot_error": 6.943810193258446
+          },
+          "wing": {
+            "box_iou": 0.34324601063829796,
+            "pivot_error": 7.910562559009315
+          },
+          "engine": {
+            "box_iou": 0.35135767790262185,
+            "pivot_error": 2.7681221071332853
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 6.558330580262029
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.31235107067133966,
+        "subject_iou": 0.6429261620847926,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.6429261620847926,
+            "pivot_error": 3.427783540423758
+          },
+          "tail": {
+            "box_iou": 0.22422550273098593,
+            "pivot_error": 6.943810193258446
+          },
+          "wing": {
+            "box_iou": 0.34324601063829796,
+            "pivot_error": 7.910562559009315
+          },
+          "engine": {
+            "box_iou": 0.35135767790262185,
+            "pivot_error": 2.7681221071332853
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 6.558330580262029
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.4,
+        "soft_f1": 0.16603855728493538,
+        "subject_iou": 0.4907611948528309,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.4907611948528309,
+            "pivot_error": 12.750882322412052
+          },
+          "tail": {
+            "box_iou": 0.0,
+            "pivot_error": 40.98695524188154
+          },
+          "wing": {
+            "box_iou": 0.33943159157184616,
+            "pivot_error": 22.79895173028795
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 12.750882322412052
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 15.708959227141689
+          }
+        }
+      }
+    },
+    {
+      "uid": 17147,
+      "fold": 1,
+      "truth": "airplane",
+      "prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.16385807273060848,
+        "subject_iou": 0.5139949373317261,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.5139949373317261,
+            "pivot_error": 39.58019327896214
+          },
+          "tail": {
+            "box_iou": 0.10030765441180756,
+            "pivot_error": 12.746689766366785
+          },
+          "wing": {
+            "box_iou": 0.20498777190950873,
+            "pivot_error": 22.796949357315338
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 39.58019327896214
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 29.58069809859125
+          }
+        }
+      },
+      "image": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.4,
+        "soft_f1": 0.32462981247337314,
+        "subject_iou": 0.8224116779850773,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.8224116779850773,
+            "pivot_error": 20.004981879521914
+          },
+          "tail": {
+            "box_iou": 0.235669671788225,
+            "pivot_error": 7.024108484355865
+          },
+          "wing": {
+            "box_iou": 0.5650677125935633,
+            "pivot_error": 6.21514279803771
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 23.392532996663697
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 6.946920180914703
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.4,
+        "soft_f1": 0.32462981247337314,
+        "subject_iou": 0.8224116779850773,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.8224116779850773,
+            "pivot_error": 20.004981879521914
+          },
+          "tail": {
+            "box_iou": 0.235669671788225,
+            "pivot_error": 7.024108484355865
+          },
+          "wing": {
+            "box_iou": 0.5650677125935633,
+            "pivot_error": 6.21514279803771
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 23.392532996663697
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 6.946920180914703
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.16385807273060848,
+        "subject_iou": 0.5139949373317261,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.5139949373317261,
+            "pivot_error": 39.58019327896214
+          },
+          "tail": {
+            "box_iou": 0.10030765441180756,
+            "pivot_error": 12.746689766366785
+          },
+          "wing": {
+            "box_iou": 0.20498777190950873,
+            "pivot_error": 22.796949357315338
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 39.58019327896214
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 29.58069809859125
+          }
+        }
+      }
+    },
+    {
+      "uid": 22797,
+      "fold": 2,
+      "truth": "airplane",
+      "prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.09274956754311879,
+        "subject_iou": 0.2577032121382062,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.2577032121382062,
+            "pivot_error": 21.556430595068374
+          },
+          "tail": {
+            "box_iou": 0.0,
+            "pivot_error": 115.26902185756587
+          },
+          "wing": {
+            "box_iou": 0.20604462557738779,
+            "pivot_error": 5.926634795564849
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 21.556430595068374
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 118.30787040598779
+          }
+        }
+      },
+      "image": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4734014549577202,
+        "subject_iou": 0.828744957307922,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.828744957307922,
+            "pivot_error": 3.6101246515875456
+          },
+          "tail": {
+            "box_iou": 0.5053607396870555,
+            "pivot_error": 29.96997163829155
+          },
+          "wing": {
+            "box_iou": 0.5683185486315347,
+            "pivot_error": 40.591609970534556
+          },
+          "engine": {
+            "box_iou": 0.46458302916208855,
+            "pivot_error": 6.380070532525479
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 9.179896513577917
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4734014549577202,
+        "subject_iou": 0.828744957307922,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.828744957307922,
+            "pivot_error": 3.6101246515875456
+          },
+          "tail": {
+            "box_iou": 0.5053607396870555,
+            "pivot_error": 29.96997163829155
+          },
+          "wing": {
+            "box_iou": 0.5683185486315347,
+            "pivot_error": 40.591609970534556
+          },
+          "engine": {
+            "box_iou": 0.46458302916208855,
+            "pivot_error": 6.380070532525479
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 9.179896513577917
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.09274956754311879,
+        "subject_iou": 0.2577032121382062,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.2577032121382062,
+            "pivot_error": 21.556430595068374
+          },
+          "tail": {
+            "box_iou": 0.0,
+            "pivot_error": 115.26902185756587
+          },
+          "wing": {
+            "box_iou": 0.20604462557738779,
+            "pivot_error": 5.926634795564849
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 21.556430595068374
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 118.30787040598779
+          }
+        }
+      }
+    },
+    {
+      "uid": 5991,
+      "fold": 3,
+      "truth": "airplane",
+      "prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18570876422857435,
+        "subject_iou": 0.4742527243836458,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.4742527243836458,
+            "pivot_error": 19.776645317141124
+          },
+          "tail": {
+            "box_iou": 0.24785227255300113,
+            "pivot_error": 16.267667318948956
+          },
+          "wing": {
+            "box_iou": 0.20643882420622478,
+            "pivot_error": 19.111716301787233
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 19.776645317141124
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 13.327133975465241
+          }
+        }
+      },
+      "image": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.34195342051117816,
+        "subject_iou": 0.7130267388161782,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.7130267388161782,
+            "pivot_error": 13.91557760209758
+          },
+          "tail": {
+            "box_iou": 0.5781466426608295,
+            "pivot_error": 5.255035680183341
+          },
+          "wing": {
+            "box_iou": 0.4151099563208921,
+            "pivot_error": 14.414399050949013
+          },
+          "engine": {
+            "box_iou": 0.003483764757991002,
+            "pivot_error": 14.517740871085966
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 5.413695595432012
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.34195342051117816,
+        "subject_iou": 0.7130267388161782,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.7130267388161782,
+            "pivot_error": 13.91557760209758
+          },
+          "tail": {
+            "box_iou": 0.5781466426608295,
+            "pivot_error": 5.255035680183341
+          },
+          "wing": {
+            "box_iou": 0.4151099563208921,
+            "pivot_error": 14.414399050949013
+          },
+          "engine": {
+            "box_iou": 0.003483764757991002,
+            "pivot_error": 14.517740871085966
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 5.413695595432012
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "airplane",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18570876422857435,
+        "subject_iou": 0.4742527243836458,
+        "expected": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "inferred": {
+          "airplane": "setting",
+          "tail": "airplane",
+          "wing": "airplane",
+          "engine": "wing",
+          "cockpit": "airplane"
+        },
+        "matching": {
+          "airplane": {
+            "box_iou": 0.4742527243836458,
+            "pivot_error": 19.776645317141124
+          },
+          "tail": {
+            "box_iou": 0.24785227255300113,
+            "pivot_error": 16.267667318948956
+          },
+          "wing": {
+            "box_iou": 0.20643882420622478,
+            "pivot_error": 19.111716301787233
+          },
+          "engine": {
+            "box_iou": 0.0,
+            "pivot_error": 19.776645317141124
+          },
+          "cockpit": {
+            "box_iou": 0.0,
+            "pivot_error": 13.327133975465241
+          }
+        }
+      }
+    },
+    {
+      "uid": 4260,
+      "fold": 0,
+      "truth": "pizza",
+      "prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.9090909090909091,
+        "placed_f1": 0.18181818181818182,
+        "soft_f1": 0.1793190563889965,
+        "subject_iou": 0.75013787113818,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese",
+          "slice_13": "cheese",
+          "slice_14": "cheese",
+          "slice_15": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.75013787113818,
+            "pivot_error": 5.940850107518287
+          },
+          "crust": {
+            "box_iou": 0.75013787113818,
+            "pivot_error": 5.940850107518287
+          },
+          "cheese": {
+            "box_iou": 0.6921908205388746,
+            "pivot_error": 5.940850107518287
+          },
+          "slice_1": {
+            "box_iou": 0.2606822878502571,
+            "pivot_error": 14.97938917312719
+          },
+          "slice_2": {
+            "box_iou": 0.03129204605418757,
+            "pivot_error": 26.685295576403117
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 33.97483921963429
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 42.58565133938895
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 59.84210307133263
+          },
+          "slice_6": {
+            "box_iou": 0.07354759644939383,
+            "pivot_error": 25.365419373627557
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 56.92859826133083
+          },
+          "slice_8": {
+            "box_iou": 0.026541888409457377,
+            "pivot_error": 33.19385635927226
+          },
+          "slice_9": {
+            "box_iou": 0.11084122811250553,
+            "pivot_error": 24.564024507396997
+          },
+          "slice_10": {
+            "box_iou": 0.24992640463177526,
+            "pivot_error": 16.099431666987496
+          },
+          "slice_11": {
+            "box_iou": 0.013466416095630946,
+            "pivot_error": 33.87785264741552
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 48.29991821939246
+          }
+        }
+      },
+      "image": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.9090909090909091,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495060748364753,
+        "subject_iou": 0.8708604775849095,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese",
+          "slice_13": "cheese",
+          "slice_14": "cheese",
+          "slice_15": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.8708604775849095,
+            "pivot_error": 11.641322948874835
+          },
+          "crust": {
+            "box_iou": 0.8708604775849095,
+            "pivot_error": 11.641322948874835
+          },
+          "cheese": {
+            "box_iou": 0.7971271894324423,
+            "pivot_error": 11.641322948874835
+          },
+          "slice_1": {
+            "box_iou": 0.7934671883695499,
+            "pivot_error": 3.2383946640272274
+          },
+          "slice_2": {
+            "box_iou": 0.4041003675802945,
+            "pivot_error": 11.128818445818942
+          },
+          "slice_3": {
+            "box_iou": 0.14929324912244893,
+            "pivot_error": 22.181679377360044
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 32.04720580643498
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 54.12895897761196
+          },
+          "slice_6": {
+            "box_iou": 0.1354781157883893,
+            "pivot_error": 24.887446634799634
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 62.38234525889516
+          },
+          "slice_8": {
+            "box_iou": 0.07551308547481873,
+            "pivot_error": 29.927139856658535
+          },
+          "slice_9": {
+            "box_iou": 0.34654163989582476,
+            "pivot_error": 15.75265057061827
+          },
+          "slice_10": {
+            "box_iou": 0.23437198799808887,
+            "pivot_error": 17.309919121705924
+          },
+          "slice_11": {
+            "box_iou": 0.024071244648507736,
+            "pivot_error": 37.03274226951064
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 54.926141317227085
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.9090909090909091,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495060748364753,
+        "subject_iou": 0.8708604775849095,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese",
+          "slice_13": "cheese",
+          "slice_14": "cheese",
+          "slice_15": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.8708604775849095,
+            "pivot_error": 11.641322948874835
+          },
+          "crust": {
+            "box_iou": 0.8708604775849095,
+            "pivot_error": 11.641322948874835
+          },
+          "cheese": {
+            "box_iou": 0.7971271894324423,
+            "pivot_error": 11.641322948874835
+          },
+          "slice_1": {
+            "box_iou": 0.7934671883695499,
+            "pivot_error": 3.2383946640272274
+          },
+          "slice_2": {
+            "box_iou": 0.4041003675802945,
+            "pivot_error": 11.128818445818942
+          },
+          "slice_3": {
+            "box_iou": 0.14929324912244893,
+            "pivot_error": 22.181679377360044
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 32.04720580643498
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 54.12895897761196
+          },
+          "slice_6": {
+            "box_iou": 0.1354781157883893,
+            "pivot_error": 24.887446634799634
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 62.38234525889516
+          },
+          "slice_8": {
+            "box_iou": 0.07551308547481873,
+            "pivot_error": 29.927139856658535
+          },
+          "slice_9": {
+            "box_iou": 0.34654163989582476,
+            "pivot_error": 15.75265057061827
+          },
+          "slice_10": {
+            "box_iou": 0.23437198799808887,
+            "pivot_error": 17.309919121705924
+          },
+          "slice_11": {
+            "box_iou": 0.024071244648507736,
+            "pivot_error": 37.03274226951064
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 54.926141317227085
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.9090909090909091,
+        "placed_f1": 0.18181818181818182,
+        "soft_f1": 0.1793190563889965,
+        "subject_iou": 0.75013787113818,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese",
+          "slice_13": "cheese",
+          "slice_14": "cheese",
+          "slice_15": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.75013787113818,
+            "pivot_error": 5.940850107518287
+          },
+          "crust": {
+            "box_iou": 0.75013787113818,
+            "pivot_error": 5.940850107518287
+          },
+          "cheese": {
+            "box_iou": 0.6921908205388746,
+            "pivot_error": 5.940850107518287
+          },
+          "slice_1": {
+            "box_iou": 0.2606822878502571,
+            "pivot_error": 14.97938917312719
+          },
+          "slice_2": {
+            "box_iou": 0.03129204605418757,
+            "pivot_error": 26.685295576403117
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 33.97483921963429
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 42.58565133938895
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 59.84210307133263
+          },
+          "slice_6": {
+            "box_iou": 0.07354759644939383,
+            "pivot_error": 25.365419373627557
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 56.92859826133083
+          },
+          "slice_8": {
+            "box_iou": 0.026541888409457377,
+            "pivot_error": 33.19385635927226
+          },
+          "slice_9": {
+            "box_iou": 0.11084122811250553,
+            "pivot_error": 24.564024507396997
+          },
+          "slice_10": {
+            "box_iou": 0.24992640463177526,
+            "pivot_error": 16.099431666987496
+          },
+          "slice_11": {
+            "box_iou": 0.013466416095630946,
+            "pivot_error": 33.87785264741552
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 48.29991821939246
+          }
+        }
+      }
+    },
+    {
+      "uid": 15203,
+      "fold": 1,
+      "truth": "pizza",
+      "prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1363623582506938,
+        "subject_iou": 0.6171513709557952,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.6171513709557952,
+            "pivot_error": 7.409271219222587
+          },
+          "crust": {
+            "box_iou": 0.6171513709557952,
+            "pivot_error": 7.409271219222587
+          },
+          "cheese": {
+            "box_iou": 0.6229964956969833,
+            "pivot_error": 7.409271219222587
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 59.550930303396605
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 47.92723338562325
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 48.84404672014799
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 59.04602018764686
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 73.51841129948335
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 45.72124451499545
+          },
+          "slice_7": {
+            "box_iou": 0.1873004791962927,
+            "pivot_error": 15.738681647457001
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 38.28393527316647
+          },
+          "slice_9": {
+            "box_iou": 0.0008356569555404898,
+            "pivot_error": 37.44935914004403
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 67.35484095445553
+          },
+          "slice_11": {
+            "box_iou": 0.0,
+            "pivot_error": 50.76487072769909
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 65.26088338353995
+          }
+        }
+      },
+      "image": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1965716735912006,
+        "subject_iou": 0.9114410038307796,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.9114410038307796,
+            "pivot_error": 2.1850629281556198
+          },
+          "crust": {
+            "box_iou": 0.9114410038307796,
+            "pivot_error": 2.1850629281556198
+          },
+          "cheese": {
+            "box_iou": 0.8757675088464716,
+            "pivot_error": 6.141433057520042
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 35.97846161247032
+          },
+          "slice_2": {
+            "box_iou": 0.01815537663870505,
+            "pivot_error": 29.82963962236219
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 35.35978789529145
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 54.41191413651977
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 72.7318705932963
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 41.54143232966335
+          },
+          "slice_7": {
+            "box_iou": 0.19334630552850376,
+            "pivot_error": 17.1121302005332
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 44.97088057843652
+          },
+          "slice_9": {
+            "box_iou": 0.038423905192768906,
+            "pivot_error": 25.720709554753746
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 52.091109606150646
+          },
+          "slice_11": {
+            "box_iou": 0.0,
+            "pivot_error": 51.038342449574124
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 61.58496569780647
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1965716735912006,
+        "subject_iou": 0.9114410038307796,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.9114410038307796,
+            "pivot_error": 2.1850629281556198
+          },
+          "crust": {
+            "box_iou": 0.9114410038307796,
+            "pivot_error": 2.1850629281556198
+          },
+          "cheese": {
+            "box_iou": 0.8757675088464716,
+            "pivot_error": 6.141433057520042
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 35.97846161247032
+          },
+          "slice_2": {
+            "box_iou": 0.01815537663870505,
+            "pivot_error": 29.82963962236219
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 35.35978789529145
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 54.41191413651977
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 72.7318705932963
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 41.54143232966335
+          },
+          "slice_7": {
+            "box_iou": 0.19334630552850376,
+            "pivot_error": 17.1121302005332
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 44.97088057843652
+          },
+          "slice_9": {
+            "box_iou": 0.038423905192768906,
+            "pivot_error": 25.720709554753746
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 52.091109606150646
+          },
+          "slice_11": {
+            "box_iou": 0.0,
+            "pivot_error": 51.038342449574124
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 61.58496569780647
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1363623582506938,
+        "subject_iou": 0.6171513709557952,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.6171513709557952,
+            "pivot_error": 7.409271219222587
+          },
+          "crust": {
+            "box_iou": 0.6171513709557952,
+            "pivot_error": 7.409271219222587
+          },
+          "cheese": {
+            "box_iou": 0.6229964956969833,
+            "pivot_error": 7.409271219222587
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 59.550930303396605
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 47.92723338562325
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 48.84404672014799
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 59.04602018764686
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 73.51841129948335
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 45.72124451499545
+          },
+          "slice_7": {
+            "box_iou": 0.1873004791962927,
+            "pivot_error": 15.738681647457001
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 38.28393527316647
+          },
+          "slice_9": {
+            "box_iou": 0.0008356569555404898,
+            "pivot_error": 37.44935914004403
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 67.35484095445553
+          },
+          "slice_11": {
+            "box_iou": 0.0,
+            "pivot_error": 50.76487072769909
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 65.26088338353995
+          }
+        }
+      }
+    },
+    {
+      "uid": 397,
+      "fold": 2,
+      "truth": "pizza",
+      "prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1722586815705565,
+        "subject_iou": 0.7274349630685079,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.7274349630685079,
+            "pivot_error": 13.47004083141548
+          },
+          "crust": {
+            "box_iou": 0.7274349630685079,
+            "pivot_error": 13.47004083141548
+          },
+          "cheese": {
+            "box_iou": 0.6567108172444956,
+            "pivot_error": 13.47004083141548
+          },
+          "slice_1": {
+            "box_iou": 0.144754120936588,
+            "pivot_error": 24.94591950600338
+          },
+          "slice_2": {
+            "box_iou": 0.09679723174394846,
+            "pivot_error": 25.63774756096955
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 46.03016076443792
+          },
+          "slice_4": {
+            "box_iou": 0.013456743441914746,
+            "pivot_error": 34.40974425943907
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 45.103513166936345
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 55.10908908700995
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 72.17696308379841
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 104.87694980309067
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 46.58178184655457
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 54.7376333065287
+          },
+          "slice_11": {
+            "box_iou": 0.21729138405438445,
+            "pivot_error": 19.46831271579537
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 49.11215328205434
+          }
+        }
+      },
+      "image": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18946499418264437,
+        "subject_iou": 0.8753643599941521,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.8753643599941521,
+            "pivot_error": 4.160048076645266
+          },
+          "crust": {
+            "box_iou": 0.8753643599941521,
+            "pivot_error": 4.160048076645266
+          },
+          "cheese": {
+            "box_iou": 0.85399455732336,
+            "pivot_error": 4.160048076645266
+          },
+          "slice_1": {
+            "box_iou": 0.0395020576959251,
+            "pivot_error": 29.86835449099933
+          },
+          "slice_2": {
+            "box_iou": 0.14770714922381045,
+            "pivot_error": 25.140604606890427
+          },
+          "slice_3": {
+            "box_iou": 0.013987548773654952,
+            "pivot_error": 37.847750263390814
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 47.8359237393823
+          },
+          "slice_5": {
+            "box_iou": 0.0009631992999222444,
+            "pivot_error": 30.80292193932258
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 33.7037579507093
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 54.47735033938417
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 100.97039219494
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 43.01456962472135
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 62.109622442903316
+          },
+          "slice_11": {
+            "box_iou": 0.032655810760183125,
+            "pivot_error": 35.08233173550469
+          },
+          "slice_12": {
+            "box_iou": 0.0024358696745055124,
+            "pivot_error": 37.90999472434677
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18946499418264437,
+        "subject_iou": 0.8753643599941521,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.8753643599941521,
+            "pivot_error": 4.160048076645266
+          },
+          "crust": {
+            "box_iou": 0.8753643599941521,
+            "pivot_error": 4.160048076645266
+          },
+          "cheese": {
+            "box_iou": 0.85399455732336,
+            "pivot_error": 4.160048076645266
+          },
+          "slice_1": {
+            "box_iou": 0.0395020576959251,
+            "pivot_error": 29.86835449099933
+          },
+          "slice_2": {
+            "box_iou": 0.14770714922381045,
+            "pivot_error": 25.140604606890427
+          },
+          "slice_3": {
+            "box_iou": 0.013987548773654952,
+            "pivot_error": 37.847750263390814
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 47.8359237393823
+          },
+          "slice_5": {
+            "box_iou": 0.0009631992999222444,
+            "pivot_error": 30.80292193932258
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 33.7037579507093
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 54.47735033938417
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 100.97039219494
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 43.01456962472135
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 62.109622442903316
+          },
+          "slice_11": {
+            "box_iou": 0.032655810760183125,
+            "pivot_error": 35.08233173550469
+          },
+          "slice_12": {
+            "box_iou": 0.0024358696745055124,
+            "pivot_error": 37.90999472434677
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1722586815705565,
+        "subject_iou": 0.7274349630685079,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.7274349630685079,
+            "pivot_error": 13.47004083141548
+          },
+          "crust": {
+            "box_iou": 0.7274349630685079,
+            "pivot_error": 13.47004083141548
+          },
+          "cheese": {
+            "box_iou": 0.6567108172444956,
+            "pivot_error": 13.47004083141548
+          },
+          "slice_1": {
+            "box_iou": 0.144754120936588,
+            "pivot_error": 24.94591950600338
+          },
+          "slice_2": {
+            "box_iou": 0.09679723174394846,
+            "pivot_error": 25.63774756096955
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 46.03016076443792
+          },
+          "slice_4": {
+            "box_iou": 0.013456743441914746,
+            "pivot_error": 34.40974425943907
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 45.103513166936345
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 55.10908908700995
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 72.17696308379841
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 104.87694980309067
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 46.58178184655457
+          },
+          "slice_10": {
+            "box_iou": 0.0,
+            "pivot_error": 54.7376333065287
+          },
+          "slice_11": {
+            "box_iou": 0.21729138405438445,
+            "pivot_error": 19.46831271579537
+          },
+          "slice_12": {
+            "box_iou": 0.0,
+            "pivot_error": 49.11215328205434
+          }
+        }
+      }
+    },
+    {
+      "uid": 21197,
+      "fold": 3,
+      "truth": "pizza",
+      "prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.8571428571428571,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.1136952780363988,
+        "subject_iou": 0.5384088659401544,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "lemon": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.5384088659401544,
+            "pivot_error": 16.056590547186534
+          },
+          "crust": {
+            "box_iou": 0.5384088659401544,
+            "pivot_error": 16.056590547186534
+          },
+          "cheese": {
+            "box_iou": 0.5149161606292746,
+            "pivot_error": 16.056590547186534
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 34.196163527507004
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 47.95235656357256
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 59.936020888944576
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 46.36698933508623
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 39.95871494430219
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 53.096705170848395
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 44.56809845618275
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 31.31969987084806
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 41.86335509726854
+          }
+        }
+      },
+      "image": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.8571428571428571,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.1262146748797755,
+        "subject_iou": 0.5871395489223276,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "lemon": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.5871395489223276,
+            "pivot_error": 10.858959434494636
+          },
+          "crust": {
+            "box_iou": 0.5871395489223276,
+            "pivot_error": 10.858959434494636
+          },
+          "cheese": {
+            "box_iou": 0.5732763310122125,
+            "pivot_error": 10.858959434494636
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 36.81654519370333
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 34.83250493432822
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 43.689412905187915
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 33.35230876566118
+          },
+          "slice_5": {
+            "box_iou": 0.007663431345545015,
+            "pivot_error": 31.29504753151847
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 46.47670599343289
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 31.52734210173767
+          },
+          "slice_8": {
+            "box_iou": 0.011786588114444286,
+            "pivot_error": 26.940417591418292
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 49.76266572441633
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.8571428571428571,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.1262146748797755,
+        "subject_iou": 0.5871395489223276,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "lemon": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.5871395489223276,
+            "pivot_error": 10.858959434494636
+          },
+          "crust": {
+            "box_iou": 0.5871395489223276,
+            "pivot_error": 10.858959434494636
+          },
+          "cheese": {
+            "box_iou": 0.5732763310122125,
+            "pivot_error": 10.858959434494636
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 36.81654519370333
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 34.83250493432822
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 43.689412905187915
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 33.35230876566118
+          },
+          "slice_5": {
+            "box_iou": 0.007663431345545015,
+            "pivot_error": 31.29504753151847
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 46.47670599343289
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 31.52734210173767
+          },
+          "slice_8": {
+            "box_iou": 0.011786588114444286,
+            "pivot_error": 26.940417591418292
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 49.76266572441633
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "pizza",
+        "correct": 1,
+        "links_f1": 0.8571428571428571,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.1136952780363988,
+        "subject_iou": 0.5384088659401544,
+        "expected": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "lemon": "cheese"
+        },
+        "inferred": {
+          "pizza": "setting",
+          "crust": "pizza",
+          "cheese": "pizza",
+          "slice_1": "cheese",
+          "slice_2": "cheese",
+          "slice_3": "cheese",
+          "slice_4": "cheese",
+          "slice_5": "cheese",
+          "slice_6": "cheese",
+          "slice_7": "cheese",
+          "slice_8": "cheese",
+          "slice_9": "cheese",
+          "slice_10": "cheese",
+          "slice_11": "cheese",
+          "slice_12": "cheese"
+        },
+        "matching": {
+          "pizza": {
+            "box_iou": 0.5384088659401544,
+            "pivot_error": 16.056590547186534
+          },
+          "crust": {
+            "box_iou": 0.5384088659401544,
+            "pivot_error": 16.056590547186534
+          },
+          "cheese": {
+            "box_iou": 0.5149161606292746,
+            "pivot_error": 16.056590547186534
+          },
+          "slice_1": {
+            "box_iou": 0.0,
+            "pivot_error": 34.196163527507004
+          },
+          "slice_2": {
+            "box_iou": 0.0,
+            "pivot_error": 47.95235656357256
+          },
+          "slice_3": {
+            "box_iou": 0.0,
+            "pivot_error": 59.936020888944576
+          },
+          "slice_4": {
+            "box_iou": 0.0,
+            "pivot_error": 46.36698933508623
+          },
+          "slice_5": {
+            "box_iou": 0.0,
+            "pivot_error": 39.95871494430219
+          },
+          "slice_6": {
+            "box_iou": 0.0,
+            "pivot_error": 53.096705170848395
+          },
+          "slice_7": {
+            "box_iou": 0.0,
+            "pivot_error": 44.56809845618275
+          },
+          "slice_8": {
+            "box_iou": 0.0,
+            "pivot_error": 31.31969987084806
+          },
+          "slice_9": {
+            "box_iou": 0.0,
+            "pivot_error": 41.86335509726854
+          }
+        }
+      }
+    },
+    {
+      "uid": 8892,
+      "fold": 0,
+      "truth": "clock",
+      "prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.2633329763599501,
+        "subject_iou": 0.5260493804662315,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.5260493804662315,
+            "pivot_error": 18.924875164713775
+          },
+          "dial": {
+            "box_iou": 0.5272825249735691,
+            "pivot_error": 18.924875164713775
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 18.924875164713775
+          },
+          "minute": {
+            "box_iou": 0.0,
+            "pivot_error": 18.924875164713775
+          }
+        }
+      },
+      "image": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.4958084750128821,
+        "subject_iou": 0.9645779567888128,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.9645779567888128,
+            "pivot_error": 1.0977249200050148
+          },
+          "dial": {
+            "box_iou": 0.9504145214373072,
+            "pivot_error": 1.0977249200050148
+          },
+          "hour": {
+            "box_iou": 0.011657457540971245,
+            "pivot_error": 1.0977249200050148
+          },
+          "minute": {
+            "box_iou": 0.05658396428443727,
+            "pivot_error": 1.0977249200050148
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.4958084750128821,
+        "subject_iou": 0.9645779567888128,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.9645779567888128,
+            "pivot_error": 1.0977249200050148
+          },
+          "dial": {
+            "box_iou": 0.9504145214373072,
+            "pivot_error": 1.0977249200050148
+          },
+          "hour": {
+            "box_iou": 0.011657457540971245,
+            "pivot_error": 1.0977249200050148
+          },
+          "minute": {
+            "box_iou": 0.05658396428443727,
+            "pivot_error": 1.0977249200050148
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.2633329763599501,
+        "subject_iou": 0.5260493804662315,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.5260493804662315,
+            "pivot_error": 18.924875164713775
+          },
+          "dial": {
+            "box_iou": 0.5272825249735691,
+            "pivot_error": 18.924875164713775
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 18.924875164713775
+          },
+          "minute": {
+            "box_iou": 0.0,
+            "pivot_error": 18.924875164713775
+          }
+        }
+      }
+    },
+    {
+      "uid": 14974,
+      "fold": 1,
+      "truth": "clock",
+      "prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.06487246231978622,
+        "subject_iou": 0.15335356770276776,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.15335356770276776,
+            "pivot_error": 71.92781103300725
+          },
+          "dial": {
+            "box_iou": 0.1061362815763771,
+            "pivot_error": 71.92781103300725
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 71.92781103300725
+          },
+          "minute": {
+            "box_iou": 0.0,
+            "pivot_error": 71.92781103300725
+          }
+        }
+      },
+      "image": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 1.0,
+        "soft_f1": 0.6925033625050141,
+        "subject_iou": 0.8815411341940289,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.8815411341940289,
+            "pivot_error": 1.3807968713753622
+          },
+          "dial": {
+            "box_iou": 0.8960810258417108,
+            "pivot_error": 1.3807968713753622
+          },
+          "hour": {
+            "box_iou": 0.48535177319493256,
+            "pivot_error": 1.3807968713753622
+          },
+          "minute": {
+            "box_iou": 0.5070395167893843,
+            "pivot_error": 1.3807968713753622
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 1.0,
+        "soft_f1": 0.6925033625050141,
+        "subject_iou": 0.8815411341940289,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.8815411341940289,
+            "pivot_error": 1.3807968713753622
+          },
+          "dial": {
+            "box_iou": 0.8960810258417108,
+            "pivot_error": 1.3807968713753622
+          },
+          "hour": {
+            "box_iou": 0.48535177319493256,
+            "pivot_error": 1.3807968713753622
+          },
+          "minute": {
+            "box_iou": 0.5070395167893843,
+            "pivot_error": 1.3807968713753622
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.06487246231978622,
+        "subject_iou": 0.15335356770276776,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.15335356770276776,
+            "pivot_error": 71.92781103300725
+          },
+          "dial": {
+            "box_iou": 0.1061362815763771,
+            "pivot_error": 71.92781103300725
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 71.92781103300725
+          },
+          "minute": {
+            "box_iou": 0.0,
+            "pivot_error": 71.92781103300725
+          }
+        }
+      }
+    },
+    {
+      "uid": 15073,
+      "fold": 2,
+      "truth": "clock",
+      "prior": {
+        "guessed": "laptop",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {}
+      },
+      "image": {
+        "guessed": "laptop",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {}
+      },
+      "supplied_label": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 1.0,
+        "soft_f1": 0.7685025913349949,
+        "subject_iou": 0.8567300666666667,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.8567300666666667,
+            "pivot_error": 1.6490603384958311
+          },
+          "dial": {
+            "box_iou": 0.8870939064932879,
+            "pivot_error": 1.6490603384958311
+          },
+          "hour": {
+            "box_iou": 0.6810332817621223,
+            "pivot_error": 1.6490603384958311
+          },
+          "minute": {
+            "box_iou": 0.6491531104179026,
+            "pivot_error": 1.6490603384958311
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.22657727893553575,
+        "subject_iou": 0.461078258343482,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.461078258343482,
+            "pivot_error": 23.336548587998184
+          },
+          "dial": {
+            "box_iou": 0.4452308573986611,
+            "pivot_error": 23.336548587998184
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 23.336548587998184
+          },
+          "minute": {
+            "box_iou": 0.0,
+            "pivot_error": 23.336548587998184
+          }
+        }
+      }
+    },
+    {
+      "uid": 34826,
+      "fold": 3,
+      "truth": "clock",
+      "prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.1950373708191026,
+        "subject_iou": 0.4100015875953507,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.4100015875953507,
+            "pivot_error": 44.70076621267245
+          },
+          "dial": {
+            "box_iou": 0.32325046361986454,
+            "pivot_error": 44.70076621267245
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 44.70076621267245
+          },
+          "minute": {
+            "box_iou": 0.04689743206119522,
+            "pivot_error": 44.70076621267245
+          }
+        }
+      },
+      "image": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.37990975947767536,
+        "subject_iou": 0.6844923611111111,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.6844923611111111,
+            "pivot_error": 3.3395209237254315
+          },
+          "dial": {
+            "box_iou": 0.7885210630872889,
+            "pivot_error": 3.3395209237254315
+          },
+          "hour": {
+            "box_iou": 0.0030877682272270773,
+            "pivot_error": 3.3395209237254315
+          },
+          "minute": {
+            "box_iou": 0.04353784548507427,
+            "pivot_error": 3.3395209237254315
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.37990975947767536,
+        "subject_iou": 0.6844923611111111,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.6844923611111111,
+            "pivot_error": 3.3395209237254315
+          },
+          "dial": {
+            "box_iou": 0.7885210630872889,
+            "pivot_error": 3.3395209237254315
+          },
+          "hour": {
+            "box_iou": 0.0030877682272270773,
+            "pivot_error": 3.3395209237254315
+          },
+          "minute": {
+            "box_iou": 0.04353784548507427,
+            "pivot_error": 3.3395209237254315
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "clock",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.5,
+        "soft_f1": 0.1950373708191026,
+        "subject_iou": 0.4100015875953507,
+        "expected": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {
+          "clock": {
+            "box_iou": 0.4100015875953507,
+            "pivot_error": 44.70076621267245
+          },
+          "dial": {
+            "box_iou": 0.32325046361986454,
+            "pivot_error": 44.70076621267245
+          },
+          "hour": {
+            "box_iou": 0.0,
+            "pivot_error": 44.70076621267245
+          },
+          "minute": {
+            "box_iou": 0.04689743206119522,
+            "pivot_error": 44.70076621267245
+          }
+        }
+      }
+    },
+    {
+      "uid": 11202,
+      "fold": 0,
+      "truth": "giraffe",
+      "prior": {
+        "guessed": "clock",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {}
+      },
+      "image": {
+        "guessed": "clock",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {}
+      },
+      "supplied_label": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.29511586772647636,
+        "subject_iou": 0.6675270444789789,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6675270444789789,
+            "pivot_error": 18.493728666767012
+          },
+          "neck": {
+            "box_iou": 0.6675270444789789,
+            "pivot_error": 18.493728666767012
+          },
+          "head": {
+            "box_iou": 0.5487851324162134,
+            "pivot_error": 13.043511797058335
+          },
+          "ear_1": {
+            "box_iou": 0.034413918847924836,
+            "pivot_error": 39.2944703488926
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 28.82078763670418
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 27.32934137515941
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.3076923076923077,
+        "soft_f1": 0.23896289075443608,
+        "subject_iou": 0.6443734014254634,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6443734014254634,
+            "pivot_error": 40.74405109951634
+          },
+          "neck": {
+            "box_iou": 0.6443734014254634,
+            "pivot_error": 40.74405109951634
+          },
+          "head": {
+            "box_iou": 0.26451198705290785,
+            "pivot_error": 40.74405109951634
+          },
+          "ear_1": {
+            "box_iou": 0.0,
+            "pivot_error": 67.22020678337726
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 43.43797992540629
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 34.69519419170326
+          }
+        }
+      }
+    },
+    {
+      "uid": 31367,
+      "fold": 1,
+      "truth": "giraffe",
+      "prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.29535196792956214,
+        "subject_iou": 0.6176598077064903,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6176598077064903,
+            "pivot_error": 18.06648277889197
+          },
+          "neck": {
+            "box_iou": 0.6176598077064903,
+            "pivot_error": 18.06648277889197
+          },
+          "head": {
+            "box_iou": 0.4590983586248521,
+            "pivot_error": 18.06648277889197
+          },
+          "ear_1": {
+            "box_iou": 0.22536981750432122,
+            "pivot_error": 16.033418225693485
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 58.12665137439107
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 35.3740597048176
+          }
+        }
+      },
+      "image": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30144959849785924,
+        "subject_iou": 0.6023296688927109,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6023296688927109,
+            "pivot_error": 13.23859886846037
+          },
+          "neck": {
+            "box_iou": 0.6023296688927109,
+            "pivot_error": 9.51124071822389
+          },
+          "head": {
+            "box_iou": 0.6759490826475726,
+            "pivot_error": 7.246937284122172
+          },
+          "ear_1": {
+            "box_iou": 0.0788139698030907,
+            "pivot_error": 4.88836373442075
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 40.05134704351403
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 16.901704056100385
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30144959849785924,
+        "subject_iou": 0.6023296688927109,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6023296688927109,
+            "pivot_error": 13.23859886846037
+          },
+          "neck": {
+            "box_iou": 0.6023296688927109,
+            "pivot_error": 9.51124071822389
+          },
+          "head": {
+            "box_iou": 0.6759490826475726,
+            "pivot_error": 7.246937284122172
+          },
+          "ear_1": {
+            "box_iou": 0.0788139698030907,
+            "pivot_error": 4.88836373442075
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 40.05134704351403
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 16.901704056100385
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.29535196792956214,
+        "subject_iou": 0.6176598077064903,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6176598077064903,
+            "pivot_error": 18.06648277889197
+          },
+          "neck": {
+            "box_iou": 0.6176598077064903,
+            "pivot_error": 18.06648277889197
+          },
+          "head": {
+            "box_iou": 0.4590983586248521,
+            "pivot_error": 18.06648277889197
+          },
+          "ear_1": {
+            "box_iou": 0.22536981750432122,
+            "pivot_error": 16.033418225693485
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 58.12665137439107
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 35.3740597048176
+          }
+        }
+      }
+    },
+    {
+      "uid": 68203,
+      "fold": 2,
+      "truth": "giraffe",
+      "prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.2855057092855962,
+        "subject_iou": 0.6418130880807624,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6418130880807624,
+            "pivot_error": 19.659582905036423
+          },
+          "neck": {
+            "box_iou": 0.6418130880807624,
+            "pivot_error": 19.659582905036423
+          },
+          "head": {
+            "box_iou": 0.49286464311129347,
+            "pivot_error": 19.659582905036423
+          },
+          "ear_1": {
+            "box_iou": 0.07929629108355696,
+            "pivot_error": 26.50176786555946
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 49.195212165413
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 25.624006322197165
+          }
+        }
+      },
+      "image": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.6153846153846154,
+        "soft_f1": 0.32096232095065014,
+        "subject_iou": 0.6074687224018438,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6074687224018438,
+            "pivot_error": 22.24084755579247
+          },
+          "neck": {
+            "box_iou": 0.6074687224018438,
+            "pivot_error": 23.224263174533654
+          },
+          "head": {
+            "box_iou": 0.3200519868915808,
+            "pivot_error": 23.224263174533654
+          },
+          "ear_1": {
+            "box_iou": 0.24098249944678274,
+            "pivot_error": 13.361953450001245
+          },
+          "muzzle": {
+            "box_iou": 0.0039711745738326976,
+            "pivot_error": 36.96573683832097
+          },
+          "eye": {
+            "box_iou": 0.30631198046334196,
+            "pivot_error": 3.4591328393110365
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.6153846153846154,
+        "soft_f1": 0.32096232095065014,
+        "subject_iou": 0.6074687224018438,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6074687224018438,
+            "pivot_error": 22.24084755579247
+          },
+          "neck": {
+            "box_iou": 0.6074687224018438,
+            "pivot_error": 23.224263174533654
+          },
+          "head": {
+            "box_iou": 0.3200519868915808,
+            "pivot_error": 23.224263174533654
+          },
+          "ear_1": {
+            "box_iou": 0.24098249944678274,
+            "pivot_error": 13.361953450001245
+          },
+          "muzzle": {
+            "box_iou": 0.0039711745738326976,
+            "pivot_error": 36.96573683832097
+          },
+          "eye": {
+            "box_iou": 0.30631198046334196,
+            "pivot_error": 3.4591328393110365
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.2855057092855962,
+        "subject_iou": 0.6418130880807624,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.6418130880807624,
+            "pivot_error": 19.659582905036423
+          },
+          "neck": {
+            "box_iou": 0.6418130880807624,
+            "pivot_error": 19.659582905036423
+          },
+          "head": {
+            "box_iou": 0.49286464311129347,
+            "pivot_error": 19.659582905036423
+          },
+          "ear_1": {
+            "box_iou": 0.07929629108355696,
+            "pivot_error": 26.50176786555946
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 49.195212165413
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 25.624006322197165
+          }
+        }
+      }
+    },
+    {
+      "uid": 26988,
+      "fold": 3,
+      "truth": "giraffe",
+      "prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.3076923076923077,
+        "soft_f1": 0.1866736030630402,
+        "subject_iou": 0.5029144621946985,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.5029144621946985,
+            "pivot_error": 47.32799699966183
+          },
+          "neck": {
+            "box_iou": 0.5029144621946985,
+            "pivot_error": 47.32799699966183
+          },
+          "head": {
+            "box_iou": 0.20754949552036428,
+            "pivot_error": 47.32799699966183
+          },
+          "ear_1": {
+            "box_iou": 0.0,
+            "pivot_error": 69.97389870516005
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 50.345928335864464
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 55.74056063586013
+          }
+        }
+      },
+      "image": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.18022479609112482,
+        "subject_iou": 0.33074376671296707,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.33074376671296707,
+            "pivot_error": 22.364959199605096
+          },
+          "neck": {
+            "box_iou": 0.33074376671296707,
+            "pivot_error": 25.820274979170915
+          },
+          "head": {
+            "box_iou": 0.42052893449598744,
+            "pivot_error": 26.249499042838885
+          },
+          "ear_1": {
+            "box_iou": 0.0,
+            "pivot_error": 27.67499412827399
+          },
+          "muzzle": {
+            "box_iou": 0.0894447066703897,
+            "pivot_error": 25.889381993396437
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 31.498992047365576
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.18022479609112482,
+        "subject_iou": 0.33074376671296707,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.33074376671296707,
+            "pivot_error": 22.364959199605096
+          },
+          "neck": {
+            "box_iou": 0.33074376671296707,
+            "pivot_error": 25.820274979170915
+          },
+          "head": {
+            "box_iou": 0.42052893449598744,
+            "pivot_error": 26.249499042838885
+          },
+          "ear_1": {
+            "box_iou": 0.0,
+            "pivot_error": 27.67499412827399
+          },
+          "muzzle": {
+            "box_iou": 0.0894447066703897,
+            "pivot_error": 25.889381993396437
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 31.498992047365576
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "giraffe",
+        "correct": 1,
+        "links_f1": 0.9230769230769231,
+        "placed_f1": 0.3076923076923077,
+        "soft_f1": 0.1866736030630402,
+        "subject_iou": 0.5029144621946985,
+        "expected": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "inferred": {
+          "giraffe": "setting",
+          "neck": "giraffe",
+          "head": "neck",
+          "ear_1": "head",
+          "ear_2": "head",
+          "muzzle": "head",
+          "eye": "head"
+        },
+        "matching": {
+          "giraffe": {
+            "box_iou": 0.5029144621946985,
+            "pivot_error": 47.32799699966183
+          },
+          "neck": {
+            "box_iou": 0.5029144621946985,
+            "pivot_error": 47.32799699966183
+          },
+          "head": {
+            "box_iou": 0.20754949552036428,
+            "pivot_error": 47.32799699966183
+          },
+          "ear_1": {
+            "box_iou": 0.0,
+            "pivot_error": 69.97389870516005
+          },
+          "muzzle": {
+            "box_iou": 0.0,
+            "pivot_error": 50.345928335864464
+          },
+          "eye": {
+            "box_iou": 0.0,
+            "pivot_error": 55.74056063586013
+          }
+        }
+      }
+    },
+    {
+      "uid": 3483,
+      "fold": 0,
+      "truth": "laptop",
+      "prior": {
+        "guessed": "clock",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {}
+      },
+      "image": {
+        "guessed": "clock",
+        "correct": 0,
+        "links_f1": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0,
+        "subject_iou": 0.0,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop"
+        },
+        "inferred": {
+          "clock": "setting",
+          "dial": "clock",
+          "hour": "dial",
+          "minute": "dial"
+        },
+        "matching": {}
+      },
+      "supplied_label": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 0.8888888888888888,
+        "placed_f1": 0.6666666666666666,
+        "soft_f1": 0.3054193069954606,
+        "subject_iou": 0.4245121414168848,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.4245121414168848,
+            "pivot_error": 39.08607168800672
+          },
+          "display": {
+            "box_iou": 0.42008120458924003,
+            "pivot_error": 27.00803584120844
+          },
+          "screen": {
+            "box_iou": 0.529793535473448,
+            "pivot_error": 25.165508141104567
+          },
+          "keyboard": {
+            "box_iou": 0.0,
+            "pivot_error": 52.79204864371149
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 0.8888888888888888,
+        "placed_f1": 0.6666666666666666,
+        "soft_f1": 0.38265044459094216,
+        "subject_iou": 0.5349648315361911,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.5349648315361911,
+            "pivot_error": 24.57903578255259
+          },
+          "display": {
+            "box_iou": 0.5155786985491857,
+            "pivot_error": 15.208714607092876
+          },
+          "screen": {
+            "box_iou": 0.59227973284294,
+            "pivot_error": 15.366876715845677
+          },
+          "keyboard": {
+            "box_iou": 0.07910373773092298,
+            "pivot_error": 38.89574398311466
+          }
+        }
+      }
+    },
+    {
+      "uid": 8934,
+      "fold": 1,
+      "truth": "laptop",
+      "prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.3378910675775965,
+        "subject_iou": 0.4755239233631489,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.4755239233631489,
+            "pivot_error": 50.672482670577736
+          },
+          "display": {
+            "box_iou": 0.559528962067125,
+            "pivot_error": 31.952528851407056
+          },
+          "screen": {
+            "box_iou": 0.4724973758278194,
+            "pivot_error": 27.716554619937884
+          },
+          "keyboard": {
+            "box_iou": 0.1819050766298893,
+            "pivot_error": 45.69520981459656
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 77.26513379267521
+          }
+        }
+      },
+      "image": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304,
+        "subject_iou": 0.3921058355154044,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.3921058355154044,
+            "pivot_error": 58.75695022718589
+          },
+          "display": {
+            "box_iou": 0.28223267168975125,
+            "pivot_error": 55.16901304174291
+          },
+          "screen": {
+            "box_iou": 0.17495722080118448,
+            "pivot_error": 59.546124978876655
+          },
+          "keyboard": {
+            "box_iou": 0.0714029773086751,
+            "pivot_error": 57.41671620704199
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 58.86413933797045
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304,
+        "subject_iou": 0.3921058355154044,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.3921058355154044,
+            "pivot_error": 58.75695022718589
+          },
+          "display": {
+            "box_iou": 0.28223267168975125,
+            "pivot_error": 55.16901304174291
+          },
+          "screen": {
+            "box_iou": 0.17495722080118448,
+            "pivot_error": 59.546124978876655
+          },
+          "keyboard": {
+            "box_iou": 0.0714029773086751,
+            "pivot_error": 57.41671620704199
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 58.86413933797045
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.6,
+        "soft_f1": 0.3378910675775965,
+        "subject_iou": 0.4755239233631489,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.4755239233631489,
+            "pivot_error": 50.672482670577736
+          },
+          "display": {
+            "box_iou": 0.559528962067125,
+            "pivot_error": 31.952528851407056
+          },
+          "screen": {
+            "box_iou": 0.4724973758278194,
+            "pivot_error": 27.716554619937884
+          },
+          "keyboard": {
+            "box_iou": 0.1819050766298893,
+            "pivot_error": 45.69520981459656
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 77.26513379267521
+          }
+        }
+      }
+    },
+    {
+      "uid": 20481,
+      "fold": 2,
+      "truth": "laptop",
+      "prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.3810989477959844,
+        "subject_iou": 0.70055098443988,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.70055098443988,
+            "pivot_error": 13.656881049492961
+          },
+          "display": {
+            "box_iou": 0.4029416961285251,
+            "pivot_error": 34.635607400477326
+          },
+          "screen": {
+            "box_iou": 0.34514870635524886,
+            "pivot_error": 37.38483783567879
+          },
+          "keyboard": {
+            "box_iou": 0.4568533520562683,
+            "pivot_error": 18.330324601599393
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 35.30074361822992
+          }
+        }
+      },
+      "image": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505,
+        "subject_iou": 0.8300355414144228,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.8300355414144228,
+            "pivot_error": 4.603846218109374
+          },
+          "display": {
+            "box_iou": 0.4329139774123054,
+            "pivot_error": 30.61418788731786
+          },
+          "screen": {
+            "box_iou": 0.3362190471538714,
+            "pivot_error": 30.44721497937044
+          },
+          "keyboard": {
+            "box_iou": 0.5433885408504605,
+            "pivot_error": 6.748347945979076
+          },
+          "trackpad": {
+            "box_iou": 0.24533243888341505,
+            "pivot_error": 18.60015591332503
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505,
+        "subject_iou": 0.8300355414144228,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.8300355414144228,
+            "pivot_error": 4.603846218109374
+          },
+          "display": {
+            "box_iou": 0.4329139774123054,
+            "pivot_error": 30.61418788731786
+          },
+          "screen": {
+            "box_iou": 0.3362190471538714,
+            "pivot_error": 30.44721497937044
+          },
+          "keyboard": {
+            "box_iou": 0.5433885408504605,
+            "pivot_error": 6.748347945979076
+          },
+          "trackpad": {
+            "box_iou": 0.24533243888341505,
+            "pivot_error": 18.60015591332503
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.3810989477959844,
+        "subject_iou": 0.70055098443988,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.70055098443988,
+            "pivot_error": 13.656881049492961
+          },
+          "display": {
+            "box_iou": 0.4029416961285251,
+            "pivot_error": 34.635607400477326
+          },
+          "screen": {
+            "box_iou": 0.34514870635524886,
+            "pivot_error": 37.38483783567879
+          },
+          "keyboard": {
+            "box_iou": 0.4568533520562683,
+            "pivot_error": 18.330324601599393
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 35.30074361822992
+          }
+        }
+      }
+    },
+    {
+      "uid": 11694,
+      "fold": 3,
+      "truth": "laptop",
+      "prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.2674366372028176,
+        "subject_iou": 0.46716876881439917,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.46716876881439917,
+            "pivot_error": 43.78575681657222
+          },
+          "display": {
+            "box_iou": 0.26950752703661285,
+            "pivot_error": 57.65312220513301
+          },
+          "screen": {
+            "box_iou": 0.20712069571052208,
+            "pivot_error": 59.998168305374115
+          },
+          "keyboard": {
+            "box_iou": 0.22845890501911048,
+            "pivot_error": 50.388738821288236
+          },
+          "trackpad": {
+            "box_iou": 0.16492728943344342,
+            "pivot_error": 21.40456259772668
+          }
+        }
+      },
+      "image": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.46707185146611707,
+        "subject_iou": 0.5633104870378274,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.5633104870378274,
+            "pivot_error": 22.615963388721692
+          },
+          "display": {
+            "box_iou": 0.6328482805926191,
+            "pivot_error": 1.5689486925964067
+          },
+          "screen": {
+            "box_iou": 0.739905000266566,
+            "pivot_error": 3.2262052011612643
+          },
+          "keyboard": {
+            "box_iou": 0.3992954894335726,
+            "pivot_error": 20.69672921019163
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 44.37291178185177
+          }
+        }
+      },
+      "supplied_label": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.8,
+        "soft_f1": 0.46707185146611707,
+        "subject_iou": 0.5633104870378274,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.5633104870378274,
+            "pivot_error": 22.615963388721692
+          },
+          "display": {
+            "box_iou": 0.6328482805926191,
+            "pivot_error": 1.5689486925964067
+          },
+          "screen": {
+            "box_iou": 0.739905000266566,
+            "pivot_error": 3.2262052011612643
+          },
+          "keyboard": {
+            "box_iou": 0.3992954894335726,
+            "pivot_error": 20.69672921019163
+          },
+          "trackpad": {
+            "box_iou": 0.0,
+            "pivot_error": 44.37291178185177
+          }
+        }
+      },
+      "supplied_prior": {
+        "guessed": "laptop",
+        "correct": 1,
+        "links_f1": 1.0,
+        "placed_f1": 0.2,
+        "soft_f1": 0.2674366372028176,
+        "subject_iou": 0.46716876881439917,
+        "expected": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "inferred": {
+          "laptop": "setting",
+          "display": "laptop",
+          "screen": "display",
+          "keyboard": "laptop",
+          "trackpad": "laptop"
+        },
+        "matching": {
+          "laptop": {
+            "box_iou": 0.46716876881439917,
+            "pivot_error": 43.78575681657222
+          },
+          "display": {
+            "box_iou": 0.26950752703661285,
+            "pivot_error": 57.65312220513301
+          },
+          "screen": {
+            "box_iou": 0.20712069571052208,
+            "pivot_error": 59.998168305374115
+          },
+          "keyboard": {
+            "box_iou": 0.22845890501911048,
+            "pivot_error": 50.388738821288236
+          },
+          "trackpad": {
+            "box_iou": 0.16492728943344342,
+            "pivot_error": 21.40456259772668
+          }
+        }
+      }
+    }
+  ]
+}

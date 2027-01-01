@@ -52,11 +52,24 @@ export class Part {
     p.groups[name] = { parent, pivot: [...origin], turn_deg: 0, shift: [0, 0], scale: 1 };
   }
 
+  // One shared palette entry per stripe color. Bind pitch in construction
+  // units, just like the dimensions passed to shape(), oval() and rect().
+  stripes(base, pitch, angle = 0, bend = 0) {
+    const [r,g,b] = rgb(base);
+    const dark = (r+2*g+b)/4 > 184;
+    const use = dark ? "navy" : "ivory";
+    this.scene.patterns ??= {};
+    this.scene.patterns[use] ??= {
+      type:"stripes", color:dark ? [23,44,72] : [255,240,192], duty:.36, pitch:12,
+    };
+    return {use,pitch:round(pitch*this.scale,3),angle:angle*this.dir,bend:bend*this.dir};
+  }
+
   pt(x, y) {
     return [round(this.x + x * this.scale * this.dir, 3), round(this.y + y * this.scale, 3)];
   }
 
-  shape(points, color, { name, to, side, smooth, grain, spots, text } = {}) {
+  shape(points, color, { name, to, side, smooth, grain, spots, text, pattern } = {}) {
     this.count++;
     const key = this.name + "_" + (name || String(this.count).padStart(3, "0"));
     const { surfaces } = this.scene;
@@ -74,6 +87,7 @@ export class Part {
       tone.down = side ? [0, 0, 0] : delta;
       tone.across = side ? delta.map(v => v * this.dir || 0) : [0, 0, 0];
     }
+    if (pattern !== undefined) data.pattern = pattern;
     if (smooth) data.smooth = true;
     if (grain) data.grain = [grain, 0.51, 11, 1.45, crc32(key)];
     if (spots) {

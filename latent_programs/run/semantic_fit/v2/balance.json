@@ -1,0 +1,1195 @@
+{
+  "summary": {
+    "equal_photo": {
+      "class_counts": {
+        "airplane": [
+          28,
+          34
+        ],
+        "bird": [
+          15,
+          28
+        ],
+        "clock": [
+          23,
+          30
+        ],
+        "giraffe": [
+          2,
+          5
+        ],
+        "laptop": [
+          18,
+          29
+        ],
+        "pizza": [
+          29,
+          35
+        ]
+      },
+      "total_correct": 115,
+      "n": 161,
+      "macro_accuracy": 0.6625285746482501
+    },
+    "equal_class": {
+      "class_counts": {
+        "airplane": [
+          27,
+          34
+        ],
+        "bird": [
+          13,
+          28
+        ],
+        "clock": [
+          21,
+          30
+        ],
+        "giraffe": [
+          2,
+          5
+        ],
+        "laptop": [
+          18,
+          29
+        ],
+        "pizza": [
+          29,
+          35
+        ]
+      },
+      "total_correct": 110,
+      "n": 161,
+      "macro_accuracy": 0.6346107408480633
+    }
+  },
+  "cases": [
+    {
+      "uid": 3040,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 25360,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 30457,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 35927,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 44388,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 61836,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 73727,
+      "truth": "bird",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 5396,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 22726,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 42147,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 52035,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 64629,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 69196,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 78674,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 80518,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 84558,
+      "truth": "airplane",
+      "fold": 0,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 1536,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 14353,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 16733,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 32523,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 41041,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 52664,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 64005,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 72273,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 80911,
+      "truth": "pizza",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 1505,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 7361,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 20563,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 41995,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 46603,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 59399,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 72989,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 85302,
+      "truth": "clock",
+      "fold": 0,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 18886,
+      "truth": "giraffe",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 87007,
+      "truth": "giraffe",
+      "fold": 0,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 941,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 12443,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 22150,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 30836,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 64098,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 68136,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 74920,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 87101,
+      "truth": "laptop",
+      "fold": 0,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 11495,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 25516,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 31010,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 36004,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 47022,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 62357,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 74798,
+      "truth": "bird",
+      "fold": 1,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 11525,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 30713,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "giraffe",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 43678,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 53111,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 64908,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 74055,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 78729,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 80780,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 84870,
+      "truth": "airplane",
+      "fold": 1,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 2374,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 15183,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 24547,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 34113,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "laptop",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 47652,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 54606,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 66171,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 74041,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 82969,
+      "truth": "pizza",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 626,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 9791,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 22958,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 42711,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 49667,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 60409,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 73342,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 85765,
+      "truth": "clock",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 36546,
+      "truth": "giraffe",
+      "fold": 1,
+      "equal_photo": "giraffe",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 5589,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 13160,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 22962,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 41505,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 64186,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 68260,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 74924,
+      "truth": "laptop",
+      "fold": 1,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 15016,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 29616,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 34522,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 38965,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 50277,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "bird",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 70856,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 82021,
+      "truth": "bird",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 12728,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 31305,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 47692,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 55432,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 67726,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 74434,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 78750,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 81020,
+      "truth": "airplane",
+      "fold": 2,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 7669,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 16188,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 25951,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 35694,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 49027,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 55244,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 70477,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 79667,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 87110,
+      "truth": "pizza",
+      "fold": 2,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 6211,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 17399,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 28588,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 42751,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 53514,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 61972,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 80045,
+      "truth": "clock",
+      "fold": 2,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 48162,
+      "truth": "giraffe",
+      "fold": 2,
+      "equal_photo": "giraffe",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 7830,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 18841,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 23914,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 56433,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 65716,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 68403,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 78079,
+      "truth": "laptop",
+      "fold": 2,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 19404,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 29622,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 35195,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "giraffe",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 42007,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 54893,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 72621,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 83518,
+      "truth": "bird",
+      "fold": 3,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 15273,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 36533,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 48844,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 64332,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 68457,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 77550,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 80422,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "airplane"
+    },
+    {
+      "uid": 81126,
+      "truth": "airplane",
+      "fold": 3,
+      "equal_photo": "airplane",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 12790,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 16233,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 30012,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 35975,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 50358,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 62390,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 71265,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 80634,
+      "truth": "pizza",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 6464,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 18183,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 35763,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 45974,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 55524,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 71807,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 83986,
+      "truth": "clock",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 73916,
+      "truth": "giraffe",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 10560,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "pizza",
+      "equal_class": "pizza"
+    },
+    {
+      "uid": 21361,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 24132,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "bird",
+      "equal_class": "bird"
+    },
+    {
+      "uid": 61983,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    },
+    {
+      "uid": 66096,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "clock",
+      "equal_class": "clock"
+    },
+    {
+      "uid": 71371,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "bird",
+      "equal_class": "giraffe"
+    },
+    {
+      "uid": 79445,
+      "truth": "laptop",
+      "fold": 3,
+      "equal_photo": "laptop",
+      "equal_class": "laptop"
+    }
+  ]
+}

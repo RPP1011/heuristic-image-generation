@@ -1,0 +1,678 @@
+{
+  "summary": {
+    "v1": {
+      "correct": 0.5833333333333334,
+      "subject_iou": 0.37285674044052514,
+      "placed_f1": 0.2633352758352759,
+      "soft_f1": 0.1580285432829249
+    },
+    "recognition_only": {
+      "correct": 0.875,
+      "subject_iou": 0.4995734111520181,
+      "placed_f1": 0.36873820623820625,
+      "soft_f1": 0.2139913711703453
+    },
+    "geometry_only": {
+      "correct": 0.5833333333333334,
+      "subject_iou": 0.438082764543364,
+      "placed_f1": 0.29250194250194256,
+      "soft_f1": 0.20092257640436398
+    },
+    "v2": {
+      "correct": 0.875,
+      "subject_iou": 0.6101397557223239,
+      "placed_f1": 0.4592143967143967,
+      "soft_f1": 0.3019081596463707
+    }
+  },
+  "cases": [
+    {
+      "uid": 40971,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.5987205617007253,
+        "placed_f1": 0.5333333333333333,
+        "soft_f1": 0.2634803570274748
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.5987205617007253,
+        "placed_f1": 0.5333333333333333,
+        "soft_f1": 0.2634803570274748
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.7925573933544223,
+        "placed_f1": 0.9333333333333333,
+        "soft_f1": 0.6135867800445838
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.7925573933544223,
+        "placed_f1": 0.9333333333333333,
+        "soft_f1": 0.6135867800445838
+      }
+    },
+    {
+      "uid": 29160,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.28509098474955474,
+        "placed_f1": 0.0,
+        "soft_f1": 0.04751516412492579
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.7372449220555302,
+        "placed_f1": 0.5714285714285714,
+        "soft_f1": 0.39741628399289936
+      }
+    },
+    {
+      "uid": 29853,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.2607012941415715,
+        "placed_f1": 0.0,
+        "soft_f1": 0.060975120691335295
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.2607012941415715,
+        "placed_f1": 0.0,
+        "soft_f1": 0.060975120691335295
+      }
+    },
+    {
+      "uid": 20446,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.3902147777183918,
+        "placed_f1": 0.5,
+        "soft_f1": 0.19415811602654862
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.3902147777183918,
+        "placed_f1": 0.5,
+        "soft_f1": 0.19415811602654862
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.7443301271889838,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4246321238259778
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.7443301271889838,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4246321238259778
+      }
+    },
+    {
+      "uid": 12138,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.7368641406740633,
+        "placed_f1": 0.6,
+        "soft_f1": 0.37127541623890525
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.7368641406740633,
+        "placed_f1": 0.6,
+        "soft_f1": 0.37127541623890525
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.6429261620847926,
+        "placed_f1": 0.6,
+        "soft_f1": 0.31235107067133966
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.6429261620847926,
+        "placed_f1": 0.6,
+        "soft_f1": 0.31235107067133966
+      }
+    },
+    {
+      "uid": 17147,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.4954420900281994,
+        "placed_f1": 0.4,
+        "soft_f1": 0.16204144975029863
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.4954420900281994,
+        "placed_f1": 0.4,
+        "soft_f1": 0.16204144975029863
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.8224116779850773,
+        "placed_f1": 0.4,
+        "soft_f1": 0.32462981247337314
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.8224116779850773,
+        "placed_f1": 0.4,
+        "soft_f1": 0.32462981247337314
+      }
+    },
+    {
+      "uid": 22797,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.5554854247523188,
+        "placed_f1": 0.4,
+        "soft_f1": 0.18005231156340368
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.828744957307922,
+        "placed_f1": 0.8,
+        "soft_f1": 0.4734014549577202
+      }
+    },
+    {
+      "uid": 5991,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.7676221949187249,
+        "placed_f1": 0.6,
+        "soft_f1": 0.39395961321206435
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.7676221949187249,
+        "placed_f1": 0.6,
+        "soft_f1": 0.39395961321206435
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.7130267388161782,
+        "placed_f1": 0.6,
+        "soft_f1": 0.34195342051117816
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.7130267388161782,
+        "placed_f1": 0.6,
+        "soft_f1": 0.34195342051117816
+      }
+    },
+    {
+      "uid": 4260,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.8708604775849095,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495949803348425
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.8708604775849095,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495949803348425
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.8708604775849095,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495060748364753
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.8708604775849095,
+        "placed_f1": 0.36363636363636365,
+        "soft_f1": 0.28495060748364753
+      }
+    },
+    {
+      "uid": 15203,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.9114410038307796,
+        "placed_f1": 0.2,
+        "soft_f1": 0.19656836180926465
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.9114410038307796,
+        "placed_f1": 0.2,
+        "soft_f1": 0.19656836180926465
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.9114410038307796,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1965716735912006
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.9114410038307796,
+        "placed_f1": 0.2,
+        "soft_f1": 0.1965716735912006
+      }
+    },
+    {
+      "uid": 397,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.8753643599941521,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18943980135837618
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.8753643599941521,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18943980135837618
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.8753643599941521,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18946499418264437
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.8753643599941521,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18946499418264437
+      }
+    },
+    {
+      "uid": 21197,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.5871395489223276,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.12621312612736785
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.5871395489223276,
+        "placed_f1": 0.21428571428571427,
+        "soft_f1": 0.1262146748797755
+      }
+    },
+    {
+      "uid": 8892,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.45548689008698573,
+        "placed_f1": 0.5,
+        "soft_f1": 0.2720780076034231
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.45548689008698573,
+        "placed_f1": 0.5,
+        "soft_f1": 0.2720780076034231
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.9645779567888128,
+        "placed_f1": 0.5,
+        "soft_f1": 0.4958084750128821
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.9645779567888128,
+        "placed_f1": 0.5,
+        "soft_f1": 0.4958084750128821
+      }
+    },
+    {
+      "uid": 14974,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.48534147147584483,
+        "placed_f1": 0.5,
+        "soft_f1": 0.2384951590702987
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.8815411341940289,
+        "placed_f1": 1.0,
+        "soft_f1": 0.6925033625050141
+      }
+    },
+    {
+      "uid": 15073,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      }
+    },
+    {
+      "uid": 34826,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.3546556469478047,
+        "placed_f1": 0.5,
+        "soft_f1": 0.20650104844775544
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.3546556469478047,
+        "placed_f1": 0.5,
+        "soft_f1": 0.20650104844775544
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.6844923611111111,
+        "placed_f1": 0.5,
+        "soft_f1": 0.37990975947767536
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.6844923611111111,
+        "placed_f1": 0.5,
+        "soft_f1": 0.37990975947767536
+      }
+    },
+    {
+      "uid": 11202,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.6674895749343973,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.2950863337202885
+      },
+      "recognition_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.6675270444789789,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.29511586772647636
+      },
+      "v2": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      }
+    },
+    {
+      "uid": 31367,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.6022586752236415,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30141938535641527
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.6022586752236415,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30141938535641527
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.6023296688927109,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30144959849785924
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.6023296688927109,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.30144959849785924
+      }
+    },
+    {
+      "uid": 68203,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.6075062551176534,
+        "placed_f1": 0.6153846153846154,
+        "soft_f1": 0.320962126439078
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.6074687224018438,
+        "placed_f1": 0.6153846153846154,
+        "soft_f1": 0.32096232095065014
+      }
+    },
+    {
+      "uid": 26988,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.36411420581313036,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.1969093435358524
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.33074376671296707,
+        "placed_f1": 0.46153846153846156,
+        "soft_f1": 0.18022479609112482
+      }
+    },
+    {
+      "uid": 3483,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      }
+    },
+    {
+      "uid": 8934,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.3921058355154044,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.3921058355154044,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.3921058355154044,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.3921058355154044,
+        "placed_f1": 0.2,
+        "soft_f1": 0.18413974106300304
+      }
+    },
+    {
+      "uid": 20481,
+      "v1": {
+        "correct": 1,
+        "subject_iou": 0.8300355414144228,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.8300355414144228,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505
+      },
+      "geometry_only": {
+        "correct": 1,
+        "subject_iou": 0.8300355414144228,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.8300355414144228,
+        "placed_f1": 0.8,
+        "soft_f1": 0.47757790914289505
+      }
+    },
+    {
+      "uid": 11694,
+      "v1": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "recognition_only": {
+        "correct": 1,
+        "subject_iou": 0.5633104870378274,
+        "placed_f1": 0.8,
+        "soft_f1": 0.46707185146611707
+      },
+      "geometry_only": {
+        "correct": 0,
+        "subject_iou": 0.0,
+        "placed_f1": 0.0,
+        "soft_f1": 0.0
+      },
+      "v2": {
+        "correct": 1,
+        "subject_iou": 0.5633104870378274,
+        "placed_f1": 0.8,
+        "soft_f1": 0.46707185146611707
+      }
+    }
+  ]
+}

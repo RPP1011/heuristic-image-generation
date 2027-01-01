@@ -29,7 +29,7 @@ def standalone():
         source = re.sub(r'from "(\.[^"]+\.mjs)"', resolve, module.read_text())
         imports["postcard/"+module.relative_to(SITE).as_posix()] = uri("text/javascript", source.encode())
     assets = {name:uri("application/octet-stream", (SITE/name).read_bytes())
-              for name in ["book.npy", "fonts/codepoints.txt", "prompt-memory.json"]}
+              for name in ["book.npy", "fonts/codepoints.txt", "prompt-memory.json", "vocabulary.json"]}
     notices = "\n".join((SITE/path).read_text() for path in
                         ("CREDITS.txt", "fonts/NOTICE.txt", "fonts/LICENSE.txt", "WORDNET-LICENSE.txt"))
     body = (

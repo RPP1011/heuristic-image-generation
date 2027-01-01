@@ -1,0 +1,241 @@
+[
+  {
+    "index": 0,
+    "figure": "1 · jacket",
+    "prompt": "A studio portrait of a woman in a red leather jacket behind vertically ribbed glass.",
+    "number": 1,
+    "results": {
+      "transfer": {
+        "source": "examples",
+        "example": 1,
+        "edits": [
+          {
+            "color": "red",
+            "word": "behind",
+            "group": "head",
+            "distance": 3
+          }
+        ],
+        "base_tones_changed": 46,
+        "scene_folder": "transfer",
+        "scene_sha256": "e1ae590c3c4f374a6d9234b8470c9dc0f5c336cf1c8d63ec69f1c79ca1c70d2d"
+      },
+      "frozen": {
+        "source": "examples",
+        "example": 1,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "frozen",
+        "scene_sha256": "18fcde9b8e8fa5b29d40e69603720a116178f07d0d1ee8d4e4155ec99f3e7934"
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "source": "previous",
+        "example": null,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "previous",
+        "scene_sha256": "a6fcf0f8bb9e8023f38744af2cb3fd872a99caf0d75fc3076c419f540bb935d1"
+      }
+    }
+  },
+  {
+    "index": 2,
+    "figure": "1 · windowsill",
+    "prompt": "A bold oil painting of a cat curled up on a windowsill.",
+    "number": 2,
+    "results": {
+      "transfer": {
+        "source": "examples",
+        "example": 3,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "transfer",
+        "scene_sha256": "ff60324ac6a472e8a6ac53242a646cb2f094cbb57e1b6c707b4ec18434c59827"
+      },
+      "frozen": {
+        "source": "examples",
+        "example": 3,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "transfer",
+        "scene_sha256": "ff60324ac6a472e8a6ac53242a646cb2f094cbb57e1b6c707b4ec18434c59827"
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "source": "previous",
+        "example": null,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "previous",
+        "scene_sha256": "184aa3651e6bbac693f1b1f8cb62f7ae799655af8f346241f26f605ade04fe38"
+      }
+    }
+  },
+  {
+    "index": 4,
+    "figure": "1 · castle",
+    "prompt": "An 8-bit castle beside a river, with two planets in the sky.",
+    "number": 3,
+    "results": {
+      "transfer": {
+        "error": "One planet is supported"
+      },
+      "frozen": {
+        "error": "One planet is supported"
+      },
+      "browser": {
+        "error": "One planet is supported"
+      },
+      "previous": {
+        "error": "No supported subject"
+      }
+    }
+  },
+  {
+    "index": 7,
+    "figure": "2a · text-to-image",
+    "prompt": "A woman wearing a teal blouse against a plain teal background, looking at the camera with a gentle smile.",
+    "number": 4,
+    "results": {
+      "transfer": {
+        "source": "examples",
+        "example": 1,
+        "edits": [
+          {
+            "color": "teal",
+            "word": "background",
+            "group": "background",
+            "distance": 0
+          }
+        ],
+        "base_tones_changed": 1,
+        "scene_folder": "transfer",
+        "scene_sha256": "deb3cee66433af81b91edf7c89b16ba928fcdbaf33c310d06a0451256cbc80b3"
+      },
+      "frozen": {
+        "source": "examples",
+        "example": 1,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "frozen",
+        "scene_sha256": "18fcde9b8e8fa5b29d40e69603720a116178f07d0d1ee8d4e4155ec99f3e7934"
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "source": "previous",
+        "example": null,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "previous",
+        "scene_sha256": "a6fcf0f8bb9e8023f38744af2cb3fd872a99caf0d75fc3076c419f540bb935d1"
+      }
+    }
+  },
+  {
+    "index": 8,
+    "figure": "3 · row 5",
+    "prompt": "A photo in a café: three friends lean toward the camera, with every face clearly visible.",
+    "number": 5,
+    "results": {
+      "transfer": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "frozen": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "error": "No supported subject"
+      }
+    }
+  },
+  {
+    "index": 10,
+    "figure": "3 · row 7",
+    "prompt": "Two red pandas resting on a mossy tree branch in soft forest light.",
+    "number": 6,
+    "results": {
+      "transfer": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "frozen": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "error": "No supported subject"
+      }
+    }
+  },
+  {
+    "index": 11,
+    "figure": "8a · row 1",
+    "prompt": "a photo of a spoon",
+    "number": 7,
+    "results": {
+      "transfer": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "frozen": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "browser": {
+        "error": "Name a lighthouse, train, reef, skyline, balloon, still life or rocket. See the prompt guide."
+      },
+      "previous": {
+        "error": "No supported subject"
+      }
+    }
+  },
+  {
+    "index": 12,
+    "figure": "11a · portrait",
+    "prompt": "A cinematic portrait of a young woman surrounded by flowers, soft natural light.",
+    "number": 8,
+    "results": {
+      "transfer": {
+        "source": "examples",
+        "example": 1,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "transfer",
+        "scene_sha256": "18fcde9b8e8fa5b29d40e69603720a116178f07d0d1ee8d4e4155ec99f3e7934"
+      },
+      "frozen": {
+        "source": "examples",
+        "example": 1,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "transfer",
+        "scene_sha256": "18fcde9b8e8fa5b29d40e69603720a116178f07d0d1ee8d4e4155ec99f3e7934"
+      },
+      "browser": {
+        "source": "browser",
+        "example": null,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "browser",
+        "scene_sha256": "fead816d6cc6b4a6fc2791cf2891f37dae1dafdcd14e38f1409fb5d1046b6327"
+      },
+      "previous": {
+        "source": "previous",
+        "example": null,
+        "edits": [],
+        "base_tones_changed": 0,
+        "scene_folder": "previous",
+        "scene_sha256": "a6fcf0f8bb9e8023f38744af2cb3fd872a99caf0d75fc3076c419f540bb935d1"
+      }
+    }
+  }
+]

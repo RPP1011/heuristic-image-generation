@@ -1,0 +1,7 @@
+# Sketch expansion diagnostics
+
+The earlier PB01 bank already encodes 64 words. Add 20 new names and pose controls by fitting records for the same 29 shared curves. Each subject gets the first 48 simplified drawings from its Google Quick, Draw! category. Rows 49–96 are reserved for a separate gallery. The old 64 must keep all curve and scene bytes (apart from the catalog size byte), including stroke order, pose coefficients, contacts and primitive IDs.
+
+Check the initial fit, then inspect only training examples and generated poses while refining the common detail rule. Freeze the new bank before scoring. Report neutral and all four fixed pose settings from posebank/model.mjs. Compare with the existing acquisition method on the new nouns. All appended subjects stay in the denominator. Use the same centered, top-three cosine [reader](../posebank/READOUT.md) across the enlarged 84-word gallery, with 48 held-out drawings per word. Give each new word equal weight. Inspect all outputs, including failures. This measures similarity to drawn examples in a closed vocabulary. It cannot establish human recognition, useful physical articulation, or generalization to photographs.
+
+The earlier 64 gallery sets have appeared in published measurements. Do not update the shared decoder, curve table or 64 existing records, use any held-out drawings during generation, or silently substitute another word for a weak result. Keep this test separate from the text planner and the image encoder.

@@ -1,0 +1,61 @@
+{
+  "summary": {
+    "browser": {
+      "rendered": [
+        8
+      ],
+      "distinct_geometry": 1,
+      "distinct_decodes": 1
+    },
+    "previous": {
+      "rendered": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "distinct_geometry": 2,
+      "distinct_decodes": 2
+    },
+    "frozen": {
+      "rendered": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "distinct_geometry": 2,
+      "distinct_decodes": 2
+    },
+    "transfer": {
+      "rendered": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "distinct_geometry": 2,
+      "distinct_decodes": 4
+    }
+  },
+  "changed_pixels_at_256": {
+    "1": {
+      "previous": 14381,
+      "frozen": 14381
+    },
+    "2": {
+      "previous": 1056,
+      "frozen": 0
+    },
+    "4": {
+      "previous": 23180,
+      "frozen": 23180
+    },
+    "8": {
+      "browser": 65536,
+      "previous": 0,
+      "frozen": 0
+    }
+  },
+  "checked_folders": 11
+}

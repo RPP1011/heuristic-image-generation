@@ -89,10 +89,11 @@ function bouquet(p, spec, x, y, scale) {
   heads.forEach(([u,v,d],i)=>blossom(p,a,i,u,v,d,COLORS[flower_color],r));
   const line = [[-17,-70],[-14,-60],[-17,-51],[-31,-38],[-31,-18],[-21,-2],[-14,1]];
   a.shape([...line,[0,2],...line.slice().reverse().map(([u,v])=>[-u,v]),[0,-67]],
-    mix(base,cream,.23),{name:"glaze",smooth:true,side:true,to:shade,grain:5,
+    mix(base,cream,.23),{name:"glaze",
+      pattern:spec.resolved.vase_striped ? a.stripes(base,10,0,.12) : undefined, smooth:true,side:true,to:shade,grain:5,
       spots:{bounce:[-13,-34,12,19,[21,36,36]],edge:[31,-27,4,18,[25,22,21]]}});
   for (const v of [-67,-63,-52]) a.shape([[-15,v-1],[0,v+1],[15,v-1],[15,v+.7],[0,v+3],[-15,v+.7]],rim);
-  for (let i=-4;i<=4;i++) {
+  if (!spec.resolved.vase_striped) for (let i=-4;i<=4;i++) {
     const t = i/4, u = t*25;
     a.shape([[u*.59,-47-2*t*t],[u*1.16,-34],[u*1.09,-18],[u*.68,-5],[u*.9,-20],[u*.98,-33]],
       mix(rim,base,(t+1)*.33),{smooth:true,to:base,grain:3});
@@ -114,6 +115,7 @@ function mug(p, spec, i, x, y, scale) {
   a.oval(0,-9,19,5,dark);
   a.shape([[-27,-44],[-26,-26],[-20,-12],[0,-8],[20,-12],[26,-26],[27,-44],[0,-47]],
     mix(base,cream,.21),{to:dark,side:true,smooth:true,name:"enamel",grain:4,
+      pattern:spec.resolved.mug_striped ? a.stripes(base,8) : undefined,
       spots:{shine:[-12,-31,10,20,[38,29,16]]}});
   a.shape([[-23,-38],[-19,-37],[-17,-19],[-20,-21]],mix(cream,base,.32),{smooth:true});
   a.oval(0,-44,27,7,cream,{name:"rim"});
@@ -137,6 +139,7 @@ function apple(p, spec, i, x, y, scale) {
   a.oval(11,-1,28,5,palettes[spec.resolved.time][4],{name:"shadow"});
   a.shape([[0,-33],[-11,-35],[-19,-27],[-17,-12],[-9,-1],[0,-2],[9,-1],[18,-13],[19,-28],[11,-35]],
     mix(base,"ffbd36",.23),{to:dark,side:true,smooth:true,grain:5,name:"skin",
+      pattern:spec.resolved.apple_striped ? a.stripes(base,6,79,.14) : undefined,
       spots:{blush:[-7,-25,8,10,[43,26,14]],foot:[0,0,19,8,[-42,-30,-17]]}});
   a.oval(-11,-27,3,2,"ffe19a");
   a.oval(0,-31,5,1.5,dark);

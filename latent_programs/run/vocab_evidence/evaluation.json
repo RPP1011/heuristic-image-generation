@@ -1,0 +1,9291 @@
+{
+ "names": [
+  "airplane",
+  "apple",
+  "backpack",
+  "banana",
+  "bear",
+  "bed",
+  "bench",
+  "bicycle",
+  "bird",
+  "book",
+  "bottle",
+  "bowl",
+  "broccoli",
+  "bus",
+  "cake",
+  "car",
+  "carrot",
+  "cat",
+  "chair",
+  "clock",
+  "couch",
+  "cow",
+  "cup",
+  "dog",
+  "donut",
+  "elephant",
+  "giraffe",
+  "horse",
+  "keyboard",
+  "knife",
+  "laptop",
+  "microwave",
+  "motorcycle",
+  "mouse",
+  "orange",
+  "oven",
+  "pizza",
+  "potted_plant",
+  "refrigerator",
+  "remote",
+  "sandwich",
+  "scissors",
+  "sheep",
+  "sink",
+  "skateboard",
+  "spoon",
+  "suitcase",
+  "teddy_bear",
+  "tie",
+  "toilet",
+  "train",
+  "truck",
+  "tv",
+  "umbrella",
+  "vase",
+  "wine_glass",
+  "zebra"
+ ],
+ "train_count": 1624,
+ "counts": {
+  "airplane": 38,
+  "apple": 23,
+  "backpack": 19,
+  "banana": 31,
+  "bear": 11,
+  "bed": 75,
+  "bench": 42,
+  "bicycle": 28,
+  "bird": 39,
+  "book": 55,
+  "bottle": 52,
+  "bowl": 66,
+  "broccoli": 40,
+  "bus": 38,
+  "cake": 48,
+  "car": 37,
+  "carrot": 22,
+  "cat": 102,
+  "chair": 123,
+  "clock": 32,
+  "couch": 84,
+  "cow": 12,
+  "cup": 41,
+  "dog": 64,
+  "donut": 12,
+  "elephant": 15,
+  "giraffe": 9,
+  "horse": 35,
+  "keyboard": 44,
+  "knife": 14,
+  "laptop": 76,
+  "microwave": 28,
+  "motorcycle": 16,
+  "mouse": 12,
+  "orange": 20,
+  "oven": 61,
+  "pizza": 46,
+  "potted_plant": 25,
+  "refrigerator": 73,
+  "remote": 16,
+  "sandwich": 11,
+  "scissors": 12,
+  "sheep": 17,
+  "sink": 43,
+  "skateboard": 14,
+  "spoon": 8,
+  "suitcase": 28,
+  "teddy_bear": 43,
+  "tie": 29,
+  "toilet": 55,
+  "train": 42,
+  "truck": 27,
+  "tv": 72,
+  "umbrella": 40,
+  "vase": 14,
+  "wine_glass": 10,
+  "zebra": 18
+ },
+ "test_count": 358,
+ "eligible": 306,
+ "hits": {
+  "moments": {
+   "1": 52,
+   "5": 127
+  },
+  "sift": {
+   "1": 27,
+   "5": 93
+  },
+  "model": {
+   "1": 55,
+   "5": 128
+  },
+  "frequency": {
+   "1": 22,
+   "5": 84
+  },
+  "uniform_expected_hits": {
+   "1": 8.91,
+   "5": 42.93
+  }
+ },
+ "audit": [
+  {
+   "uid": 11324,
+   "name": "giraffe",
+   "rank": 11,
+   "old": "bird",
+   "restricted": "bird",
+   "top": [
+    "tie",
+    "sink",
+    "dog",
+    "suitcase",
+    "remote"
+   ]
+  },
+  {
+   "uid": 13188,
+   "name": "airplane",
+   "rank": 1,
+   "old": "airplane",
+   "restricted": "airplane",
+   "top": [
+    "airplane",
+    "cow",
+    "skateboard",
+    "bench",
+    "spoon"
+   ]
+  },
+  {
+   "uid": 24149,
+   "name": "laptop",
+   "rank": 1,
+   "old": "clock",
+   "restricted": "laptop",
+   "top": [
+    "laptop",
+    "train",
+    "book",
+    "keyboard",
+    "teddy_bear"
+   ]
+  },
+  {
+   "uid": 33532,
+   "name": "bird",
+   "rank": 2,
+   "old": "bird",
+   "restricted": "bird",
+   "top": [
+    "teddy_bear",
+    "bird",
+    "pizza",
+    "carrot",
+    "sheep"
+   ]
+  },
+  {
+   "uid": 34170,
+   "name": "giraffe",
+   "rank": 23,
+   "old": "clock",
+   "restricted": "bird",
+   "top": [
+    "motorcycle",
+    "teddy_bear",
+    "sheep",
+    "spoon",
+    "bicycle"
+   ]
+  },
+  {
+   "uid": 41398,
+   "name": "pizza",
+   "rank": 19,
+   "old": "pizza",
+   "restricted": "pizza",
+   "top": [
+    "carrot",
+    "bowl",
+    "spoon",
+    "sandwich",
+    "car"
+   ]
+  },
+  {
+   "uid": 43576,
+   "name": "bird",
+   "rank": 26,
+   "old": "bird",
+   "restricted": "giraffe",
+   "top": [
+    "book",
+    "bear",
+    "remote",
+    "horse",
+    "bottle"
+   ]
+  },
+  {
+   "uid": 44953,
+   "name": "clock",
+   "rank": 2,
+   "old": "clock",
+   "restricted": "clock",
+   "top": [
+    "scissors",
+    "clock",
+    "dog",
+    "zebra",
+    "microwave"
+   ]
+  },
+  {
+   "uid": 51178,
+   "name": "pizza",
+   "rank": 1,
+   "old": "pizza",
+   "restricted": "pizza",
+   "top": [
+    "pizza",
+    "broccoli",
+    "carrot",
+    "bird",
+    "skateboard"
+   ]
+  },
+  {
+   "uid": 5140,
+   "name": "laptop",
+   "rank": 1,
+   "old": "laptop",
+   "restricted": "laptop",
+   "top": [
+    "laptop",
+    "tv",
+    "keyboard",
+    "bed",
+    "skateboard"
+   ]
+  },
+  {
+   "uid": 57201,
+   "name": "bird",
+   "rank": 2,
+   "old": "bird",
+   "restricted": "bird",
+   "top": [
+    "horse",
+    "bird",
+    "sheep",
+    "tv",
+    "microwave"
+   ]
+  },
+  {
+   "uid": 62941,
+   "name": "airplane",
+   "rank": 1,
+   "old": "airplane",
+   "restricted": "airplane",
+   "top": [
+    "airplane",
+    "bicycle",
+    "giraffe",
+    "carrot",
+    "bird"
+   ]
+  },
+  {
+   "uid": 68570,
+   "name": "giraffe",
+   "rank": 18,
+   "old": "clock",
+   "restricted": "clock",
+   "top": [
+    "zebra",
+    "mouse",
+    "chair",
+    "microwave",
+    "bicycle"
+   ]
+  },
+  {
+   "uid": 70932,
+   "name": "laptop",
+   "rank": 2,
+   "old": "laptop",
+   "restricted": "clock",
+   "top": [
+    "clock",
+    "laptop",
+    "refrigerator",
+    "oven",
+    "chair"
+   ]
+  },
+  {
+   "uid": 73014,
+   "name": "clock",
+   "rank": 2,
+   "old": "clock",
+   "restricted": "clock",
+   "top": [
+    "dog",
+    "clock",
+    "horse",
+    "cake",
+    "couch"
+   ]
+  },
+  {
+   "uid": 79611,
+   "name": "clock",
+   "rank": 19,
+   "old": "clock",
+   "restricted": "giraffe",
+   "top": [
+    "spoon",
+    "tie",
+    "giraffe",
+    "car",
+    "remote"
+   ]
+  },
+  {
+   "uid": 82611,
+   "name": "airplane",
+   "rank": 1,
+   "old": "airplane",
+   "restricted": "airplane",
+   "top": [
+    "airplane",
+    "sink",
+    "truck",
+    "knife",
+    "sheep"
+   ]
+  },
+  {
+   "uid": 83850,
+   "name": "pizza",
+   "rank": 1,
+   "old": "pizza",
+   "restricted": "pizza",
+   "top": [
+    "pizza",
+    "skateboard",
+    "dog",
+    "cake",
+    "scissors"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "uid": 10008,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "orange",
+    "knife",
+    "vase",
+    "potted_plant",
+    "tv"
+   ],
+   "scores": [
+    0.63518,
+    0.5946,
+    0.57599,
+    0.56728,
+    0.46441
+   ]
+  },
+  {
+   "uid": 10243,
+   "tags": [
+    "cake",
+    "chair",
+    "donut"
+   ],
+   "top": [
+    "keyboard",
+    "pizza",
+    "wine_glass",
+    "donut",
+    "toilet"
+   ],
+   "scores": [
+    0.71132,
+    0.61704,
+    0.60747,
+    0.58928,
+    0.54732
+   ]
+  },
+  {
+   "uid": 10303,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "orange",
+    "mouse",
+    "apple",
+    "pizza",
+    "bicycle"
+   ],
+   "scores": [
+    1.2146,
+    1.21061,
+    1.12459,
+    0.94986,
+    0.865
+   ]
+  },
+  {
+   "uid": 10393,
+   "tags": [
+    "bicycle"
+   ],
+   "top": [
+    "suitcase",
+    "potted_plant",
+    "umbrella",
+    "broccoli",
+    "backpack"
+   ],
+   "scores": [
+    0.84234,
+    0.71897,
+    0.66568,
+    0.62194,
+    0.6187
+   ]
+  },
+  {
+   "uid": 10428,
+   "tags": [
+    "sink"
+   ],
+   "top": [
+    "vase",
+    "backpack",
+    "donut",
+    "chair",
+    "horse"
+   ],
+   "scores": [
+    0.85906,
+    0.76219,
+    0.70668,
+    0.66793,
+    0.66528
+   ]
+  },
+  {
+   "uid": 10463,
+   "tags": [
+    "bench"
+   ],
+   "top": [
+    "tie",
+    "cow",
+    "potted_plant",
+    "remote",
+    "toilet"
+   ],
+   "scores": [
+    0.73813,
+    0.65263,
+    0.55383,
+    0.53805,
+    0.52137
+   ]
+  },
+  {
+   "uid": 10478,
+   "tags": [
+    "apple",
+    "bowl"
+   ],
+   "top": [
+    "orange",
+    "car",
+    "suitcase",
+    "bowl",
+    "banana"
+   ],
+   "scores": [
+    1.32036,
+    0.70334,
+    0.686,
+    0.67612,
+    0.64928
+   ]
+  },
+  {
+   "uid": 10743,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "oven",
+    "potted_plant",
+    "tv",
+    "truck",
+    "refrigerator"
+   ],
+   "scores": [
+    0.592,
+    0.56842,
+    0.56147,
+    0.549,
+    0.50765
+   ]
+  },
+  {
+   "uid": 1108,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "airplane",
+    "book",
+    "car",
+    "scissors",
+    "truck"
+   ],
+   "scores": [
+    0.69604,
+    0.64747,
+    0.58695,
+    0.54359,
+    0.52107
+   ]
+  },
+  {
+   "uid": 11258,
+   "tags": [
+    "car",
+    "motorcycle"
+   ],
+   "top": [
+    "spoon",
+    "chair",
+    "bowl",
+    "bench",
+    "suitcase"
+   ],
+   "scores": [
+    0.8474,
+    0.51989,
+    0.49518,
+    0.49394,
+    0.49056
+   ]
+  },
+  {
+   "uid": 113,
+   "tags": [
+    "cake",
+    "chair"
+   ],
+   "top": [
+    "oven",
+    "potted_plant",
+    "tv",
+    "microwave",
+    "bear"
+   ],
+   "scores": [
+    0.94341,
+    0.84457,
+    0.56864,
+    0.54037,
+    0.46135
+   ]
+  },
+  {
+   "uid": 11398,
+   "tags": [
+    "bed",
+    "cat"
+   ],
+   "top": [
+    "cat",
+    "chair",
+    "horse",
+    "tie",
+    "bird"
+   ],
+   "scores": [
+    1.03182,
+    0.76741,
+    0.73603,
+    0.71327,
+    0.58499
+   ]
+  },
+  {
+   "uid": 11638,
+   "tags": [
+    "sink",
+    "toilet"
+   ],
+   "top": [
+    "bird",
+    "donut",
+    "cat",
+    "bowl",
+    "laptop"
+   ],
+   "scores": [
+    0.53185,
+    0.4869,
+    0.47474,
+    0.42876,
+    0.42753
+   ]
+  },
+  {
+   "uid": 11643,
+   "tags": [
+    "keyboard",
+    "potted_plant",
+    "scissors",
+    "vase"
+   ],
+   "top": [
+    "pizza",
+    "keyboard",
+    "laptop",
+    "clock",
+    "elephant"
+   ],
+   "scores": [
+    0.7916,
+    0.72665,
+    0.67189,
+    0.65722,
+    0.64637
+   ]
+  },
+  {
+   "uid": 11968,
+   "tags": [
+    "horse"
+   ],
+   "top": [
+    "apple",
+    "elephant",
+    "giraffe",
+    "horse",
+    "cake"
+   ],
+   "scores": [
+    0.64471,
+    0.64257,
+    0.62457,
+    0.62166,
+    0.57243
+   ]
+  },
+  {
+   "uid": 12153,
+   "tags": [
+    "chair",
+    "refrigerator"
+   ],
+   "top": [
+    "potted_plant",
+    "carrot",
+    "cake",
+    "clock",
+    "scissors"
+   ],
+   "scores": [
+    0.5978,
+    0.55789,
+    0.5378,
+    0.51811,
+    0.41894
+   ]
+  },
+  {
+   "uid": 12228,
+   "tags": [
+    "dog"
+   ],
+   "top": [
+    "tie",
+    "cow",
+    "bear",
+    "cat",
+    "cake"
+   ],
+   "scores": [
+    0.83005,
+    0.7285,
+    0.50443,
+    0.49893,
+    0.45056
+   ]
+  },
+  {
+   "uid": 12428,
+   "tags": [
+    "apple",
+    "spoon"
+   ],
+   "top": [
+    "broccoli",
+    "potted_plant",
+    "chair",
+    "pizza",
+    "laptop"
+   ],
+   "scores": [
+    0.88973,
+    0.81181,
+    0.58682,
+    0.57964,
+    0.57836
+   ]
+  },
+  {
+   "uid": 12448,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "pizza",
+    "tie",
+    "sheep",
+    "train",
+    "cat"
+   ],
+   "scores": [
+    0.76982,
+    0.52003,
+    0.49261,
+    0.47733,
+    0.47224
+   ]
+  },
+  {
+   "uid": 12678,
+   "tags": [],
+   "top": [
+    "cake",
+    "microwave",
+    "oven",
+    "keyboard",
+    "orange"
+   ],
+   "scores": [
+    1.09755,
+    0.77087,
+    0.65976,
+    0.61239,
+    0.5208
+   ]
+  },
+  {
+   "uid": 12873,
+   "tags": [
+    "sink"
+   ],
+   "top": [
+    "apple",
+    "knife",
+    "umbrella",
+    "couch",
+    "dog"
+   ],
+   "scores": [
+    0.58924,
+    0.51277,
+    0.47547,
+    0.44249,
+    0.40782
+   ]
+  },
+  {
+   "uid": 13383,
+   "tags": [
+    "cat",
+    "cup",
+    "keyboard"
+   ],
+   "top": [
+    "chair",
+    "teddy_bear",
+    "bottle",
+    "bicycle",
+    "horse"
+   ],
+   "scores": [
+    0.86949,
+    0.66335,
+    0.54995,
+    0.53826,
+    0.51147
+   ]
+  },
+  {
+   "uid": 13463,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "tv",
+    "backpack",
+    "bed",
+    "book",
+    "toilet"
+   ],
+   "scores": [
+    1.03008,
+    0.7824,
+    0.72739,
+    0.62967,
+    0.6172
+   ]
+  },
+  {
+   "uid": 13473,
+   "tags": [
+    "clock",
+    "cup",
+    "tie"
+   ],
+   "top": [
+    "chair",
+    "tie",
+    "bicycle",
+    "oven",
+    "car"
+   ],
+   "scores": [
+    0.76893,
+    0.5365,
+    0.43087,
+    0.37383,
+    0.33587
+   ]
+  },
+  {
+   "uid": 13783,
+   "tags": [
+    "scissors"
+   ],
+   "top": [
+    "bus",
+    "donut",
+    "bicycle",
+    "sink",
+    "vase"
+   ],
+   "scores": [
+    1.1459,
+    0.81017,
+    0.55498,
+    0.33379,
+    0.33285
+   ]
+  },
+  {
+   "uid": 13843,
+   "tags": [
+    "bear"
+   ],
+   "top": [
+    "sink",
+    "bus",
+    "zebra",
+    "cow",
+    "bottle"
+   ],
+   "scores": [
+    0.91966,
+    0.79406,
+    0.77808,
+    0.63624,
+    0.54578
+   ]
+  },
+  {
+   "uid": 14113,
+   "tags": [],
+   "top": [
+    "airplane",
+    "couch",
+    "tie",
+    "knife",
+    "motorcycle"
+   ],
+   "scores": [
+    0.51931,
+    0.43226,
+    0.40332,
+    0.40302,
+    0.33641
+   ]
+  },
+  {
+   "uid": 14168,
+   "tags": [
+    "couch",
+    "dog"
+   ],
+   "top": [
+    "broccoli",
+    "pizza",
+    "banana",
+    "carrot",
+    "toilet"
+   ],
+   "scores": [
+    0.95512,
+    0.81206,
+    0.77169,
+    0.6776,
+    0.58883
+   ]
+  },
+  {
+   "uid": 14253,
+   "tags": [
+    "sink",
+    "toilet"
+   ],
+   "top": [
+    "scissors",
+    "bowl",
+    "mouse",
+    "elephant",
+    "cup"
+   ],
+   "scores": [
+    0.96916,
+    0.73463,
+    0.68048,
+    0.61453,
+    0.54206
+   ]
+  },
+  {
+   "uid": 14723,
+   "tags": [],
+   "top": [
+    "tie",
+    "zebra",
+    "bicycle",
+    "bench",
+    "bird"
+   ],
+   "scores": [
+    0.89531,
+    0.68317,
+    0.58605,
+    0.52635,
+    0.44614
+   ]
+  },
+  {
+   "uid": 15388,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "couch",
+    "airplane",
+    "teddy_bear",
+    "tie",
+    "sheep"
+   ],
+   "scores": [
+    0.72209,
+    0.62283,
+    0.57924,
+    0.51699,
+    0.51036
+   ]
+  },
+  {
+   "uid": 15468,
+   "tags": [
+    "sink"
+   ],
+   "top": [
+    "keyboard",
+    "toilet",
+    "donut",
+    "refrigerator",
+    "sink"
+   ],
+   "scores": [
+    1.09267,
+    1.00772,
+    0.75583,
+    0.5618,
+    0.55895
+   ]
+  },
+  {
+   "uid": 15558,
+   "tags": [
+    "dog",
+    "motorcycle"
+   ],
+   "top": [
+    "car",
+    "suitcase",
+    "bowl",
+    "teddy_bear",
+    "scissors"
+   ],
+   "scores": [
+    1.0421,
+    0.79512,
+    0.69271,
+    0.58668,
+    0.58595
+   ]
+  },
+  {
+   "uid": 1573,
+   "tags": [
+    "chair",
+    "oven"
+   ],
+   "top": [
+    "refrigerator",
+    "chair",
+    "elephant",
+    "couch",
+    "train"
+   ],
+   "scores": [
+    1.03842,
+    0.81988,
+    0.67207,
+    0.5454,
+    0.5312
+   ]
+  },
+  {
+   "uid": 15883,
+   "tags": [
+    "sandwich"
+   ],
+   "top": [
+    "clock",
+    "book",
+    "pizza",
+    "bed",
+    "potted_plant"
+   ],
+   "scores": [
+    0.98371,
+    0.86961,
+    0.64354,
+    0.57319,
+    0.51492
+   ]
+  },
+  {
+   "uid": 16098,
+   "tags": [
+    "book",
+    "remote"
+   ],
+   "top": [
+    "tie",
+    "clock",
+    "wine_glass",
+    "scissors",
+    "banana"
+   ],
+   "scores": [
+    0.781,
+    0.6481,
+    0.64381,
+    0.42634,
+    0.39957
+   ]
+  },
+  {
+   "uid": 16173,
+   "tags": [
+    "cake"
+   ],
+   "top": [
+    "skateboard",
+    "refrigerator",
+    "cake",
+    "broccoli",
+    "bed"
+   ],
+   "scores": [
+    0.64872,
+    0.58557,
+    0.5219,
+    0.46629,
+    0.46163
+   ]
+  },
+  {
+   "uid": 16448,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "elephant",
+    "mouse",
+    "keyboard",
+    "cow",
+    "book"
+   ],
+   "scores": [
+    0.63837,
+    0.58789,
+    0.56138,
+    0.53651,
+    0.44825
+   ]
+  },
+  {
+   "uid": 16468,
+   "tags": [],
+   "top": [
+    "scissors",
+    "carrot",
+    "sheep",
+    "bed",
+    "teddy_bear"
+   ],
+   "scores": [
+    0.72725,
+    0.57423,
+    0.47008,
+    0.46957,
+    0.41244
+   ]
+  },
+  {
+   "uid": 16838,
+   "tags": [
+    "car",
+    "clock"
+   ],
+   "top": [
+    "spoon",
+    "cup",
+    "zebra",
+    "horse",
+    "bowl"
+   ],
+   "scores": [
+    0.94606,
+    0.79322,
+    0.63493,
+    0.63153,
+    0.58173
+   ]
+  },
+  {
+   "uid": 16963,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "banana",
+    "chair",
+    "oven",
+    "bottle"
+   ],
+   "scores": [
+    0.916,
+    0.85252,
+    0.71175,
+    0.63616,
+    0.53423
+   ]
+  },
+  {
+   "uid": 17873,
+   "tags": [
+    "zebra"
+   ],
+   "top": [
+    "zebra",
+    "elephant",
+    "cow",
+    "horse",
+    "sheep"
+   ],
+   "scores": [
+    1.27896,
+    0.90312,
+    0.72799,
+    0.70248,
+    0.69472
+   ]
+  },
+  {
+   "uid": 18233,
+   "tags": [
+    "couch",
+    "tv"
+   ],
+   "top": [
+    "bicycle",
+    "truck",
+    "scissors",
+    "cake",
+    "laptop"
+   ],
+   "scores": [
+    0.76073,
+    0.57889,
+    0.46692,
+    0.35126,
+    0.35016
+   ]
+  },
+  {
+   "uid": 18563,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "microwave",
+    "refrigerator",
+    "oven",
+    "truck",
+    "bed"
+   ],
+   "scores": [
+    1.13451,
+    1.10802,
+    0.73301,
+    0.68386,
+    0.54263
+   ]
+  },
+  {
+   "uid": 18873,
+   "tags": [
+    "cake",
+    "train"
+   ],
+   "top": [
+    "cake",
+    "tv",
+    "truck",
+    "chair",
+    "potted_plant"
+   ],
+   "scores": [
+    1.17614,
+    0.72852,
+    0.68267,
+    0.65018,
+    0.4673
+   ]
+  },
+  {
+   "uid": 1888,
+   "tags": [
+    "apple",
+    "knife"
+   ],
+   "top": [
+    "bed",
+    "wine_glass",
+    "bear",
+    "skateboard",
+    "teddy_bear"
+   ],
+   "scores": [
+    0.65216,
+    0.65114,
+    0.5306,
+    0.47463,
+    0.41746
+   ]
+  },
+  {
+   "uid": 18903,
+   "tags": [
+    "cat",
+    "couch",
+    "laptop"
+   ],
+   "top": [
+    "giraffe",
+    "broccoli",
+    "apple",
+    "book",
+    "cup"
+   ],
+   "scores": [
+    0.77855,
+    0.74985,
+    0.73582,
+    0.71421,
+    0.50434
+   ]
+  },
+  {
+   "uid": 19238,
+   "tags": [
+    "bed",
+    "teddy_bear"
+   ],
+   "top": [
+    "bowl",
+    "carrot",
+    "broccoli",
+    "zebra",
+    "orange"
+   ],
+   "scores": [
+    0.96049,
+    0.8599,
+    0.59492,
+    0.58457,
+    0.47343
+   ]
+  },
+  {
+   "uid": 19358,
+   "tags": [
+    "banana",
+    "bottle",
+    "bowl",
+    "donut"
+   ],
+   "top": [
+    "cow",
+    "dog",
+    "donut",
+    "bowl",
+    "keyboard"
+   ],
+   "scores": [
+    0.88534,
+    0.78809,
+    0.77806,
+    0.77302,
+    0.61391
+   ]
+  },
+  {
+   "uid": 19428,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "refrigerator",
+    "sink",
+    "toilet",
+    "microwave",
+    "chair"
+   ],
+   "scores": [
+    1.0052,
+    0.74306,
+    0.58896,
+    0.58604,
+    0.46885
+   ]
+  },
+  {
+   "uid": 19463,
+   "tags": [
+    "broccoli"
+   ],
+   "top": [
+    "broccoli",
+    "vase",
+    "bird",
+    "cow",
+    "laptop"
+   ],
+   "scores": [
+    0.95714,
+    0.64132,
+    0.49177,
+    0.41899,
+    0.37493
+   ]
+  },
+  {
+   "uid": 20188,
+   "tags": [
+    "backpack"
+   ],
+   "top": [
+    "cat",
+    "suitcase",
+    "motorcycle",
+    "keyboard",
+    "book"
+   ],
+   "scores": [
+    0.85932,
+    0.81104,
+    0.75912,
+    0.63814,
+    0.5971
+   ]
+  },
+  {
+   "uid": 20268,
+   "tags": [
+    "microwave",
+    "vase"
+   ],
+   "top": [
+    "microwave",
+    "refrigerator",
+    "oven",
+    "book",
+    "sink"
+   ],
+   "scores": [
+    1.28269,
+    1.27105,
+    0.98606,
+    0.96868,
+    0.89959
+   ]
+  },
+  {
+   "uid": 20403,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "sandwich",
+    "bowl",
+    "book",
+    "bottle",
+    "tv"
+   ],
+   "scores": [
+    0.89086,
+    0.6691,
+    0.54419,
+    0.50526,
+    0.47539
+   ]
+  },
+  {
+   "uid": 20438,
+   "tags": [
+    "bed",
+    "dog"
+   ],
+   "top": [
+    "book",
+    "cow",
+    "potted_plant",
+    "oven",
+    "bed"
+   ],
+   "scores": [
+    0.97261,
+    0.85539,
+    0.75053,
+    0.52735,
+    0.50209
+   ]
+  },
+  {
+   "uid": 20613,
+   "tags": [
+    "car",
+    "dog"
+   ],
+   "top": [
+    "clock",
+    "banana",
+    "potted_plant",
+    "orange",
+    "keyboard"
+   ],
+   "scores": [
+    0.72004,
+    0.65335,
+    0.58385,
+    0.55018,
+    0.47854
+   ]
+  },
+  {
+   "uid": 21003,
+   "tags": [
+    "chair"
+   ],
+   "top": [
+    "bicycle",
+    "sheep",
+    "keyboard",
+    "cup",
+    "book"
+   ],
+   "scores": [
+    0.85204,
+    0.80645,
+    0.69775,
+    0.62633,
+    0.54477
+   ]
+  },
+  {
+   "uid": 21313,
+   "tags": [
+    "cat",
+    "keyboard"
+   ],
+   "top": [
+    "wine_glass",
+    "cat",
+    "keyboard",
+    "donut",
+    "pizza"
+   ],
+   "scores": [
+    0.65037,
+    0.54039,
+    0.47167,
+    0.43288,
+    0.4213
+   ]
+  },
+  {
+   "uid": 21718,
+   "tags": [
+    "bowl",
+    "broccoli",
+    "carrot",
+    "spoon"
+   ],
+   "top": [
+    "broccoli",
+    "carrot",
+    "book",
+    "spoon",
+    "sandwich"
+   ],
+   "scores": [
+    1.05625,
+    0.75747,
+    0.62044,
+    0.61143,
+    0.59502
+   ]
+  },
+  {
+   "uid": 21963,
+   "tags": [
+    "bear"
+   ],
+   "top": [
+    "teddy_bear",
+    "dog",
+    "orange",
+    "airplane",
+    "keyboard"
+   ],
+   "scores": [
+    0.79435,
+    0.63107,
+    0.60615,
+    0.50717,
+    0.42581
+   ]
+  },
+  {
+   "uid": 22963,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "toilet",
+    "umbrella",
+    "broccoli",
+    "sink",
+    "sheep"
+   ],
+   "scores": [
+    0.93,
+    0.78367,
+    0.6476,
+    0.53684,
+    0.52774
+   ]
+  },
+  {
+   "uid": 23093,
+   "tags": [
+    "sandwich",
+    "scissors"
+   ],
+   "top": [
+    "bowl",
+    "giraffe",
+    "spoon",
+    "teddy_bear",
+    "cat"
+   ],
+   "scores": [
+    0.87652,
+    0.76998,
+    0.75192,
+    0.71621,
+    0.66985
+   ]
+  },
+  {
+   "uid": 23163,
+   "tags": [
+    "cat",
+    "chair"
+   ],
+   "top": [
+    "elephant",
+    "scissors",
+    "refrigerator",
+    "teddy_bear",
+    "suitcase"
+   ],
+   "scores": [
+    0.86152,
+    0.6528,
+    0.55574,
+    0.55044,
+    0.41162
+   ]
+  },
+  {
+   "uid": 23363,
+   "tags": [
+    "apple",
+    "orange"
+   ],
+   "top": [
+    "bowl",
+    "orange",
+    "apple",
+    "carrot",
+    "pizza"
+   ],
+   "scores": [
+    1.2658,
+    1.14508,
+    0.96878,
+    0.89516,
+    0.79449
+   ]
+  },
+  {
+   "uid": 24498,
+   "tags": [
+    "sink",
+    "toilet"
+   ],
+   "top": [
+    "truck",
+    "keyboard",
+    "bowl",
+    "banana",
+    "oven"
+   ],
+   "scores": [
+    0.71222,
+    0.65936,
+    0.64948,
+    0.60511,
+    0.58731
+   ]
+  },
+  {
+   "uid": 24823,
+   "tags": [
+    "microwave",
+    "refrigerator"
+   ],
+   "top": [
+    "scissors",
+    "microwave",
+    "oven",
+    "refrigerator",
+    "bench"
+   ],
+   "scores": [
+    1.28701,
+    1.15611,
+    0.95607,
+    0.95456,
+    0.76464
+   ]
+  },
+  {
+   "uid": 25003,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "spoon",
+    "skateboard",
+    "bowl",
+    "umbrella",
+    "keyboard"
+   ],
+   "scores": [
+    0.92923,
+    0.77308,
+    0.57861,
+    0.47881,
+    0.46669
+   ]
+  },
+  {
+   "uid": 25148,
+   "tags": [
+    "bench",
+    "dog"
+   ],
+   "top": [
+    "bicycle",
+    "bear",
+    "wine_glass",
+    "truck",
+    "carrot"
+   ],
+   "scores": [
+    0.84325,
+    0.81451,
+    0.69273,
+    0.64146,
+    0.37003
+   ]
+  },
+  {
+   "uid": 25193,
+   "tags": [
+    "cup",
+    "keyboard",
+    "umbrella"
+   ],
+   "top": [
+    "broccoli",
+    "car",
+    "sandwich",
+    "scissors",
+    "tie"
+   ],
+   "scores": [
+    1.04594,
+    0.70926,
+    0.44493,
+    0.42948,
+    0.38131
+   ]
+  },
+  {
+   "uid": 25343,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "airplane",
+    "elephant",
+    "bus",
+    "bear"
+   ],
+   "scores": [
+    1.73996,
+    0.59812,
+    0.5177,
+    0.51475,
+    0.456
+   ]
+  },
+  {
+   "uid": 25388,
+   "tags": [
+    "couch",
+    "tv"
+   ],
+   "top": [
+    "bed",
+    "remote",
+    "refrigerator",
+    "bench",
+    "chair"
+   ],
+   "scores": [
+    0.72724,
+    0.7183,
+    0.60822,
+    0.55261,
+    0.51457
+   ]
+  },
+  {
+   "uid": 26108,
+   "tags": [],
+   "top": [
+    "train",
+    "toilet",
+    "refrigerator",
+    "teddy_bear",
+    "sandwich"
+   ],
+   "scores": [
+    0.8347,
+    0.81897,
+    0.63643,
+    0.58699,
+    0.55609
+   ]
+  },
+  {
+   "uid": 26263,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "orange",
+    "airplane",
+    "wine_glass",
+    "toilet",
+    "pizza"
+   ],
+   "scores": [
+    1.02012,
+    1.01267,
+    0.94313,
+    0.82039,
+    0.55821
+   ]
+  },
+  {
+   "uid": 26348,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "microwave",
+    "sink",
+    "car",
+    "potted_plant"
+   ],
+   "scores": [
+    1.23458,
+    1.12863,
+    0.58497,
+    0.58023,
+    0.5763
+   ]
+  },
+  {
+   "uid": 26378,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "bottle",
+    "refrigerator",
+    "microwave",
+    "scissors",
+    "potted_plant"
+   ],
+   "scores": [
+    0.76164,
+    0.76089,
+    0.68291,
+    0.65609,
+    0.62544
+   ]
+  },
+  {
+   "uid": 26388,
+   "tags": [],
+   "top": [
+    "tie",
+    "remote",
+    "laptop",
+    "toilet",
+    "truck"
+   ],
+   "scores": [
+    0.95545,
+    0.78534,
+    0.46116,
+    0.42372,
+    0.42168
+   ]
+  },
+  {
+   "uid": 26583,
+   "tags": [
+    "cake",
+    "cup",
+    "wine_glass"
+   ],
+   "top": [
+    "wine_glass",
+    "cake",
+    "laptop",
+    "car",
+    "giraffe"
+   ],
+   "scores": [
+    0.87803,
+    0.87463,
+    0.74494,
+    0.68616,
+    0.59375
+   ]
+  },
+  {
+   "uid": 26768,
+   "tags": [
+    "bed",
+    "cat",
+    "keyboard",
+    "laptop"
+   ],
+   "top": [
+    "couch",
+    "horse",
+    "cat",
+    "laptop",
+    "apple"
+   ],
+   "scores": [
+    0.68273,
+    0.66247,
+    0.54755,
+    0.49108,
+    0.47922
+   ]
+  },
+  {
+   "uid": 26913,
+   "tags": [
+    "chair",
+    "wine_glass"
+   ],
+   "top": [
+    "book",
+    "orange",
+    "knife",
+    "laptop",
+    "pizza"
+   ],
+   "scores": [
+    0.65532,
+    0.5076,
+    0.48463,
+    0.4533,
+    0.4124
+   ]
+  },
+  {
+   "uid": 26978,
+   "tags": [
+    "banana",
+    "bed"
+   ],
+   "top": [
+    "sheep",
+    "broccoli",
+    "pizza",
+    "bottle",
+    "elephant"
+   ],
+   "scores": [
+    0.81306,
+    0.79165,
+    0.7799,
+    0.56208,
+    0.52554
+   ]
+  },
+  {
+   "uid": 27063,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "toilet",
+    "scissors",
+    "wine_glass",
+    "clock",
+    "airplane"
+   ],
+   "scores": [
+    0.92968,
+    0.57687,
+    0.52163,
+    0.5013,
+    0.43978
+   ]
+  },
+  {
+   "uid": 27438,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "sheep",
+    "broccoli",
+    "zebra",
+    "motorcycle",
+    "giraffe"
+   ],
+   "scores": [
+    1.08891,
+    0.89228,
+    0.87958,
+    0.87209,
+    0.50301
+   ]
+  },
+  {
+   "uid": 27578,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "pizza",
+    "bottle",
+    "cup",
+    "refrigerator",
+    "skateboard"
+   ],
+   "scores": [
+    1.06301,
+    0.86769,
+    0.50959,
+    0.43706,
+    0.40639
+   ]
+  },
+  {
+   "uid": 27763,
+   "tags": [
+    "bicycle",
+    "dog"
+   ],
+   "top": [
+    "horse",
+    "remote",
+    "toilet",
+    "scissors",
+    "train"
+   ],
+   "scores": [
+    1.0145,
+    0.69327,
+    0.6919,
+    0.60806,
+    0.51411
+   ]
+  },
+  {
+   "uid": 27778,
+   "tags": [],
+   "top": [
+    "airplane",
+    "horse",
+    "backpack",
+    "broccoli",
+    "zebra"
+   ],
+   "scores": [
+    1.03409,
+    0.58657,
+    0.37862,
+    0.34636,
+    0.27077
+   ]
+  },
+  {
+   "uid": 27883,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "teddy_bear",
+    "motorcycle",
+    "horse",
+    "giraffe",
+    "train"
+   ],
+   "scores": [
+    0.69222,
+    0.65074,
+    0.61407,
+    0.58368,
+    0.57922
+   ]
+  },
+  {
+   "uid": 28658,
+   "tags": [],
+   "top": [
+    "teddy_bear",
+    "dog",
+    "donut",
+    "toilet",
+    "skateboard"
+   ],
+   "scores": [
+    0.50979,
+    0.50732,
+    0.49592,
+    0.49554,
+    0.40673
+   ]
+  },
+  {
+   "uid": 28953,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "horse",
+    "cow",
+    "car",
+    "backpack",
+    "wine_glass"
+   ],
+   "scores": [
+    0.62267,
+    0.49281,
+    0.41238,
+    0.39636,
+    0.37175
+   ]
+  },
+  {
+   "uid": 28978,
+   "tags": [
+    "keyboard",
+    "mouse",
+    "remote"
+   ],
+   "top": [
+    "orange",
+    "clock",
+    "skateboard",
+    "bus",
+    "laptop"
+   ],
+   "scores": [
+    1.08282,
+    1.02467,
+    0.70498,
+    0.6787,
+    0.66377
+   ]
+  },
+  {
+   "uid": 29153,
+   "tags": [
+    "backpack",
+    "bicycle",
+    "truck"
+   ],
+   "top": [
+    "sheep",
+    "cow",
+    "teddy_bear",
+    "car",
+    "tie"
+   ],
+   "scores": [
+    0.5533,
+    0.54908,
+    0.51962,
+    0.47455,
+    0.46977
+   ]
+  },
+  {
+   "uid": 29323,
+   "tags": [
+    "bowl",
+    "broccoli"
+   ],
+   "top": [
+    "pizza",
+    "orange",
+    "book",
+    "train",
+    "elephant"
+   ],
+   "scores": [
+    0.74036,
+    0.62228,
+    0.54949,
+    0.48677,
+    0.47039
+   ]
+  },
+  {
+   "uid": 29473,
+   "tags": [
+    "bowl",
+    "carrot",
+    "sandwich"
+   ],
+   "top": [
+    "bowl",
+    "cup",
+    "broccoli",
+    "bottle",
+    "elephant"
+   ],
+   "scores": [
+    1.13804,
+    0.7649,
+    0.71588,
+    0.6993,
+    0.64538
+   ]
+  },
+  {
+   "uid": 29643,
+   "tags": [
+    "book",
+    "cat"
+   ],
+   "top": [
+    "couch",
+    "spoon",
+    "skateboard",
+    "cake",
+    "donut"
+   ],
+   "scores": [
+    1.0224,
+    0.89999,
+    0.73589,
+    0.60693,
+    0.56077
+   ]
+  },
+  {
+   "uid": 29913,
+   "tags": [
+    "bicycle",
+    "car"
+   ],
+   "top": [
+    "suitcase",
+    "book",
+    "bicycle",
+    "teddy_bear",
+    "giraffe"
+   ],
+   "scores": [
+    0.95702,
+    0.83027,
+    0.67003,
+    0.52215,
+    0.45166
+   ]
+  },
+  {
+   "uid": 3048,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "knife",
+    "bird",
+    "teddy_bear",
+    "apple",
+    "laptop"
+   ],
+   "scores": [
+    0.97251,
+    0.7811,
+    0.64285,
+    0.59305,
+    0.58165
+   ]
+  },
+  {
+   "uid": 30668,
+   "tags": [
+    "horse"
+   ],
+   "top": [
+    "airplane",
+    "sink",
+    "keyboard",
+    "toilet",
+    "cat"
+   ],
+   "scores": [
+    0.777,
+    0.50307,
+    0.37244,
+    0.34673,
+    0.33945
+   ]
+  },
+  {
+   "uid": 3093,
+   "tags": [
+    "banana",
+    "bowl"
+   ],
+   "top": [
+    "cup",
+    "mouse",
+    "airplane",
+    "orange",
+    "keyboard"
+   ],
+   "scores": [
+    0.79101,
+    0.71993,
+    0.67788,
+    0.58361,
+    0.58285
+   ]
+  },
+  {
+   "uid": 31113,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "pizza",
+    "backpack",
+    "oven",
+    "remote",
+    "tie"
+   ],
+   "scores": [
+    0.64491,
+    0.55088,
+    0.50023,
+    0.48747,
+    0.48446
+   ]
+  },
+  {
+   "uid": 31358,
+   "tags": [],
+   "top": [
+    "bear",
+    "zebra",
+    "bed",
+    "umbrella",
+    "vase"
+   ],
+   "scores": [
+    0.87264,
+    0.67393,
+    0.62709,
+    0.56255,
+    0.48852
+   ]
+  },
+  {
+   "uid": 31653,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "broccoli",
+    "carrot",
+    "bowl",
+    "cup",
+    "donut"
+   ],
+   "scores": [
+    1.33737,
+    0.89513,
+    0.77743,
+    0.53483,
+    0.48221
+   ]
+  },
+  {
+   "uid": 32513,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "bench",
+    "remote",
+    "vase",
+    "car",
+    "suitcase"
+   ],
+   "scores": [
+    1.07562,
+    0.76769,
+    0.62994,
+    0.54931,
+    0.45878
+   ]
+  },
+  {
+   "uid": 32668,
+   "tags": [],
+   "top": [
+    "giraffe",
+    "zebra",
+    "bear",
+    "clock",
+    "banana"
+   ],
+   "scores": [
+    0.71409,
+    0.58163,
+    0.51562,
+    0.49415,
+    0.44804
+   ]
+  },
+  {
+   "uid": 32708,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "tie",
+    "orange",
+    "bed",
+    "apple",
+    "banana"
+   ],
+   "scores": [
+    0.66336,
+    0.55612,
+    0.55019,
+    0.51449,
+    0.47571
+   ]
+  },
+  {
+   "uid": 32738,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "teddy_bear",
+    "wine_glass",
+    "couch",
+    "apple",
+    "bed"
+   ],
+   "scores": [
+    1.00104,
+    0.68209,
+    0.45455,
+    0.42313,
+    0.40392
+   ]
+  },
+  {
+   "uid": 3353,
+   "tags": [
+    "cat",
+    "laptop"
+   ],
+   "top": [
+    "couch",
+    "dog",
+    "horse",
+    "mouse",
+    "donut"
+   ],
+   "scores": [
+    0.92931,
+    0.64205,
+    0.56419,
+    0.56174,
+    0.49859
+   ]
+  },
+  {
+   "uid": 33663,
+   "tags": [
+    "bowl",
+    "broccoli",
+    "carrot"
+   ],
+   "top": [
+    "broccoli",
+    "sandwich",
+    "cake",
+    "carrot",
+    "bowl"
+   ],
+   "scores": [
+    0.79186,
+    0.71035,
+    0.64565,
+    0.60115,
+    0.46518
+   ]
+  },
+  {
+   "uid": 33683,
+   "tags": [],
+   "top": [
+    "airplane",
+    "giraffe",
+    "bicycle",
+    "scissors",
+    "train"
+   ],
+   "scores": [
+    0.511,
+    0.28897,
+    0.26614,
+    0.25502,
+    0.25256
+   ]
+  },
+  {
+   "uid": 33753,
+   "tags": [
+    "bench",
+    "remote"
+   ],
+   "top": [
+    "bench",
+    "tie",
+    "backpack",
+    "skateboard",
+    "remote"
+   ],
+   "scores": [
+    0.79197,
+    0.63622,
+    0.61642,
+    0.60094,
+    0.58641
+   ]
+  },
+  {
+   "uid": 33798,
+   "tags": [
+    "chair",
+    "couch",
+    "suitcase"
+   ],
+   "top": [
+    "oven",
+    "sheep",
+    "bus",
+    "mouse",
+    "cake"
+   ],
+   "scores": [
+    1.1508,
+    0.55843,
+    0.50645,
+    0.50444,
+    0.48214
+   ]
+  },
+  {
+   "uid": 33883,
+   "tags": [],
+   "top": [
+    "sheep",
+    "motorcycle",
+    "car",
+    "wine_glass",
+    "cat"
+   ],
+   "scores": [
+    0.72661,
+    0.49767,
+    0.46432,
+    0.38227,
+    0.35582
+   ]
+  },
+  {
+   "uid": 33998,
+   "tags": [
+    "bear"
+   ],
+   "top": [
+    "dog",
+    "pizza",
+    "cow",
+    "bear",
+    "bicycle"
+   ],
+   "scores": [
+    0.93389,
+    0.8515,
+    0.81944,
+    0.69572,
+    0.63725
+   ]
+  },
+  {
+   "uid": 34013,
+   "tags": [
+    "dog"
+   ],
+   "top": [
+    "dog",
+    "bear",
+    "mouse",
+    "clock",
+    "teddy_bear"
+   ],
+   "scores": [
+    0.75195,
+    0.66692,
+    0.58141,
+    0.56557,
+    0.55286
+   ]
+  },
+  {
+   "uid": 34183,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "cat",
+    "dog",
+    "knife",
+    "motorcycle",
+    "potted_plant"
+   ],
+   "scores": [
+    0.99162,
+    0.87136,
+    0.65264,
+    0.59906,
+    0.56753
+   ]
+  },
+  {
+   "uid": 34343,
+   "tags": [
+    "suitcase"
+   ],
+   "top": [
+    "broccoli",
+    "suitcase",
+    "couch",
+    "carrot",
+    "train"
+   ],
+   "scores": [
+    0.78685,
+    0.6131,
+    0.56356,
+    0.56048,
+    0.55002
+   ]
+  },
+  {
+   "uid": 34938,
+   "tags": [
+    "bed",
+    "suitcase"
+   ],
+   "top": [
+    "refrigerator",
+    "toilet",
+    "sink",
+    "microwave",
+    "book"
+   ],
+   "scores": [
+    0.77086,
+    0.66726,
+    0.63877,
+    0.62673,
+    0.60558
+   ]
+  },
+  {
+   "uid": 35303,
+   "tags": [],
+   "top": [
+    "zebra",
+    "umbrella",
+    "vase",
+    "bench",
+    "cake"
+   ],
+   "scores": [
+    1.58422,
+    0.90089,
+    0.68657,
+    0.67782,
+    0.66981
+   ]
+  },
+  {
+   "uid": 35318,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "airplane",
+    "microwave",
+    "truck",
+    "keyboard",
+    "pizza"
+   ],
+   "scores": [
+    1.00213,
+    0.72426,
+    0.67732,
+    0.52128,
+    0.44071
+   ]
+  },
+  {
+   "uid": 35413,
+   "tags": [
+    "elephant"
+   ],
+   "top": [
+    "elephant",
+    "motorcycle",
+    "backpack",
+    "donut",
+    "bench"
+   ],
+   "scores": [
+    0.96048,
+    0.69827,
+    0.62417,
+    0.58831,
+    0.55569
+   ]
+  },
+  {
+   "uid": 35423,
+   "tags": [
+    "laptop",
+    "tv"
+   ],
+   "top": [
+    "refrigerator",
+    "oven",
+    "toilet",
+    "keyboard",
+    "motorcycle"
+   ],
+   "scores": [
+    0.78561,
+    0.61501,
+    0.61117,
+    0.54898,
+    0.45395
+   ]
+  },
+  {
+   "uid": 35438,
+   "tags": [
+    "bench",
+    "dog"
+   ],
+   "top": [
+    "sheep",
+    "bear",
+    "couch",
+    "scissors",
+    "truck"
+   ],
+   "scores": [
+    1.04217,
+    0.48268,
+    0.47972,
+    0.46077,
+    0.44788
+   ]
+  },
+  {
+   "uid": 36068,
+   "tags": [
+    "orange"
+   ],
+   "top": [
+    "carrot",
+    "bowl",
+    "broccoli",
+    "orange",
+    "sheep"
+   ],
+   "scores": [
+    0.95721,
+    0.8261,
+    0.78703,
+    0.54795,
+    0.54092
+   ]
+  },
+  {
+   "uid": 36228,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "suitcase",
+    "orange",
+    "microwave",
+    "oven",
+    "umbrella"
+   ],
+   "scores": [
+    1.14928,
+    1.12556,
+    0.83084,
+    0.69041,
+    0.58981
+   ]
+  },
+  {
+   "uid": 36448,
+   "tags": [
+    "car",
+    "train"
+   ],
+   "top": [
+    "train",
+    "knife",
+    "chair",
+    "oven",
+    "cup"
+   ],
+   "scores": [
+    0.80659,
+    0.71708,
+    0.47874,
+    0.44345,
+    0.39093
+   ]
+  },
+  {
+   "uid": 36488,
+   "tags": [
+    "couch",
+    "remote"
+   ],
+   "top": [
+    "oven",
+    "refrigerator",
+    "chair",
+    "couch",
+    "elephant"
+   ],
+   "scores": [
+    0.85858,
+    0.81698,
+    0.60085,
+    0.5871,
+    0.56134
+   ]
+  },
+  {
+   "uid": 36693,
+   "tags": [],
+   "top": [
+    "tv",
+    "couch",
+    "refrigerator",
+    "donut",
+    "bed"
+   ],
+   "scores": [
+    0.84598,
+    0.70985,
+    0.63379,
+    0.62244,
+    0.57272
+   ]
+  },
+  {
+   "uid": 36713,
+   "tags": [
+    "couch",
+    "dog",
+    "suitcase"
+   ],
+   "top": [
+    "cat",
+    "horse",
+    "tv",
+    "potted_plant",
+    "train"
+   ],
+   "scores": [
+    0.88215,
+    0.6344,
+    0.4665,
+    0.42046,
+    0.39831
+   ]
+  },
+  {
+   "uid": 36768,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "truck",
+    "car",
+    "elephant",
+    "horse",
+    "bottle"
+   ],
+   "scores": [
+    0.7955,
+    0.61672,
+    0.48151,
+    0.47657,
+    0.46692
+   ]
+  },
+  {
+   "uid": 3703,
+   "tags": [
+    "banana",
+    "bottle",
+    "cup",
+    "laptop"
+   ],
+   "top": [
+    "tv",
+    "clock",
+    "remote",
+    "zebra",
+    "apple"
+   ],
+   "scores": [
+    0.73794,
+    0.70874,
+    0.68133,
+    0.57757,
+    0.42702
+   ]
+  },
+  {
+   "uid": 37468,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "dog",
+    "toilet",
+    "microwave",
+    "zebra",
+    "donut"
+   ],
+   "scores": [
+    0.82752,
+    0.72172,
+    0.6276,
+    0.61909,
+    0.47944
+   ]
+  },
+  {
+   "uid": 37678,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "bus",
+    "suitcase",
+    "car",
+    "clock"
+   ],
+   "scores": [
+    1.10882,
+    0.75891,
+    0.6007,
+    0.57761,
+    0.43198
+   ]
+  },
+  {
+   "uid": 37698,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "elephant",
+    "scissors",
+    "remote",
+    "broccoli",
+    "cake"
+   ],
+   "scores": [
+    0.5235,
+    0.5093,
+    0.42158,
+    0.36253,
+    0.30015
+   ]
+  },
+  {
+   "uid": 37968,
+   "tags": [
+    "truck"
+   ],
+   "top": [
+    "train",
+    "bus",
+    "airplane",
+    "backpack",
+    "clock"
+   ],
+   "scores": [
+    0.97143,
+    0.71461,
+    0.65283,
+    0.39921,
+    0.33436
+   ]
+  },
+  {
+   "uid": 3823,
+   "tags": [
+    "laptop",
+    "tv"
+   ],
+   "top": [
+    "refrigerator",
+    "remote",
+    "microwave",
+    "oven",
+    "bicycle"
+   ],
+   "scores": [
+    0.9512,
+    0.90089,
+    0.63545,
+    0.60298,
+    0.54627
+   ]
+  },
+  {
+   "uid": 38438,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "bed",
+    "bear",
+    "keyboard",
+    "cat",
+    "cow"
+   ],
+   "scores": [
+    0.74477,
+    0.71488,
+    0.70561,
+    0.58731,
+    0.55989
+   ]
+  },
+  {
+   "uid": 38488,
+   "tags": [],
+   "top": [
+    "bench",
+    "giraffe",
+    "suitcase",
+    "wine_glass",
+    "airplane"
+   ],
+   "scores": [
+    0.66864,
+    0.65957,
+    0.58383,
+    0.54611,
+    0.43443
+   ]
+  },
+  {
+   "uid": 38808,
+   "tags": [
+    "motorcycle"
+   ],
+   "top": [
+    "zebra",
+    "vase",
+    "cat",
+    "remote",
+    "bus"
+   ],
+   "scores": [
+    0.52556,
+    0.35531,
+    0.35311,
+    0.34992,
+    0.33009
+   ]
+  },
+  {
+   "uid": 38823,
+   "tags": [
+    "potted_plant"
+   ],
+   "top": [
+    "motorcycle",
+    "bus",
+    "giraffe",
+    "sink",
+    "truck"
+   ],
+   "scores": [
+    0.95726,
+    0.64374,
+    0.52199,
+    0.51702,
+    0.45219
+   ]
+  },
+  {
+   "uid": 39403,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "dog",
+    "couch",
+    "donut",
+    "motorcycle"
+   ],
+   "scores": [
+    1.28483,
+    0.75686,
+    0.56232,
+    0.55286,
+    0.50859
+   ]
+  },
+  {
+   "uid": 39913,
+   "tags": [
+    "dog",
+    "toilet"
+   ],
+   "top": [
+    "airplane",
+    "chair",
+    "book",
+    "bed",
+    "cake"
+   ],
+   "scores": [
+    1.31052,
+    0.76004,
+    0.74068,
+    0.57308,
+    0.49252
+   ]
+  },
+  {
+   "uid": 40138,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "car",
+    "bus",
+    "laptop",
+    "clock",
+    "train"
+   ],
+   "scores": [
+    0.77751,
+    0.73876,
+    0.64501,
+    0.59023,
+    0.58236
+   ]
+  },
+  {
+   "uid": 40143,
+   "tags": [],
+   "top": [
+    "spoon",
+    "orange",
+    "bowl",
+    "knife",
+    "broccoli"
+   ],
+   "scores": [
+    0.76846,
+    0.71734,
+    0.44852,
+    0.42753,
+    0.35052
+   ]
+  },
+  {
+   "uid": 41018,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "teddy_bear",
+    "vase",
+    "cup",
+    "truck",
+    "elephant"
+   ],
+   "scores": [
+    0.89779,
+    0.87502,
+    0.60442,
+    0.59266,
+    0.57051
+   ]
+  },
+  {
+   "uid": 42003,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "bowl",
+    "apple",
+    "train",
+    "bicycle",
+    "toilet"
+   ],
+   "scores": [
+    0.63535,
+    0.61488,
+    0.56002,
+    0.5459,
+    0.49745
+   ]
+  },
+  {
+   "uid": 42288,
+   "tags": [],
+   "top": [
+    "toilet",
+    "pizza",
+    "remote",
+    "motorcycle",
+    "keyboard"
+   ],
+   "scores": [
+    0.43368,
+    0.42927,
+    0.42602,
+    0.40686,
+    0.31211
+   ]
+  },
+  {
+   "uid": 42293,
+   "tags": [
+    "tie"
+   ],
+   "top": [
+    "scissors",
+    "cat",
+    "tie",
+    "teddy_bear",
+    "banana"
+   ],
+   "scores": [
+    0.74924,
+    0.73328,
+    0.62087,
+    0.59728,
+    0.58997
+   ]
+  },
+  {
+   "uid": 42793,
+   "tags": [],
+   "top": [
+    "sheep",
+    "airplane",
+    "car",
+    "bus",
+    "clock"
+   ],
+   "scores": [
+    0.58115,
+    0.39115,
+    0.38413,
+    0.37598,
+    0.35298
+   ]
+  },
+  {
+   "uid": 43033,
+   "tags": [],
+   "top": [
+    "spoon",
+    "horse",
+    "skateboard",
+    "teddy_bear",
+    "motorcycle"
+   ],
+   "scores": [
+    0.71627,
+    0.60266,
+    0.51301,
+    0.31147,
+    0.2754
+   ]
+  },
+  {
+   "uid": 43073,
+   "tags": [],
+   "top": [
+    "backpack",
+    "teddy_bear",
+    "bicycle",
+    "couch",
+    "scissors"
+   ],
+   "scores": [
+    0.83574,
+    0.60693,
+    0.5345,
+    0.51968,
+    0.51335
+   ]
+  },
+  {
+   "uid": 43133,
+   "tags": [],
+   "top": [
+    "sheep",
+    "cow",
+    "pizza",
+    "cat",
+    "teddy_bear"
+   ],
+   "scores": [
+    0.66485,
+    0.60175,
+    0.52044,
+    0.49798,
+    0.46572
+   ]
+  },
+  {
+   "uid": 43308,
+   "tags": [
+    "elephant"
+   ],
+   "top": [
+    "teddy_bear",
+    "zebra",
+    "elephant",
+    "spoon",
+    "pizza"
+   ],
+   "scores": [
+    0.74438,
+    0.70683,
+    0.60502,
+    0.52988,
+    0.42476
+   ]
+  },
+  {
+   "uid": 43383,
+   "tags": [],
+   "top": [
+    "dog",
+    "train",
+    "microwave",
+    "bird",
+    "broccoli"
+   ],
+   "scores": [
+    1.08181,
+    0.98757,
+    0.68407,
+    0.58419,
+    0.55624
+   ]
+  },
+  {
+   "uid": 43393,
+   "tags": [],
+   "top": [
+    "giraffe",
+    "train",
+    "spoon",
+    "knife",
+    "bus"
+   ],
+   "scores": [
+    0.53351,
+    0.453,
+    0.43472,
+    0.42085,
+    0.40296
+   ]
+  },
+  {
+   "uid": 43558,
+   "tags": [
+    "truck"
+   ],
+   "top": [
+    "train",
+    "motorcycle",
+    "pizza",
+    "sheep",
+    "tv"
+   ],
+   "scores": [
+    1.19235,
+    0.64083,
+    0.63439,
+    0.57338,
+    0.52388
+   ]
+  },
+  {
+   "uid": 43753,
+   "tags": [],
+   "top": [
+    "microwave",
+    "bottle",
+    "suitcase",
+    "bed",
+    "wine_glass"
+   ],
+   "scores": [
+    0.64094,
+    0.62269,
+    0.60164,
+    0.563,
+    0.52273
+   ]
+  },
+  {
+   "uid": 43773,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "spoon",
+    "cake",
+    "broccoli",
+    "motorcycle",
+    "bird"
+   ],
+   "scores": [
+    0.94454,
+    0.93953,
+    0.73477,
+    0.6233,
+    0.61209
+   ]
+  },
+  {
+   "uid": 43813,
+   "tags": [
+    "bench",
+    "truck"
+   ],
+   "top": [
+    "truck",
+    "giraffe",
+    "tie",
+    "airplane",
+    "knife"
+   ],
+   "scores": [
+    0.53989,
+    0.53196,
+    0.52536,
+    0.45372,
+    0.45233
+   ]
+  },
+  {
+   "uid": 44003,
+   "tags": [],
+   "top": [
+    "airplane",
+    "truck",
+    "microwave",
+    "tv",
+    "suitcase"
+   ],
+   "scores": [
+    0.89362,
+    0.73975,
+    0.56227,
+    0.52187,
+    0.4469
+   ]
+  },
+  {
+   "uid": 44138,
+   "tags": [
+    "couch",
+    "keyboard",
+    "laptop",
+    "potted_plant",
+    "tv"
+   ],
+   "top": [
+    "laptop",
+    "train",
+    "donut",
+    "bicycle",
+    "microwave"
+   ],
+   "scores": [
+    1.11486,
+    0.87555,
+    0.80078,
+    0.78946,
+    0.78073
+   ]
+  },
+  {
+   "uid": 443,
+   "tags": [
+    "cat",
+    "couch",
+    "remote"
+   ],
+   "top": [
+    "tie",
+    "bottle",
+    "elephant",
+    "vase",
+    "apple"
+   ],
+   "scores": [
+    0.80121,
+    0.38504,
+    0.36054,
+    0.35094,
+    0.31015
+   ]
+  },
+  {
+   "uid": 44328,
+   "tags": [
+    "dog",
+    "umbrella"
+   ],
+   "top": [
+    "cat",
+    "knife",
+    "orange",
+    "car",
+    "bench"
+   ],
+   "scores": [
+    0.72777,
+    0.59397,
+    0.56913,
+    0.55304,
+    0.52224
+   ]
+  },
+  {
+   "uid": 44478,
+   "tags": [],
+   "top": [
+    "airplane",
+    "giraffe",
+    "cup",
+    "mouse",
+    "bird"
+   ],
+   "scores": [
+    1.13764,
+    0.6195,
+    0.48694,
+    0.39739,
+    0.38713
+   ]
+  },
+  {
+   "uid": 44613,
+   "tags": [
+    "refrigerator"
+   ],
+   "top": [
+    "microwave",
+    "refrigerator",
+    "wine_glass",
+    "keyboard",
+    "cow"
+   ],
+   "scores": [
+    1.29313,
+    0.78503,
+    0.7636,
+    0.53096,
+    0.52553
+   ]
+  },
+  {
+   "uid": 44668,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "broccoli",
+    "sheep",
+    "book",
+    "motorcycle",
+    "pizza"
+   ],
+   "scores": [
+    0.72407,
+    0.69006,
+    0.57454,
+    0.50912,
+    0.50612
+   ]
+  },
+  {
+   "uid": 44993,
+   "tags": [
+    "apple",
+    "banana",
+    "orange"
+   ],
+   "top": [
+    "donut",
+    "sandwich",
+    "bowl",
+    "broccoli",
+    "bottle"
+   ],
+   "scores": [
+    0.9236,
+    0.89169,
+    0.75207,
+    0.68618,
+    0.63675
+   ]
+  },
+  {
+   "uid": 44998,
+   "tags": [
+    "cup",
+    "keyboard"
+   ],
+   "top": [
+    "apple",
+    "orange",
+    "knife",
+    "bowl",
+    "carrot"
+   ],
+   "scores": [
+    0.93879,
+    0.90022,
+    0.88096,
+    0.74203,
+    0.64128
+   ]
+  },
+  {
+   "uid": 45058,
+   "tags": [
+    "bottle",
+    "pizza"
+   ],
+   "top": [
+    "motorcycle",
+    "cat",
+    "cow",
+    "suitcase",
+    "keyboard"
+   ],
+   "scores": [
+    1.12518,
+    1.05389,
+    1.00874,
+    0.69959,
+    0.69937
+   ]
+  },
+  {
+   "uid": 45063,
+   "tags": [
+    "bottle",
+    "tv"
+   ],
+   "top": [
+    "toilet",
+    "refrigerator",
+    "sink",
+    "potted_plant",
+    "couch"
+   ],
+   "scores": [
+    1.03606,
+    0.6037,
+    0.58147,
+    0.53264,
+    0.52913
+   ]
+  },
+  {
+   "uid": 45148,
+   "tags": [
+    "refrigerator"
+   ],
+   "top": [
+    "knife",
+    "dog",
+    "oven",
+    "keyboard",
+    "remote"
+   ],
+   "scores": [
+    0.58548,
+    0.52186,
+    0.49889,
+    0.48947,
+    0.48815
+   ]
+  },
+  {
+   "uid": 45183,
+   "tags": [
+    "bed",
+    "teddy_bear"
+   ],
+   "top": [
+    "backpack",
+    "pizza",
+    "horse",
+    "umbrella",
+    "remote"
+   ],
+   "scores": [
+    0.86016,
+    0.81739,
+    0.75305,
+    0.69,
+    0.60278
+   ]
+  },
+  {
+   "uid": 45463,
+   "tags": [
+    "bicycle",
+    "refrigerator",
+    "tv"
+   ],
+   "top": [
+    "clock",
+    "tv",
+    "refrigerator",
+    "microwave",
+    "bed"
+   ],
+   "scores": [
+    0.93387,
+    0.88436,
+    0.81095,
+    0.70399,
+    0.54211
+   ]
+  },
+  {
+   "uid": 45768,
+   "tags": [],
+   "top": [
+    "keyboard",
+    "bear",
+    "mouse",
+    "bird",
+    "elephant"
+   ],
+   "scores": [
+    0.79162,
+    0.70173,
+    0.56977,
+    0.44211,
+    0.42508
+   ]
+  },
+  {
+   "uid": 45923,
+   "tags": [
+    "car",
+    "motorcycle",
+    "truck"
+   ],
+   "top": [
+    "bench",
+    "scissors",
+    "airplane",
+    "bus",
+    "backpack"
+   ],
+   "scores": [
+    0.80881,
+    0.67076,
+    0.54576,
+    0.5258,
+    0.50827
+   ]
+  },
+  {
+   "uid": 4608,
+   "tags": [],
+   "top": [
+    "orange",
+    "apple",
+    "tie",
+    "bear",
+    "car"
+   ],
+   "scores": [
+    0.83132,
+    0.71227,
+    0.61215,
+    0.46375,
+    0.38871
+   ]
+  },
+  {
+   "uid": 46223,
+   "tags": [
+    "bottle",
+    "sandwich"
+   ],
+   "top": [
+    "potted_plant",
+    "cup",
+    "umbrella",
+    "chair",
+    "broccoli"
+   ],
+   "scores": [
+    0.6789,
+    0.63942,
+    0.60258,
+    0.5935,
+    0.54944
+   ]
+  },
+  {
+   "uid": 46298,
+   "tags": [
+    "bowl"
+   ],
+   "top": [
+    "bed",
+    "carrot",
+    "spoon",
+    "tie",
+    "scissors"
+   ],
+   "scores": [
+    0.8793,
+    0.69741,
+    0.67547,
+    0.65689,
+    0.61981
+   ]
+  },
+  {
+   "uid": 46818,
+   "tags": [
+    "chair"
+   ],
+   "top": [
+    "suitcase",
+    "book",
+    "teddy_bear",
+    "clock",
+    "microwave"
+   ],
+   "scores": [
+    0.79446,
+    0.68375,
+    0.52754,
+    0.51926,
+    0.49809
+   ]
+  },
+  {
+   "uid": 46848,
+   "tags": [
+    "cup",
+    "laptop"
+   ],
+   "top": [
+    "scissors",
+    "keyboard",
+    "tie",
+    "tv",
+    "mouse"
+   ],
+   "scores": [
+    0.87305,
+    0.81406,
+    0.75666,
+    0.71782,
+    0.60059
+   ]
+  },
+  {
+   "uid": 47178,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "orange",
+    "bowl",
+    "carrot",
+    "banana",
+    "cow"
+   ],
+   "scores": [
+    0.83974,
+    0.82586,
+    0.79057,
+    0.77713,
+    0.7067
+   ]
+  },
+  {
+   "uid": 47388,
+   "tags": [
+    "apple",
+    "bowl",
+    "orange"
+   ],
+   "top": [
+    "bowl",
+    "broccoli",
+    "cup",
+    "carrot",
+    "apple"
+   ],
+   "scores": [
+    0.93907,
+    0.91297,
+    0.75991,
+    0.66509,
+    0.64268
+   ]
+  },
+  {
+   "uid": 47403,
+   "tags": [
+    "cat",
+    "couch"
+   ],
+   "top": [
+    "bed",
+    "sandwich",
+    "spoon",
+    "cow",
+    "sheep"
+   ],
+   "scores": [
+    0.80609,
+    0.6012,
+    0.52055,
+    0.4899,
+    0.48564
+   ]
+  },
+  {
+   "uid": 47718,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "elephant",
+    "potted_plant",
+    "carrot",
+    "broccoli",
+    "donut"
+   ],
+   "scores": [
+    0.90366,
+    0.76118,
+    0.67432,
+    0.63468,
+    0.57506
+   ]
+  },
+  {
+   "uid": 47833,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "microwave",
+    "oven",
+    "sink",
+    "bus",
+    "train"
+   ],
+   "scores": [
+    0.90766,
+    0.72299,
+    0.68546,
+    0.45378,
+    0.35479
+   ]
+  },
+  {
+   "uid": 48408,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "keyboard",
+    "umbrella",
+    "backpack",
+    "dog",
+    "remote"
+   ],
+   "scores": [
+    0.89456,
+    0.8434,
+    0.66913,
+    0.64199,
+    0.62252
+   ]
+  },
+  {
+   "uid": 48573,
+   "tags": [
+    "bowl",
+    "spoon"
+   ],
+   "top": [
+    "pizza",
+    "broccoli",
+    "bed",
+    "spoon",
+    "bowl"
+   ],
+   "scores": [
+    1.07326,
+    1.07067,
+    0.70117,
+    0.62991,
+    0.62183
+   ]
+  },
+  {
+   "uid": 49068,
+   "tags": [
+    "horse"
+   ],
+   "top": [
+    "scissors",
+    "horse",
+    "bench",
+    "oven",
+    "car"
+   ],
+   "scores": [
+    0.80189,
+    0.60777,
+    0.56458,
+    0.48981,
+    0.44752
+   ]
+  },
+  {
+   "uid": 49123,
+   "tags": [],
+   "top": [
+    "donut",
+    "car",
+    "spoon",
+    "vase",
+    "truck"
+   ],
+   "scores": [
+    0.76609,
+    0.70425,
+    0.68999,
+    0.33866,
+    0.30209
+   ]
+  },
+  {
+   "uid": 49183,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "toilet",
+    "backpack",
+    "suitcase",
+    "sink",
+    "carrot"
+   ],
+   "scores": [
+    0.7537,
+    0.71855,
+    0.5841,
+    0.47773,
+    0.3981
+   ]
+  },
+  {
+   "uid": 49428,
+   "tags": [
+    "bicycle",
+    "motorcycle"
+   ],
+   "top": [
+    "carrot",
+    "spoon",
+    "scissors",
+    "toilet",
+    "broccoli"
+   ],
+   "scores": [
+    1.24503,
+    1.14624,
+    0.84282,
+    0.71279,
+    0.62025
+   ]
+  },
+  {
+   "uid": 49573,
+   "tags": [
+    "bed",
+    "tv"
+   ],
+   "top": [
+    "tv",
+    "airplane",
+    "bottle",
+    "wine_glass",
+    "sink"
+   ],
+   "scores": [
+    0.64048,
+    0.61983,
+    0.60998,
+    0.60946,
+    0.56532
+   ]
+  },
+  {
+   "uid": 49603,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "car",
+    "truck",
+    "keyboard",
+    "train",
+    "tv"
+   ],
+   "scores": [
+    0.89359,
+    0.73452,
+    0.734,
+    0.7311,
+    0.56259
+   ]
+  },
+  {
+   "uid": 49853,
+   "tags": [
+    "donut"
+   ],
+   "top": [
+    "pizza",
+    "sandwich",
+    "dog",
+    "bench",
+    "apple"
+   ],
+   "scores": [
+    0.811,
+    0.66867,
+    0.61858,
+    0.60112,
+    0.56252
+   ]
+  },
+  {
+   "uid": 50018,
+   "tags": [
+    "microwave",
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "oven",
+    "microwave",
+    "sink",
+    "cat"
+   ],
+   "scores": [
+    1.50651,
+    0.98167,
+    0.95016,
+    0.75382,
+    0.61105
+   ]
+  },
+  {
+   "uid": 5038,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "keyboard",
+    "tv",
+    "bed",
+    "chair",
+    "laptop"
+   ],
+   "scores": [
+    1.17025,
+    1.00229,
+    0.95582,
+    0.88914,
+    0.63923
+   ]
+  },
+  {
+   "uid": 50568,
+   "tags": [],
+   "top": [
+    "knife",
+    "cake",
+    "sink",
+    "wine_glass",
+    "bed"
+   ],
+   "scores": [
+    0.52943,
+    0.48167,
+    0.44451,
+    0.41736,
+    0.38193
+   ]
+  },
+  {
+   "uid": 50618,
+   "tags": [
+    "horse"
+   ],
+   "top": [
+    "backpack",
+    "cat",
+    "sheep",
+    "cow",
+    "umbrella"
+   ],
+   "scores": [
+    0.92219,
+    0.79931,
+    0.60107,
+    0.47442,
+    0.47117
+   ]
+  },
+  {
+   "uid": 51403,
+   "tags": [
+    "chair",
+    "dog"
+   ],
+   "top": [
+    "skateboard",
+    "train",
+    "vase",
+    "dog",
+    "bench"
+   ],
+   "scores": [
+    0.51929,
+    0.48529,
+    0.3623,
+    0.33229,
+    0.29667
+   ]
+  },
+  {
+   "uid": 51643,
+   "tags": [
+    "banana",
+    "bicycle"
+   ],
+   "top": [
+    "horse",
+    "backpack",
+    "bicycle",
+    "zebra",
+    "spoon"
+   ],
+   "scores": [
+    1.29062,
+    0.62939,
+    0.60687,
+    0.59861,
+    0.545
+   ]
+  },
+  {
+   "uid": 51943,
+   "tags": [
+    "bicycle",
+    "truck"
+   ],
+   "top": [
+    "truck",
+    "train",
+    "backpack",
+    "dog",
+    "suitcase"
+   ],
+   "scores": [
+    1.14434,
+    0.55542,
+    0.5032,
+    0.48747,
+    0.45553
+   ]
+  },
+  {
+   "uid": 52068,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "orange",
+    "couch",
+    "book",
+    "cat",
+    "sink"
+   ],
+   "scores": [
+    0.59389,
+    0.53765,
+    0.53482,
+    0.53198,
+    0.5149
+   ]
+  },
+  {
+   "uid": 52128,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "remote",
+    "bottle",
+    "bowl",
+    "donut",
+    "pizza"
+   ],
+   "scores": [
+    0.92618,
+    0.85119,
+    0.8438,
+    0.7436,
+    0.63573
+   ]
+  },
+  {
+   "uid": 52153,
+   "tags": [],
+   "top": [
+    "scissors",
+    "truck",
+    "bear",
+    "microwave",
+    "bench"
+   ],
+   "scores": [
+    0.73794,
+    0.73071,
+    0.65591,
+    0.57271,
+    0.49667
+   ]
+  },
+  {
+   "uid": 52383,
+   "tags": [],
+   "top": [
+    "dog",
+    "pizza",
+    "airplane",
+    "bed",
+    "elephant"
+   ],
+   "scores": [
+    0.78125,
+    0.60232,
+    0.56754,
+    0.50758,
+    0.47617
+   ]
+  },
+  {
+   "uid": 52448,
+   "tags": [
+    "pizza"
+   ],
+   "top": [
+    "bowl",
+    "broccoli",
+    "pizza",
+    "carrot",
+    "spoon"
+   ],
+   "scores": [
+    1.37565,
+    0.99153,
+    0.8977,
+    0.88844,
+    0.75566
+   ]
+  },
+  {
+   "uid": 5288,
+   "tags": [
+    "bed",
+    "dog"
+   ],
+   "top": [
+    "horse",
+    "spoon",
+    "giraffe",
+    "banana",
+    "clock"
+   ],
+   "scores": [
+    0.659,
+    0.64352,
+    0.5952,
+    0.5894,
+    0.50078
+   ]
+  },
+  {
+   "uid": 52928,
+   "tags": [
+    "cake"
+   ],
+   "top": [
+    "skateboard",
+    "broccoli",
+    "knife",
+    "bicycle",
+    "teddy_bear"
+   ],
+   "scores": [
+    1.07463,
+    0.77642,
+    0.76856,
+    0.66654,
+    0.54594
+   ]
+  },
+  {
+   "uid": 52938,
+   "tags": [
+    "bear",
+    "dog"
+   ],
+   "top": [
+    "bear",
+    "motorcycle",
+    "book",
+    "sheep",
+    "pizza"
+   ],
+   "scores": [
+    0.87281,
+    0.85203,
+    0.79143,
+    0.65268,
+    0.64044
+   ]
+  },
+  {
+   "uid": 52978,
+   "tags": [
+    "bench"
+   ],
+   "top": [
+    "train",
+    "vase",
+    "knife",
+    "sheep",
+    "bench"
+   ],
+   "scores": [
+    0.73207,
+    0.50668,
+    0.49529,
+    0.39364,
+    0.365
+   ]
+  },
+  {
+   "uid": 54163,
+   "tags": [],
+   "top": [
+    "bottle",
+    "cup",
+    "backpack",
+    "bus",
+    "broccoli"
+   ],
+   "scores": [
+    1.0367,
+    0.94284,
+    0.57993,
+    0.56506,
+    0.48911
+   ]
+  },
+  {
+   "uid": 54533,
+   "tags": [
+    "book",
+    "laptop",
+    "tv"
+   ],
+   "top": [
+    "laptop",
+    "microwave",
+    "skateboard",
+    "keyboard",
+    "chair"
+   ],
+   "scores": [
+    0.70955,
+    0.58264,
+    0.54012,
+    0.53377,
+    0.52092
+   ]
+  },
+  {
+   "uid": 54738,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "couch",
+    "backpack",
+    "vase",
+    "pizza",
+    "bowl"
+   ],
+   "scores": [
+    1.48544,
+    0.60562,
+    0.54456,
+    0.45376,
+    0.41726
+   ]
+  },
+  {
+   "uid": 54918,
+   "tags": [
+    "cat",
+    "sink"
+   ],
+   "top": [
+    "truck",
+    "cup",
+    "suitcase",
+    "giraffe",
+    "banana"
+   ],
+   "scores": [
+    0.83746,
+    0.4896,
+    0.47949,
+    0.47338,
+    0.4003
+   ]
+  },
+  {
+   "uid": 55223,
+   "tags": [
+    "chair",
+    "couch"
+   ],
+   "top": [
+    "pizza",
+    "carrot",
+    "couch",
+    "cup",
+    "bowl"
+   ],
+   "scores": [
+    0.90391,
+    0.79754,
+    0.73716,
+    0.69112,
+    0.64909
+   ]
+  },
+  {
+   "uid": 55318,
+   "tags": [],
+   "top": [
+    "car",
+    "scissors",
+    "bowl",
+    "bottle",
+    "bench"
+   ],
+   "scores": [
+    0.73948,
+    0.70119,
+    0.62343,
+    0.62308,
+    0.48998
+   ]
+  },
+  {
+   "uid": 55398,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "mouse",
+    "bicycle",
+    "train",
+    "clock",
+    "bird"
+   ],
+   "scores": [
+    0.63798,
+    0.59672,
+    0.56174,
+    0.55792,
+    0.53706
+   ]
+  },
+  {
+   "uid": 55418,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "apple",
+    "umbrella",
+    "orange",
+    "bus"
+   ],
+   "scores": [
+    0.69249,
+    0.49244,
+    0.44982,
+    0.4055,
+    0.39891
+   ]
+  },
+  {
+   "uid": 55728,
+   "tags": [
+    "backpack",
+    "suitcase"
+   ],
+   "top": [
+    "donut",
+    "dog",
+    "cake",
+    "couch",
+    "bear"
+   ],
+   "scores": [
+    0.77448,
+    0.67731,
+    0.65862,
+    0.42369,
+    0.35487
+   ]
+  },
+  {
+   "uid": 55768,
+   "tags": [
+    "bus"
+   ],
+   "top": [
+    "cow",
+    "train",
+    "cat",
+    "motorcycle",
+    "toilet"
+   ],
+   "scores": [
+    0.73472,
+    0.56424,
+    0.54099,
+    0.51067,
+    0.51061
+   ]
+  },
+  {
+   "uid": 55788,
+   "tags": [],
+   "top": [
+    "refrigerator",
+    "scissors",
+    "teddy_bear",
+    "pizza",
+    "tv"
+   ],
+   "scores": [
+    1.0286,
+    0.59017,
+    0.58844,
+    0.52547,
+    0.50856
+   ]
+  },
+  {
+   "uid": 56118,
+   "tags": [],
+   "top": [
+    "airplane",
+    "sandwich",
+    "oven",
+    "orange",
+    "bench"
+   ],
+   "scores": [
+    0.85948,
+    0.63729,
+    0.60517,
+    0.49259,
+    0.41166
+   ]
+  },
+  {
+   "uid": 56323,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "bicycle",
+    "cat",
+    "bench",
+    "giraffe"
+   ],
+   "scores": [
+    1.46921,
+    0.8762,
+    0.71208,
+    0.64781,
+    0.51272
+   ]
+  },
+  {
+   "uid": 5643,
+   "tags": [
+    "chair"
+   ],
+   "top": [
+    "refrigerator",
+    "dog",
+    "chair",
+    "cow",
+    "book"
+   ],
+   "scores": [
+    0.77936,
+    0.75275,
+    0.6176,
+    0.57819,
+    0.57147
+   ]
+  },
+  {
+   "uid": 56478,
+   "tags": [
+    "broccoli"
+   ],
+   "top": [
+    "carrot",
+    "pizza",
+    "broccoli",
+    "spoon",
+    "potted_plant"
+   ],
+   "scores": [
+    1.24737,
+    1.16498,
+    0.80177,
+    0.7886,
+    0.55516
+   ]
+  },
+  {
+   "uid": 56753,
+   "tags": [
+    "bowl"
+   ],
+   "top": [
+    "donut",
+    "banana",
+    "broccoli",
+    "orange",
+    "apple"
+   ],
+   "scores": [
+    1.03351,
+    0.9034,
+    0.8023,
+    0.79188,
+    0.65019
+   ]
+  },
+  {
+   "uid": 57138,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "sandwich",
+    "cup",
+    "bowl",
+    "scissors",
+    "tie"
+   ],
+   "scores": [
+    1.0706,
+    1.01121,
+    0.76045,
+    0.67174,
+    0.61643
+   ]
+  },
+  {
+   "uid": 57198,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "keyboard",
+    "backpack",
+    "suitcase",
+    "cake",
+    "laptop"
+   ],
+   "scores": [
+    0.69324,
+    0.60186,
+    0.56201,
+    0.52126,
+    0.46258
+   ]
+  },
+  {
+   "uid": 57353,
+   "tags": [
+    "banana",
+    "bicycle"
+   ],
+   "top": [
+    "pizza",
+    "skateboard",
+    "broccoli",
+    "suitcase",
+    "refrigerator"
+   ],
+   "scores": [
+    0.93929,
+    0.70336,
+    0.64467,
+    0.5779,
+    0.54263
+   ]
+  },
+  {
+   "uid": 57503,
+   "tags": [
+    "refrigerator"
+   ],
+   "top": [
+    "keyboard",
+    "refrigerator",
+    "microwave",
+    "sheep",
+    "mouse"
+   ],
+   "scores": [
+    1.12921,
+    1.10563,
+    0.953,
+    0.63729,
+    0.60629
+   ]
+  },
+  {
+   "uid": 57593,
+   "tags": [],
+   "top": [
+    "scissors",
+    "airplane",
+    "bird",
+    "train",
+    "clock"
+   ],
+   "scores": [
+    0.58949,
+    0.42878,
+    0.39572,
+    0.31278,
+    0.29952
+   ]
+  },
+  {
+   "uid": 57673,
+   "tags": [
+    "chair",
+    "cup",
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "potted_plant",
+    "book",
+    "airplane",
+    "laptop",
+    "cake"
+   ],
+   "scores": [
+    1.22416,
+    1.17154,
+    0.87584,
+    0.74803,
+    0.68934
+   ]
+  },
+  {
+   "uid": 58143,
+   "tags": [
+    "bicycle",
+    "train"
+   ],
+   "top": [
+    "vase",
+    "bus",
+    "bench",
+    "chair",
+    "cow"
+   ],
+   "scores": [
+    0.86386,
+    0.84629,
+    0.6838,
+    0.53329,
+    0.43751
+   ]
+  },
+  {
+   "uid": 58248,
+   "tags": [
+    "sink",
+    "toilet"
+   ],
+   "top": [
+    "sandwich",
+    "horse",
+    "mouse",
+    "tie",
+    "clock"
+   ],
+   "scores": [
+    0.5697,
+    0.49605,
+    0.49359,
+    0.43333,
+    0.3904
+   ]
+  },
+  {
+   "uid": 58253,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "airplane",
+    "apple",
+    "umbrella",
+    "donut",
+    "orange"
+   ],
+   "scores": [
+    1.47601,
+    0.77236,
+    0.57664,
+    0.4674,
+    0.45647
+   ]
+  },
+  {
+   "uid": 58338,
+   "tags": [
+    "pizza"
+   ],
+   "top": [
+    "orange",
+    "tie",
+    "banana",
+    "scissors",
+    "motorcycle"
+   ],
+   "scores": [
+    0.96319,
+    0.8537,
+    0.77005,
+    0.75209,
+    0.68469
+   ]
+  },
+  {
+   "uid": 58758,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "book",
+    "bottle",
+    "knife",
+    "oven"
+   ],
+   "scores": [
+    0.98848,
+    0.96201,
+    0.62946,
+    0.60109,
+    0.51401
+   ]
+  },
+  {
+   "uid": 58928,
+   "tags": [
+    "chair",
+    "refrigerator"
+   ],
+   "top": [
+    "microwave",
+    "oven",
+    "refrigerator",
+    "tie",
+    "horse"
+   ],
+   "scores": [
+    0.73309,
+    0.66275,
+    0.58801,
+    0.44202,
+    0.414
+   ]
+  },
+  {
+   "uid": 59318,
+   "tags": [
+    "bus"
+   ],
+   "top": [
+    "airplane",
+    "umbrella",
+    "bottle",
+    "couch",
+    "wine_glass"
+   ],
+   "scores": [
+    1.22701,
+    0.84623,
+    0.72166,
+    0.4958,
+    0.43932
+   ]
+  },
+  {
+   "uid": 59383,
+   "tags": [
+    "oven"
+   ],
+   "top": [
+    "train",
+    "microwave",
+    "carrot",
+    "oven",
+    "sink"
+   ],
+   "scores": [
+    0.91932,
+    0.91492,
+    0.84112,
+    0.72705,
+    0.67469
+   ]
+  },
+  {
+   "uid": 59483,
+   "tags": [
+    "bowl",
+    "orange"
+   ],
+   "top": [
+    "tie",
+    "orange",
+    "chair",
+    "skateboard",
+    "bowl"
+   ],
+   "scores": [
+    0.66039,
+    0.55123,
+    0.53702,
+    0.52702,
+    0.49723
+   ]
+  },
+  {
+   "uid": 59868,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "oven",
+    "refrigerator",
+    "book",
+    "bus",
+    "microwave"
+   ],
+   "scores": [
+    1.22152,
+    0.80132,
+    0.74617,
+    0.71619,
+    0.67307
+   ]
+  },
+  {
+   "uid": 59918,
+   "tags": [],
+   "top": [
+    "potted_plant",
+    "train",
+    "suitcase",
+    "couch",
+    "bus"
+   ],
+   "scores": [
+    0.82341,
+    0.80642,
+    0.78362,
+    0.64549,
+    0.54158
+   ]
+  },
+  {
+   "uid": 59933,
+   "tags": [
+    "dog"
+   ],
+   "top": [
+    "bird",
+    "clock",
+    "giraffe",
+    "bench",
+    "motorcycle"
+   ],
+   "scores": [
+    0.92545,
+    0.79732,
+    0.71291,
+    0.67297,
+    0.58639
+   ]
+  },
+  {
+   "uid": 60213,
+   "tags": [
+    "backpack",
+    "bed"
+   ],
+   "top": [
+    "bed",
+    "truck",
+    "book",
+    "banana",
+    "zebra"
+   ],
+   "scores": [
+    0.65368,
+    0.59376,
+    0.57883,
+    0.55404,
+    0.53759
+   ]
+  },
+  {
+   "uid": 6033,
+   "tags": [
+    "bus",
+    "sheep"
+   ],
+   "top": [
+    "cup",
+    "bicycle",
+    "chair",
+    "sandwich",
+    "knife"
+   ],
+   "scores": [
+    0.87035,
+    0.73645,
+    0.72854,
+    0.59782,
+    0.54199
+   ]
+  },
+  {
+   "uid": 61308,
+   "tags": [
+    "tie"
+   ],
+   "top": [
+    "orange",
+    "vase",
+    "umbrella",
+    "scissors",
+    "giraffe"
+   ],
+   "scores": [
+    0.766,
+    0.57861,
+    0.54345,
+    0.53267,
+    0.49154
+   ]
+  },
+  {
+   "uid": 6148,
+   "tags": [
+    "bus"
+   ],
+   "top": [
+    "car",
+    "remote",
+    "bus",
+    "oven",
+    "suitcase"
+   ],
+   "scores": [
+    0.9957,
+    0.63295,
+    0.61531,
+    0.61164,
+    0.52927
+   ]
+  },
+  {
+   "uid": 61488,
+   "tags": [
+    "donut"
+   ],
+   "top": [
+    "potted_plant",
+    "dog",
+    "banana",
+    "car",
+    "bicycle"
+   ],
+   "scores": [
+    0.6691,
+    0.57643,
+    0.46094,
+    0.42522,
+    0.42185
+   ]
+  },
+  {
+   "uid": 62193,
+   "tags": [
+    "truck"
+   ],
+   "top": [
+    "backpack",
+    "wine_glass",
+    "bird",
+    "tie",
+    "zebra"
+   ],
+   "scores": [
+    0.84599,
+    0.75765,
+    0.49453,
+    0.46451,
+    0.41173
+   ]
+  },
+  {
+   "uid": 62263,
+   "tags": [
+    "elephant",
+    "zebra"
+   ],
+   "top": [
+    "zebra",
+    "teddy_bear",
+    "clock",
+    "apple",
+    "horse"
+   ],
+   "scores": [
+    2.17914,
+    0.85966,
+    0.77849,
+    0.46564,
+    0.45591
+   ]
+  },
+  {
+   "uid": 62623,
+   "tags": [
+    "bed",
+    "laptop"
+   ],
+   "top": [
+    "couch",
+    "dog",
+    "toilet",
+    "bed",
+    "tv"
+   ],
+   "scores": [
+    0.8876,
+    0.76748,
+    0.59425,
+    0.57471,
+    0.54784
+   ]
+  },
+  {
+   "uid": 62763,
+   "tags": [
+    "refrigerator"
+   ],
+   "top": [
+    "tv",
+    "truck",
+    "bench",
+    "car",
+    "carrot"
+   ],
+   "scores": [
+    0.64238,
+    0.60161,
+    0.59959,
+    0.56055,
+    0.54853
+   ]
+  },
+  {
+   "uid": 62778,
+   "tags": [],
+   "top": [
+    "train",
+    "refrigerator",
+    "knife",
+    "cake",
+    "motorcycle"
+   ],
+   "scores": [
+    0.60426,
+    0.58215,
+    0.5707,
+    0.56742,
+    0.47878
+   ]
+  },
+  {
+   "uid": 63143,
+   "tags": [
+    "keyboard",
+    "tv"
+   ],
+   "top": [
+    "tv",
+    "keyboard",
+    "chair",
+    "bus",
+    "bird"
+   ],
+   "scores": [
+    1.41152,
+    0.89126,
+    0.6591,
+    0.55926,
+    0.50777
+   ]
+  },
+  {
+   "uid": 63648,
+   "tags": [],
+   "top": [
+    "cow",
+    "knife",
+    "sheep",
+    "toilet",
+    "scissors"
+   ],
+   "scores": [
+    0.61897,
+    0.56622,
+    0.51392,
+    0.50899,
+    0.41968
+   ]
+  },
+  {
+   "uid": 63698,
+   "tags": [
+    "chair",
+    "couch"
+   ],
+   "top": [
+    "remote",
+    "dog",
+    "orange",
+    "apple",
+    "tv"
+   ],
+   "scores": [
+    0.87744,
+    0.70393,
+    0.49683,
+    0.3672,
+    0.35729
+   ]
+  },
+  {
+   "uid": 63958,
+   "tags": [
+    "zebra"
+   ],
+   "top": [
+    "zebra",
+    "elephant",
+    "wine_glass",
+    "sheep",
+    "car"
+   ],
+   "scores": [
+    2.15315,
+    0.69566,
+    0.66685,
+    0.6545,
+    0.51331
+   ]
+  },
+  {
+   "uid": 64028,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "skateboard",
+    "keyboard",
+    "elephant",
+    "bicycle",
+    "bench"
+   ],
+   "scores": [
+    1.12252,
+    0.60579,
+    0.37664,
+    0.36698,
+    0.34179
+   ]
+  },
+  {
+   "uid": 64148,
+   "tags": [
+    "couch",
+    "laptop"
+   ],
+   "top": [
+    "bird",
+    "bowl",
+    "giraffe",
+    "couch",
+    "apple"
+   ],
+   "scores": [
+    0.83506,
+    0.62851,
+    0.5819,
+    0.4995,
+    0.47204
+   ]
+  },
+  {
+   "uid": 64183,
+   "tags": [
+    "car"
+   ],
+   "top": [
+    "truck",
+    "elephant",
+    "skateboard",
+    "car",
+    "bus"
+   ],
+   "scores": [
+    0.82868,
+    0.79916,
+    0.79172,
+    0.78698,
+    0.70152
+   ]
+  },
+  {
+   "uid": 64218,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "tv",
+    "bicycle",
+    "train",
+    "knife",
+    "elephant"
+   ],
+   "scores": [
+    0.83555,
+    0.82192,
+    0.61775,
+    0.60419,
+    0.5952
+   ]
+  },
+  {
+   "uid": 64348,
+   "tags": [
+    "sheep"
+   ],
+   "top": [
+    "bicycle",
+    "zebra",
+    "sheep",
+    "broccoli",
+    "giraffe"
+   ],
+   "scores": [
+    0.9448,
+    0.81839,
+    0.77231,
+    0.64261,
+    0.64098
+   ]
+  },
+  {
+   "uid": 64423,
+   "tags": [
+    "cat",
+    "suitcase"
+   ],
+   "top": [
+    "cow",
+    "cake",
+    "bottle",
+    "banana",
+    "horse"
+   ],
+   "scores": [
+    1.07923,
+    1.02245,
+    0.80221,
+    0.73451,
+    0.70416
+   ]
+  },
+  {
+   "uid": 64463,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "wine_glass",
+    "microwave",
+    "tv",
+    "book",
+    "umbrella"
+   ],
+   "scores": [
+    1.06533,
+    0.96226,
+    0.73466,
+    0.62182,
+    0.61625
+   ]
+  },
+  {
+   "uid": 65358,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "oven",
+    "refrigerator",
+    "sheep",
+    "elephant",
+    "couch"
+   ],
+   "scores": [
+    1.00873,
+    0.94832,
+    0.7851,
+    0.62465,
+    0.56476
+   ]
+  },
+  {
+   "uid": 65883,
+   "tags": [
+    "cake",
+    "chair"
+   ],
+   "top": [
+    "book",
+    "carrot",
+    "umbrella",
+    "laptop",
+    "bed"
+   ],
+   "scores": [
+    0.91821,
+    0.85722,
+    0.84542,
+    0.73423,
+    0.703
+   ]
+  },
+  {
+   "uid": 66253,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "tv",
+    "pizza",
+    "sheep",
+    "wine_glass",
+    "carrot"
+   ],
+   "scores": [
+    0.84229,
+    0.77085,
+    0.59165,
+    0.58211,
+    0.50381
+   ]
+  },
+  {
+   "uid": 66328,
+   "tags": [
+    "bottle"
+   ],
+   "top": [
+    "horse",
+    "elephant",
+    "carrot",
+    "scissors",
+    "bench"
+   ],
+   "scores": [
+    1.00888,
+    0.53893,
+    0.48735,
+    0.48495,
+    0.47179
+   ]
+  },
+  {
+   "uid": 6658,
+   "tags": [],
+   "top": [
+    "bird",
+    "tie",
+    "spoon",
+    "airplane",
+    "cow"
+   ],
+   "scores": [
+    0.92041,
+    0.72996,
+    0.68066,
+    0.61793,
+    0.48763
+   ]
+  },
+  {
+   "uid": 66708,
+   "tags": [
+    "bowl",
+    "broccoli"
+   ],
+   "top": [
+    "broccoli",
+    "bowl",
+    "carrot",
+    "spoon",
+    "scissors"
+   ],
+   "scores": [
+    1.27688,
+    1.16091,
+    0.93503,
+    0.83907,
+    0.685
+   ]
+  },
+  {
+   "uid": 66853,
+   "tags": [
+    "book",
+    "laptop",
+    "tv"
+   ],
+   "top": [
+    "laptop",
+    "tv",
+    "microwave",
+    "oven",
+    "refrigerator"
+   ],
+   "scores": [
+    1.14749,
+    0.87604,
+    0.76699,
+    0.62954,
+    0.57787
+   ]
+  },
+  {
+   "uid": 66988,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "apple",
+    "toilet",
+    "potted_plant",
+    "skateboard",
+    "backpack"
+   ],
+   "scores": [
+    0.88986,
+    0.74501,
+    0.7449,
+    0.5789,
+    0.49722
+   ]
+  },
+  {
+   "uid": 67078,
+   "tags": [
+    "motorcycle"
+   ],
+   "top": [
+    "pizza",
+    "potted_plant",
+    "wine_glass",
+    "toilet",
+    "microwave"
+   ],
+   "scores": [
+    0.88116,
+    0.80965,
+    0.55119,
+    0.48605,
+    0.42192
+   ]
+  },
+  {
+   "uid": 67178,
+   "tags": [
+    "bus"
+   ],
+   "top": [
+    "bus",
+    "horse",
+    "bear",
+    "broccoli",
+    "truck"
+   ],
+   "scores": [
+    1.03788,
+    0.71142,
+    0.65585,
+    0.62345,
+    0.52639
+   ]
+  },
+  {
+   "uid": 67373,
+   "tags": [
+    "backpack",
+    "bus",
+    "cup",
+    "donut"
+   ],
+   "top": [
+    "cat",
+    "carrot",
+    "cow",
+    "vase",
+    "bed"
+   ],
+   "scores": [
+    0.74538,
+    0.51786,
+    0.49833,
+    0.43757,
+    0.42609
+   ]
+  },
+  {
+   "uid": 6748,
+   "tags": [
+    "bear"
+   ],
+   "top": [
+    "elephant",
+    "knife",
+    "zebra",
+    "clock",
+    "bench"
+   ],
+   "scores": [
+    1.17745,
+    0.99541,
+    0.92967,
+    0.92026,
+    0.8133
+   ]
+  },
+  {
+   "uid": 67573,
+   "tags": [
+    "apple",
+    "bowl"
+   ],
+   "top": [
+    "banana",
+    "sink",
+    "suitcase",
+    "tie",
+    "car"
+   ],
+   "scores": [
+    0.98545,
+    0.85126,
+    0.74032,
+    0.73451,
+    0.72067
+   ]
+  },
+  {
+   "uid": 67948,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "train",
+    "horse",
+    "bicycle",
+    "bus",
+    "car"
+   ],
+   "scores": [
+    2.12421,
+    1.01637,
+    0.67131,
+    0.58301,
+    0.55721
+   ]
+  },
+  {
+   "uid": 67988,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "refrigerator",
+    "tie",
+    "backpack",
+    "bed",
+    "airplane"
+   ],
+   "scores": [
+    0.74982,
+    0.64387,
+    0.61724,
+    0.56464,
+    0.51892
+   ]
+  },
+  {
+   "uid": 68048,
+   "tags": [
+    "cat",
+    "laptop"
+   ],
+   "top": [
+    "teddy_bear",
+    "couch",
+    "laptop",
+    "sink",
+    "apple"
+   ],
+   "scores": [
+    1.00431,
+    0.8744,
+    0.87004,
+    0.77969,
+    0.64056
+   ]
+  },
+  {
+   "uid": 68198,
+   "tags": [
+    "bed",
+    "bicycle",
+    "refrigerator"
+   ],
+   "top": [
+    "bus",
+    "potted_plant",
+    "sink",
+    "car",
+    "bed"
+   ],
+   "scores": [
+    1.39078,
+    0.86494,
+    0.7256,
+    0.72238,
+    0.64566
+   ]
+  },
+  {
+   "uid": 68418,
+   "tags": [
+    "keyboard",
+    "mouse",
+    "tv"
+   ],
+   "top": [
+    "tie",
+    "zebra",
+    "scissors",
+    "orange",
+    "spoon"
+   ],
+   "scores": [
+    1.27056,
+    0.81102,
+    0.60279,
+    0.46957,
+    0.44292
+   ]
+  },
+  {
+   "uid": 68688,
+   "tags": [
+    "book",
+    "teddy_bear"
+   ],
+   "top": [
+    "truck",
+    "toilet",
+    "laptop",
+    "refrigerator",
+    "couch"
+   ],
+   "scores": [
+    0.9439,
+    0.76915,
+    0.73344,
+    0.72667,
+    0.55807
+   ]
+  },
+  {
+   "uid": 68788,
+   "tags": [
+    "banana",
+    "bowl",
+    "orange"
+   ],
+   "top": [
+    "pizza",
+    "potted_plant",
+    "orange",
+    "motorcycle",
+    "elephant"
+   ],
+   "scores": [
+    0.79926,
+    0.7894,
+    0.69825,
+    0.6078,
+    0.58553
+   ]
+  },
+  {
+   "uid": 68953,
+   "tags": [
+    "bottle"
+   ],
+   "top": [
+    "car",
+    "tie",
+    "banana",
+    "orange",
+    "bowl"
+   ],
+   "scores": [
+    0.6683,
+    0.57191,
+    0.53262,
+    0.48342,
+    0.4753
+   ]
+  },
+  {
+   "uid": 693,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "donut",
+    "teddy_bear",
+    "tie",
+    "bottle",
+    "book"
+   ],
+   "scores": [
+    0.56418,
+    0.54644,
+    0.54604,
+    0.4781,
+    0.46113
+   ]
+  },
+  {
+   "uid": 69578,
+   "tags": [],
+   "top": [
+    "elephant",
+    "bus",
+    "knife",
+    "pizza",
+    "bench"
+   ],
+   "scores": [
+    1.00271,
+    0.70816,
+    0.5557,
+    0.55146,
+    0.52185
+   ]
+  },
+  {
+   "uid": 69768,
+   "tags": [
+    "chair"
+   ],
+   "top": [
+    "sink",
+    "toilet",
+    "cup",
+    "remote",
+    "couch"
+   ],
+   "scores": [
+    1.116,
+    0.86167,
+    0.66928,
+    0.60156,
+    0.57901
+   ]
+  },
+  {
+   "uid": 69873,
+   "tags": [],
+   "top": [
+    "tie",
+    "suitcase",
+    "backpack",
+    "mouse",
+    "horse"
+   ],
+   "scores": [
+    0.60625,
+    0.57155,
+    0.56842,
+    0.4975,
+    0.43406
+   ]
+  },
+  {
+   "uid": 70133,
+   "tags": [
+    "bottle",
+    "scissors",
+    "sink"
+   ],
+   "top": [
+    "broccoli",
+    "spoon",
+    "cat",
+    "skateboard",
+    "elephant"
+   ],
+   "scores": [
+    1.14218,
+    0.79517,
+    0.66041,
+    0.64242,
+    0.63723
+   ]
+  },
+  {
+   "uid": 70508,
+   "tags": [
+    "skateboard"
+   ],
+   "top": [
+    "bicycle",
+    "knife",
+    "zebra",
+    "mouse",
+    "horse"
+   ],
+   "scores": [
+    1.35273,
+    0.68475,
+    0.6541,
+    0.58685,
+    0.56177
+   ]
+  },
+  {
+   "uid": 70718,
+   "tags": [],
+   "top": [
+    "teddy_bear",
+    "tie",
+    "orange",
+    "refrigerator",
+    "apple"
+   ],
+   "scores": [
+    0.59042,
+    0.58759,
+    0.57189,
+    0.54219,
+    0.50481
+   ]
+  },
+  {
+   "uid": 7103,
+   "tags": [],
+   "top": [
+    "suitcase",
+    "apple",
+    "vase",
+    "cat",
+    "book"
+   ],
+   "scores": [
+    1.21651,
+    0.68439,
+    0.56741,
+    0.5054,
+    0.4793
+   ]
+  },
+  {
+   "uid": 71218,
+   "tags": [],
+   "top": [
+    "truck",
+    "airplane",
+    "sheep",
+    "cow",
+    "pizza"
+   ],
+   "scores": [
+    0.64721,
+    0.62541,
+    0.58276,
+    0.53105,
+    0.4402
+   ]
+  },
+  {
+   "uid": 72573,
+   "tags": [],
+   "top": [
+    "apple",
+    "bird",
+    "cake",
+    "airplane",
+    "sheep"
+   ],
+   "scores": [
+    0.61797,
+    0.60214,
+    0.51788,
+    0.45815,
+    0.44355
+   ]
+  },
+  {
+   "uid": 72583,
+   "tags": [
+    "bird",
+    "vase"
+   ],
+   "top": [
+    "tie",
+    "chair",
+    "sandwich",
+    "oven",
+    "donut"
+   ],
+   "scores": [
+    0.73524,
+    0.53932,
+    0.50447,
+    0.4852,
+    0.3974
+   ]
+  },
+  {
+   "uid": 72753,
+   "tags": [
+    "teddy_bear"
+   ],
+   "top": [
+    "cat",
+    "dog",
+    "donut",
+    "mouse",
+    "bowl"
+   ],
+   "scores": [
+    1.16135,
+    1.09139,
+    0.85002,
+    0.71874,
+    0.66975
+   ]
+  },
+  {
+   "uid": 7288,
+   "tags": [
+    "toilet"
+   ],
+   "top": [
+    "knife",
+    "bowl",
+    "orange",
+    "apple",
+    "sink"
+   ],
+   "scores": [
+    0.91694,
+    0.80987,
+    0.69049,
+    0.61079,
+    0.59395
+   ]
+  },
+  {
+   "uid": 72998,
+   "tags": [
+    "car",
+    "truck"
+   ],
+   "top": [
+    "bear",
+    "train",
+    "bus",
+    "mouse",
+    "elephant"
+   ],
+   "scores": [
+    0.77281,
+    0.63509,
+    0.50369,
+    0.48682,
+    0.37435
+   ]
+  },
+  {
+   "uid": 73453,
+   "tags": [
+    "cake",
+    "cup",
+    "teddy_bear"
+   ],
+   "top": [
+    "bus",
+    "laptop",
+    "car",
+    "tv",
+    "couch"
+   ],
+   "scores": [
+    0.90283,
+    0.85665,
+    0.59173,
+    0.58576,
+    0.51954
+   ]
+  },
+  {
+   "uid": 73808,
+   "tags": [
+    "banana",
+    "bottle"
+   ],
+   "top": [
+    "motorcycle",
+    "cat",
+    "chair",
+    "laptop",
+    "sandwich"
+   ],
+   "scores": [
+    0.7491,
+    0.63949,
+    0.59094,
+    0.55431,
+    0.47543
+   ]
+  },
+  {
+   "uid": 7398,
+   "tags": [
+    "broccoli",
+    "carrot",
+    "orange"
+   ],
+   "top": [
+    "broccoli",
+    "zebra",
+    "banana",
+    "horse",
+    "giraffe"
+   ],
+   "scores": [
+    0.83055,
+    0.81686,
+    0.68376,
+    0.6738,
+    0.6537
+   ]
+  },
+  {
+   "uid": 74223,
+   "tags": [],
+   "top": [
+    "knife",
+    "tie",
+    "truck",
+    "orange",
+    "giraffe"
+   ],
+   "scores": [
+    0.9412,
+    0.90699,
+    0.75009,
+    0.5711,
+    0.51822
+   ]
+  },
+  {
+   "uid": 74253,
+   "tags": [
+    "apple",
+    "orange"
+   ],
+   "top": [
+    "spoon",
+    "skateboard",
+    "bowl",
+    "knife",
+    "airplane"
+   ],
+   "scores": [
+    1.12696,
+    1.09851,
+    1.09265,
+    0.75759,
+    0.73353
+   ]
+  },
+  {
+   "uid": 74583,
+   "tags": [
+    "bicycle",
+    "chair"
+   ],
+   "top": [
+    "refrigerator",
+    "zebra",
+    "mouse",
+    "oven",
+    "clock"
+   ],
+   "scores": [
+    1.07417,
+    0.70094,
+    0.64668,
+    0.53297,
+    0.52001
+   ]
+  },
+  {
+   "uid": 74743,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "knife",
+    "sink",
+    "elephant",
+    "scissors",
+    "bench"
+   ],
+   "scores": [
+    0.87571,
+    0.86196,
+    0.4895,
+    0.46812,
+    0.45681
+   ]
+  },
+  {
+   "uid": 74963,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "bird",
+    "airplane",
+    "carrot",
+    "banana",
+    "knife"
+   ],
+   "scores": [
+    0.52005,
+    0.51396,
+    0.44733,
+    0.44503,
+    0.438
+   ]
+  },
+  {
+   "uid": 75033,
+   "tags": [],
+   "top": [
+    "car",
+    "suitcase",
+    "tie",
+    "bicycle",
+    "backpack"
+   ],
+   "scores": [
+    0.90713,
+    0.56996,
+    0.54643,
+    0.52144,
+    0.51944
+   ]
+  },
+  {
+   "uid": 75563,
+   "tags": [
+    "keyboard"
+   ],
+   "top": [
+    "keyboard",
+    "laptop",
+    "remote",
+    "bus",
+    "chair"
+   ],
+   "scores": [
+    1.22003,
+    0.83754,
+    0.64899,
+    0.60332,
+    0.53629
+   ]
+  },
+  {
+   "uid": 75698,
+   "tags": [
+    "bed",
+    "book",
+    "dog"
+   ],
+   "top": [
+    "tie",
+    "scissors",
+    "cup",
+    "banana",
+    "remote"
+   ],
+   "scores": [
+    1.20689,
+    0.94528,
+    0.61706,
+    0.54444,
+    0.51309
+   ]
+  },
+  {
+   "uid": 75948,
+   "tags": [
+    "bear"
+   ],
+   "top": [
+    "zebra",
+    "giraffe",
+    "sheep",
+    "bear",
+    "bird"
+   ],
+   "scores": [
+    1.03023,
+    0.61561,
+    0.56013,
+    0.46086,
+    0.45004
+   ]
+  },
+  {
+   "uid": 7603,
+   "tags": [
+    "laptop"
+   ],
+   "top": [
+    "remote",
+    "bench",
+    "clock",
+    "teddy_bear",
+    "bus"
+   ],
+   "scores": [
+    0.87217,
+    0.8039,
+    0.56202,
+    0.51356,
+    0.45588
+   ]
+  },
+  {
+   "uid": 76988,
+   "tags": [
+    "scissors"
+   ],
+   "top": [
+    "zebra",
+    "clock",
+    "train",
+    "bicycle",
+    "bottle"
+   ],
+   "scores": [
+    1.21689,
+    1.13468,
+    0.55183,
+    0.53721,
+    0.51676
+   ]
+  },
+  {
+   "uid": 77123,
+   "tags": [
+    "airplane"
+   ],
+   "top": [
+    "airplane",
+    "sandwich",
+    "tv",
+    "backpack",
+    "train"
+   ],
+   "scores": [
+    0.72693,
+    0.53729,
+    0.53533,
+    0.53483,
+    0.48988
+   ]
+  },
+  {
+   "uid": 7753,
+   "tags": [
+    "book",
+    "clock"
+   ],
+   "top": [
+    "spoon",
+    "tv",
+    "book",
+    "cake",
+    "clock"
+   ],
+   "scores": [
+    0.99859,
+    0.75255,
+    0.5716,
+    0.48552,
+    0.48287
+   ]
+  },
+  {
+   "uid": 77648,
+   "tags": [
+    "chair",
+    "couch",
+    "tv"
+   ],
+   "top": [
+    "chair",
+    "bed",
+    "tv",
+    "couch",
+    "keyboard"
+   ],
+   "scores": [
+    0.89203,
+    0.70651,
+    0.62889,
+    0.57113,
+    0.50734
+   ]
+  },
+  {
+   "uid": 77858,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "oven",
+    "refrigerator",
+    "microwave",
+    "suitcase",
+    "chair"
+   ],
+   "scores": [
+    1.04126,
+    1.02392,
+    0.90441,
+    0.60768,
+    0.57528
+   ]
+  },
+  {
+   "uid": 77873,
+   "tags": [
+    "backpack",
+    "truck"
+   ],
+   "top": [
+    "giraffe",
+    "train",
+    "bear",
+    "horse",
+    "bowl"
+   ],
+   "scores": [
+    0.65817,
+    0.61804,
+    0.60747,
+    0.60218,
+    0.50228
+   ]
+  },
+  {
+   "uid": 78003,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "chair",
+    "umbrella",
+    "bottle",
+    "elephant",
+    "suitcase"
+   ],
+   "scores": [
+    0.74035,
+    0.67661,
+    0.64238,
+    0.52606,
+    0.46527
+   ]
+  },
+  {
+   "uid": 78633,
+   "tags": [
+    "couch"
+   ],
+   "top": [
+    "microwave",
+    "umbrella",
+    "scissors",
+    "oven",
+    "elephant"
+   ],
+   "scores": [
+    0.8144,
+    0.53303,
+    0.50988,
+    0.49814,
+    0.49599
+   ]
+  },
+  {
+   "uid": 78663,
+   "tags": [
+    "bed"
+   ],
+   "top": [
+    "scissors",
+    "book",
+    "umbrella",
+    "microwave",
+    "remote"
+   ],
+   "scores": [
+    1.04222,
+    0.76646,
+    0.58198,
+    0.5644,
+    0.56047
+   ]
+  },
+  {
+   "uid": 79193,
+   "tags": [
+    "book",
+    "sink",
+    "toilet"
+   ],
+   "top": [
+    "laptop",
+    "airplane",
+    "sandwich",
+    "dog",
+    "cup"
+   ],
+   "scores": [
+    0.84269,
+    0.7219,
+    0.66655,
+    0.65502,
+    0.51521
+   ]
+  },
+  {
+   "uid": 79783,
+   "tags": [
+    "tv"
+   ],
+   "top": [
+    "scissors",
+    "carrot",
+    "potted_plant",
+    "remote",
+    "skateboard"
+   ],
+   "scores": [
+    1.07312,
+    1.02722,
+    0.74134,
+    0.70752,
+    0.65433
+   ]
+  },
+  {
+   "uid": 79853,
+   "tags": [
+    "couch",
+    "laptop"
+   ],
+   "top": [
+    "giraffe",
+    "wine_glass",
+    "bear",
+    "sink",
+    "bed"
+   ],
+   "scores": [
+    0.93461,
+    0.83418,
+    0.62805,
+    0.57658,
+    0.51118
+   ]
+  },
+  {
+   "uid": 79873,
+   "tags": [
+    "oven",
+    "refrigerator"
+   ],
+   "top": [
+    "suitcase",
+    "chair",
+    "orange",
+    "tie",
+    "skateboard"
+   ],
+   "scores": [
+    0.82594,
+    0.6566,
+    0.60217,
+    0.5962,
+    0.48944
+   ]
+  },
+  {
+   "uid": 79883,
+   "tags": [
+    "dog"
+   ],
+   "top": [
+    "keyboard",
+    "tie",
+    "remote",
+    "orange",
+    "cake"
+   ],
+   "scores": [
+    0.80681,
+    0.75683,
+    0.74917,
+    0.70775,
+    0.68005
+   ]
+  },
+  {
+   "uid": 80053,
+   "tags": [
+    "laptop"
+   ],
+   "top": [
+    "skateboard",
+    "potted_plant",
+    "bench",
+    "apple",
+    "knife"
+   ],
+   "scores": [
+    0.65159,
+    0.60365,
+    0.57694,
+    0.52922,
+    0.5132
+   ]
+  },
+  {
+   "uid": 8058,
+   "tags": [],
+   "top": [
+    "airplane",
+    "tv",
+    "keyboard",
+    "bicycle",
+    "train"
+   ],
+   "scores": [
+    0.96253,
+    0.62801,
+    0.45904,
+    0.44665,
+    0.44564
+   ]
+  },
+  {
+   "uid": 80613,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "cake",
+    "umbrella",
+    "toilet",
+    "pizza",
+    "bench"
+   ],
+   "scores": [
+    0.88272,
+    0.73325,
+    0.70159,
+    0.66435,
+    0.63042
+   ]
+  },
+  {
+   "uid": 80733,
+   "tags": [],
+   "top": [
+    "refrigerator",
+    "horse",
+    "motorcycle",
+    "carrot",
+    "microwave"
+   ],
+   "scores": [
+    1.25183,
+    0.76234,
+    0.6461,
+    0.60948,
+    0.58151
+   ]
+  },
+  {
+   "uid": 80853,
+   "tags": [
+    "dog",
+    "tv"
+   ],
+   "top": [
+    "microwave",
+    "tv",
+    "keyboard",
+    "wine_glass",
+    "horse"
+   ],
+   "scores": [
+    0.59522,
+    0.46362,
+    0.43806,
+    0.41932,
+    0.38125
+   ]
+  },
+  {
+   "uid": 81323,
+   "tags": [
+    "chair",
+    "orange"
+   ],
+   "top": [
+    "apple",
+    "chair",
+    "orange",
+    "umbrella",
+    "vase"
+   ],
+   "scores": [
+    0.95549,
+    0.65294,
+    0.61713,
+    0.5994,
+    0.59431
+   ]
+  },
+  {
+   "uid": 81683,
+   "tags": [
+    "cow"
+   ],
+   "top": [
+    "orange",
+    "broccoli",
+    "toilet",
+    "carrot",
+    "dog"
+   ],
+   "scores": [
+    1.22273,
+    1.02622,
+    0.99662,
+    0.7281,
+    0.66118
+   ]
+  },
+  {
+   "uid": 81743,
+   "tags": [
+    "cake"
+   ],
+   "top": [
+    "teddy_bear",
+    "motorcycle",
+    "couch",
+    "skateboard",
+    "wine_glass"
+   ],
+   "scores": [
+    0.7703,
+    0.6585,
+    0.5933,
+    0.56091,
+    0.54852
+   ]
+  },
+  {
+   "uid": 82313,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "tie",
+    "apple",
+    "knife",
+    "donut",
+    "clock"
+   ],
+   "scores": [
+    0.63607,
+    0.60551,
+    0.60289,
+    0.48194,
+    0.43218
+   ]
+  },
+  {
+   "uid": 82418,
+   "tags": [
+    "bed",
+    "cat",
+    "laptop"
+   ],
+   "top": [
+    "skateboard",
+    "scissors",
+    "cat",
+    "book",
+    "laptop"
+   ],
+   "scores": [
+    0.93786,
+    0.75561,
+    0.64227,
+    0.54889,
+    0.50959
+   ]
+  },
+  {
+   "uid": 82438,
+   "tags": [
+    "banana"
+   ],
+   "top": [
+    "refrigerator",
+    "microwave",
+    "bed",
+    "broccoli",
+    "wine_glass"
+   ],
+   "scores": [
+    0.9645,
+    0.82281,
+    0.6583,
+    0.49032,
+    0.4889
+   ]
+  },
+  {
+   "uid": 82568,
+   "tags": [
+    "cat",
+    "tv"
+   ],
+   "top": [
+    "refrigerator",
+    "toilet",
+    "microwave",
+    "bicycle",
+    "knife"
+   ],
+   "scores": [
+    0.73072,
+    0.68732,
+    0.64329,
+    0.63709,
+    0.61947
+   ]
+  },
+  {
+   "uid": 83658,
+   "tags": [
+    "zebra"
+   ],
+   "top": [
+    "zebra",
+    "remote",
+    "train",
+    "teddy_bear",
+    "suitcase"
+   ],
+   "scores": [
+    2.44445,
+    0.61761,
+    0.55881,
+    0.45228,
+    0.37217
+   ]
+  },
+  {
+   "uid": 84103,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "bus",
+    "train",
+    "bicycle",
+    "truck",
+    "tv"
+   ],
+   "scores": [
+    1.09336,
+    0.9187,
+    0.82393,
+    0.68517,
+    0.55798
+   ]
+  },
+  {
+   "uid": 84128,
+   "tags": [
+    "chair"
+   ],
+   "top": [
+    "clock",
+    "bench",
+    "tie",
+    "carrot",
+    "oven"
+   ],
+   "scores": [
+    0.64863,
+    0.6191,
+    0.54626,
+    0.47928,
+    0.47368
+   ]
+  },
+  {
+   "uid": 84258,
+   "tags": [
+    "tie"
+   ],
+   "top": [
+    "tie",
+    "cat",
+    "bowl",
+    "bed",
+    "wine_glass"
+   ],
+   "scores": [
+    0.83641,
+    0.64306,
+    0.56785,
+    0.45705,
+    0.44157
+   ]
+  },
+  {
+   "uid": 84268,
+   "tags": [
+    "bowl",
+    "broccoli"
+   ],
+   "top": [
+    "truck",
+    "wine_glass",
+    "donut",
+    "vase",
+    "knife"
+   ],
+   "scores": [
+    0.62864,
+    0.62728,
+    0.53756,
+    0.51288,
+    0.48769
+   ]
+  },
+  {
+   "uid": 84273,
+   "tags": [
+    "book",
+    "bowl",
+    "cake",
+    "cup"
+   ],
+   "top": [
+    "remote",
+    "book",
+    "mouse",
+    "spoon",
+    "scissors"
+   ],
+   "scores": [
+    1.06234,
+    0.83589,
+    0.74695,
+    0.70013,
+    0.68186
+   ]
+  },
+  {
+   "uid": 84283,
+   "tags": [
+    "scissors"
+   ],
+   "top": [
+    "dog",
+    "sink",
+    "motorcycle",
+    "microwave",
+    "mouse"
+   ],
+   "scores": [
+    0.62794,
+    0.62294,
+    0.5517,
+    0.47898,
+    0.4408
+   ]
+  },
+  {
+   "uid": 84683,
+   "tags": [],
+   "top": [
+    "airplane",
+    "carrot",
+    "keyboard",
+    "book",
+    "sink"
+   ],
+   "scores": [
+    0.99832,
+    0.47514,
+    0.39889,
+    0.39084,
+    0.37295
+   ]
+  },
+  {
+   "uid": 84803,
+   "tags": [
+    "umbrella"
+   ],
+   "top": [
+    "apple",
+    "keyboard",
+    "backpack",
+    "orange",
+    "banana"
+   ],
+   "scores": [
+    0.74363,
+    0.64717,
+    0.62394,
+    0.56367,
+    0.56168
+   ]
+  },
+  {
+   "uid": 85483,
+   "tags": [
+    "keyboard",
+    "mouse"
+   ],
+   "top": [
+    "airplane",
+    "clock",
+    "remote",
+    "orange",
+    "mouse"
+   ],
+   "scores": [
+    1.09234,
+    1.05288,
+    0.84304,
+    0.55128,
+    0.52352
+   ]
+  },
+  {
+   "uid": 8593,
+   "tags": [
+    "car",
+    "scissors",
+    "truck"
+   ],
+   "top": [
+    "spoon",
+    "cow",
+    "bottle",
+    "giraffe",
+    "banana"
+   ],
+   "scores": [
+    0.76434,
+    0.72827,
+    0.51987,
+    0.51123,
+    0.4073
+   ]
+  },
+  {
+   "uid": 86008,
+   "tags": [
+    "book",
+    "scissors"
+   ],
+   "top": [
+    "airplane",
+    "bear",
+    "dog",
+    "banana",
+    "refrigerator"
+   ],
+   "scores": [
+    0.71025,
+    0.70519,
+    0.68897,
+    0.62191,
+    0.60959
+   ]
+  },
+  {
+   "uid": 86133,
+   "tags": [
+    "train"
+   ],
+   "top": [
+    "apple",
+    "knife",
+    "wine_glass",
+    "remote",
+    "train"
+   ],
+   "scores": [
+    1.29753,
+    0.87014,
+    0.69136,
+    0.64743,
+    0.62254
+   ]
+  },
+  {
+   "uid": 86168,
+   "tags": [
+    "cat"
+   ],
+   "top": [
+    "chair",
+    "potted_plant",
+    "cake",
+    "bird",
+    "cat"
+   ],
+   "scores": [
+    1.09211,
+    0.55854,
+    0.55799,
+    0.54001,
+    0.53999
+   ]
+  },
+  {
+   "uid": 86208,
+   "tags": [
+    "donut"
+   ],
+   "top": [
+    "tie",
+    "cup",
+    "banana",
+    "car",
+    "pizza"
+   ],
+   "scores": [
+    0.77469,
+    0.74094,
+    0.62533,
+    0.61593,
+    0.58184
+   ]
+  },
+  {
+   "uid": 86243,
+   "tags": [
+    "tv"
+   ],
+   "top": [
+    "laptop",
+    "toilet",
+    "chair",
+    "train",
+    "tv"
+   ],
+   "scores": [
+    1.01926,
+    0.70885,
+    0.67578,
+    0.63604,
+    0.62027
+   ]
+  },
+  {
+   "uid": 8708,
+   "tags": [
+    "book",
+    "chair",
+    "teddy_bear"
+   ],
+   "top": [
+    "refrigerator",
+    "clock",
+    "bird",
+    "pizza",
+    "horse"
+   ],
+   "scores": [
+    0.58888,
+    0.53387,
+    0.44846,
+    0.43372,
+    0.4238
+   ]
+  },
+  {
+   "uid": 8733,
+   "tags": [
+    "bowl"
+   ],
+   "top": [
+    "mouse",
+    "potted_plant",
+    "sheep",
+    "giraffe",
+    "book"
+   ],
+   "scores": [
+    0.55667,
+    0.50609,
+    0.50594,
+    0.47652,
+    0.44782
+   ]
+  },
+  {
+   "uid": 9413,
+   "tags": [
+    "cat",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "oven",
+    "microwave",
+    "dog",
+    "bird"
+   ],
+   "scores": [
+    1.62917,
+    1.156,
+    0.87862,
+    0.53116,
+    0.5281
+   ]
+  },
+  {
+   "uid": 9668,
+   "tags": [
+    "microwave",
+    "refrigerator"
+   ],
+   "top": [
+    "refrigerator",
+    "microwave",
+    "toilet",
+    "sink",
+    "oven"
+   ],
+   "scores": [
+    1.16009,
+    0.84652,
+    0.77719,
+    0.7375,
+    0.67725
+   ]
+  },
+  {
+   "uid": 9698,
+   "tags": [
+    "dog",
+    "sandwich"
+   ],
+   "top": [
+    "potted_plant",
+    "bed",
+    "cake",
+    "broccoli",
+    "carrot"
+   ],
+   "scores": [
+    1.01271,
+    0.85312,
+    0.78965,
+    0.71694,
+    0.67063
+   ]
+  },
+  {
+   "uid": 9768,
+   "tags": [
+    "banana",
+    "bowl",
+    "orange"
+   ],
+   "top": [
+    "orange",
+    "banana",
+    "sink",
+    "keyboard",
+    "donut"
+   ],
+   "scores": [
+    1.1951,
+    0.89867,
+    0.88137,
+    0.75238,
+    0.68334
+   ]
+  }
+ ],
+ "training_ids": [
+  10114,
+  10115,
+  10136,
+  10149,
+  10161,
+  10175,
+  10176,
+  10321,
+  10496,
+  10547,
+  10560,
+  10581,
+  10681,
+  10720,
+  10785,
+  1084,
+  11029,
+  11115,
+  11129,
+  11146,
+  11202,
+  11291,
+  11361,
+  1139,
+  11475,
+  1149,
+  11495,
+  11525,
+  1164,
+  11661,
+  11694,
+  11775,
+  11856,
+  11996,
+  12101,
+  12107,
+  12138,
+  12224,
+  12440,
+  12443,
+  12461,
+  12464,
+  12471,
+  12472,
+  12490,
+  12495,
+  12529,
+  12547,
+  12650,
+  12681,
+  12698,
+  12704,
+  12728,
+  12750,
+  12790,
+  12817,
+  12839,
+  12876,
+  12892,
+  12902,
+  13031,
+  13121,
+  13160,
+  13176,
+  13274,
+  13290,
+  1332,
+  13355,
+  13415,
+  13417,
+  1342,
+  13490,
+  13529,
+  1355,
+  13605,
+  13616,
+  13715,
+  13769,
+  13876,
+  1392,
+  1397,
+  13991,
+  1401,
+  142,
+  14244,
+  14261,
+  14353,
+  14357,
+  14446,
+  14472,
+  14769,
+  14821,
+  14974,
+  15016,
+  1505,
+  15067,
+  15070,
+  15073,
+  15109,
+  15126,
+  1515,
+  15165,
+  15183,
+  15197,
+  15203,
+  15239,
+  15273,
+  15274,
+  15345,
+  1536,
+  15366,
+  15485,
+  15514,
+  15542,
+  15567,
+  15586,
+  15600,
+  1561,
+  15726,
+  15772,
+  15792,
+  15850,
+  1590,
+  1591,
+  15930,
+  15994,
+  16025,
+  16027,
+  16032,
+  16069,
+  16082,
+  16099,
+  16101,
+  16166,
+  16188,
+  16233,
+  16246,
+  16254,
+  1626,
+  16526,
+  16677,
+  16733,
+  16875,
+  17047,
+  1709,
+  17137,
+  17147,
+  17179,
+  17192,
+  17244,
+  17345,
+  17364,
+  17376,
+  17399,
+  17409,
+  17420,
+  17432,
+  17476,
+  17587,
+  17655,
+  17707,
+  17741,
+  17909,
+  18020,
+  1804,
+  1810,
+  18155,
+  18183,
+  18336,
+  18359,
+  1837,
+  18466,
+  18467,
+  18529,
+  18531,
+  18605,
+  18654,
+  18661,
+  18666,
+  18691,
+  1875,
+  18841,
+  18886,
+  18935,
+  18942,
+  19096,
+  19129,
+  19194,
+  19240,
+  19380,
+  19394,
+  19404,
+  1942,
+  19484,
+  19681,
+  19694,
+  19845,
+  19881,
+  19888,
+  19926,
+  19955,
+  20046,
+  20147,
+  20157,
+  20175,
+  20179,
+  20202,
+  20207,
+  20221,
+  20291,
+  20307,
+  20349,
+  20381,
+  20420,
+  20446,
+  20475,
+  20481,
+  20524,
+  20536,
+  2056,
+  20563,
+  20570,
+  20599,
+  20646,
+  20671,
+  20679,
+  20882,
+  20906,
+  20912,
+  21049,
+  21169,
+  21175,
+  21190,
+  21197,
+  21215,
+  21217,
+  21361,
+  21394,
+  21435,
+  21470,
+  21514,
+  21535,
+  21571,
+  21587,
+  21592,
+  21614,
+  21645,
+  21662,
+  21676,
+  21747,
+  21764,
+  21776,
+  2179,
+  21801,
+  21872,
+  22056,
+  22059,
+  22113,
+  22129,
+  22150,
+  22191,
+  22215,
+  22222,
+  2232,
+  22340,
+  22420,
+  22427,
+  22474,
+  22501,
+  22599,
+  22621,
+  22660,
+  22726,
+  22759,
+  22775,
+  22797,
+  22802,
+  22815,
+  22929,
+  2295,
+  22958,
+  22962,
+  22979,
+  23203,
+  23280,
+  2337,
+  23424,
+  23594,
+  23641,
+  23696,
+  23702,
+  23731,
+  2374,
+  23812,
+  23914,
+  24072,
+  24076,
+  24081,
+  24132,
+  24150,
+  24189,
+  24234,
+  24242,
+  24259,
+  24260,
+  24386,
+  24391,
+  24402,
+  24436,
+  24457,
+  24516,
+  24547,
+  24682,
+  2471,
+  24776,
+  24792,
+  24849,
+  24861,
+  24869,
+  24882,
+  25014,
+  25017,
+  25322,
+  25360,
+  25411,
+  25425,
+  2544,
+  25506,
+  25516,
+  25559,
+  2567,
+  2570,
+  25717,
+  25729,
+  25765,
+  25820,
+  25846,
+  25847,
+  25896,
+  25907,
+  25951,
+  260,
+  2602,
+  26027,
+  26041,
+  2606,
+  26190,
+  26297,
+  26362,
+  26405,
+  26445,
+  26547,
+  26611,
+  26617,
+  26647,
+  26655,
+  26670,
+  26697,
+  26725,
+  26745,
+  26747,
+  26762,
+  26802,
+  26900,
+  26932,
+  26988,
+  27015,
+  27030,
+  27089,
+  27109,
+  27151,
+  27267,
+  27516,
+  27564,
+  27622,
+  27627,
+  27727,
+  27731,
+  27805,
+  27859,
+  27897,
+  28154,
+  28167,
+  28194,
+  28246,
+  28260,
+  28261,
+  28356,
+  28451,
+  28575,
+  28582,
+  28588,
+  28589,
+  28650,
+  28682,
+  28826,
+  2892,
+  28994,
+  2902,
+  29041,
+  29080,
+  29085,
+  29104,
+  29151,
+  29154,
+  29160,
+  29161,
+  29241,
+  29285,
+  29346,
+  29370,
+  29377,
+  29402,
+  29506,
+  29525,
+  29541,
+  29579,
+  29587,
+  29592,
+  29616,
+  29622,
+  29639,
+  2964,
+  29706,
+  29716,
+  29839,
+  29853,
+  29956,
+  30012,
+  30187,
+  30205,
+  30235,
+  30276,
+  30290,
+  3040,
+  30401,
+  30455,
+  30457,
+  30484,
+  30529,
+  30549,
+  30585,
+  30713,
+  30779,
+  30796,
+  30815,
+  30836,
+  30895,
+  30915,
+  30931,
+  30942,
+  30944,
+  31010,
+  31061,
+  31235,
+  31305,
+  31367,
+  31437,
+  31442,
+  3149,
+  31504,
+  31566,
+  31616,
+  31671,
+  31717,
+  31729,
+  31730,
+  31745,
+  31812,
+  31867,
+  31971,
+  32044,
+  32056,
+  32074,
+  32126,
+  32174,
+  32242,
+  32329,
+  32491,
+  32523,
+  32586,
+  32644,
+  32677,
+  32715,
+  32760,
+  32779,
+  32949,
+  32965,
+  32984,
+  33066,
+  33093,
+  3310,
+  33111,
+  33127,
+  33172,
+  33182,
+  33325,
+  3342,
+  33527,
+  33631,
+  3365,
+  33667,
+  33702,
+  33752,
+  33869,
+  33871,
+  33904,
+  33917,
+  33924,
+  33931,
+  33946,
+  33959,
+  34113,
+  34115,
+  34169,
+  34235,
+  34321,
+  34412,
+  34415,
+  34431,
+  34454,
+  34522,
+  34616,
+  34657,
+  34662,
+  34682,
+  34689,
+  34691,
+  34811,
+  34826,
+  34827,
+  3483,
+  34831,
+  34892,
+  35002,
+  35195,
+  35322,
+  35361,
+  35489,
+  35594,
+  35694,
+  35696,
+  35701,
+  35705,
+  35712,
+  35763,
+  35774,
+  3580,
+  35826,
+  35887,
+  35907,
+  35916,
+  35927,
+  35936,
+  35975,
+  36004,
+  36059,
+  36082,
+  36091,
+  36101,
+  36207,
+  36281,
+  36326,
+  36345,
+  3637,
+  36417,
+  36460,
+  36484,
+  36500,
+  36533,
+  36546,
+  36547,
+  36589,
+  36661,
+  36726,
+  36911,
+  36925,
+  36939,
+  370,
+  37076,
+  37104,
+  37119,
+  37157,
+  37175,
+  3745,
+  37509,
+  37616,
+  37646,
+  37757,
+  37790,
+  37814,
+  37852,
+  37857,
+  3786,
+  37931,
+  37954,
+  37955,
+  3812,
+  38190,
+  38204,
+  38290,
+  38332,
+  38465,
+  38487,
+  38546,
+  38601,
+  38622,
+  38662,
+  38670,
+  38682,
+  387,
+  38729,
+  38827,
+  38837,
+  389,
+  38904,
+  38965,
+  39014,
+  39067,
+  39081,
+  39106,
+  39159,
+  3917,
+  39191,
+  3920,
+  3926,
+  39301,
+  39434,
+  39495,
+  39509,
+  39512,
+  39520,
+  39589,
+  397,
+  39871,
+  39900,
+  39971,
+  39987,
+  400,
+  40051,
+  40130,
+  40275,
+  40426,
+  40497,
+  40551,
+  4057,
+  40572,
+  40737,
+  40844,
+  40881,
+  40966,
+  40971,
+  40986,
+  41041,
+  41085,
+  41094,
+  41252,
+  41271,
+  41322,
+  41489,
+  41505,
+  41625,
+  41730,
+  41831,
+  41854,
+  41859,
+  4187,
+  4189,
+  41940,
+  41945,
+  41995,
+  42007,
+  42147,
+  42254,
+  42277,
+  42297,
+  42321,
+  42349,
+  42355,
+  42375,
+  4239,
+  42427,
+  4244,
+  4259,
+  4260,
+  4266,
+  42690,
+  42696,
+  42705,
+  42707,
+  42711,
+  42735,
+  42741,
+  42751,
+  42756,
+  4282,
+  42837,
+  42860,
+  42870,
+  42944,
+  43071,
+  43227,
+  43291,
+  43306,
+  43324,
+  43375,
+  43425,
+  43444,
+  43555,
+  43579,
+  43678,
+  43692,
+  43704,
+  43712,
+  43876,
+  43919,
+  4392,
+  43957,
+  43979,
+  44040,
+  44045,
+  44127,
+  44372,
+  44388,
+  44467,
+  446,
+  44609,
+  44621,
+  44663,
+  44670,
+  44734,
+  44782,
+  44840,
+  44911,
+  45097,
+  45131,
+  45176,
+  45186,
+  45204,
+  45215,
+  45226,
+  45240,
+  45299,
+  45374,
+  45404,
+  45582,
+  45586,
+  45741,
+  4575,
+  45830,
+  45885,
+  45974,
+  45994,
+  46009,
+  46104,
+  46155,
+  46245,
+  46329,
+  46506,
+  46591,
+  46592,
+  46603,
+  46615,
+  46616,
+  46640,
+  46731,
+  46812,
+  46869,
+  46927,
+  46940,
+  46950,
+  47022,
+  47066,
+  4711,
+  47137,
+  47229,
+  47234,
+  47260,
+  4731,
+  4739,
+  4742,
+  47434,
+  47489,
+  47492,
+  47519,
+  47544,
+  47545,
+  47566,
+  47589,
+  4761,
+  47632,
+  47652,
+  47684,
+  47692,
+  47807,
+  47886,
+  47904,
+  47907,
+  4794,
+  47972,
+  47974,
+  47975,
+  48044,
+  48134,
+  48141,
+  48150,
+  48162,
+  48194,
+  48273,
+  48289,
+  4834,
+  48365,
+  48381,
+  48384,
+  48432,
+  48441,
+  48475,
+  48559,
+  48665,
+  48682,
+  48707,
+  48795,
+  48797,
+  48825,
+  48844,
+  48848,
+  48882,
+  48905,
+  48934,
+  48939,
+  49027,
+  4904,
+  49062,
+  49069,
+  49097,
+  4916,
+  49254,
+  49346,
+  49370,
+  49371,
+  49502,
+  49550,
+  49660,
+  49667,
+  49814,
+  4984,
+  49866,
+  49942,
+  49984,
+  49987,
+  50204,
+  50277,
+  50309,
+  50358,
+  50389,
+  50422,
+  50735,
+  50756,
+  50772,
+  50790,
+  50794,
+  50882,
+  50942,
+  50961,
+  50972,
+  5099,
+  51012,
+  51052,
+  51095,
+  51176,
+  51270,
+  51272,
+  51277,
+  51291,
+  51342,
+  51359,
+  51369,
+  51470,
+  51476,
+  51500,
+  51512,
+  51522,
+  51620,
+  51639,
+  51735,
+  51741,
+  51801,
+  51851,
+  51949,
+  52011,
+  52035,
+  5225,
+  52250,
+  52257,
+  52527,
+  52634,
+  52637,
+  52664,
+  52746,
+  5277,
+  52846,
+  52925,
+  52936,
+  53022,
+  53111,
+  53136,
+  5314,
+  53150,
+  5326,
+  53315,
+  53339,
+  53385,
+  53405,
+  53479,
+  53490,
+  53514,
+  53589,
+  53629,
+  53684,
+  53695,
+  53712,
+  53740,
+  53754,
+  53897,
+  53931,
+  5394,
+  5396,
+  54052,
+  54092,
+  54111,
+  54130,
+  54160,
+  54182,
+  54204,
+  54229,
+  5424,
+  54260,
+  54294,
+  54406,
+  54425,
+  54427,
+  54492,
+  54562,
+  54606,
+  54632,
+  54758,
+  54874,
+  54893,
+  54996,
+  55085,
+  55107,
+  55244,
+  55301,
+  5535,
+  55432,
+  55466,
+  55467,
+  55516,
+  55521,
+  55524,
+  55527,
+  55539,
+  55545,
+  55601,
+  55630,
+  5569,
+  55805,
+  5589,
+  5595,
+  56070,
+  56119,
+  56129,
+  56161,
+  56201,
+  56212,
+  56240,
+  56405,
+  56433,
+  56455,
+  56504,
+  56615,
+  56647,
+  56656,
+  56667,
+  5667,
+  56714,
+  56725,
+  56857,
+  56910,
+  56960,
+  57194,
+  5724,
+  57274,
+  57415,
+  57424,
+  57460,
+  57466,
+  57570,
+  57586,
+  57614,
+  57671,
+  57684,
+  57801,
+  57810,
+  5782,
+  57820,
+  57839,
+  5785,
+  57885,
+  57969,
+  58035,
+  58075,
+  58101,
+  58105,
+  58117,
+  58139,
+  58141,
+  58172,
+  58179,
+  58254,
+  58316,
+  58355,
+  58481,
+  58524,
+  58577,
+  58737,
+  58741,
+  58785,
+  58796,
+  58797,
+  58815,
+  58836,
+  58864,
+  5906,
+  59174,
+  59234,
+  59237,
+  59282,
+  59399,
+  59475,
+  59489,
+  59501,
+  59556,
+  5961,
+  59679,
+  59710,
+  59817,
+  599,
+  5991,
+  59952,
+  60077,
+  60088,
+  60126,
+  60145,
+  60269,
+  60320,
+  60362,
+  60387,
+  60394,
+  60402,
+  60409,
+  60472,
+  60482,
+  60496,
+  60624,
+  60792,
+  60820,
+  60915,
+  61025,
+  61084,
+  61217,
+  61230,
+  61237,
+  61262,
+  61316,
+  61372,
+  61382,
+  61439,
+  61452,
+  6146,
+  6151,
+  61606,
+  61654,
+  61735,
+  61761,
+  6177,
+  61836,
+  61837,
+  61865,
+  61882,
+  61972,
+  61983,
+  6211,
+  62231,
+  6229,
+  62297,
+  62329,
+  62344,
+  62347,
+  62357,
+  62386,
+  62390,
+  62459,
+  626,
+  62622,
+  6266,
+  62662,
+  62690,
+  62745,
+  62761,
+  62815,
+  62839,
+  62877,
+  62915,
+  62937,
+  63014,
+  63119,
+  6334,
+  63394,
+  63521,
+  63845,
+  63855,
+  63879,
+  64005,
+  64098,
+  64114,
+  64121,
+  64155,
+  64186,
+  64264,
+  64324,
+  64332,
+  64360,
+  6437,
+  64409,
+  64417,
+  64454,
+  64531,
+  64602,
+  64629,
+  6464,
+  64684,
+  64704,
+  64794,
+  64896,
+  64908,
+  64909,
+  64961,
+  65239,
+  65271,
+  65329,
+  65336,
+  65447,
+  65457,
+  65516,
+  65520,
+  65616,
+  65712,
+  65716,
+  65781,
+  65831,
+  65836,
+  65860,
+  6589,
+  6590,
+  65900,
+  65979,
+  6599,
+  66064,
+  66096,
+  66171,
+  66182,
+  6627,
+  66297,
+  6632,
+  66499,
+  66502,
+  6651,
+  66574,
+  6662,
+  66670,
+  66707,
+  66727,
+  66737,
+  66746,
+  66827,
+  66879,
+  66976,
+  67004,
+  67099,
+  67131,
+  6719,
+  67200,
+  67207,
+  67334,
+  67379,
+  67515,
+  67647,
+  67657,
+  67660,
+  67704,
+  67726,
+  67814,
+  6790,
+  6800,
+  68049,
+  68059,
+  6809,
+  68130,
+  68136,
+  68194,
+  68203,
+  68212,
+  6824,
+  68242,
+  68254,
+  68260,
+  68300,
+  68381,
+  68403,
+  68422,
+  68457,
+  6847,
+  68620,
+  68646,
+  68654,
+  6870,
+  6871,
+  68745,
+  68852,
+  68956,
+  69167,
+  69196,
+  69209,
+  69215,
+  69311,
+  69486,
+  6949,
+  69504,
+  69536,
+  69562,
+  69745,
+  69777,
+  69956,
+  70187,
+  70201,
+  70211,
+  70255,
+  70295,
+  70332,
+  70334,
+  70347,
+  70426,
+  70471,
+  70477,
+  70502,
+  70541,
+  70562,
+  70629,
+  70675,
+  70702,
+  70710,
+  70856,
+  70896,
+  70910,
+  71005,
+  71021,
+  71025,
+  7104,
+  71099,
+  71155,
+  71157,
+  71241,
+  71265,
+  71371,
+  71492,
+  71495,
+  71552,
+  71563,
+  71596,
+  71618,
+  71720,
+  71726,
+  71737,
+  71759,
+  71784,
+  7179,
+  71807,
+  72000,
+  72051,
+  72075,
+  72156,
+  72177,
+  72237,
+  72256,
+  72273,
+  72421,
+  72437,
+  72442,
+  72495,
+  72595,
+  72602,
+  72605,
+  72621,
+  72646,
+  72664,
+  72716,
+  72746,
+  7277,
+  72790,
+  72809,
+  72906,
+  72909,
+  72961,
+  72989,
+  73000,
+  73019,
+  73020,
+  73061,
+  73094,
+  73096,
+  73146,
+  73212,
+  73239,
+  73342,
+  73567,
+  73595,
+  73602,
+  7361,
+  73727,
+  73824,
+  73861,
+  73904,
+  73916,
+  74,
+  74002,
+  74041,
+  74055,
+  74080,
+  74100,
+  74181,
+  7420,
+  74302,
+  74336,
+  74409,
+  74421,
+  74434,
+  74446,
+  74502,
+  74534,
+  74576,
+  74629,
+  74686,
+  74759,
+  74787,
+  74798,
+  74825,
+  74875,
+  7489,
+  74920,
+  74924,
+  74967,
+  74997,
+  75002,
+  75052,
+  7517,
+  75230,
+  75270,
+  75296,
+  75322,
+  75344,
+  75405,
+  75434,
+  75455,
+  75479,
+  75587,
+  75624,
+  75630,
+  7570,
+  75778,
+  75806,
+  75829,
+  75924,
+  75932,
+  75954,
+  75999,
+  76034,
+  76100,
+  76107,
+  76179,
+  76207,
+  76246,
+  76264,
+  76295,
+  76401,
+  7643,
+  76522,
+  76607,
+  76619,
+  76674,
+  7669,
+  76742,
+  76762,
+  76776,
+  7682,
+  76885,
+  7690,
+  76901,
+  77027,
+  77050,
+  77099,
+  77195,
+  77222,
+  77375,
+  77376,
+  77377,
+  77394,
+  77399,
+  77417,
+  77550,
+  77680,
+  77721,
+  77769,
+  77797,
+  77811,
+  77816,
+  7785,
+  77870,
+  78000,
+  78079,
+  78085,
+  78107,
+  78112,
+  78117,
+  7827,
+  7830,
+  78361,
+  78380,
+  7839,
+  78482,
+  78490,
+  78522,
+  78537,
+  7856,
+  78621,
+  78674,
+  78720,
+  78729,
+  78750,
+  78782,
+  79035,
+  79080,
+  79146,
+  79196,
+  79244,
+  7931,
+  79354,
+  79407,
+  79415,
+  79445,
+  79446,
+  79506,
+  79545,
+  79555,
+  79572,
+  79632,
+  79641,
+  79667,
+  79831,
+  79896,
+  80016,
+  80045,
+  80234,
+  80271,
+  80319,
+  80341,
+  80401,
+  80422,
+  80455,
+  80518,
+  80522,
+  80566,
+  80634,
+  80749,
+  80771,
+  80780,
+  80819,
+  80824,
+  80842,
+  8086,
+  80906,
+  80911,
+  80950,
+  81004,
+  81020,
+  81033,
+  8106,
+  81126,
+  81315,
+  81361,
+  81387,
+  81508,
+  81544,
+  81605,
+  81620,
+  81656,
+  81661,
+  8170,
+  81799,
+  81811,
+  81862,
+  81897,
+  8195,
+  81995,
+  82021,
+  82052,
+  82124,
+  82229,
+  82255,
+  82301,
+  82312,
+  82375,
+  8245,
+  82475,
+  82597,
+  82666,
+  82676,
+  82729,
+  82776,
+  82835,
+  8292,
+  82969,
+  82984,
+  83045,
+  83060,
+  83065,
+  83102,
+  83136,
+  8345,
+  83464,
+  83518,
+  83600,
+  83602,
+  83614,
+  83639,
+  83656,
+  83682,
+  83696,
+  83773,
+  83872,
+  83986,
+  8418,
+  84211,
+  84244,
+  8439,
+  84427,
+  84512,
+  84558,
+  84567,
+  84680,
+  84706,
+  84744,
+  84870,
+  8495,
+  84964,
+  84980,
+  85272,
+  85302,
+  8536,
+  85411,
+  85452,
+  8549,
+  85601,
+  85632,
+  85765,
+  85886,
+  8589,
+  85904,
+  8594,
+  86011,
+  86125,
+  86139,
+  86192,
+  86356,
+  86412,
+  86472,
+  86611,
+  86646,
+  86770,
+  86809,
+  87007,
+  87101,
+  87110,
+  87194,
+  87207,
+  8794,
+  8892,
+  8934,
+  8991,
+  9057,
+  909,
+  9105,
+  9119,
+  9156,
+  9195,
+  925,
+  941,
+  9425,
+  9429,
+  9517,
+  955,
+  960,
+  9620,
+  965,
+  9712,
+  9721,
+  9735,
+  9774,
+  9791,
+  982,
+  9845,
+  9872,
+  9929,
+  9935
+ ],
+ "audit_hits": {
+  "v2_top1": 14,
+  "restricted_top1": 12,
+  "all_top1": 7,
+  "all_top5": 12
+ }
+}

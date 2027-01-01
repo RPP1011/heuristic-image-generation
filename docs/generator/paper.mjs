@@ -83,6 +83,7 @@ export function cutPaper(p) {
       grain:[8, .36, seed%180, 2.4, seed],
     });
     const cut = piece(outline,color,depth);
+    if (source.pattern !== undefined) cut.pattern = source.pattern;
     if (text) {
       cut.text = text;
       // Leave a narrow margin around a title of any length.

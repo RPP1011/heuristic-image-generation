@@ -52,7 +52,8 @@ function rocket(p,spec,origin,angle,scale) {
     a.stroke(d*19,18,d*24,29,1.4,"ff9855");
   }
   a.shape([[-8,34],[-14,14],[-14,-16],[-9,-36],[0,-55],[9,-36],[14,-16],[14,14],[8,34],[0,35]],
-    "fff6d7",{smooth:true,side:true,to:"7791ad",grain:4,name:"hull",spots:{shine:[-5,-9,6,35,[57,51,48]]}});
+    "fff6d7",{smooth:true,side:true,to:"7791ad",grain:4,name:"hull",
+      pattern:spec.resolved.rocket_striped ? a.stripes("fff6d7",10) : undefined, spots:{shine:[-5,-9,6,35,[57,51,48]]}});
   a.shape([[-9.5,-34],[-6,-43],[0,-56],[6,-43],[9.5,-34],[0,-32]],
     "ff6333",{to:shade,side:true,smooth:true,name:"nose"});
   a.shape([[-12.7,19],[0,21],[12.7,19],[10,29],[0,31],[-10,29]],color,{to:shade,side:true});

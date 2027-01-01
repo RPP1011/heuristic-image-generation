@@ -1,0 +1,52 @@
+{
+  "indoor": {
+    "frames": 18,
+    "empty": 3,
+    "named": 0,
+    "median_bytes": 121.5,
+    "split": 12,
+    "repeats": 4,
+    "with_panels": 8,
+    "inverted": {
+      "hits": 10,
+      "original": 11,
+      "proposed": 13
+    },
+    "mirror": {
+      "hits": 11,
+      "original": 11,
+      "proposed": 11
+    },
+    "wrong_frame": {
+      "hits": 0,
+      "original": 11,
+      "proposed": 11
+    },
+    "identical_after_inversion": 8
+  },
+  "other": {
+    "frames": 18,
+    "empty": 3,
+    "named": 0,
+    "median_bytes": 74.0,
+    "split": 12,
+    "repeats": 2,
+    "with_panels": 5,
+    "inverted": {
+      "hits": 5,
+      "original": 9,
+      "proposed": 8
+    },
+    "mirror": {
+      "hits": 9,
+      "original": 9,
+      "proposed": 9
+    },
+    "wrong_frame": {
+      "hits": 0,
+      "original": 9,
+      "proposed": 9
+    },
+    "identical_after_inversion": 9
+  }
+}

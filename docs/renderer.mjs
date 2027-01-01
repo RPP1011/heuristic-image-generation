@@ -1,5 +1,6 @@
 // Direct postcard renderer. Resolve visibility first, then evaluate one material
 // per sample in the winning group's rest frame. No separate RGB layers.
+import { patternFor, stripeCoverage } from "./patterns.mjs";
 import { roundTrip } from "./codec.mjs";
 
 const radians = Math.PI / 180;
@@ -7,8 +8,8 @@ const pair = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)
 const clamp = x => Math.max(0, Math.min(255, x));
 
 function transform(groups, name) {
-  // [a, b, x, y] maps (u,v) to (a*u + b*v + x, a*v - b*u + y).
-  let a = 1, b = 0, x = 0, y = 0;
+  // [a, b, x, y] maps (u,v) to (a*u + b*v + x, sign*(a*v - b*u) + y).
+  let a = 1, b = 0, x = 0, y = 0, sign = 1;
   const seen = new Set();
   while (name != null) {
     if (!Object.hasOwn(groups, name) || seen.has(name)) throw Error("Missing or circular group " + name);
@@ -18,22 +19,27 @@ function transform(groups, name) {
       throw Error("Invalid group transform for " + name);
     const c = scale * Math.cos(turn_deg * radians), s = scale * Math.sin(turn_deg * radians);
     const [u, v] = pivot, dx = x - u, dy = y - v;
-    [a, b, x, y] = [c*a - s*b, s*a + c*b, u + shift[0] + c*dx + s*dy, v + shift[1] + c*dy - s*dx];
+    const flip = groups[name].mirror ? -1 : 1;
+    [a, b, x, y] = [c*flip*a - s*sign*b, s*sign*a + c*flip*b,
+      u + shift[0] + c*flip*dx + s*dy, v + shift[1] + c*dy - s*flip*dx];
+    sign *= flip;
     name = parent;
   }
-  return {a, b, x, y};
+  return {a, b, x, y, sign};
 }
 
-function smooth(points) {
+function smooth(points, closed=true) {
   const result = [], n = points.length;
-  for (let i = 0; i < n; i++) {
-    const a = points[(i+n-1)%n], b = points[i], c = points[(i+1)%n], d = points[(i+2)%n];
+  for (let i = 0; i < (closed ? n : n-1); i++) {
+    const a = points[closed ? (i+n-1)%n : Math.max(0,i-1)], b = points[i],
+      c = points[(i+1)%n], d = points[closed ? (i+2)%n : Math.min(n-1,i+2)];
     for (let j = 0; j < 8; j++) {
       const t = j / 8;
       result.push(b.map((v,k) => v + 0.5*t*(c[k]-a[k] + t*((2*a[k]-5*v+4*c[k]-d[k]) +
         t*(3*v-3*c[k]+d[k]-a[k])))));
     }
   }
+  if (!closed) result.push(points[n-1]);
   return result;
 }
 
@@ -218,11 +224,41 @@ function engraving(h,x,y,red,green,blue) {
   return value*0.91+dark*0.09;
 }
 
-function material(o, local, m, hatch) {
+// Gaussian ridges in local surface coordinates. Bin the short segments so
+// a pixel only visits nearby curves, including on a densely shaded portrait.
+function markIndex(marks, color, left, top, extent) {
+  const pitch = Math.max(1,extent/32), bins = new Map();
+  const key = (i,j) => i+","+j;
+  const bin = (v,origin) => Math.max(0,Math.min(32,Math.floor((v-origin)/pitch)));
+  for (const [name, [width,...xy]] of Object.entries(marks)) {
+    if (!(width>0) || !Number.isFinite(width) || xy.length<4 || xy.length%2 || !xy.every(Number.isFinite))
+      throw Error("Invalid mark "+name);
+    const pts = Array.from({length: xy.length/2}, (_,i)=>xy.slice(i*2,i*2+2));
+    const path = pts.length>2 ? smooth(pts,false) : pts;
+    const radius = 4*width, rgb = color(name), near = new Map();
+    for(let k=1;k<path.length;k++) {
+      const [x,y] = path[k-1], [u,v] = path[k], dx=u-x, dy=v-y;
+      const segment = {x,y,dx,dy,inv:1/(dx*dx+dy*dy||1)};
+      for(let j=bin(Math.min(y,v)-radius,top); j<=bin(Math.max(y,v)+radius,top); j++)
+        for(let i=bin(Math.min(x,u)-radius,left); i<=bin(Math.max(x,u)+radius,left); i++) {
+          const id=key(i,j);
+          if (!near.has(id)) near.set(id,[]);
+          near.get(id).push(segment);
+        }
+    }
+    for(const [id,segments] of near) {
+      if (!bins.has(id)) bins.set(id,[]);
+      bins.get(id).push({segments,rgb,scale:-.5/(width*width)});
+    }
+  }
+  return (x,y)=>bins.get(key(bin(x,left),bin(y,top)));
+}
+
+function material(o, local, m, hatch, pattern) {
   const {a,b,x,y} = m, det = a*a+b*b;
   const xs = local.map(p=>p[0]), ys = local.map(p=>p[1]);
   const l = Math.min(...xs), t = Math.min(...ys), r = Math.max(...xs), bottom = Math.max(...ys);
-  if (o.section || o.marks || o.shadow_from) throw Error("This browser renderer supports postcard materials only.");
+  if (o.section || o.shadow_from) throw Error("Section and shadow materials require the Python renderer.");
   function color(key) {
     const rgb = o.tone?.[key];
     if (!Array.isArray(rgb) || rgb.length !== 3 || !rgb.every(Number.isFinite)) throw Error("Invalid tone " + key);
@@ -242,7 +278,8 @@ function material(o, local, m, hatch) {
     a:a/det, b:b/det, x,y, cx:(l+r)/2, cy:(t+bottom)/2, w:Math.max(1,r-l), h:Math.max(1,bottom-t),
     base:color("base"), across:tilt && color("across"), down:tilt && color("down"),
     bx:o.rounded && color("bend_x"), by:o.rounded && color("bend_y"), twist:o.rounded && color("twist"),
-    lights, strength, seed, hatch, c:Math.cos(angle*radians)/scale, s:Math.sin(angle*radians)/scale, aspect,
+    sign:m.sign, marks:o.marks && markIndex(o.marks,color,l,t,Math.max(r-l,bottom-t)),
+    lights, strength, seed, hatch, pattern, c:Math.cos(angle*radians)/scale, s:Math.sin(angle*radians)/scale, aspect,
   };
 }
 
@@ -263,10 +300,11 @@ export function visibility(scene, size, supported) {
     for (let i = 0; i < o.outline.length; i += 2) local.push([o.outline[i],o.outline[i+1]]);
     const path = o.smooth ? smooth(local) : local;
     const pts = path.map(([x,y]) =>
-      [scale*(m.a*x + m.b*y + m.x), scale*(m.a*y - m.b*x + m.y)]);
+      [scale*(m.a*x + m.b*y + m.x), scale*(m.sign*(m.a*y - m.b*x) + m.y)]);
     if (!pts.every(pair)) throw Error("Invalid surface transform.");
-    const hatch = o.hatch && hatchMaterial(o.hatch,path,1/(scale*Math.hypot(m.a,m.b)));
-    const id = materials.push(material(o,local,m,hatch))-1;
+    const step = 1/(scale*Math.hypot(m.a,m.b));
+    const hatch = o.hatch && hatchMaterial(o.hatch,path,step);
+    const id = materials.push(material(o,local,m,hatch,patternFor(scene,o,step)))-1;
     if (o.text) {
       if (pts.length !== 4) throw Error("Use four corners for the title.");
       textIds(ids,n,pts,o.text,id,supported);
@@ -277,9 +315,15 @@ export function visibility(scene, size, supported) {
 }
 
 function sample(m, wx, wy, field, i) {
-  const dx = wx-m.x, dy = wy-m.y;
+  const dx = wx-m.x, dy = m.sign*(wy-m.y);
   const x = dx*m.a - dy*m.b, y = dy*m.a + dx*m.b;
   let red = m.base[0], green = m.base[1], blue = m.base[2];
+  if (m.pattern) {
+    const amount = stripeCoverage(m.pattern,x,y), color = m.pattern.color;
+    red += amount*(color[0]-red);
+    green += amount*(color[1]-green);
+    blue += amount*(color[2]-blue);
+  }
   if (m.across || m.bx) {
     const u = (x-m.cx)/m.w, v = (y-m.cy)/m.h;
     if (m.across) {
@@ -298,6 +342,18 @@ function sample(m, wx, wy, field, i) {
     const u = (px*s.c+py*s.s)/s.sx, v = (py*s.c-px*s.s)/s.sy;
     const amount = Math.exp(-.5*(u*u+v*v));
     red += amount*s.rgb[0]; green += amount*s.rgb[1]; blue += amount*s.rgb[2];
+  }
+  if (m.marks) {
+    const nearby=m.marks(x,y);
+    if (nearby) for(const ridge of nearby) {
+      let d2=Infinity;
+      for(const s of ridge.segments) {
+        const u=x-s.x, v=y-s.y, t=Math.max(0,Math.min(1,(u*s.dx+v*s.dy)*s.inv));
+        d2=Math.min(d2,(u-t*s.dx)**2+(v-t*s.dy)**2);
+      }
+      const gain = Math.exp(ridge.scale*d2);
+      red+=gain*ridge.rgb[0]; green+=gain*ridge.rgb[1]; blue+=gain*ridge.rgb[2];
+    }
   }
   if (m.strength) {
     const u = (x*m.c+y*m.s)/m.aspect, v = y*m.c-x*m.s;

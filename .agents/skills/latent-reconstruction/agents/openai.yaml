@@ -1,0 +1,4 @@
+interface:
+  display_name: "Structural latent reconstruction"
+  short_description: "Fit a full image as an editable scene and verify replay"
+  default_prompt: "Use $latent-reconstruction to reconstruct this entire reference with the sleeping cat workflow. Show the fitted scene, decoded image and a controlled edit."

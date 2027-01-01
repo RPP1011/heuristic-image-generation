@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo to scene · Offline inspector</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f6f1;color:#183b38;font:15px/1.5 system-ui;margin:0 auto;padding:2rem 4vw;max-width:1250px}
+h1{font:500 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:.5rem 0}
+small,h2{font:600 12px system-ui;text-transform:uppercase;letter-spacing:.11em}
+h2{margin:0 0 10px}
+p{margin:.6rem 0}
+header{margin:0 0 1.4rem}
+nav,#actions{display:flex;align-items:end;gap:.55rem;flex-wrap:wrap}
+select,button{display:block;font:inherit;color:inherit;background:white;padding:.58rem .9rem;border-radius:6px;border:1px solid #c1cbc4;cursor:pointer}
+select{max-width:80vw;margin-top:4px}
+button:hover{background:#e9efe9}
+strong{font-weight:650}
+#render{background:#12564b;color:white}
+#render:hover{background:#073d35}
+main{display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem;margin-top:1.25rem}
+section{min-width:0}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+img,canvas{display:block;width:100%;aspect-ratio:1;border-radius:7px;background:#ece9df}
+textarea{width:100%;height:410px;font:13px/1.5 monospace;background:#143634;color:#f0f6ec;border-radius:6px;padding:1rem;border:0;margin-bottom:.5rem;resize:vertical;tab-size:2}
+#errors{color:#a4330c}
+footer{border-top:1px solid #d4d4cd;margin:1.5rem 0;padding-top:1rem;color:#52635f}
+#metrics{font-variant-numeric:tabular-nums;margin:1.1rem 0;font-weight:550}
+@media(max-width:850px){main{grid-template-columns:1fr}textarea{height:315px}}
+</style>
+<header><small>Image encoding study</small>
+<h1>Photo to scene</h1>
+<p id="info">Opening the local collection…</p></header>
+<div id="app" hidden>
+<nav>
+<label>Category<select id="category"></select></label>
+<label>Observation<select id="item"></select></label>
+<button id="previous">← Back</button><button id="next">Next →</button>
+<button id="random">Random photo</button>
+<label>By RGB error<select id="rank"><option value="">Browse examples</option></select></label>
+</nav>
+<main>
+<section>
+<div id="pair">
+<div><h2>Input photo</h2><img id="photo" alt="Source for comparison"></div>
+<div><h2 id="mode">Rendered JSON</h2><canvas id="view" width="320" height="320"></canvas></div>
+</div>
+<p id="metrics"></p>
+<p id="scores"></p>
+<p>Errors measure mean RGB difference on the <span id="domain">supplied foreground</span>, on a 0–255 scale. Lower is better. Scores refer to the saved scene, before edits.</p>
+</section>
+<section>
+<h2>Editable scene</h2>
+<textarea id="json" aria-label="Scene JSON" spellcheck="false"></textarea>
+<div id="actions"><button id="render">Render edits</button><button id="reset">Reset</button><button id="base">Silhouette</button><button id="save">Save JSON</button></div>
+<p id="errors" role="alert"></p>
+</section>
+</main>
+<footer>Try changing <strong>groups → subject → shift</strong> to <strong>[20, 0]</strong>. All its regions move with it. Selecting another observation resets edits. <span id="note">The category comes from the dataset.</span> A region is a connected patch of color and may mix several real parts. The photo is a reference thumbnail only. The renderer reads the JSON alone.</footer>
+</div>
+<script id="rows" type="application/octet-stream">__ROWS__</script>
+<script type="importmap">__IMPORTS__</script>
+<script type="module">
+import {render} from "renderer";
+const $=id=>document.getElementById(id);
+try {
+  const raw=atob($("rows").textContent.trim());
+  const bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const rows=await new Response(stream).json();
+  const words=[...new Set(rows.map(([r])=>r.word))].sort();
+  const images=new Set(rows.map(([r])=>r.id));
+  const frames=words.length===1 && words[0]==="frame";
+  const control=frames ? "Mean color" : "Silhouette";
+  if (frames) {
+    $("category").parentElement.hidden=true;
+    $("base").textContent=control;
+    $("domain").textContent="photograph, excluding padding";
+    $("note").textContent="Full frames are encoded without a category or foreground mask.";
+  }
+  const group=frames ? " uncropped photos" : " photos across "+words.length+" categories";
+  $("info").textContent=rows.length.toLocaleString("en-US")+" editable scenes from "+
+    images.size.toLocaleString("en-US")+group+". All data stays on this device.";
+  const ranked=rows.map((_,i)=>i).sort((a,b)=>rows[a][0].scene_mae-rows[b][0].scene_mae);
+  for (const pct of [1,10,25,40,60,75,90,99]) {
+    const i=ranked[Math.round((rows.length-1)*pct/100)];
+    const r=rows[i][0];
+    $("rank").add(new Option(pct+"% · "+r.word+" / "+r.id,i));
+  }
+  $("rank").onchange=()=>{if ($("rank").value!=="") choose(Number($("rank").value));};
+  let index;
+  async function draw(scene,label){
+    try {
+      const {bytes}=await render(scene,320);
+      $("view").getContext("2d").putImageData(new ImageData(bytes,320,320),0,0);
+      $("mode").textContent=label;
+      $("errors").textContent="";
+    } catch(e) { $("errors").textContent=e.message; }
+  }
+  function choose(i) {
+    index=i;
+    $("rank").value=Array.from($("rank").options).some(o=>o.value===String(i)) ? i : "";
+    const [r,img,scene]=rows[i];
+    $("category").value=r.word;
+    if ($("item").dataset.word!==r.word) {
+      $("item").dataset.word=r.word;
+      $("item").replaceChildren();
+      rows.forEach(([v],j)=>{
+        if(v.word===r.word) $("item").add(new Option("Photo "+v.id,j));
+      });
+    }
+    $("item").value=i;
+    $("photo").src="data:image/jpeg;base64,"+img;
+    $("metrics").textContent=r.regions+" color regions · "+r.bytes.toLocaleString("en-US")+" bytes"+
+      (frames ? "" : " · "+(r.scene_iou*100).toFixed(1)+"% foreground IoU");
+    $("scores").textContent=control+" error "+r.base_mae.toFixed(1)+"   →   Scene error "+r.scene_mae.toFixed(1);
+    $("json").value=JSON.stringify(scene,null,2);
+    $("json").scrollTop=0;
+    draw(scene,"Rendered JSON");
+  }
+  for (const word of words) $("category").add(new Option(word,word));
+  $("category").onchange=()=>choose(rows.findIndex(([r])=>r.word===$("category").value));
+  $("item").onchange=()=>choose(Number($("item").value));
+  function step(delta){
+    const select=$("item");
+    const opts=select.options;
+    choose(Number(opts[(select.selectedIndex+delta+opts.length)%opts.length].value));
+  }
+  $("previous").onclick=()=>step(-1);
+  $("next").onclick=()=>step(1);
+  $("random").onclick=()=>choose(Math.floor(Math.random()*rows.length));
+  $("render").onclick=()=>{
+    try {draw(JSON.parse($("json").value),"Edited JSON");}
+    catch(e) {$("errors").textContent=e.message;}
+  };
+  $("base").onclick=()=>{
+    const scene=rows[index][2];
+    const {ground_color,subject_color}=scene.surfaces;
+    draw({...scene,surfaces:{ground_color,subject_color}},control+" control");
+  };
+  $("reset").onclick=()=>choose(index);
+  $("save").onclick=()=>{
+    try {
+      const data=JSON.stringify(JSON.parse($("json").value),null,2);
+      const a=document.createElement("a"),r=rows[index][0];
+      a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+      a.download=r.id+"-"+r.word+".json";
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    } catch(e) {$("errors").textContent=e.message;}
+  };
+  $("app").hidden=false;
+  const initial=frames ? ranked[Math.round((rows.length-1)*0.25)] : rows.findIndex(([r])=>r.word==="zebra" && r.id==="39520");
+  choose(initial<0 ? 0 : initial);
+} catch(e) {$("info").textContent="Cannot open local collection. "+e.message;}
+</script>
+</html>

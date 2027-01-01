@@ -29,6 +29,8 @@ Choose one setting per image. Give a subject a color, specify dawn, day, sunset 
 | Still life | A teal vase with five white daisies, a mug and two apples | One vase, up to 7 flowers, 2 cups and 3 apples |
 | Space | A red rocket on the right near a ringed planet and three moons | Ringed planet, optional rocket and 0–3 moons |
 
+Try **“A striped blue vase and two striped red mugs”**. The enamel and glaze share one [stripe pattern](latent_programs/SCENE_FORMAT.md#shared-stripes). Change its `duty` from `0.36` to `0.18` in the full scene to halve the width of all the stripes. Apples, fish and rockets also accept “striped”.
+
 **Style** changes how the same parts are drawn. From left to right the example below uses vintage print, ink engraving, cut paper and neon. The subject builders still determine the basic silhouettes and poses.
 
 ![One reef composition rendered in four styles](latent_programs/run/postcard/styles.jpg)
@@ -40,7 +42,11 @@ Choose one setting per image. Give a subject a color, specify dawn, day, sunset 
 - The [renderer](docs/renderer.mjs) resolves one visible surface per subpixel sample and shades it in local coordinates. Text is part of the scene. An optional [codec](docs/codec.mjs) encodes 4 × 4 blocks.
 - [Prompt lab](https://rpp1011.github.io/heuristic-image-generation/#prompts) suggests words and relationships from [caption counts](latent_programs/promptcraft/README.md). It can suggest more subjects than the renderer knows how to draw.
 
-**Current limits.** The browser uses hand-written object and layout rules. It cannot yet infer a reusable object model from example photos. In a [check of 80 COCO labels](tests/subject-coverage.test.mjs), six produced a corresponding visible group at seed 2. Those were train, boat, bird, cup, apple and vase. Boat, bird and cup resolve to a sailboat, gull and coffee mug. This check measures direct vocabulary coverage. It does not score recognition or image quality.
+## Shared subject vocabulary
+
+The local research build can turn text or a photo into the [same editable subject JSON](latent_programs/shared_vocab/README.md). Try **Subjects: two red pandas on a tree branch** in the local studio. Open the JSON editor and choose **Subject latent**. The image encoder runs from Python. Its [scene audit](latent_programs/shared_vocab/SCENES.md) compares the default geometry-only code with a separate detailed reconstruction and tests iterative text planning. On 18 indoor photos, the new default retained some panels and repeated edges but confirmed no named furniture.
+
+The dictionary has 156 subject names. Of these, 105 have a filled or shaded version and 51 are available only as sketches. The [coverage test](tests/subject-coverage.test.mjs) found a visible entry for 69 of 80 COCO labels in the dictionary and six in the original poster settings. A visible template measures drawing coverage. On 306 eligible held-out photos, the earlier matcher matched a label in 23, returned an unmatched subject in 35 and abstained in 248. See the [checks and source terms](latent_programs/shared_vocab/README.md#evidence-and-reproduction) before using the research data.
 
 ## Run locally
 

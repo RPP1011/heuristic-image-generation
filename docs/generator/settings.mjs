@@ -19,7 +19,7 @@ const profiles = {
   space: ["night",2,3,"moons","Keep the rocket on the requested side and leave space for its exhaust."],
 };
 const skip = new Set(("a an the and of at in on by over with for to above below near through among against across next beside " +
-  "retro travel vintage poster print art scene sky stars starry flying steaming striped tall high snowy snow peaks " +
+  "retro travel vintage poster print art scene sky stars starry flying steaming tall high snowy snow peaks " +
   "arch stone bridge crossing valley water river reflected reflections wooden table saucer").split(" "));
 
 export function setting(s, facts, seed, prompt, numbers, colors) {
@@ -28,7 +28,7 @@ export function setting(s, facts, seed, prompt, numbers, colors) {
     Object.entries(words).map(([key,pattern])=>({kind,key,pattern})));
   const terms = entries.map(e=>"("+e.pattern+")").join("|");
   const re = new RegExp("\\b(?:("+Object.keys(amounts).join("|")+"|\\d+)\\s+)?"+
-    "(?:("+Object.keys(colors).join("|")+")(?:[ -]striped)?\\s+)?(?:"+terms+")\\b","g");
+    "(?:striped\\s+)?(?:("+Object.keys(colors).join("|")+")(?:[ -]striped)?\\s+)?(?:"+terms+")\\b","g");
   const phrases = [];
   let rest = s.replace(re,(match,amount,color,...captures)=>{
     const index = captures.findIndex(Boolean);
@@ -37,6 +37,12 @@ export function setting(s, facts, seed, prompt, numbers, colors) {
     const plural = word.endsWith("s") || word==="fish" || word==="clownfish" || word==="coffee";
     const n = amount ? amounts[amount] ?? Number(amount) : plural?undefined:1;
     phrases.push({kind,key,n,color,word});
+    if (/\bstriped\b/.test(match)) {
+      const role = kind==="reef" && key==="count" ? "fish"
+        : ({mugs:"mug",apples:"apple",vase:"vase",rocket:"rocket"})[key];
+      if (role) facts[role+"_striped"] = true;
+      else return " striped ";
+    }
     return " ";
   });
   if (!phrases.length) return null;

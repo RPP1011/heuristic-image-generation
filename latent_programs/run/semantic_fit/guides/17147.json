@@ -1,0 +1,49 @@
+{
+  "units": "px at 256 square",
+  "groups": {
+    "world": {"parent": null, "pivot": [128, 128], "shift": [0, 0], "turn_deg": 0},
+    "setting": {"parent": "world", "pivot": [128, 128], "shift": [0, 0], "turn_deg": 0},
+    "airplane": {"parent": "setting", "pivot": [148, 138], "shift": [0, 0], "turn_deg": 0},
+    "tail": {"parent": "airplane", "pivot": [180, 126], "shift": [0, 0], "turn_deg": 0},
+    "wing": {"parent": "airplane", "pivot": [134, 136], "shift": [0, 0], "turn_deg": 0},
+    "engine": {"parent": "wing", "pivot": [148, 138], "shift": [0, 0], "turn_deg": 0},
+    "cockpit": {"parent": "airplane", "pivot": [97, 126], "shift": [0, 0], "turn_deg": 0}
+  },
+  "surfaces": {
+    "margin": {"outline": [-1, -1, 257, -1, 257, 257, -1, 257], "parent": "world", "depth": 1},
+    "field": {
+      "outline": [0.0, 42.5, 256.0, 42.5, 256.0, 213.5, 0.0, 213.5],
+      "parent": "setting",
+      "depth": 2,
+      "rounded": true,
+      "grain": [2, 0.71, 7, 1.6, 81]
+    },
+    "fin": {"outline": [180, 126, 196, 114, 206, 114, 198, 127], "parent": "tail", "depth": 3, "rounded": true},
+    "fuselage": {
+      "outline": [87, 133, 97, 126, 129, 125, 167, 126, 199, 121, 198, 128, 176, 136, 141, 137, 100, 137, 89, 136],
+      "parent": "airplane",
+      "depth": 4,
+      "smooth": true,
+      "rounded": true,
+      "marks": {"row": [0.64, 97, 126, 129, 125, 167, 126]},
+      "polarity": {"row": -1}
+    },
+    "wing": {
+      "outline": [134, 136, 169, 122, 174, 122, 154, 138, 149, 144, 145, 144],
+      "parent": "wing",
+      "depth": 5,
+      "rounded": true
+    },
+    "nacelle": {
+      "outline": [154.0, 138.0, 153.54, 139.15, 152.24, 140.12, 150.3, 140.77, 148.0, 141.0, 145.7, 140.77, 143.76, 140.12, 142.46, 139.15, 142.0, 138.0, 142.46, 136.85, 143.76, 135.88, 145.7, 135.23, 148.0, 135.0, 150.3, 135.23, 152.24, 135.88, 153.54, 136.85],
+      "parent": "engine",
+      "depth": 6,
+      "rounded": true
+    },
+    "glass": {
+      "outline": [105.4, 128.4, 105.14, 128.86, 104.4, 129.25, 103.3, 129.51, 102.0, 129.6, 100.7, 129.51, 99.6, 129.25, 98.86, 128.86, 98.6, 128.4, 98.86, 127.94, 99.6, 127.55, 100.7, 127.29, 102.0, 127.2, 103.3, 127.29, 104.4, 127.55, 105.14, 127.94],
+      "parent": "cockpit",
+      "depth": 7
+    }
+  }
+}

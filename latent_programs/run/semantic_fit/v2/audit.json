@@ -1,0 +1,630 @@
+{
+  "summary": {
+    "v1": {
+      "tested": 18,
+      "correct": 10,
+      "by_class": {
+        "bird": 0,
+        "airplane": 3,
+        "pizza": 2,
+        "clock": 1,
+        "giraffe": 3,
+        "laptop": 1
+      },
+      "conditional_iou": 0.4388455876859475,
+      "end_to_end_iou": 0.24380310426997084,
+      "correct_iou_50": 2
+    },
+    "v2": {
+      "tested": 18,
+      "correct": 14,
+      "by_class": {
+        "bird": 3,
+        "airplane": 3,
+        "pizza": 3,
+        "clock": 3,
+        "giraffe": 0,
+        "laptop": 2
+      },
+      "conditional_iou": 0.5211051681204986,
+      "end_to_end_iou": 0.40530401964927665,
+      "correct_iou_50": 6
+    }
+  },
+  "cases": [
+    {
+      "uid": 33532,
+      "sha256_512": "0df8e4e660f2371ffb784dd54ccc9e5495bebb1d5910a5748f99d8d33f65d5bd",
+      "v1": {
+        "subject": "giraffe",
+        "box": [
+          42.72,
+          50.11,
+          218.71,
+          184.86
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "bird",
+        "box": [
+          169.0,
+          115.52,
+          231.93,
+          174.73
+        ],
+        "correct": true,
+        "iou": 0.10231735591630539
+      },
+      "truth": "bird",
+      "target_box": [
+        11,
+        72,
+        218,
+        205
+      ]
+    },
+    {
+      "uid": 43576,
+      "sha256_512": "f641d2248b5a793027ac7c95dbbb8a7467f70a0135cb8d3dd76fff8cb1046122",
+      "v1": {
+        "subject": "clock",
+        "box": [
+          65.72,
+          52.2,
+          179.32,
+          144.3
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "bird",
+        "box": [
+          66.84,
+          115.72,
+          163.13,
+          179.2
+        ],
+        "correct": true,
+        "iou": 0.38370930320150654
+      },
+      "truth": "bird",
+      "target_box": [
+        56,
+        61,
+        174,
+        196
+      ]
+    },
+    {
+      "uid": 57201,
+      "sha256_512": "909472c5383a38deb4c83f2f21bde5a3e6312940f7b9ed9a59b7609a2ced167f",
+      "v1": {
+        "subject": "airplane",
+        "box": [
+          65.72,
+          96.12,
+          187.49,
+          123.8
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "bird",
+        "box": [
+          98.92,
+          101.25,
+          177.51,
+          160.14
+        ],
+        "correct": true,
+        "iou": 0.4574522678496556
+      },
+      "truth": "bird",
+      "target_box": [
+        72,
+        93,
+        176,
+        140
+      ]
+    },
+    {
+      "uid": 13188,
+      "sha256_512": "91910b8dda858b43f11a0adf75fd15322e21af61bd0f4a3dd783a175f30f456e",
+      "v1": {
+        "subject": "airplane",
+        "box": [
+          44.88,
+          98.12,
+          173.31,
+          146.13
+        ],
+        "correct": true,
+        "iou": 0.3831432486174112
+      },
+      "v2": {
+        "subject": "airplane",
+        "box": [
+          44.88,
+          98.12,
+          173.31,
+          146.13
+        ],
+        "correct": true,
+        "iou": 0.3831432486174112
+      },
+      "truth": "airplane",
+      "target_box": [
+        36,
+        76,
+        245,
+        153
+      ]
+    },
+    {
+      "uid": 62941,
+      "sha256_512": "3eab6a0a266571652a64775f45add9ad711dfb8462dd93140e92374019f9913b",
+      "v1": {
+        "subject": "airplane",
+        "box": [
+          104.41,
+          107.2,
+          233.46,
+          160.02
+        ],
+        "correct": true,
+        "iou": 0.42539081480865654
+      },
+      "v2": {
+        "subject": "airplane",
+        "box": [
+          21.66,
+          98.04,
+          234.67,
+          164.36
+        ],
+        "correct": true,
+        "iou": 0.7711690787216625
+      },
+      "truth": "airplane",
+      "target_box": [
+        13,
+        91,
+        236,
+        157
+      ]
+    },
+    {
+      "uid": 82611,
+      "sha256_512": "03caff72178222e8fa67c615d24bd04a7850e0958101659ad078d1831551848e",
+      "v1": {
+        "subject": "airplane",
+        "box": [
+          12.19,
+          123.79,
+          151.33,
+          169.53
+        ],
+        "correct": true,
+        "iou": 0.27381341697014283
+      },
+      "v2": {
+        "subject": "airplane",
+        "box": [
+          12.19,
+          123.79,
+          151.33,
+          169.53
+        ],
+        "correct": true,
+        "iou": 0.27381341697014283
+      },
+      "truth": "airplane",
+      "target_box": [
+        10,
+        69,
+        239,
+        169
+      ]
+    },
+    {
+      "uid": 41398,
+      "sha256_512": "8f0134fe9b0858d1268086d1bf3585d1b750315bd6de3b82afb3bb4e649ff0a8",
+      "v1": {
+        "subject": "pizza",
+        "box": [
+          25.43,
+          63.71,
+          241.99,
+          210.44
+        ],
+        "correct": true,
+        "iou": 0.4570137556797539
+      },
+      "v2": {
+        "subject": "pizza",
+        "box": [
+          25.43,
+          63.71,
+          241.99,
+          210.44
+        ],
+        "correct": true,
+        "iou": 0.4570137556797539
+      },
+      "truth": "pizza",
+      "target_box": [
+        64,
+        89,
+        201,
+        195
+      ]
+    },
+    {
+      "uid": 51178,
+      "sha256_512": "14758b9ff4dc129dc333da53560575ed80a72f9e3432f9ceb4cd010ff159f609",
+      "v1": {
+        "subject": "clock",
+        "box": [
+          53.85,
+          59.25,
+          200.92,
+          185.13
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "pizza",
+        "box": [
+          30.35,
+          51.14,
+          242.05,
+          207.6
+        ],
+        "correct": true,
+        "iou": 0.8855459615271765
+      },
+      "truth": "pizza",
+      "target_box": [
+        27,
+        52,
+        228,
+        213
+      ]
+    },
+    {
+      "uid": 83850,
+      "sha256_512": "627704c246e7de713fa04d3d8d3bf6f96a3d392778485de2d3b48ea265f0149f",
+      "v1": {
+        "subject": "pizza",
+        "box": [
+          2.52,
+          62.08,
+          234.66,
+          215.48
+        ],
+        "correct": true,
+        "iou": 0.3632659291941462
+      },
+      "v2": {
+        "subject": "pizza",
+        "box": [
+          2.52,
+          62.08,
+          234.66,
+          215.48
+        ],
+        "correct": true,
+        "iou": 0.3632659291941462
+      },
+      "truth": "pizza",
+      "target_box": [
+        48,
+        117,
+        202,
+        201
+      ]
+    },
+    {
+      "uid": 44953,
+      "sha256_512": "76ba1d10ac6b03870a1e940add8c5c2630feed870f166c9f827d098aa07addf3",
+      "v1": {
+        "subject": "bird",
+        "box": [
+          107.36,
+          105.33,
+          157.35,
+          205.38
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          55.81,
+          91.11,
+          152.94,
+          172.24
+        ],
+        "correct": true,
+        "iou": 0.7635784644637403
+      },
+      "truth": "clock",
+      "target_box": [
+        54,
+        90,
+        147,
+        189
+      ]
+    },
+    {
+      "uid": 73014,
+      "sha256_512": "0e773fa898e71dfd7d109f4e66f3ad696c95e9dfe419e730f6473caaad453d7d",
+      "v1": {
+        "subject": "clock",
+        "box": [
+          53.75,
+          57.56,
+          150.84,
+          164.69
+        ],
+        "correct": true,
+        "iou": 0.9173891593594928
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          60.42,
+          61.49,
+          146.4,
+          158.28
+        ],
+        "correct": true,
+        "iou": 0.752577699403147
+      },
+      "truth": "clock",
+      "target_box": [
+        55,
+        54,
+        152,
+        168
+      ]
+    },
+    {
+      "uid": 79611,
+      "sha256_512": "8e565fa562cfb7fe2813b830c81563eb992b4caf5e868a7665a64f96c7bc3c5a",
+      "v1": {
+        "subject": "giraffe",
+        "box": [
+          70.35,
+          71.83,
+          230.85,
+          202.02
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          114.62,
+          107.8,
+          163.31,
+          154.95
+        ],
+        "correct": true,
+        "iou": 0.944288880580564
+      },
+      "truth": "clock",
+      "target_box": [
+        114,
+        107,
+        162,
+        155
+      ]
+    },
+    {
+      "uid": 11324,
+      "sha256_512": "2dcbeda75ece24153d892b0d371f650d97652b1d1a10b7ca97126844b71cc2df",
+      "v1": {
+        "subject": "giraffe",
+        "box": [
+          42.52,
+          48.89,
+          209.48,
+          204.82
+        ],
+        "correct": true,
+        "iou": 0.39241948832763707
+      },
+      "v2": {
+        "subject": "bird",
+        "box": [
+          139.08,
+          95.29,
+          218.2,
+          164.18
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "truth": "giraffe",
+      "target_box": [
+        0,
+        77,
+        145,
+        218
+      ]
+    },
+    {
+      "uid": 34170,
+      "sha256_512": "f92e4b20ff5d06104ddb92e7e1676f7c7213d7b815224060a7dc02158203ee0a",
+      "v1": {
+        "subject": "giraffe",
+        "box": [
+          94.99,
+          12.93,
+          208.27,
+          185.73
+        ],
+        "correct": true,
+        "iou": 0.5007903772125127
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          59.05,
+          43.36,
+          153.75,
+          109.85
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "truth": "giraffe",
+      "target_box": [
+        50,
+        28,
+        202,
+        232
+      ]
+    },
+    {
+      "uid": 68570,
+      "sha256_512": "edb7b1fa964f4ddeb6cf1a45ef07acf54271222db464097a99f1322532de22e5",
+      "v1": {
+        "subject": "giraffe",
+        "box": [
+          40.85,
+          78.6,
+          194.27,
+          197.89
+        ],
+        "correct": true,
+        "iou": 0.41767132630283865
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          95.13,
+          91.8,
+          234.4,
+          158.27
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "truth": "giraffe",
+      "target_box": [
+        77,
+        95,
+        155,
+        193
+      ]
+    },
+    {
+      "uid": 24149,
+      "sha256_512": "e42163a7bf60b7f2f558c76433ec8f1c1e08f6c3de9a723cd70478a81e6c1f4b",
+      "v1": {
+        "subject": "pizza",
+        "box": [
+          27.08,
+          81.7,
+          247.73,
+          204.06
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "clock",
+        "box": [
+          76.84,
+          73.49,
+          194.32,
+          165.72
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "truth": "laptop",
+      "target_box": [
+        0,
+        61,
+        234,
+        214
+      ]
+    },
+    {
+      "uid": 70932,
+      "sha256_512": "d6a0cb5ee3b48c0a8846a2580dba2d887e6a79bdc6f21f47156fb804189ce53e",
+      "v1": {
+        "subject": "clock",
+        "box": [
+          39.32,
+          93.99,
+          127.43,
+          224.24
+        ],
+        "correct": false,
+        "iou": 0.0
+      },
+      "v2": {
+        "subject": "laptop",
+        "box": [
+          68.66,
+          13.8,
+          169.24,
+          217.05
+        ],
+        "correct": true,
+        "iou": 0.5000386311748843
+      },
+      "truth": "laptop",
+      "target_box": [
+        78,
+        29,
+        198,
+        162
+      ]
+    },
+    {
+      "uid": 5140,
+      "sha256_512": "ca2b801a0d591fde3e6430f5e1e1b143018e833e1ef20492649ffd3bc77c20bb",
+      "v1": {
+        "subject": "laptop",
+        "box": [
+          84.97,
+          22.45,
+          192.82,
+          170.83
+        ],
+        "correct": true,
+        "iou": 0.2575583603868831
+      },
+      "v2": {
+        "subject": "laptop",
+        "box": [
+          84.97,
+          22.45,
+          192.82,
+          170.83
+        ],
+        "correct": true,
+        "iou": 0.2575583603868831
+      },
+      "truth": "laptop",
+      "target_box": [
+        60,
+        101,
+        221,
+        230
+      ]
+    }
+  ]
+}

@@ -186,6 +186,74 @@ def check(url, capture, standalone, samples):
             page.locator("#inspect:enabled").wait_for()
             assert page.locator("#error").is_hidden(), page.inner_text("#error")
             assert page.locator("#notes").is_hidden(), page.inner_text("#notes")
+        page.fill("#prompt","A striped teal vase and two striped red mugs")
+        page.click("#make")
+        page.locator("#inspect:enabled").wait_for()
+        page.click("#trace")
+        page.get_by_role("button",name="Coffee",exact=True).click()
+        view = json.loads(page.inner_text("#mappingJson"))
+        assert view["explicit"]["mug_striped"]
+        assert view["patterns"]["ivory"]["type"]=="stripes"
+        assert view["surfaces"]["mug_1_enamel"]["pattern"]["use"]=="ivory"
+        page.click("#openScene")
+        scene = json.loads(page.input_value("#json"))
+        scene["patterns"]["ivory"]["duty"] = 0.18
+        page.fill("#json",json.dumps(scene))
+        page.click("#apply")
+        page.locator("#editor").wait_for(state="hidden")
+        page.click("#trace")
+        page.get_by_role("button",name="Vase",exact=True).click()
+        assert json.loads(page.inner_text("#mappingJson"))["patterns"]["ivory"]["duty"]==0.18
+        page.keyboard.press("Escape")
+
+        page.select_option("#size","256")
+        page.fill("#prompt","Two red pandas on a tree branch")
+        page.click("#make")
+        page.locator("#inspect:enabled").wait_for()
+        assert page.locator("#error").is_hidden(),page.inner_text("#error")
+        page.click("#inspect")
+        page.select_option("#source","latent")
+        latent=json.loads(page.input_value("#json"))
+        assert [r["concept"] for r in latent["instances"]]==["branch","red_panda","red_panda"]
+        latent["instances"][1]["joints"]={"right_head":{"turn_deg":12}}
+        page.fill("#json",json.dumps(latent))
+        page.click("#apply")
+        page.locator("#editor").wait_for(state="hidden")
+        page.click("#trace")
+        page.get_by_role("button",name="red panda 2",exact=True).click()
+        groups=json.loads(page.inner_text("#mappingJson"))["groups"]
+        assert groups["red_panda_2.right_head"]["turn_deg"]==12
+        page.keyboard.press("Escape")
+
+        page.fill("#prompt","Subjects: an office")
+        page.click("#make")
+        page.locator("#inspect:enabled").wait_for()
+        assert page.locator("#error").is_hidden(),page.inner_text("#error")
+        page.click("#inspect")
+        page.select_option("#source","latent")
+        latent=json.loads(page.input_value("#json"))
+        assert latent["environment"]["regions"] and len(latent["instances"])>=2
+        latent["instances"]=[]
+        latent["environment"]["regions"].append({"box":[34,80,95,115],"rim":[2,21,30,44],"base":[60,120,210]})
+        page.fill("#json",json.dumps(latent))
+        page.click("#apply")
+        page.locator("#editor").wait_for(state="hidden")
+        assert page.locator("#error").is_hidden(),page.inner_text("#error")
+
+        page.click("#inspect")
+        page.select_option("#source","latent")
+        named={"vocabulary":latent["vocabulary"],"instances":[],"structure":{
+            "panels":[{"position":[72,96],"size":[64,36],"role":"tv_screen"}],"split":152}}
+        page.fill("#json",json.dumps(named))
+        page.click("#apply")
+        page.locator("#editor").wait_for(state="hidden")
+        page.click("#trace")
+        page.get_by_role("button",name="television screen (panel_1)",exact=True).click()
+        detail=json.loads(page.inner_text("#mappingJson"))
+        assert detail["explicit"]["source"]=="assigned"
+        assert set(detail["surfaces"])=={"environment.1","environment.1.rim"}
+        page.keyboard.press("Escape")
+
         if samples:
             gallery(page,samples)
         assert not errors, errors
