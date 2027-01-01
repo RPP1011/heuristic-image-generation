@@ -1,4 +1,4 @@
-"""Build one source-free subject dictionary for both input paths."""
+"""Build the shared subject dictionary for planning and replay."""
 
 import argparse
 import base64

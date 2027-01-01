@@ -18,7 +18,7 @@ from .audit_lineup import hits
 from .catalog import ROOT
 from .coverage_study import rate
 from .generalize_study import image
-from .observe import read_image
+from .images import read_image
 from .structural_study import reference_masks
 
 

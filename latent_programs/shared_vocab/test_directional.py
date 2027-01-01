@@ -10,10 +10,12 @@ from tabby.program import transform
 from vocab_evidence.features import unpad
 
 from .catalog import ROOT
+from .coverage_study import latent
 from .directional import GRID, TABLE, directions, propose, tables
+from .images import read_image
 from .library import Library
-from .observe import Observer, read_image
-from .shape_search import DIRECTIONS, SHOULDERS, selected
+from .room_rules import Pieces
+from .shape_search import DIRECTIONS, SHOULDERS, append, selected
 
 COUNTER = ROOT / "cache/inverse_frames/55398-frame.rgb.png"
 
@@ -68,14 +70,13 @@ class DirectionTest(unittest.TestCase):
             )
             self.assertEqual([p[0] for p in parts[:2]], ["person", "person_head"])
         lib = Library()
-        z, evidence = Observer(lib).encode(rgb, evidence=True)
+        items = Pieces(np.array(gray.shape[::-1]))
+        self.assertEqual(append(items, 1, DIRECTIONS, found), 2)
+        z = latent(items.size, items.rows, lib.version)
         pieces = z["structure"]["pieces"]
         people = [i for i, p in enumerate(pieces) if p.get("role") == "person"]
         self.assertEqual(len(people), 2)
         for i in people:
-            trace = evidence["source"]["measurements"][f"/structure/pieces/{i}"]
-            self.assertTrue(trace["uncertain"])
-            self.assertEqual(trace["rule"], DIRECTIONS)
             self.assertEqual(
                 sum(
                     p.get("parent") == i and p.get("role") == "person_head"

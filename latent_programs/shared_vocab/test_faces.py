@@ -12,8 +12,8 @@ from .face_study import boundary_probe
 from .face_transfer import fit, predict, probe
 from .faces import attach
 from .grounding import locate, read_source, source_map
+from .images import frame
 from .library import Library
-from .observe import frame
 from .overlay import chart
 from .residual import evidence_mask, reverse_map
 

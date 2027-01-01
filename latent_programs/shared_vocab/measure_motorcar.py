@@ -176,7 +176,7 @@ def scaled(marks, frames):
 def read(i):
     from .catalog import ROOT
     from .generalize_study import image
-    from .observe import read_image
+    from .images import read_image
 
     path = ROOT / f"cache/contours/{i}.jpg"
     return mc.frame(read_image(path) if path.exists() else image(i, False))

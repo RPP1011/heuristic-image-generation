@@ -9,8 +9,7 @@ from vocab_evidence.features import content_box
 
 from .faces import spans
 from .grounding import source_map
-from .observe import frame
-from .quantize_outline import encode as encode_outline
+from .images import frame
 
 
 def segments(g):
@@ -176,7 +175,7 @@ def detect(rgb):
     ]
 
 
-def outline_encoding(rgb, version, guide=None, *, rules=False):
+def outline_encoding(rgb, version, guide=None):
     """Use real outlines in the input coordinate frame, never appearance clusters."""
     x, y, r, b = crop = content_box(rgb)
     image = rgb[y:b, x:r]
@@ -184,13 +183,7 @@ def outline_encoding(rgb, version, guide=None, *, rules=False):
     scale = np.array(view.shape[1::-1]) / np.array([r - x, b - y])
     z = {"vocabulary": version, "instances": [], "structure": {}}
     items = []
-    if rules:
-        if guide is not None:
-            raise ValueError("RGB rules cannot consume a guide")
-        from .room_rules import segment
-
-        items, report = segment(image, detect(image))
-    elif guide is None:
+    if guide is None:
         for outline, support in detect(image):
             items.append(
                 (
@@ -231,11 +224,7 @@ def outline_encoding(rgb, version, guide=None, *, rules=False):
     for j, (part, outline, evidence) in enumerate(items):
         if j >= 96:
             raise ValueError("Too many outline pieces")
-        part["outline"] = (
-            encode_outline(outline, scale, offset)
-            if rules
-            else np.rint(outline * scale + offset).astype(int).ravel().tolist()
-        )
+        part["outline"] = np.rint(outline * scale + offset).astype(int).ravel().tolist()
         pieces.append(part)
         poly = outline + [x, y]
         evidence["polygon"] = poly.round(3).ravel().tolist()
@@ -248,6 +237,4 @@ def outline_encoding(rgb, version, guide=None, *, rules=False):
         evidence["spans"] = spans(ys + y, xs + x) if len(ys) else []
         trace[f"/structure/pieces/{j}"] = evidence
     source = source_map(rgb, crop, view, offset, trace, z)
-    if rules:
-        source["rule_tests"] = report
     return z, source

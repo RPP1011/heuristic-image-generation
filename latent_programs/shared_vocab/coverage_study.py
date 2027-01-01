@@ -1,119 +1,30 @@
-"""Full local inventory. Keep the perception pass independent from annotation scoring.
+"""One-to-one scoring, replay and ablations for previously measured scenes."""
 
-Run from latent_programs with the local caches. Inference sees unpadded RGB
-only. Score the automatic structural path, not the catalog or reviewed guides.
-"""
-
-import argparse
 import json
 from collections import Counter
 from itertools import pairwise
-from multiprocessing import Pool
-from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-import cv2
 import numpy as np
 
 from .catalog import DEFAULT
-from .frames import detect
-from .generalize_study import image, measurements
-from .label_targets import categories, inventory
+from .generalize_study import measurements
 from .object_shapes import (
-    RULES,
     SPINDLE_RULE,
     duplicate_chair,
     duplicate_person,
     enabled,
     layer,
-    search,
 )
 from .quantize_outline import encode as encode_outline
-from .room_rules import Pieces, segment
+from .room_rules import Pieces
 from .structural_study import (
     assignment,
     box_iou,
     predicted,
     rectangle,
     reference_masks,
-    references,
 )
-
-
-def infer(task):
-    uid, fresh = task
-    cv2.setNumThreads(1)
-    rgb = image(uid, fresh)
-    base, _ = segment(rgb, detect(rgb), baseline=True)
-    size = np.array(rgb.shape[1::-1])
-    added = Pieces(size * 4)
-    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    peaks = []
-    search(gray, added, RULES, head_peaks=peaks)
-    record = {
-        "id": uid,
-        "size": size.tolist(),
-        "before": [[part, q.round(4).tolist(), info["rule"]] for part, q, info in base],
-        "tested": [
-            [part, (q / 4).tolist(), info["rule"]] for part, q, info in added.rows
-        ],
-    }
-    fine = source = None
-    if fresh:
-        from .catalog import ROOT
-        from .observe import read_image
-
-        # Only this shard has the original image. Score the resulting geometry
-        # in the same coordinate system as the fixed-size baseline.
-        source = read_image(ROOT / f"cache/contours/{uid}.jpg")
-        fine = cv2.cvtColor(source, cv2.COLOR_RGB2GRAY)
-    from . import (
-        bezel_shape,
-        census_shape,
-        cluster_shape,
-        exterior_shape,
-        figure_shape,
-        flight_shape,
-        lineup_shape,
-        motorcar_shape,
-        near_shape,
-        plane_shape,
-        span_shape,
-        tableware_shape,
-        terrain_shape,
-    )
-
-    result = contextualize(record, gray, peaks=peaks, fine=fine, source=source)
-    result = support(result, terrain_shape.detect(gray))
-    result = devices(result, bezel_shape.select(gray, bezel_shape.candidates(gray)))
-    result = foreground(result, cluster_shape.detect(gray, rgb))
-    rows = combine(result, "after")
-    found = near_shape.detect(gray, fine, rows, np.asarray(result["size"]))
-    result = local_people(result, found)
-    result = objects(result, lineup_shape.detect(gray))
-    result = planes(result, plane_shape.detect(gray))
-    result = spans(result, span_shape.detect(gray))
-    full = source if source is not None else rgb
-    bodies, gait_scan = figure_shape.scan(full)
-    result = walkers(result, bodies)
-    result = vehicles(result, motorcar_shape.detect(full, gray))
-    result = exterior(result, exterior_shape.detect(rgb, gray))
-    result = tableware(result, tableware_shape.detect(gray))
-    from . import scene_checks
-
-    fine_peaks = census_shape.scan(full, gray.shape)
-    result = census(result, census_shape.select(full, gray.shape, fine_peaks))
-    result = in_flight(result, flight_shape.detect(gray, full))
-    rows = combine(result, "after")
-    revised = scene_checks.refine(
-        rows, np.asarray(result["size"]), gray, full, fine_peaks, gait_scan=gait_scan
-    )
-    if revised is rows:
-        return result
-    return {
-        **result,
-        "selected": [[a, np.asarray(q).tolist(), rule] for a, q, rule in revised],
-    }
 
 
 def in_flight(record, found):
@@ -591,26 +502,3 @@ def evaluate(records, refs, classes, groups, small, out):
         }
     (out / "scorecard.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
-
-
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("archive", type=Path)
-    p.add_argument("out", type=Path)
-    p.add_argument("--jobs", type=int, default=3)
-    args = p.parse_args()
-    groups, small = inventory()
-    tasks = [
-        (i, g not in ("development", "reserved"))
-        for g, ids in groups.items()
-        for i in ids
-    ]
-    with Pool(args.jobs) as pool:
-        records = list(pool.imap(infer, tasks, chunksize=4))
-    names = categories(args.archive)
-    refs = references(args.archive, {r["id"] for r in records}, categories=names)
-    evaluate(records, refs, names, groups, small, args.out)
-
-
-if __name__ == "__main__":
-    main()

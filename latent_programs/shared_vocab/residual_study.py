@@ -13,7 +13,7 @@ from vocab_evidence.features import content_box
 
 from .catalog import ROOT
 from .grounding import source_map
-from .library import Library
+from .images import frame, read_image
 from .mining import (
     discover,
     feature,
@@ -28,7 +28,6 @@ from .mining import (
     variants,
 )
 from .motifs import bounds
-from .observe import Observer, frame, read_image
 from .residual import reverse_map
 from .structure import structural_latent
 
@@ -74,17 +73,6 @@ def screen(job):
         for r in lattices(rgb, source, hidden=hide(rgb.shape) if test else None)
     ]
     return rows, grids
-
-
-def init():
-    global reader
-    reader = Observer(Library())
-
-
-def maps(job):
-    uid, path = job
-    z, meta = reader.encode(photo(uid))
-    (path / f"{uid}.json").write_text(json.dumps([z, meta["source"]]))
 
 
 def shortlist(folder, ids, test, workers):
@@ -213,7 +201,7 @@ def main():
     cli.add_argument("--workers", default=3, type=int)
     args = cli.parse_args()
     root = args.cache
-    (root / "maps").mkdir(exist_ok=True, parents=True)
+    root.mkdir(exist_ok=True, parents=True)
     split = json.loads((ROOT / "run/vocab_evidence/evaluation.json").read_bytes())
     train = split["training_ids"]
     test = [r["uid"] for r in split["test"]]
@@ -221,13 +209,13 @@ def main():
     if not args.reuse:
         shortlist(root, train, False, args.workers)
         shortlist(root, test, True, args.workers)
-        needed = {
-            r[0]
-            for name in ("held", "training", "grid_train", "grid_blind")
-            for r in json.loads((root / (name + ".json")).read_bytes())
-        }
-        with Pool(args.workers, initializer=init) as pool:
-            pool.map(maps, [(uid, root / "maps") for uid in sorted(needed)])
+    needed = {
+        r[0]
+        for name in ("held", "training", "grid_train", "grid_blind")
+        for r in json.loads((root / (name + ".json")).read_bytes())
+    }
+    if any(not (root / "maps" / f"{uid}.json").is_file() for uid in needed):
+        cli.error("This study requires the saved source maps under cache/maps.")
     data = {"training": len(train), "test": len(test)}
     bank = []
     for grid, key in enumerate(("row", "grid")):

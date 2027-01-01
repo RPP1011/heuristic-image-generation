@@ -1,19 +1,12 @@
 """Rules must localize a label without reading a classifier, label list or room guide."""
 
 import unittest
-from unittest.mock import patch
 
 import numpy as np
 
-from tabby.program import transform
-from vocab_evidence import rank, summarize
+from vocab_evidence import summarize
 
-from .catalog import ROOT
-from .frames import outline_encoding
-from .grounding import bind_source, pointer
-from .library import Library
-from .observe import Observer, read_image
-from .room_rules import folds, segment, wristband
+from .room_rules import folds, wristband
 
 
 class RuleTest(unittest.TestCase):
@@ -47,20 +40,6 @@ class RuleTest(unittest.TestCase):
         self.assertTrue(summary["labels"]["wristband"]["uncertain"])
         self.assertFalse(summary["used_for_placement"])
         self.assertEqual(len(summary["labels"]["person"]["paths"]), 3)
-
-    def test_public_rank_abstains_and_uses_local_evidence(self):
-        with patch.dict("sys.modules", {"vocab_evidence.legacy": None}):
-            self.assertEqual(rank(np.full((96, 128, 3), 120, "u1")), {})
-            lib = Library()
-            obs = Observer(lib)
-            view = next(
-                im
-                for row, im in zip(obs.rows, obs.views, strict=True)
-                if row["concept"] == "red_panda" and "part" not in row
-            )
-            self.assertEqual(list(rank(view[:, :, :3])), ["red_panda"])
-            with self.assertRaises(ValueError):
-                rank(np.zeros((12, 12), "u1"))
 
     def test_support_requires_transverse_contact(self):
         def strip(x, y, w, h):
@@ -97,50 +76,3 @@ class RuleTest(unittest.TestCase):
         self.assertFalse(list(folds(gray)))
         gray[:130, 89:202] = 245
         self.assertEqual(len(list(folds(gray))), 2)
-        gradient = np.tile(np.arange(256, dtype="u1"), (200, 1))
-        self.assertEqual(segment(np.repeat(gradient[..., None], 3, axis=2), [])[0], [])
-        with self.assertRaisesRegex(ValueError, "guide"):
-            outline_encoding(np.zeros((64, 64, 3), "u1"), "v", {}, rules=True)
-
-    @unittest.skipUnless(
-        (ROOT / "cache/workstation/44138.jpg").exists(), "Local RGB example"
-    )
-    def test_room_and_local_edit(self):
-        lib = Library()
-        image = read_image(ROOT / "cache/workstation/44138.jpg")
-        with patch.dict("sys.modules", {"vocab_evidence.legacy": None}):
-            z, m = Observer(lib).encode(image, evidence=True)
-        roles = [p.get("role") for p in z["structure"]["pieces"]]
-        self.assertEqual(roles.count("wall"), 2)
-        self.assertEqual(roles.count("curtain"), 2)
-        self.assertLessEqual(
-            {"plant", "chair", "person", "forearm", "hand", "wristband"}, set(roles)
-        )
-        self.assertEqual(m["decision"], "rules")
-        report = lib.describe(z)
-        source = bind_source(m["source"], z, report["entities"])
-        band = next(row for row in source["entities"] if row["role"] == "wristband")
-        self.assertTrue(band["evidence"]["uncertain"])
-        self.assertEqual(band["source"], "rules")
-        self.assertEqual(lib.resolve(z, "watch")["id"], band["id"])
-        self.assertEqual(band["parent"], lib.resolve(z, "forearm")["id"])
-        self.assertEqual(
-            m["global_evidence"]["labels"]["wristband"]["paths"],
-            [pointer(band)],
-        )
-        moved = lib.expand(lib.edit(z, "forearm", move=[8, -8]))
-        for i, role in enumerate(roles):
-            key = f"environment.{i}"
-            before = transform(key, report["scene"]["groups"])[:, 2]
-            after = transform(key, moved["groups"])[:, 2]
-            np.testing.assert_allclose(
-                after - before,
-                [8, -8, 0] if role in {"forearm", "hand", "wristband"} else [0, 0, 0],
-            )
-        self.assertFalse(set(z) - {"vocabulary", "instances", "structure"})
-        self.assertTrue(
-            all(
-                set(p) <= {"role", "form", "parent", "outline"}
-                for p in z["structure"]["pieces"]
-            )
-        )

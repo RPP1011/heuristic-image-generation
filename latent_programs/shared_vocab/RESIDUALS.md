@@ -1,5 +1,7 @@
 # Can unmapped regions teach us a new primitive?
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 We recovered six kinds of repeated bands and three two-dimensional patterns from unlabeled photographs. You can insert them by name or let the image encoder propose them. They remain experimental. Local repetition carries useful information inside a region. These results give little evidence for predicting how far a pattern extends, or for recognizing its parent object.
 
 ![Nine shared polygon programs at a common display size](../run/shared_vocab/primitives.png)

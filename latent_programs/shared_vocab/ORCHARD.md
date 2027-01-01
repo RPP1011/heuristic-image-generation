@@ -1,5 +1,7 @@
 # Iteration and missing subjects
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Measurements](../run/shared_vocab/orchard.json) · [Earlier audit](CROSSING.md) · [First feedback study](AVENUE.md) · [Scoring](COVERAGE.md)
 
 ## Move a shade with its pole

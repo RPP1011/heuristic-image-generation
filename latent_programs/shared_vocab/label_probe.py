@@ -97,8 +97,8 @@ def encode(
 
 def main():
     from .cli import save
+    from .images import read_image
     from .library import Library
-    from .observe import read_image
     from .room_rules import search_rgb
 
     parser = argparse.ArgumentParser(description=__doc__)

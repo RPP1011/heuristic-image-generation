@@ -12,8 +12,8 @@ from vocab_evidence.features import content_box
 
 from .cli import save
 from .grounding import bind_source, locate, read_source, source_map
+from .images import frame
 from .library import Library
-from .observe import frame
 from .overlay import chart
 from .structure import infer_structure
 

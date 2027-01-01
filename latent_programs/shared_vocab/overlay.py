@@ -2,7 +2,7 @@
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
-from .observe import read_image
+from .images import read_image
 from .residual import evidence_mask, verify_photo
 
 

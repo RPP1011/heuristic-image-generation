@@ -1,5 +1,7 @@
 # Learning where edges belong
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Results and control counts](../run/shared_vocab/soundings.json) · [Previous region search](LAGOON.md) · [Per-label rules](LABEL_RULES.md)
 
 ## Move the umbrella or just the panel
@@ -59,7 +61,7 @@ The permutation uses the same fixed shuffle for every candidate, moving all five
 
 For example, the grid finds a bowl in 3093 and the person in 45374. It calls the pizza in 100199 a dining table and mistakes the airplane in 92153 for a train. The bowl and zebra examples also show how a passing 0.50 match can have an imprecise outline.
 
-For an independent refit use [fit_layout.fit](fit_layout.py) on one tuple per distinct training image. Supply the grayscale search frame, the earlier automatic latent dictionary and its measurement dictionary in the same coordinate frame. The last two are the `latent.json` and `rules.json` entries of the earlier automatic archive. Provide the requested object names as the second argument. The return value contains both serializable banks. Fitting needs scikit-learn. Applying a saved detector uses the local image primitives and NumPy. The study files include the parallel training driver, role counts, fast evaluation path and the full replay check.
+For an independent refit use [fit_layout.fit](https://github.com/RPP1011/heuristic-image-generation/blob/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab/fit_layout.py) on one tuple per distinct training image. Supply the grayscale search frame, the earlier automatic latent dictionary and its measurement dictionary in the same coordinate frame. The last two are the `latent.json` and `rules.json` entries of the earlier automatic archive. Provide the requested object names as the second argument. The return value contains both serializable banks. Fitting needs scikit-learn. Applying a saved detector uses the local image primitives and NumPy. The study files include the parallel training driver, role counts, fast evaluation path and the full replay check.
 
 ## Where does perception break?
 

@@ -1,10 +1,7 @@
-"""Evaluate the automatic chair and person proposals. Read annotations only after inference."""
+"""Geometry and one-to-one assignment for scoring saved predictions."""
 
-import argparse
 import json
 import random
-from multiprocessing import Pool
-from pathlib import Path
 from zipfile import ZipFile
 
 import cv2
@@ -12,9 +9,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 from .catalog import ROOT
-from .frames import outline_encoding
 from .library import Library
-from .observe import Observer, read_image
 from .residual import evidence_mask
 
 CLASSES = {"person": 1, "chair": 62}
@@ -50,33 +45,6 @@ def extra_images():
         raise ValueError("Extended comparison requires the original 2,000-frame cache")
     random.Random(125).shuffle(deck)
     return deck[500:]
-
-
-def setup():
-    global observer
-    cv2.setNumThreads(1)
-    observer = Observer(Library())
-
-
-def infer(task):
-    uid, full = task
-    photo = read_image(ROOT / f"cache/inverse_frames/{uid}-frame.rgb.png")
-    if full:
-        z, meta = observer.encode(photo, evidence=True)
-        src = meta["source"]
-        labels = list(meta["global_evidence"]["labels"])
-    else:
-        z, src = outline_encoding(photo, observer.library.version, rules=True)
-        labels = [r["role"] for r in z["structure"].get("pieces", []) if "role" in r]
-    return uid, {
-        "pieces": z["structure"].get("pieces", []),
-        "test": (meta if full else src).get("rule_tests", {}),
-        "latent": z if full else None,
-        "labels": labels,
-        "source": {
-            k: src[k] for k in ["size", "content_box", "rgb_sha256", "measurements"]
-        },
-    }
 
 
 def references(archive, ids, *, categories=None):
@@ -253,7 +221,7 @@ def replay_missing(lib, latent, ref, name):
 
 def evaluate(before, splits, results, truth):
     report = {
-        "method": "35 development photos via Observer.encode. All other groups use the rules-only selector. No external models. COCO train2017 categories 1 and 62, all non-crowd instances, no area filter. Bounding boxes and visible source masks each matched one-to-one at IoU >= 0.5. All masks include attached parts. Scores measure the encoder before rounding the latent.",
+        "method": "Scoring saved predictions on the original development and comparison groups. No external models. COCO train2017 categories 1 and 62, all non-crowd instances, no area filter. Bounding boxes and visible source masks each matched one-to-one at IoU >= 0.5. All masks include attached parts. Scores measure the encoder before rounding the latent.",
         "baseline": "44138_rules.json other_rule_detections",
         "summary": {},
         "cases": {},
@@ -284,29 +252,3 @@ def evaluate(before, splits, results, truth):
         report["cases"]["initially_empty"] + report["cases"]["other_development"]
     )
     return report
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("coco", type=Path)
-    parser.add_argument("out", type=Path)
-    parser.add_argument("--jobs", type=int, default=3)
-    parser.add_argument(
-        "--extended",
-        action="store_true",
-        help="Also run rules on the 1,142 remaining frames",
-    )
-    args = parser.parse_args()
-    prior, splits = groups()
-    if args.extended:
-        splits["extended"] = extra_images()
-    tasks = [(uid, str(uid) in prior) for ids in splits.values() for uid in ids]
-    with Pool(args.jobs, initializer=setup) as pool:
-        results = dict(pool.imap(infer, tasks))
-    truth = references(args.coco, set(results))
-    report = evaluate(prior, splits, results, truth)
-    args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-
-
-if __name__ == "__main__":
-    main()

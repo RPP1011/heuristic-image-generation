@@ -1,6 +1,8 @@
 # What does the image encoder recognize?
 
-This page records the first inventory pass. The [follow-up](RECURRENCE.md) evaluates the additional rules now enabled by default. The commands below run the current encoder.
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
+This page records the first inventory pass. The [follow-up](RECURRENCE.md) evaluates the additional rules used in later runs. The commands below describe the archived experiment.
 
 The [inventory report](../run/shared_vocab/coverage.json) covers all 4,932 local COCO train2017 photos. Most subjects remain unidentified. This is an in-sample development audit. The rules and cutoffs changed after inspection, including inspection of the extension set. There is no independent test estimate here.
 

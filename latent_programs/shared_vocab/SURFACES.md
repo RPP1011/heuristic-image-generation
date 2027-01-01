@@ -1,5 +1,7 @@
 # Measuring surfaces in unmapped areas
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 On the [original 36 photos](../run/shared_vocab/residual_coverage.json), 592,039 of 663,040 content pixels (89.3%) fell outside the original measurements. The optional surface pass leaves 105,940 pixels (16.0%) unmapped. It assigns local geometry to 486,099 additional pixels. **It acquired no new named objects.** A surface can contain parts of several objects and a single object can occupy many surfaces. For example, COCO 63958 has only 15.4% unmapped area, yet the zebra is unrecognizable in the decoded latent. A spurious rectangular panel from the original encoder still crosses its legs.
 
 ## Inspect an encoding

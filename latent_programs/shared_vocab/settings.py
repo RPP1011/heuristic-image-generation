@@ -10,8 +10,8 @@ import numpy as np
 from vocab_evidence.features import unpad
 
 from .catalog import ROOT
+from .images import read_image
 from .library import Library
-from .observe import read_image
 
 WORDS = [
     "bedroom",

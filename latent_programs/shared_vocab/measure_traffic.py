@@ -1,63 +1,16 @@
-"""Estimate edge directions from automatic figure landmarks and exploratory car marks.
-
-The person seeds came from the previous automatic archive. The car anchors
-are fresh visual estimates. Both fits draw background samples from the same
-unaltered development inventory. COCO annotations are not training inputs.
-"""
+"""Fit directional votes from explicitly supplied person and car landmarks."""
 
 import argparse
 import json
 import time
 from pathlib import Path
-from zipfile import ZipFile
 
 import cv2
 import numpy as np
 
 from .generalize_study import image, splits
-from .profile_shape import HERE, field
+from .profile_shape import field
 from .traffic_votes import config, scan
-
-
-def standing_seeds(archive, dev):
-    """Rebuild the foot position and stature labels from an earlier automatic run."""
-    seeds = {}
-    with ZipFile(archive) as z:
-        for i in sorted(dev):
-            parts = json.loads(z.read(f"{i}/latent.json"))["structure"].get(
-                "pieces", []
-            )
-            rules = json.loads(z.read(f"{i}/rules.json"))
-            polygons = [np.asarray(r["polygon"]) for r in rules["pieces"]]
-            for j, part in enumerate(parts):
-                if part.get("role") != "person":
-                    continue
-                children = [
-                    (p.get("role"), q)
-                    for p, q in zip(parts, polygons, strict=True)
-                    if p.get("parent") == j
-                ]
-                heads = [q for role, q in children if role == "person_head"]
-                legs = [q for role, q in children if role == "leg"]
-                if not heads or not legs:
-                    continue
-                points = np.vstack([polygons[j], *heads, *legs])
-                left, top = points.min(0)
-                right, base = points.max(0)
-                height = base - top
-                d = np.ptp(heads[0][:, 0])
-                if (
-                    d <= 0
-                    or height <= 20
-                    or not 5.1 <= height / d <= 9
-                    or height > rules["size"][1] * 0.95
-                ):
-                    continue
-                x = heads[0].mean(0)[0]
-                seeds.setdefault(i, []).append(
-                    [0.5 * x + 0.25 * (left + right), base, height]
-                )
-    return seeds
 
 
 def direct(gray, role, x, y, size):
@@ -170,9 +123,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     cli.add_argument(
-        "--automatic",
+        "--landmarks",
         type=Path,
-        help="derive upright examples from an earlier automatic.zip",
+        required=True,
+        help="Explicit person and car landmark tables",
     )
     args = cli.parse_args()
     cv2.setNumThreads(1)
@@ -181,12 +135,8 @@ if __name__ == "__main__":
     dev -= set(small)
     marks = {
         key: {int(i): v for i, v in table.items()}
-        for key, table in json.loads(
-            (HERE / "traffic_landmarks.json").read_bytes()
-        ).items()
+        for key, table in json.loads(args.landmarks.read_bytes()).items()
     }
-    if args.automatic:
-        marks["person"] = standing_seeds(args.automatic, dev)
     assert all(set(v) <= dev for v in marks.values())
     images = {i: cv2.cvtColor(image(i, False), cv2.COLOR_RGB2GRAY) for i in dev}
     table = train(images, dev, marks)

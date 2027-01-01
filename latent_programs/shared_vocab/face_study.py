@@ -13,24 +13,12 @@ import numpy as np
 from .catalog import ROOT, compact
 from .faces import AXES, analyze, attach, cut
 from .grounding import check_source
-from .library import Library
-from .observe import Observer, read_image
+from .images import read_image
 from .residual import reverse_map
 
 
 def photo(uid):
     return read_image(ROOT / f"cache/inverse_frames/{uid}-frame.rgb.png")
-
-
-def init():
-    global reader
-    reader = Observer(Library())
-
-
-def encode(job):
-    uid, path = job
-    z, meta = reader.encode(photo(uid), refine_frames=False)
-    path.write_text(json.dumps([z, meta["source"]]))
 
 
 def boundary_probe(rgb, source, structure, free):
@@ -192,7 +180,6 @@ def main():
     c.add_argument("out", type=Path)
     c.add_argument("--workers", type=int, default=3)
     args = c.parse_args()
-    args.maps.mkdir(exist_ok=True, parents=True)
     ids = [
         a["uid"]
         for a in json.loads((ROOT / "run/vocab_evidence/evaluation.json").read_bytes())[
@@ -208,8 +195,7 @@ def main():
     jobs = [(uid, args.maps / f"{uid}.json") for uid in ids]
     missing = [job for job in jobs if not job[1].exists()]
     if missing:
-        with Pool(args.workers, initializer=init) as pool:
-            pool.map(encode, missing)
+        c.error(f"Missing {len(missing)} saved source maps, including {missing[0][1]}")
     with Pool(args.workers) as pool:
         rows = list(pool.imap(row, jobs))
     out = {

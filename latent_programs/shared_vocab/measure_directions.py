@@ -15,7 +15,7 @@ import numpy as np
 from vocab_evidence.features import unpad
 
 from .directional import GRID, TABLE, directions, peaks
-from .observe import read_image
+from .images import read_image
 
 
 def sample(g, x, y, d):

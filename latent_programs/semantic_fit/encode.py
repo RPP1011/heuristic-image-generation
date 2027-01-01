@@ -267,19 +267,16 @@ if __name__ == "__main__":
     cli.add_argument("photo", type=Path)
     cli.add_argument("out", type=Path)
     cli.add_argument("--model", type=Path, help="Explicit six-class legacy model")
-    cli.add_argument("--legacy", action="store_true", help="Reproduce the six-class experiment")
-    cli.add_argument("--evidence", action="store_true", help="Report grounded whole-frame labels in shared mode")
+    cli.add_argument(
+        "--legacy", action="store_true", help="Reproduce the six-class experiment"
+    )
     args = cli.parse_args()
     if args.out.exists() and any(args.out.iterdir()):
         cli.error("Use a new output directory")
-    # Standalone archives of the original experiment ship only semantic_fit.
-    if not (args.legacy or args.model) and (Path(__file__).resolve().parents[1] / "shared_vocab").is_dir():
-        from shared_vocab.cli import from_photo
-
-        print(json.dumps(from_photo(args.photo, args.out, evidence=args.evidence), indent=2))
-        raise SystemExit(0)
-    if args.evidence:
-        cli.error("--evidence requires the shared vocabulary")
+    if not (args.legacy or args.model):
+        cli.error(
+            "The shared photo encoder has been removed. The separate six-class study requires --legacy or --model."
+        )
     skill = load_skill()
     ref, bounds = skill.reference(args.photo)
     scene, info = encode(*load(args.model or RUN / "v2/model"), ref, bounds)

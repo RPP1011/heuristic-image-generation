@@ -16,7 +16,7 @@ python3 -B -m shared_vocab edit reviewed/latent.json laptop moved --move 32 0
 
 ## Selection rules
 
-The [frame detector](frames.py) groups near-horizontal and near-vertical segments into convex quadrilaterals. Each edge must have at least 57% line support, with 77% average support and evidence for corner endpoints. Overlapping candidates compete so a window within a display is unlikely to displace the outer frame. The search allows perspective skew, caps proposals and ignores surface color once the line segments have been extracted. It can miss partial frames, rotated objects and frames with weak edges. The `select` command runs it directly. Default structural `encode` tries the room rules below on photographic input with no catalog match. A named result or at least three frames supported by a multi-panel layout can replace the base geometry. Optional surface fits stay out of the object overview when physical outlines exist.
+The [frame detector](frames.py) groups near-horizontal and near-vertical segments into convex quadrilaterals. Each edge must have at least 57% line support, with 77% average support and evidence for corner endpoints. Overlapping candidates compete so a window within a display is unlikely to displace the outer frame. The search allows perspective skew, caps proposals and ignores surface color once the line segments have been extracted. It can miss partial frames, rotated objects and frames with weak edges. The `select` command runs it directly. The former structural `encode` command tried the room rules below on photographic input with no catalog match. A named result or at least three frames supported by a multi-panel layout can replace the base geometry. Optional surface fits stay out of the object overview when physical outlines exist.
 
 On COCO 44138, both image sizes produced five automatic frames (362 compact JSON bytes). These align with three monitors, the laptop screen and the wall picture. The smaller image's mean intersection over union against the five reviewed outlines is 0.905, using the visible screen including its content. The larger image scores 0.898. The detector sometimes chooses the inner edge or includes a bezel. This example was used to tune the detector. The scores measure agreement on one scene and cannot establish transfer.
 
@@ -59,6 +59,8 @@ The code only needs the compact latent and shared runtime for replay. The large 
 
 ## Automatic room segmentation
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 The [room rules](room_rules.py) take RGB and measured quadrilaterals. They use no guide, filename, COCO annotation, external segmenter or whole-image classifier. The initial rules were developed while inspecting 44138. The independent shape tests below were also developed on other photographs. The thresholds, grouping logic, role names and preview materials are programmed. The coordinates and attachments are inferred. A label is a hypothesis about the visible geometry.
 
 ```sh
@@ -83,7 +85,7 @@ The last selection runs the room rules alone. Omitting `--rules` on `select` giv
 
 The old global classifier suggested a laptop. This reduced the region overlap requirement from 0.955 to 0.72 and admitted a candidate on the middle monitor. The appearance check then withheld it. The generic region pass also filtered out components smaller than 1.2% of the image, including the wrist detail. Closed frames survived as five unnamed panels. The new path tests small parts relative to their parent and computes whole-frame labels after placement.
 
-The [replay](rule_study.py) sends identical selectors through the actual JavaScript resolver on three inputs. The frame-only scene resolves zero of the eight names below. Both the rule scene and the separate reviewed scene resolve all eight, with the watch caveat above. All three reject the full sentence “Where is the watch?” and the absent object “bottle”. The resolver accepts names and IDs. Sentence understanding remains a separate gap.
+The [replay](https://github.com/RPP1011/heuristic-image-generation/blob/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab/rule_study.py) sends identical selectors through the actual JavaScript resolver on three inputs. The frame-only scene resolves zero of the eight names below. Both the rule scene and the separate reviewed scene resolve all eight, with the watch caveat above. All three reject the full sentence “Where is the watch?” and the absent object “bottle”. The resolver accepts names and IDs. Sentence understanding remains a separate gap.
 
 | Selector | IoU with reviewed outlines | IoU with COCO |
 |---|---:|---:|

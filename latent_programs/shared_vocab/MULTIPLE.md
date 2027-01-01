@@ -2,7 +2,7 @@
 
 A rule proposes measured outlines. The image encoder can admit several independent families, deduplicate conflicting hypotheses, attach children and decide their drawing order. [Example code](frames.py) projects accepted shapes into integer scene coordinates under `structure.pieces`. The latent stores the role, material form, outline and optional parent index. The evidence record stores measurements and uncertainty. The renderer can run with the source photo and all detector code absent.
 
-This is the structural image path. The [full observer](observe.py) also has catalog and appearance paths. In the default photographic workflow it tries the structural rules when it has no catalog instances. The audit deliberately isolates structural perception. Expression through the shared decoder is still schematic.
+This is the structural image path. The [full observer](https://github.com/RPP1011/heuristic-image-generation/blob/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab/observe.py) also has catalog and appearance paths. In the default photographic workflow it tries the structural rules when it has no catalog instances. The audit deliberately isolates structural perception. Expression through the shared decoder is still schematic.
 
 ## Edit the actual output
 

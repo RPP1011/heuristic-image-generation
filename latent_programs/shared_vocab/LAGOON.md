@@ -1,5 +1,7 @@
 # Diagnosing perception one decision at a time
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Results and controls](../run/shared_vocab/lagoon.json) · [Previous audit](REEF.md) · [Original label experiment](LABEL_RULES.md)
 
 ## What can be edited?

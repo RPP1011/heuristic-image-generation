@@ -1,5 +1,4 @@
-// Text-conditioned discrete search over the same editable poses that the
-// image encoder writes. No image gradients, raster generation or diffusion model.
+// Text-conditioned discrete search over editable poses in the shared vocabulary.
 import table from "./relation-table.mjs";
 import settings from "./setting-table.mjs";
 import { visibility } from "../renderer.mjs";

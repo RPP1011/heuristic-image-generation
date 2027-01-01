@@ -44,9 +44,9 @@ Try **“A striped blue vase and two striped red mugs”**. The enamel and glaze
 
 ## Shared subject vocabulary
 
-The local research build can turn text or a photo into the [same editable subject JSON](latent_programs/shared_vocab/README.md). Try **Subjects: two red pandas on a tree branch** in the local studio. Open the JSON editor and choose **Subject latent**. The image encoder runs from Python. Its [scene audit](latent_programs/shared_vocab/SCENES.md) compares the default geometry-only code with a separate detailed reconstruction and tests iterative text planning. On 18 indoor photos, the new default retained some panels and repeated edges but confirmed no named furniture.
+The text planner writes [editable subject JSON](latent_programs/shared_vocab/README.md). Try **Subjects: two red pandas on a tree branch** in the local studio. Open the JSON editor and choose **Subject latent**. You can also edit and render previously saved latents with their matching vocabulary. The automatic photo encoder has been retired.
 
-[Source mapping](latent_programs/shared_vocab/SCENES.md#trace-a-name-to-the-photograph) links each detected entity to a region of the input photo. The [reverse mapping experiment](latent_programs/shared_vocab/RESIDUALS.md) uses the gaps to discover nine optional repeated shapes and measures whether they predict unseen parts of other photos.
+[Source mapping](latent_programs/shared_vocab/SCENES.md#trace-a-name-to-the-photograph) links each measured entity in a saved scene to a region of the input photo. The [reverse mapping experiment](latent_programs/shared_vocab/RESIDUALS.md) uses the gaps to discover nine optional repeated shapes and measures whether they predict unseen parts of other photos.
 
 The dictionary has 156 subject names. Of these, 105 have a filled or shaded version and 51 are available only as sketches. The [coverage test](tests/subject-coverage.test.mjs) found a visible entry for 69 of 80 COCO labels in the dictionary and six in the original poster settings. A visible template measures drawing coverage. On 306 eligible held-out photos, the earlier matcher matched a label in 23, returned an unmatched subject in 35 and abstained in 248. See the [checks and source terms](latent_programs/shared_vocab/README.md#evidence-and-reproduction) before using the research data.
 

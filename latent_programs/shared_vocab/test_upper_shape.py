@@ -8,7 +8,7 @@ import numpy as np
 from vocab_evidence.features import unpad
 
 from .catalog import ROOT
-from .observe import read_image
+from .images import read_image
 from .upper_shape import propose
 
 

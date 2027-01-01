@@ -12,8 +12,8 @@ from tabby.program import signal
 
 from .catalog import DEFAULT, compact, summary
 from .grounding import bind_source, check_source, locate, read_source
+from .images import read_image
 from .library import Library
-from .observe import Observer, read_image
 
 
 def save(out, lib, latent, *, plan=None, decisions=None, source=None):
@@ -60,21 +60,6 @@ def save(out, lib, latent, *, plan=None, decisions=None, source=None):
     Image.fromarray(decode(grid)).save(out / "decoded.png")
 
 
-def from_photo(
-    photo, out, lib=None, *, evidence=False, proposals=False, detail=False, parts=0
-):
-    lib = lib or Library()
-    latent, meta = Observer(lib).encode(
-        read_image(photo),
-        evidence=evidence,
-        include_unverified=proposals,
-        detail=detail,
-        parts=parts,
-    )
-    save(out, lib, latent, decisions=meta)
-    return {"decision": meta["decision"], **latent}
-
-
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--catalog", type=Path, default=DEFAULT)
@@ -113,13 +98,7 @@ def main():
     )
     select.add_argument("photo", type=Path)
     select.add_argument("out", type=Path)
-    selection = select.add_mutually_exclusive_group()
-    selection.add_argument(
-        "--rules",
-        action="store_true",
-        help="Trace room and part rules directly from RGB.",
-    )
-    selection.add_argument(
+    select.add_argument(
         "--guide", type=Path, help="Explicit, photo-specific reviewed part geometry."
     )
     parts = modes.add_parser(
@@ -140,7 +119,7 @@ def main():
     edit.add_argument("--role", help="Assign a role ID. Use 'unknown' to clear it.")
     edit.add_argument("--move", nargs=2, metavar=("DX", "DY"), type=int)
     edit.add_argument("--count", type=int, help="Set the number of repeated edges.")
-    for cmd, source in [("plan", "prompt"), ("encode", "photo"), ("render", "latent")]:
+    for cmd, source in [("plan", "prompt"), ("render", "latent")]:
         p = modes.add_parser(cmd)
         p.add_argument(source, type=str if cmd == "plan" else Path)
         p.add_argument("out", type=Path)
@@ -151,30 +130,6 @@ def main():
                 default="adaptive",
             )
             p.add_argument("--seed", type=int, default=2)
-        if cmd == "encode":
-            choice = p.add_mutually_exclusive_group()
-            choice.add_argument(
-                "--parts",
-                type=int,
-                metavar="BUDGET",
-                default=0,
-                help="Fit supported surfaces with 2 to 256 cells.",
-            )
-            choice.add_argument(
-                "--detail",
-                action="store_true",
-                help="Fit an appearance reconstruction instead of the bounded structural code.",
-            )
-            p.add_argument(
-                "--proposals",
-                action="store_true",
-                help="Also render unverified shape-and-color proposals.",
-            )
-            p.add_argument(
-                "--evidence",
-                action="store_true",
-                help="Report visible extent and source paths of detected labels even on plain backgrounds.",
-            )
     args = cli.parse_args()
     lib = Library(args.catalog)
     if args.mode == "list":
@@ -214,7 +169,7 @@ def main():
 
             guide = json.loads(args.guide.read_bytes()) if args.guide else None
             result, source = outline_encoding(
-                read_image(args.photo), lib.version, guide, rules=args.rules
+                read_image(args.photo), lib.version, guide
             )
             save(args.out, lib, result, source=source)
         elif args.mode == "parts":
@@ -237,16 +192,6 @@ def main():
                 edits["role"] = None
             result = lib.edit(old, args.selector, **edits)
             save(args.out, lib, result, source=read_source(args.latent, old))
-        elif args.mode == "encode":
-            result = from_photo(
-                args.photo,
-                args.out,
-                lib,
-                evidence=args.evidence,
-                proposals=args.proposals,
-                detail=args.detail,
-                parts=args.parts,
-            )
         elif args.mode == "plan":
             spec = lib.plan(args.prompt, args.seed, planner=args.planner)
             result = spec["latent"]

@@ -17,7 +17,7 @@ from vocab_evidence.features import unpad
 
 from .catalog import ROOT
 from .faces import spans
-from .observe import read_image
+from .images import read_image
 from .room_rules import Pieces
 from .shape_search import refine, selected
 from .silhouettes import detect

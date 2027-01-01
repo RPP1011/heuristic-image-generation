@@ -1,5 +1,7 @@
 # Feedback from objects to pixels
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Full audit](../run/shared_vocab/avenue.json) · [Grammar experiment](GRAMMAR_SEGMENTS.md) · [Earlier results](SQUARE.md) · [Scoring protocol](COVERAGE.md)
 
 ## Move one book without moving its neighbors

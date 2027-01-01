@@ -1,16 +1,19 @@
-# Rule-based whole-image labels
+# Summarize existing source measurements
 
-`rank` runs the [shared RGB encoder](../shared_vocab/observe.py). A label must have a localized catalog match or a part recognized by [geometry and contact rules](../shared_vocab/room_rules.py). An image without supported names returns an empty mapping. Placement runs first. Ranking never feeds back into placement.
+`summarize` reads a saved latent and its matching source map. The automatic RGB encoder and its `rank(rgb)` entry point have been removed.
 
 ```python
-from vocab_evidence import rank
+import json
+from pathlib import Path
+from vocab_evidence import summarize
 
-labels = rank(rgb_uint8)
+latent = json.loads(Path("latent.json").read_bytes())
+source = json.loads(Path("source.json").read_bytes())
+report = summarize(latent, source)
+print(report["top_five"])
 ```
 
 The score is the fraction of the unpadded image covered by the union of a label’s accepted footprints. Catalog matches contribute detection boxes. Structural parts contribute the visible portions of their fitted polygons. A parent includes its descendants, so fractions can overlap. A large wall can outrank a small object even if the small object is easier to recognize. Use these fractions to sort by extent only.
-
-For a trace, run `python3 -B -m shared_vocab encode image.jpg out --evidence` from `latent_programs/`. Look in `decisions.json` under `global_evidence.labels` for fraction, uncertainty flag and source paths. Inspect `source.json` for the rules and their measurements. No per-image annotations or classifier weights are needed by this path. The catalog and codebook are still shared assets.
 
 ## Historical 57-label experiment
 

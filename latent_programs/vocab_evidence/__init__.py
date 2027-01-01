@@ -1,6 +1,4 @@
-"""Rule-based whole-image labels. Only grounded observations can cast a vote."""
-
-from functools import lru_cache
+"""Summarize existing measurements by visible extent."""
 
 import numpy as np
 
@@ -59,20 +57,3 @@ def summarize(latent, source):
         "top_five": dict(list(scores.items())[:5]),
         "labels": {k: rows[k] for k in scores},
     }
-
-
-@lru_cache(maxsize=1)
-def _observer():
-    from shared_vocab.library import Library
-    from shared_vocab.observe import Observer
-
-    return Observer(Library())
-
-
-def rank(rgb_uint8):
-    """Return supported names only, largest visible footprint first. Blank inputs can abstain."""
-    from .features import content_box
-
-    content_box(rgb_uint8)
-    _, meta = _observer().encode(rgb_uint8, evidence=True)
-    return {k: v["fraction"] for k, v in meta["global_evidence"]["labels"].items()}

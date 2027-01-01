@@ -1,5 +1,7 @@
 # People, bowls and kitchen surfaces
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Audit record](../run/shared_vocab/court.json) · [Screen completion experiment](CHILD_GRAMMAR.md) · [Previous audit](AVENUE.md) · [Scoring](COVERAGE.md)
 
 ## Extend a keyboard without moving the screen

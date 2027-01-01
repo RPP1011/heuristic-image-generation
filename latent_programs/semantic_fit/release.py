@@ -44,7 +44,7 @@ def release(dest):
         )
         z.writestr(
             "README.txt",
-            "From latent_programs, install numpy, scipy, opencv-python-headless and Pillow.\nRun python3 -B -m semantic_fit.encode /path/to/photo.jpg /path/to/new-output-folder\nThis is the inference package. See semantic_fit/README.md for full study details.\n",
+            "From latent_programs, install numpy, scipy, opencv-python-headless and Pillow.\nRun python3 -B -m semantic_fit.encode --legacy /path/to/photo.jpg /path/to/new-output-folder\nThis is the inference package. See semantic_fit/README.md for full study details.\n",
         )
     with ZipFile(dest / "latents.zip", "w", ZIP_DEFLATED) as z:
         for f in sorted(RUN.rglob("*")):

@@ -1,4 +1,4 @@
-"""Cross-language behavior, independent edits, image-only decisions and replay."""
+"""Cross-language behavior, independent edits, manual placements and replay."""
 
 import json
 import subprocess
@@ -7,7 +7,6 @@ import unittest
 from hashlib import sha256
 from pathlib import Path
 
-import cv2
 import numpy as np
 from PIL import Image
 
@@ -16,27 +15,24 @@ from tabby.program import signal
 from .catalog import ROOT, compact, factor
 from .cli import save
 from .library import Library
-from .observe import Observer
 
 
 class SharedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.lib = Library()
-        cls.reader = Observer(cls.lib)
+        cls.rows, cls.views = cls.lib.index()
 
     def test_content_identity(self):
         source = self.lib.data.copy()
         version = source.pop("version")
         self.assertEqual(sha256(compact(source).encode()).hexdigest()[:16], version)
-        self.assertEqual(
-            {x["concept"] for x in self.reader.rows}, set(self.lib.concepts)
-        )
-        pairs = {(x["concept"], x["variant"]) for x in self.reader.rows}
+        self.assertEqual({x["concept"] for x in self.rows}, set(self.lib.concepts))
+        pairs = {(x["concept"], x["variant"]) for x in self.rows}
         self.assertEqual(
             pairs, {(k, v) for k, c in self.lib.concepts.items() for v in c["variants"]}
         )
-        self.assertTrue(np.all(np.max(self.reader.views[:, :, :, 3], axis=(1, 2)) > 0))
+        self.assertTrue(np.all(np.max(self.views[:, :, :, 3], axis=(1, 2)) > 0))
 
     def test_primitive(self):
         a, pose = factor([0, 0, 20, 0, 20, 10, 0, 10])
@@ -54,8 +50,8 @@ class SharedTest(unittest.TestCase):
             reconstruct(b, pose2), [[4, 8], [4, -32], [-16, -32], [-16, 8]]
         )
 
-    def test_controlled_pair_from_rgb(self):
-        # Bypass the planner. Two independent placements, no filenames or labels at inference.
+    def test_controlled_pair_from_json(self):
+        # Bypass the planner. Set two independent placements directly.
         z = {
             "vocabulary": self.lib.version,
             "instances": [
@@ -68,44 +64,15 @@ class SharedTest(unittest.TestCase):
                 {"concept": "red_panda", "size": 96, "position": [192, 128]},
             ],
         }
-        im = signal(self.lib.expand(z)).round().astype("uint8")
-        inferred, meta = self.reader.encode(im)
-        self.assertEqual(meta["decision"], "matches")
-        trace = meta["source"]["measurements"]
-        for i, item in enumerate(inferred["instances"]):
-            a, _, r, _ = trace[f"/instances/{i}"]["box"]
-            self.assertLess(a, item["position"][0])
-            self.assertGreater(r, item["position"][0])
-        hits = sorted(inferred["instances"], key=lambda x: x["position"][0])
-        self.assertEqual([x["concept"] for x in hits], ["red_panda"] * 2)
-        self.assertEqual([x["mirror"] for x in hits], [True, False])
-        self.assertTrue(
-            all(
-                abs(a["size"] - b["size"]) < 4
-                for a, b in zip(hits, z["instances"], strict=True)
-            )
-        )
+        scene = json.loads(json.dumps(z))
+        hits = scene["instances"]
         # Only one occurrence gets a local edit. The sibling remains bit-exact.
         hits[0]["joints"] = {"right_head": {"turn_deg": 20}}
-        edited = signal(self.lib.expand(inferred))
+        edited = signal(self.lib.expand(scene))
         del hits[0]["joints"]
-        before = signal(self.lib.expand(inferred))
+        before = signal(self.lib.expand(scene))
         np.testing.assert_array_equal(before[:, 128:], edited[:, 128:])
         self.assertGreater(np.abs(before - edited).sum(), 1000)
-
-    def test_ambiguous_inputs(self):
-        paper = np.full((128, 128, 3), 238, "uint8")
-        solid = paper.copy()
-        solid[20:90, 20:90] = 19
-        disk = cv2.circle(paper.copy(), (64, 64), 31, (180, 33, 33), -1)
-        noise = np.random.default_rng(30).integers(0, 255, paper.shape, dtype="u1")
-        for im in [paper, solid, disk, noise]:
-            z, m = self.reader.encode(im)
-            self.assertEqual(z["instances"], [], m)
-            self.assertEqual(m["decision"], "unknown")
-            self.assertFalse(
-                any(k.startswith("/instances/") for k in m["source"]["measurements"])
-            )
 
     def test_replay(self):
         z = self.lib.plan("a striped bicycle and a red panda")["latent"]

@@ -1,7 +1,6 @@
 """Counterfactual controls for the two independent structural searches."""
 
 import unittest
-from unittest.mock import patch
 
 import cv2
 import numpy as np
@@ -9,9 +8,9 @@ import numpy as np
 from vocab_evidence.features import content_box
 
 from .catalog import ROOT
-from .frames import outline_encoding
-from .observe import read_image
-from .room_rules import Pieces
+from .images import read_image
+from .object_shapes import seats
+from .room_rules import Pieces, partial_figure
 from .silhouettes import detect
 from .structural_study import matches, predicted
 
@@ -134,16 +133,25 @@ class StructuralTest(unittest.TestCase):
         rgb = read_image(ROOT / "cache/workstation/44138.jpg")
 
         def roles(image):
-            z, _ = outline_encoding(image, "v", rules=True)
-            return {p.get("role") for p in z["structure"]["pieces"]}
+            size = np.rint(
+                np.array(image.shape[1::-1]) * 640 / max(image.shape)
+            ).astype(int)
+            scaled = cv2.resize(
+                image,
+                tuple(size),
+                interpolation=cv2.INTER_AREA
+                if max(image.shape) >= 640
+                else cv2.INTER_LINEAR,
+            )
+            items = Pieces(size)
+            partial_figure(scaled, np.ones(scaled.shape[:2], bool), items, {})
+            return {p.get("role") for p, _, _ in items.rows}
 
-        with patch("shared_vocab.silhouettes.chairs"):
-            self.assertTrue({"person", "hand", "forearm"} <= roles(rgb))
-            self.assertNotIn("chair", roles(rgb))
+        self.assertTrue({"person", "hand", "forearm"} <= roles(rgb))
+        self.assertNotIn("chair", roles(rgb))
         gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-        found = roles(cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB))
-        self.assertIn("chair", found)
-        self.assertNotIn("person", found)
+        self.assertIn("chair", {p.get("role") for p, _, _ in run(gray)})
+        self.assertNotIn("person", roles(cv2.cvtColor(gray, cv2.COLOR_GRAY2RGB)))
 
     @unittest.skipUnless(
         (ROOT / "cache/inverse_frames/69768-frame.rgb.png").exists(),
@@ -152,7 +160,7 @@ class StructuralTest(unittest.TestCase):
     def test_supported_parts_in_monochrome(self):
         for uid, expected, other in [
             (69768, {"chair", "chair_back"}, "person"),
-            (23163, {"chair", "chair_spindle"}, "person"),
+            (23163, {"chair", "chair_slat"}, "person"),
             (54163, {"person", "person_head", "leg"}, "chair"),
         ]:
             rgb = read_image(ROOT / f"cache/inverse_frames/{uid}-frame.rgb.png")
@@ -161,15 +169,23 @@ class StructuralTest(unittest.TestCase):
             )
 
             def detected(im, names=expected | {other, "chair_slat"}):
-                z, _ = outline_encoding(im, "v", rules=True)
+                x, y, r, b = content_box(im)
+                gray = cv2.cvtColor(im[y:b, x:r], cv2.COLOR_RGB2GRAY)
                 return [
-                    (p.get("role"), p["outline"])
-                    for p in z["structure"]["pieces"]
+                    (p.get("role"), q.tolist())
+                    for p, q, _ in run(gray)
                     if p.get("role") in names
                 ]
 
             parts = detected(rgb)
             self.assertEqual({r for r, _ in parts}, expected)
-            if "chair_spindle" in expected:
-                self.assertEqual(sum(r == "chair_spindle" for r, _ in parts), 5)
+            if "chair_slat" in expected:
+                self.assertEqual(sum(r == "chair_slat" for r, _ in parts), 5)
+                # Only the seat profile measurement distinguishes slender spindles.
+                x, y, r, b = content_box(mono)
+                families = [family for _, family, _ in seats(mono[y:b, x:r, 0])]
+                self.assertEqual(
+                    [[role for role, _ in f] for f in families],
+                    [["chair"] + ["chair_spindle"] * 5],
+                )
             self.assertEqual(parts, detected(mono))

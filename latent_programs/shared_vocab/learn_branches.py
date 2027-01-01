@@ -1,6 +1,6 @@
-"""Distill an automatic RGB detector into a per-role program of axis-aligned tests.
+"""Fit a per-role program of axis-aligned tests from supplied labels.
 
-Fitting uses only candidate measurements, row indices of weak positives and
+Fitting uses only candidate measurements, row indices of positive examples and
 their source groups. The serialized program needs only NumPy to evaluate.
 """
 

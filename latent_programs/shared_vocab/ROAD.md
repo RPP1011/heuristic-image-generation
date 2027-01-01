@@ -1,5 +1,7 @@
 # Screens, cups, bicycles and pedestrians
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Current results](../run/shared_vocab/road.json) · [Earlier results](GATHER.md) · [Matching protocol](COVERAGE.md)
 
 A correct object name can hide a bad part, and a good part can be hidden by an extra surface. In COCO 44138 the encoder localized three displays, yet none of the three monitor masks matched. Dropping duplicate anonymous panels let all three monitors and the laptop pass both tests. Each screen remains editable.

@@ -1,6 +1,6 @@
 # Supervised full-frame image encoder
 
-This page documents the frozen six-class study. The current repository command defaults to the [shared vocabulary](../shared_vocab/README.md). Add `--legacy` to reproduce this experiment.
+This page documents the frozen six-class study. Run it explicitly with `--legacy` or supply a model with `--model`. The automatic [shared vocabulary](../shared_vocab/README.md) photo encoder has been removed.
 
 Give the legacy encoder a still photo. It picks one of six subject families, places that family's editable parts, fits material coefficients to visible regions and compiles the resulting scene with the existing tabby renderer. It runs on CPU. The six families are bird, airplane, pizza, clock, giraffe and laptop. Every input gets one of those labels, even when none is present.
 

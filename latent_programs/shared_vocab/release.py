@@ -1,4 +1,4 @@
-"""Bundle source-free inference, replay, licenses and result records for local use."""
+"""Bundle the text planner, editable scene runtime, decoder and licenses."""
 
 import argparse
 from pathlib import Path
@@ -8,83 +8,26 @@ from .catalog import ROOT
 
 
 def release(dest):
+    # Keep experimental image detectors, fitted banks and saved predictions out.
     files = []
     for path in (
-        "shared_vocab/*.py",
-        "shared_vocab/*.mjs",
-        "shared_vocab/README.md",
-        "shared_vocab/SCENES.md",
-        "shared_vocab/RESIDUALS.md",
-        "shared_vocab/SURFACES.md",
-        "shared_vocab/SELECTION.md",
-        "shared_vocab/GENERALIZATION.md",
-        "shared_vocab/COVERAGE.md",
-        "shared_vocab/RECURRENCE.md",
-        "shared_vocab/MULTIPLE.md",
-        "shared_vocab/GROUNDS.md",
-        "shared_vocab/ALIGNMENT.md",
-        "shared_vocab/CONTEXT.md",
-        "shared_vocab/OUTLINES.md",
-        "shared_vocab/STANCE.md",
-        "shared_vocab/UPRIGHT.md",
-        "shared_vocab/GATHER.md",
-        "shared_vocab/ROAD.md",
-        "shared_vocab/TRANSIT.md",
-        "shared_vocab/SILHOUETTES.md",
-        "shared_vocab/STRIDE.md",
-        "shared_vocab/FLANK.md",
-        "shared_vocab/FELLOWS.md",
-        "shared_vocab/RELIEF.md",
-        "shared_vocab/SWELL.md",
-        "shared_vocab/HINGE.md",
-        "shared_vocab/MARCH.md",
-        "shared_vocab/ROWS.md",
-        "shared_vocab/ANCHORS.md",
-        "shared_vocab/CLUSTER.md",
-        "shared_vocab/NEAR.md",
-        "shared_vocab/SPANS.md",
-        "shared_vocab/GAIT.md",
-        "shared_vocab/MOTORCAR.md",
-        "shared_vocab/DOMES.md",
-        "shared_vocab/TABLEWARE.md",
-        "shared_vocab/FLIGHT.md",
-        "shared_vocab/ARCADE.md",
-        "shared_vocab/FORUM.md",
-        "shared_vocab/MARKET.md",
-        "shared_vocab/COMMONS.md",
-        "shared_vocab/PLAZA.md",
-        "shared_vocab/SQUARE.md",
-        "shared_vocab/AVENUE.md",
-        "shared_vocab/COURT.md",
-        "shared_vocab/CROSSING.md",
-        "shared_vocab/ORCHARD.md",
-        "shared_vocab/HARBOR.md",
-        "shared_vocab/LABEL_RULES.md",
-        "shared_vocab/COVE.md",
-        "shared_vocab/REEF.md",
-        "shared_vocab/LAGOON.md",
-        "shared_vocab/SOUNDINGS.md",
-        "shared_vocab/CHILD_GRAMMAR.md",
-        "shared_vocab/GRAMMAR_SEGMENTS.md",
-        "shared_vocab/CENSUS.md",
-        "shared_vocab/PLANES.md",
-        "shared_vocab/OBJECTS.md",
-        "run/shared_vocab/primitives.png",
+        "shared_vocab/__init__.py",
+        "shared_vocab/__main__.py",
+        "shared_vocab/cli.py",
+        "shared_vocab/catalog.py",
+        "shared_vocab/library.py",
+        "shared_vocab/bridge.mjs",
+        "shared_vocab/images.py",
+        "shared_vocab/frames.py",
+        "shared_vocab/faces.py",
+        "shared_vocab/grounding.py",
+        "shared_vocab/residual.py",
+        "shared_vocab/pixel.py",
+        "shared_vocab/overlay.py",
+        "shared_vocab/test_shared.py",
         "vocab_evidence/__init__.py",
         "vocab_evidence/features.py",
-        "vocab_evidence/saliency.py",
-        "vocab_evidence/*.md",
-        "run/vocab_evidence/evaluation.json",
-        "semantic_fit/pool.json",
-        "semantic_fit/roster.json",
-        "vocab_photos/picks.json",
         "vocab_photos/SOURCES.md",
-        "vocab_photos/README.md",
-        "run/shared_vocab/*.json",
-        "run/vocab_struct/subjects.json",
-        "vocab_struct/README.md",
-        "vocab_sketch/README.md",
-        "vocab_posters/README.md",
         "run/book.npy",
         "codec.py",
         "posebank/install.py",
@@ -112,27 +55,22 @@ def release(dest):
     with ZipFile(dest, "w", ZIP_DEFLATED) as z:
         z.writestr(
             "README.txt",
-            """Shared vocabulary inference and replay, local research build
+            """Shared vocabulary for text planning, editing and replay
 
-Change into latent_programs. Use Node 20+ and Python 3.12 with numpy, scipy, Pillow
-and opencv-python-headless. Example commands use new output folders.
+Change into latent_programs. Use Node 20+ and Python 3.12 with NumPy, SciPy,
+Pillow and opencv-python-headless. Use new output folders for each command.
 
 python3 -B -m shared_vocab list
 python3 -B -m shared_vocab plan "two red pandas on a tree branch" plan
-python3 -B -m shared_vocab encode /path/to/photo.jpg seen --evidence
-python3 -B -m shared_vocab names seen/latent.json
-python3 -B -m shared_vocab.branch_probe /path/to/photo.jpg trial --balance 0.25 --limit 1
-python3 -B -m shared_vocab parts seen/latent.json /path/to/photo.jpg surfaces --budget 128
-python3 -B -m shared_vocab locate seen/latent.json --photo /path/to/photo.jpg --overlay evidence.png
-python3 -B -m shared_vocab render seen/latent.json replay
-python3 -B -m shared_vocab encode /path/to/photo.jpg fitted --detail
-python3 -B -m unittest shared_vocab.test_shared shared_vocab.test_environment shared_vocab.test_names
+python3 -B -m shared_vocab names plan/latent.json
+python3 -B -m shared_vocab render plan/latent.json replay
+python3 -B -m unittest shared_vocab.test_shared
 
-The bundle contains the compiled catalog, runtime, records and study notes.
-Catalog rebuilding, training and original photos require the full research checkout
-and local training cache. See latent_programs/shared_vocab/README.md,
-latent_programs/vocab_photos/SOURCES.md and docs/CREDITS.txt for details and
-source restrictions. Check source rights before redistribution.
+You can also render a saved latent.json with its matching vocabulary.
+Photo inspection tools support existing source maps and reviewed outlines.
+This release does not include an automatic photo encoder.
+See latent_programs/SCENE_FORMAT.md, latent_programs/vocab_photos/SOURCES.md
+and docs/CREDITS.txt. Check source rights before redistribution.
 """,
         )
         for f in sorted(set(files)):

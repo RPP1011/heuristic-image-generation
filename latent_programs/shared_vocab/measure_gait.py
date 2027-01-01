@@ -10,9 +10,9 @@ import numpy as np
 
 from . import gait_shape as gs
 from .catalog import ROOT
+from .images import read_image
 from .measure_near import rules
 from .near_shape import evaluate
-from .observe import read_image
 from .profile_shape import HERE
 
 

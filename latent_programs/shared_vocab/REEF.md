@@ -1,5 +1,7 @@
 # What an independent detector learns for each label
 
+> Historical experiment. Commands using the retired photo encoder or its training labels require the [archived code at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab).
+
 [Independent experiments](../run/shared_vocab/branch_experiment.json) · [Full audit](../run/shared_vocab/reef.json) · [Earlier table experiment](COVE.md) · [Label inventory and tests](LABEL_RULES.md)
 
 ## Move a window by hand

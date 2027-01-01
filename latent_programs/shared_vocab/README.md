@@ -1,14 +1,72 @@
-# One subject vocabulary for text and RGB
+# Shared subject vocabulary
 
-The prompt planner and full-frame image encoder write the same small JSON latent. The planner can specify an instance directly. The image path estimates which subject is present, where it is, its size and whether to mirror it. Neither path needs a source image during replay. Both expand through [one dictionary](../../docs/vocabulary.json) and [one JavaScript compiler](../../docs/generator/vocabulary.mjs) into an ordinary [Tabby scene](../SCENE_FORMAT.md).
+The planner writes editable JSON. You can also write it by hand or load an earlier scene. All three use [one dictionary](../../docs/vocabulary.json) and [one JavaScript compiler](../../docs/generator/vocabulary.mjs) to build a [Tabby scene](../SCENE_FORMAT.md). Rendering requires the matching vocabulary and no input photo.
 
-The [scene audit](SCENES.md) separates reusable geometry from detailed reconstruction. The default image code admits quantized geometry, shared catalog references and optional categorical roles. Use `--detail` to inspect the separate appearance fit. The text planner can now revise poses and try room prompts without a primary subject.
+The automatic photo encoder has been removed, including `shared_vocab encode`, `select --rules` and the whole-image `vocab_evidence.rank` shortcut. The old predictions missed many annotated objects. They are historical measurements and should not supply training labels. The per-label detector experiments and their fitted parameters remain in the research checkout for comparison. The runtime bundle excludes them.
+
+## Try it
+
+Run from `latent_programs/` with Node 20 or later and Python 3.12 with NumPy, SciPy, Pillow and OpenCV. Each destination should be empty.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -B -m shared_vocab list
+python3 -B -m shared_vocab plan "two red pandas on a tree branch" /tmp/plan
+python3 -B -m shared_vocab plan "an office" /tmp/office --seed 2
+python3 -B -m shared_vocab names /tmp/plan/latent.json
+python3 -B -m shared_vocab render /tmp/plan/latent.json /tmp/replay
+```
+
+In the local web app choose **Subject latent** to edit the same JSON. The planner writes its choices to `plan.json`. Both `plan` and `render` save `latent.json`, names in `entities.json`, the expanded `scene.json`, unquantized `direct.png`, integer `tokens.json` and final `decoded.png`.
+
+For an existing scene with a matching `source.json`, use [source mapping](SCENES.md#trace-a-name-to-the-photograph) to inspect the original measurements. The [frame selector](SELECTION.md) can measure unnamed quadrilaterals in a new photo or import an explicit reviewed guide for that photo. A guide supplies the object names and attachments.
+
+## Edit a hand-written scene
+
+Save this example as `manual.json`, then run `python3 -m shared_vocab render manual.json /tmp/manual`.
+
+```json
+{
+  "vocabulary": "20dab11d4985b375",
+  "background": [245, 243, 234],
+  "instances": [
+    {"concept": "red_panda", "position": [64, 128], "size": 100, "mirror": true},
+    {"concept": "red_panda", "position": [192, 128], "size": 100,
+     "joints": {"right_head": {"turn_deg": 12}}}
+  ]
+}
+```
+
+Change the second head angle and the first animal stays fixed. A root transform moves all attached descendants. The `right_head` name refers to the source guide's right animal even if the occurrence is now on the left. To request the isolated child, set `"part": "right_head"` on a red panda instance. The group names are available under each variant's `parts` in the dictionary.
+
+* Positions and longest spans use 256-unit scene coordinates. Group shifts use local units. Angles are in degrees. Optional fields are `variant`, `color` (RGB tint), `mirror`, `turn_deg`, `joints`, `part` and a reference to a named pattern. A sketch can use two signed integer `pose` coefficients from −127 to 127.
+* The text path matches the longest known phrases, counts, colors and simple spatial relations. The support rule samples top and bottom silhouettes, then adjusts vertical placement before shading. It uses a contact heuristic and can fail on unusual shapes. Unresolved words survive in the plan. A shared stripes definition can bind to unrelated objects, for example “a striped elephant and a striped bicycle”.
+* Names and materials are scoped to each occurrence. The expander emits geometry into one depth-ordered scene. Visibility is resolved before shading. The 64 × 64 × 5 token grid is a subsequent lossy representation. Neither scene compilation nor the token decoder pastes RGB cutouts.
+
+## Coverage and costs
+
+There are **156 canonical subjects** with 189 variants. 105 have a non-sketch option and 51 are sketch-only. Thirty-three names have two variants. A separate browser test verifies visible matches for 69 of 80 COCO category names, including specialized interpretations such as a sailboat for boat and the portrait for person.
+
+| Variant | Entries | What supplied the structure |
+| --- | ---: | --- |
+| [Structural](../vocab_struct/README.md) | 26 | 12 COCO studies, two guided DreamLite2 reconstructions, a manually drawn portrait and 11 existing illustrations |
+| [Photo](../vocab_photos/README.md) | 47 | COCO category names and polygons from 46 photos, then fitted color regions and shading |
+| [Poster](../vocab_posters/README.md) | 32 | Isolated subtrees of the existing generator |
+| [Sketch](../vocab_sketch/README.md) | 84 | Quick, Draw! pose records, including 20 additions sharing the same 29 curves |
+
+The shipped dictionary occupies 1,796,510 bytes or 488,016 bytes with gzip. Affine normalization stores 2,565 distinct outlines for 3,764 surface uses. Only 43 outlines recur across different subject IDs. The rest still cost storage. The 18,318-byte sketch bank is included in the dictionary. It is a different mechanism from the filled shapes. The token book takes 16,512 bytes. The historical 866,711-byte classifier is excluded from the inference bundle. The optional 80-pixel catalog test cache occupies 604,839 bytes. Expanded scenes and per-image output files take additional space if saved.
+
+The photo programs are supervised single-view examples. Their regions frequently have no anatomical meaning. Matching a named variant does not establish part discovery, novel poses, accurate counts or photorealism. Review [photo terms and records](../vocab_photos/SOURCES.md) before any public release. Some indexed licenses carry noncommercial, share-alike or no-derivatives restrictions.
+
+## Historical image experiments
+
+The [archived source at f77fb3e](https://github.com/RPP1011/heuristic-image-generation/tree/f77fb3ef9cc8759a740e5a588133c213be18d5ca/latent_programs/shared_vocab) contains the removed encoder and study commands. The reports below describe the versions used for those experiments. The [scene audit](SCENES.md) compared reusable geometry to a separate appearance fit.
 
 [Reverse source mapping](RESIDUALS.md) identifies unclaimed input regions. A separate experimental catalog learns repeated shapes from these regions and tests them on withheld pixels.
 
 [Surface discovery](SURFACES.md) adds editable boundaries in those gaps. It reports the earlier measurements separately so local surface coverage stays distinct from object recognition.
 
-[Structural selection and pixel tracing](SELECTION.md) use closed frames, attached pieces and renderer visibility. The [room rules](SELECTION.md#automatic-room-segmentation) recognize a narrow set of configurations. The current whole-image labels come from localized detections. [Independent person and chair searches](SELECTION.md#independent-chair-and-person-searches) use shape evidence. The [latest transfer study](GENERALIZATION.md) measures how much the new directional votes and geometry checks help, including failed chair and cat experiments. Most people still go undetected.
+[Structural selection and pixel tracing](SELECTION.md) use closed frames, attached pieces and renderer visibility. The [room rules](SELECTION.md#automatic-room-segmentation) recognize a narrow set of configurations. The former whole-image labels came from localized detections. [Independent person and chair searches](SELECTION.md#independent-chair-and-person-searches) use shape evidence. The [latest transfer study](GENERALIZATION.md) measures how much the new directional votes and geometry checks help, including failed chair and cat experiments. Most people still go undetected.
 
 The [full inventory audit](COVERAGE.md) compares structural predictions and corrected scene geometry for 4,932 images. It tracks missed instances, false alarms, scene edits and the effect of rounding and overlap.
 
@@ -76,7 +134,7 @@ The [person and part audit](ALIGNMENT.md) checks head positions across scales, t
 
 [Finding partial outlines and diagnosing perception](LAGOON.md) measures where the region search, label evidence and ranking lose objects. That audit covers aircraft formations, close-up cabin details and dishes behind food.
 
-[Learning where edges belong](SOUNDINGS.md) compares two detectors for each of 41 labels, with decision paths and a spatial control. The default encoder also checks for overlapping surface patterns, converging umbrella seams, competing head interpretations and duplicate panes.
+[Learning where edges belong](SOUNDINGS.md) compares two detectors for each of 41 labels, with decision paths and a spatial control. The retired encoder also checked for overlapping surface patterns, converging umbrella seams, competing head interpretations and duplicate panes.
 
 [Learning per-label rules](LABEL_RULES.md) tests independent detectors made from shared measurements, candidate ranking and transferable spatial relationships. This experiment runs separately from the default encoder.
 
@@ -108,69 +166,7 @@ The [person and part audit](ALIGNMENT.md) checks head positions across scales, t
 
 [Small figures, analog clocks, laptops and bottles](UPRIGHT.md) separates the effect of a second measurement scale from the new object rules. It checks clock hands, head positions and the effects of edits.
 
-## Try it
-
-Run from `latent_programs/` with Node 20 or later and Python 3.12 with NumPy, SciPy, Pillow and OpenCV with SIFT. Each destination should be empty.
-
-```sh
-export OPENBLAS_NUM_THREADS=1
-python3 -B -m shared_vocab list
-python3 -B -m shared_vocab plan "two red pandas on a tree branch" /tmp/plan
-python3 -B -m shared_vocab plan "an office" /tmp/office --seed 2
-python3 -B -m shared_vocab encode /path/to/photo.jpg /tmp/seen --evidence
-python3 -B -m shared_vocab names /tmp/seen/latent.json
-python3 -B -m shared_vocab parts /tmp/seen/latent.json /path/to/photo.jpg /tmp/surfaces --budget 128
-python3 -B -m shared_vocab locate /tmp/seen/latent.json --photo /path/to/photo.jpg --overlay /tmp/evidence.png
-python3 -B -m shared_vocab encode /path/to/photo.jpg /tmp/detail --detail
-python3 -B -m shared_vocab render /tmp/seen/latent.json /tmp/replay
-```
-
-In the local web app use **Subjects: two red pandas on a tree branch** or **Sketch: a dog and a bicycle**. The editor has a **Subject latent** option. A saved image-encoder latent can also be pasted into the scene field. The browser handles planning, editing, expansion and rendering. Image inference runs in Python. Complete poster prompts still use the existing setting builders.
-
-`semantic_fit.encode` now calls the shared encoder by default in this checkout. `--legacy` and an explicit `--model` retain the six-class experiment. Its original Python inference functions, fitted weights, evaluation and standalone release are unchanged.
-
-Every run writes a compact `latent.json`, an index of names in `entities.json`, expanded `scene.json`, unquantized `direct.png`, integer `tokens.json` and final `decoded.png`. The trace is in `plan.json` or `decisions.json`. Only the latter contains match scores. On uncertain input the encoder can emit an empty instance array and a flat background. Inspect the decision before using any result as supervision.
-
-An image encoding also writes `source.json`. It links each entity ID, name and alias to the input measurement and the corresponding latent field. Use [the source mapping guide](SCENES.md#trace-a-name-to-the-photograph) to look up a label, assign a role or move a named panel. The decoder works with the latent alone and the shared vocabulary.
-
-## Make an edit without either encoder
-
-Save this example as `manual.json`, then run `python3 -m shared_vocab render manual.json /tmp/manual`.
-
-```json
-{
-  "vocabulary": "20dab11d4985b375",
-  "background": [245, 243, 234],
-  "instances": [
-    {"concept": "red_panda", "position": [64, 128], "size": 100, "mirror": true},
-    {"concept": "red_panda", "position": [192, 128], "size": 100,
-     "joints": {"right_head": {"turn_deg": 12}}}
-  ]
-}
-```
-
-Change the second head angle and the first animal stays fixed. A root transform moves all attached descendants. The `right_head` name refers to the source guide's right animal even if the occurrence is now on the left. To request the isolated child, set `"part": "right_head"` on a red panda instance. The group names are available under each variant's `parts` in the dictionary.
-
-* Positions and longest spans use 256-unit scene coordinates. Group shifts use local units. Angles are in degrees. Optional fields are `variant`, `color` (RGB tint), `mirror`, `turn_deg`, `joints`, `part` and a reference to a named pattern. A sketch can use two signed integer `pose` coefficients from −127 to 127.
-* The text path matches the longest known phrases, counts, colors and simple spatial relations. The support rule samples top and bottom silhouettes, then adjusts vertical placement before shading. It uses a contact heuristic and can fail on unusual shapes. Unresolved words survive in the plan. A shared stripes definition can bind to unrelated objects, for example “a striped elephant and a striped bicycle”.
-* Names and materials are scoped to each occurrence. The expander emits geometry into one depth-ordered scene. Visibility is resolved before shading. The 64 × 64 × 5 token grid is a subsequent lossy representation. Neither scene compilation nor the token decoder pastes RGB cutouts.
-
-## Coverage and costs
-
-There are **156 canonical subjects** with 189 variants. 105 have a non-sketch option and 51 are sketch-only. Thirty-three names have two variants. A separate browser test verifies visible matches for 69 of 80 COCO category names, including specialized interpretations such as a sailboat for boat and the portrait for person.
-
-| Variant | Entries | What supplied the structure |
-| --- | ---: | --- |
-| [Structural](../vocab_struct/README.md) | 26 | 12 COCO studies, two guided DreamLite2 reconstructions, a manually drawn portrait and 11 existing illustrations |
-| [Photo](../vocab_photos/README.md) | 47 | COCO category names and polygons from 46 photos, then fitted color regions and shading |
-| [Poster](../vocab_posters/README.md) | 32 | Isolated subtrees of the existing generator |
-| [Sketch](../vocab_sketch/README.md) | 84 | Quick, Draw! pose records, including 20 additions sharing the same 29 curves |
-
-The shipped dictionary occupies 1,796,510 bytes or 488,016 bytes with gzip. Affine normalization stores 2,565 distinct outlines for 3,764 surface uses. Only 43 outlines recur across different subject IDs. The rest still cost storage. The 18,318-byte sketch bank is included in the dictionary. It is a different mechanism from the filled shapes. The token book takes 16,512 bytes. The historical 866,711-byte classifier is excluded from the inference bundle. The disposable 80-pixel lookup cache occupies 604,839 bytes. Expanded scenes and per-image output files take additional space if saved.
-
-The photo programs are supervised single-view examples. Their regions frequently have no anatomical meaning. Matching a named variant does not establish part discovery, novel poses, accurate counts or photorealism. Review [photo terms and records](../vocab_photos/SOURCES.md) before any public release. Some indexed licenses carry noncommercial, share-alike or no-derivatives restrictions.
-
-## How the image path decides
+### How the retired image path made decisions
 
 1. Fit the full frame into a 256-unit square and estimate background color from its border. Exact padding from the old dataset exporter is removed. The path receives RGB only.
 2. With a nearly uniform border, compare both orientations of each foreground region against all 189 variants and seven head views. Also test the complete region to keep disconnected objects together. A soft silhouette overlap is penalized for color mismatch and for matching a textured object to a flat symbol.
@@ -181,24 +177,20 @@ The photo programs are supervised single-view examples. Their regions frequently
 
 ## Evidence and reproduction
 
-The following records describe the earlier subject matcher before the placement check and scene fitting. See [scene experiments](SCENES.md) and the [current RGB rule study](../run/shared_vocab/44138_rules.json) for subsequent behavior. Preserve those original records when running new checks.
+The following records describe the earlier subject matcher before the placement check and scene fitting. See [scene experiments](SCENES.md) and the [archived RGB rule study](../run/shared_vocab/44138_rules.json) for subsequent behavior. Preserve those original records when running new checks.
 
 * [Catalog replay and small audit](../run/shared_vocab/check.json). All 189 neutral 80-pixel renders recovered their subject and variant from RGB alone. This is a self-consistency test. The 18 separate audit frames were inspected while designing the matcher. Five received the target label (three airplanes and two pizzas), and 13 received no label. The old forced six-way classifier got 14 of 18. Use the legacy study for its original specialized task.
 * [Photo tagger](../run/vocab_evidence/evaluation.json). On 306 held-out COCO frames with at least one eligible tag, the first suggestion matched a tag in 55 and the first five in 128. Popularity alone got 22 and 84. A further 52 frames had no eligible tag. The [protocol](../vocab_evidence/PROTOCOL.md) describes the split. No template source ID entered the test set.
 * [Region and tag agreement alone](../run/shared_vocab/regions.json) proposed a subject on 56 of the 306 eligible frames. 23 had an eligible matching tag. These tests give credit for any eligible annotated subject, including a secondary object. They do not measure box or pose accuracy.
 * [End-to-end decisions](../run/shared_vocab/photos.json) include all 358 test frames, the matching method and all emitted instances. On the 306 eligible frames, 23 matched a label, 35 returned an unmatched subject and 248 abstained. This gives 39.7% matching labels among nonempty predictions and 7.5% overall. Three of 52 unscorable frames had predictions. All 23 matches used the tag and region test. This split supplies no evidence that the intensity scan itself transferred. The score does not verify the instance location, count, appearance or pose.
 
-Manual checks found plausible zebra direction on 17873, an incorrectly mirrored microwave on 20268, one of two sheep on 27438, and an orange inferred from apples on 10478. In the archived audit, frames 32513 and 59868 received a false red panda head label because a uniform border enclosed the photograph. The [current border check](HINGE.md#photograph-borders-and-the-full-observer) recovers the oven in 59868 and leaves 32513 unnamed. This encoder is not a reliable source of automatic supervision for new categories.
+Manual checks found plausible zebra direction on 17873, an incorrectly mirrored microwave on 20268, one of two sheep on 27438, and an orange inferred from apples on 10478. In the archived audit, frames 32513 and 59868 received a false red panda head label because a uniform border enclosed the photograph. The [later border check](HINGE.md#photograph-borders-and-the-full-observer) recovers the oven in 59868 and leaves 32513 unnamed. This encoder is not a reliable source of automatic supervision for new categories.
 
-Use the following commands in a full checkout. The last three need the existing COCO cache. No download or GPU job is required.
+Run the current planning, manual editing, replay and release checks from `latent_programs/`.
 
 ```sh
-python3 -B -m shared_vocab.catalog
 node --test ../tests/*.test.mjs vocab_posters/check.test.mjs
-python3 -B -m unittest shared_vocab.test_shared shared_vocab.test_rules vocab_struct.test_build vocab_photos.test_subjects vocab_sketch.test_bank vocab_evidence.test_rank stripes.test_primitive
-python3 -B -m shared_vocab.check /tmp/current-check.json --audit
-python3 -B -m shared_vocab.transfer /tmp/current-regions.json
-python3 -B -m shared_vocab.photos /tmp/current-photos.json --workers 4
+python3 -B -m unittest shared_vocab.test_shared shared_vocab.test_retirement shared_vocab.test_rules
 ```
 
-To extend the catalog, add a named entry with `aliases`, `source` and an isolated `scene` to a source collection in [catalog.py](catalog.py). Rebuild the catalog. The browser lexicon and the Python prototype index then include it automatically. The label can appear in whole-image results as soon as an occurrence passes the local checks. Keep the exact catalog with saved latents. Version mismatches fail explicitly.
+To extend the catalog, add a named entry with `aliases`, `source` and an isolated `scene` to a source collection in [catalog.py](catalog.py). Rebuild it with `python3 -B -m shared_vocab.catalog` in the research checkout with the required sources. Keep the exact catalog with saved latents. Version mismatches fail explicitly.

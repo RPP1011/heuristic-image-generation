@@ -12,8 +12,8 @@ import numpy as np
 from . import figure_shape, gait_shape
 from .catalog import ROOT
 from .generalize_study import image
+from .images import read_image
 from .measure_near import rules
-from .observe import read_image
 from .profile_shape import HERE
 
 
